@@ -1,0 +1,6 @@
+ts,wave,role,model,source,agent_ref,input_tokens,output_tokens,total_tokens,duration_s,cost_usd,note
+2026-12-15T07:47:33Z,0,probe,claude-fable-5-2,subagent_tool,,,,47093,12.835,,cost not reported by platform
+2026-12-15T07:47:33Z,0,pilot_research,claude-fable-5-2,subagent_tool,,,,74060,223.474,,cost not reported by platform
+2026-12-15T07:47:33Z,0,pilot_coding,claude-fable-5-2,subagent_tool,,,,57431,160.723,,cost not reported by platform
+2026-12-15T07:47:33Z,0,pilot_card,claude-fable-5-2,subagent_tool,,,,47333,19.104,,cost not reported by platform
+2026-12-15T07:47:33Z,0,probe_effort,claude-opus-5-5,subagent_tool,,,,42591,7.046,,cost not reported by platform

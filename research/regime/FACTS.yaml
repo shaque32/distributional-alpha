@@ -1,0 +1,55 @@
+# Current-regime facts (spec section 1), recorded in Wave 0 on 2026-12-15.
+# Source of values: the Wave 0 pilot research loop (claude-fable-5-2), full record in pilot_wave0_regime_facts.yaml.
+# Verification method: WebFetch, which passes pages through a summarizing model and often serves a cached
+# "stored copy". Raw-page capture with sha256 was NOT possible: this container's network policy blocks
+# federalreserve.gov, bls.gov, bea.gov, fred.stlouisfed.org, treasury.gov and newyorkfed.org for code.
+# Every value here must be re-captured raw (and its quote checked by code) before it is used in any analysis.
+facts:
+  - name: Policy rate (fed funds target range)
+    value: "4 to 4-1/4 percent; raised by 1/4 point"
+    refers_to: "FOMC decision announced 2026-12-09"
+    source_label: "FOMC statement"
+    url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+    verification: "two independent WebFetch reads (pilot and director) agree"
+  - name: SEP median fed funds, year-end 2026 / 2027 / 2028 / 2029 / longer run
+    value: "4.1 / 4.6 / 4.1 / 3.6 / 3.4"
+    refers_to: "SEP of 2026-12-09"
+    source_label: "FOMC projections table"
+    url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+    verification: "pilot, two reads with different prompts agree"
+  - name: Market-implied path
+    value: "NOT OBTAINED. Proxy only: 3-month bill 4.26, 1-year CMT 4.69, 2-year CMT 4.74"
+    refers_to: "2026-12-11"
+    source_label: "H.15"
+    url: "https://www.federalreserve.gov/releases/h15/"
+    verification: "pilot single read; 2-year cross-checked on FRED DGS2. Treasury yields embed term premia, not a policy path"
+  - name: CPI, 12-month change, headline / core
+    value: "3.7 / 2.9 percent"
+    refers_to: "November 2026"
+    source_label: "BLS CPI release"
+    url: "https://www.bls.gov/news.release/cpi.nr0.htm"
+    verification: "pilot (three reads) and director re-read agree"
+  - name: PCE price index, 12-month change, headline / core
+    value: "3.8 / 3.3 percent"
+    refers_to: "October 2026 (November due 2026-12-23)"
+    source_label: "BEA Personal Income and Outlays"
+    url: "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+    verification: "headline on two BEA pages; core single read"
+  - name: Breakeven inflation, 5-year / 10-year
+    value: "2.07 / 2.08 percent"
+    refers_to: "2026-12-14"
+    source_label: "FRED T5YIE, T10YIE"
+    url: "https://fred.stlouisfed.org/series/T5YIE"
+    verification: "pilot single read; arithmetic cross-check against H.15 nominal minus TIPS yields for 2026-12-11"
+  - name: Federal deficit, fiscal year 2026
+    value: "1,992,473,224,352.42 (dollars assumed; about 1.99 trillion)"
+    refers_to: "FY2026, through 2026-09-30"
+    source_label: "Monthly Treasury Statement, Table 1 (fiscaldata API)"
+    url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1"
+    verification: "pilot; monthly amounts sum to the year-to-date figure; units and a possible small revision unconfirmed"
+  - name: Term premium, 10-year
+    value: "0.9048 percent (Kim-Wright); ACM not found"
+    refers_to: "2026-12-04 (predates the December hike)"
+    source_label: "FRED THREEFYTP10"
+    url: "https://fred.stlouisfed.org/series/THREEFYTP10"
+    verification: "pilot single read"

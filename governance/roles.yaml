@@ -1,0 +1,25 @@
+# Per-role write allowlists and tool classes, enforced by the PreToolUse hook (when hooks fire in subagents)
+# and by `lab check-paths` on every wave's diff (always). Keys match .claude/agents/<name>.md.
+# {domain} is the agent's own research domain.
+director:            {writes: ["research/LOG.md", "reports/CHECKPOINT_*.md", "research/briefs/**", "research/regime/**"], shell: true}
+rates_front_end:     {writes: ["research/rates_front_end/**", "hypotheses/H-rates_front_end-*.yaml"], shell: false}
+consumer_credit:     {writes: ["research/consumer_credit/**", "hypotheses/H-consumer_credit-*.yaml"], shell: false}
+equities_kshape:     {writes: ["research/equities_kshape/**", "hypotheses/H-equities_kshape-*.yaml"], shell: false}
+data_licensing:      {writes: ["research/data_licensing/**", "data/catalog_drafts/**", "data/MARKET_DATA_GAP.md"], shell: false}
+housing:             {writes: ["research/housing/**", "hypotheses/H-housing-*.yaml"], shell: false}
+international:       {writes: ["research/international/**", "hypotheses/H-international-*.yaml"], shell: false}
+fiscal_inflation:    {writes: ["research/fiscal_inflation/**", "hypotheses/H-fiscal_inflation-*.yaml"], shell: false}
+automation_history:  {writes: ["research/automation_history/**", "hypotheses/H-automation_history-*.yaml"], shell: false}
+citation_verifier:   {writes: ["reviews/*.citations.md"], shell: false}
+priority_scorer:     {writes: ["hypotheses/scores.csv"], shell: false}
+card_adversary_fable: {writes: ["reviews/*.review.fable.md"], shell: false}
+card_adversary_opus:  {writes: ["reviews/*.review.opus.md"], shell: false}
+builder:             {writes: ["src/ingestion/**", "src/asof.py", "src/features/**", "src/regimes/**", "src/models/**", "src/backtesting/**", "src/risk/**", "src/evaluation/**", "src/run.py", "tests/test_*.py", "experiments/*/config.yaml"], shell: true}
+code_auditor:        {writes: ["audit/**"], shell: false}
+results_adversary_fable: {writes: ["reviews/results_*.fable.md"], shell: false}
+results_adversary_opus:  {writes: ["reviews/results_*.opus.md"], shell: false}
+shadow_replicator:   {writes: ["replication/shadow_*/**"], shell: true}
+final_replicator:    {writes: ["replication/final_*/**"], shell: true}
+risk_analyst:        {writes: ["risk/**"], shell: false}
+report_writer:       {writes: ["reports/report_*.md"], shell: false}
+report_factcheck:    {writes: ["reviews/report_*.md"], shell: false}

@@ -1,0 +1,13 @@
+max_concurrent_subagents: 4
+max_waves_per_session: 1
+max_web_fetches_per_agent: 25
+max_cards_per_author: 5
+schema_retries: 1
+# Wall-clock limits per role class, set from Wave 0 pilots (see reports/platform_verification.yaml).
+# Pilot: Fable research loop 223 s, Fable coding loop 161 s. Limits are about 10x the pilot to allow for
+# full-size tasks; a role that exceeds its limit is stopped and moved per spec section 4.6.
+wall_clock_limit_seconds:
+  research_author: 2400
+  coding: 3600
+  checker: 1800
+  replicator: 5400

@@ -1,0 +1,36 @@
+# Web fetch domain allowlist (primary and official sources). Agents fetching outside this list are blocked.
+# Authenticated, paywalled, and login endpoints are never allowed. Add domains only through a human commit.
+domains:
+  - federalreserve.gov
+  - newyorkfed.org
+  - philadelphiafed.org
+  - stlouisfed.org        # FRED, ALFRED, research
+  - bls.gov
+  - bea.gov
+  - census.gov
+  - treasury.gov          # includes fiscaldata.treasury.gov, home.treasury.gov
+  - cbo.gov
+  - consumerfinance.gov
+  - fdic.gov
+  - occ.gov
+  - sec.gov               # EDGAR filings (10-K segments)
+  - cmegroup.com          # contract specifications and data terms only
+  - nber.org
+  - bis.org
+  - imf.org
+  - oecd.org
+  - ecb.europa.eu
+  - bankofengland.co.uk
+  - umich.edu             # Surveys of Consumers
+  - conference-board.org  # terms check only; data likely licensed
+  - jpmorganchase.com     # JPMorgan Chase Institute public reports
+  - atlantafed.org        # Wage Growth Tracker
+  - arxiv.org
+  - ssrn.com
+  - doi.org
+  - github.com
+blocked_patterns:
+  - login
+  - signin
+  - account
+  - checkout

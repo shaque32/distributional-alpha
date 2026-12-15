@@ -1,0 +1,491 @@
+# Data catalog (spec section 6). Every field is UNVERIFIED until the data and licensing agent fills it from the source's own documentation.
+catalog_version: 1
+notes: Ingestion refuses any entry with empty license, tos_url or redistribution_allowed, or status BLOCKED-PENDING-HUMAN.
+  All values UNVERIFIED until filled from the source's own terms page.
+entries:
+- series_id: ALFRED_VINTAGES
+  source: St. Louis Fed ALFRED
+  url: https://alfred.stlouisfed.org/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: FRED_API_KEY
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: native
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: PHIL_RTDSM
+  source: Philadelphia Fed Real-Time Data Set for Macroeconomists
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: native
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: PHIL_SPF
+  source: Philadelphia Fed Survey of Professional Forecasters
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: native
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: FRB_H15
+  source: Federal Reserve Board H.15 Selected Interest Rates
+  url: https://www.federalreserve.gov/releases/h15/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: NYFED_SOFR_EFFR
+  source: New York Fed reference rates (SOFR, EFFR)
+  url: https://www.newyorkfed.org/markets/reference-rates
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: NYFED_ACM_TP
+  source: New York Fed ACM term premium
+  url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: FRED_THREEFYTP10
+  source: Kim-Wright 10y term premium via FRED
+  url: https://fred.stlouisfed.org/series/THREEFYTP10
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: FRED_API_KEY
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: FRB_SEP
+  source: FOMC Summary of Economic Projections
+  url: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: NYFED_HHDC
+  source: New York Fed Household Debt and Credit Report (transition into delinquency)
+  url: https://www.newyorkfed.org/microeconomics/hhdc
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: zip
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: FRB_DFA
+  source: Federal Reserve Distributional Financial Accounts
+  url: https://www.federalreserve.gov/releases/z1/dataviz/dfa/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: household
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: BEA_DIST_PI
+  source: BEA distribution of personal income
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: BEA_API_KEY
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: household
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: UMICH_SOC_TERCILE
+  source: University of Michigan Surveys of Consumers by income tercile
+  url: https://data.sca.isr.umich.edu/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: self_reported_income_tercile
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: ATLFED_WGT_QUARTILE
+  source: Atlanta Fed Wage Growth Tracker by wage quartile
+  url: https://www.atlantafed.org/chcs/wage-growth-tracker
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: other
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: FRB_G19
+  source: Federal Reserve G.19 Consumer Credit
+  url: https://www.federalreserve.gov/releases/g19/current/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: BLS_CPI
+  source: BLS Consumer Price Index
+  url: https://www.bls.gov/cpi/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: BLS_API_KEY
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: BEA_PCE
+  source: BEA personal income and outlays
+  url: https://www.bea.gov/data/income-saving/personal-income
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: BEA_API_KEY
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: CME_FF_SOFR_FUT
+  source: CME fed funds and SOFR futures settlement history
+  url: https://www.cmegroup.com/market-data/datamine-historical-data.html
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: aggregate
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate
+- series_id: SEC_EDGAR_10K
+  source: SEC EDGAR filings (10-K segment data)
+  url: https://www.sec.gov/edgar/search/
+  license: ''
+  tos_url: ''
+  redistribution_allowed: ''
+  ai_processing_allowed: ''
+  cost: null
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: ''
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: firm
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: Skeleton entry from Wave 0. License, terms, cost, limits and lags not yet verified (Wave 1 data and licensing
+    agent).
+  status: candidate

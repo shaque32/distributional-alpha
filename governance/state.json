@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "current_wave": "0",
+  "wave_status": {"0": "awaiting_gate_0"},
+  "gates_passed": [],
+  "trial_count": 0,
+  "holdout": {"locked": false, "ingested": false, "accesses": 0},
+  "notes": "Written by the conductor. Agents may not edit this file."
+}

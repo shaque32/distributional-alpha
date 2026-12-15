@@ -1,0 +1,36 @@
+name: guard
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest
+      - run: uv run lab validate
+  protected-paths:
+    # After Gate 0, any change to a protected path (other than approvals/) needs a new approval. Approval files
+    # themselves must be authored by an approver (GitHub login checked through the API).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: check protected paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BASE=origin/${{ github.base_ref }}
+          if ! git cat-file -e "$BASE":approvals/gate_0.yaml 2>/dev/null; then
+            echo "Gate 0 not yet passed on the base branch: Wave 0 bootstrap, protected-path check is advisory."
+            uv run lab check-paths --base "$BASE" || true
+            exit 0
+          fi
+          uv run lab check-paths --base "$BASE"

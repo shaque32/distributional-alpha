@@ -1,0 +1,17 @@
+# Agents may not write under these paths. Enforced by .claude/settings.json deny rules,
+# the PreToolUse hook (src/conductor/hooks/pre_tool_use.py), `lab check-paths`, and CI.
+protected:
+  - approvals/
+  - governance/
+  - templates/
+  - src/conductor/
+  - src/gates/
+  - .claude/settings.json
+  - .claude/agents/
+  - .github/
+  - tests/test_known_answer.py
+  - tests/test_leakage.py
+# Conductor-owned files that code updates during a wave; excluded from the "protected drift" check.
+conductor_mutable:
+  - governance/state.json
+  - governance/holdout_access.log

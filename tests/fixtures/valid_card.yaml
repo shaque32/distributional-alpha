@@ -1,0 +1,30 @@
+id: H-rates_front_end-99
+version: 1
+supersedes: null
+author_agent: test_fixture
+status: proposed
+claim_level: 4
+regime_conditions: TEST FIXTURE, not a research claim.
+sign_flip_conditions: TEST FIXTURE.
+transmission_channel: aggregate_data_surprise
+mechanism: TEST FIXTURE.
+causal_chain: [TEST step one, TEST step two]
+why_overlooked: TEST FIXTURE.
+market_implied_expectation: {instrument: TEST, source: TEST, obtained: false}
+baseline_set: [TEST baseline]
+alternative_forecast: TEST FIXTURE.
+predictors:
+  - {name: TEST, source: TEST, stock_or_flow: flow, frequency: monthly, release_lag_days: null, vintage_mode: none, split_unit: aggregate}
+target: TEST FIXTURE.
+horizon_months: 6
+n_eff_estimate: null
+min_detectable_oos_r2: null
+tradable_instrument: TEST
+tradable_proxy_tracking_error: TEST
+evidence:
+  - {type: speculation, text: TEST FIXTURE, citation_url: null}
+competing_explanations: [TEST]
+falsification_rule: TEST FIXTURE.
+data_feasibility: {free: true, licensed: false, history_start: null, notes: TEST}
+priority_scores: {}
+open_risks: []

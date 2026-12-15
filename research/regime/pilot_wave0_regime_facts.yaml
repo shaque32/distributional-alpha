@@ -1,0 +1,151 @@
+# Wave 0 pilot: current US macro-policy regime, primary sources only.
+# Run date 2026-12-15. All values copied from WebFetch output (which passes pages through a
+# summarizing model). Nothing here comes from model memory. WebFetch calls used: 20 of 25.
+# fetched_at = time of my request (UTC). Most pages were served as a "stored copy"; the
+# stored-copy retrieval time reported by the tool is given in notes.
+# value_text holds short verbatim quotes, separated by " || " where there are several.
+
+- name: fed_funds_target_range
+  status: found
+  value_text: "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, || December 10 | 25 | 0 | 4.00-4.25"
+  value_refers_to: "Decision of 2026-12-09 (FOMC meeting December 8-9, 2026); open market table lists the change under December 10, 2026"
+  published: "2026-12-09"
+  url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm ; https://www.federalreserve.gov/monetarypolicy/openmarket.htm"
+  fetched_at: "2026-12-15T07:37:00Z"
+  notes: >-
+    Two Board pages agree on the level (4.00-4.25 percent, a 25 bp increase). First quote is from the
+    FOMC statement dated "December 09, 2026" (vote quoted as "12-0"). Second quote is the row from the
+    openmarket.htm table (columns Date | Increase | Decrease | Level (%)), page "Last Update: December 09, 2026".
+    Date doubt: the table says December 10 while the statement is dated December 9. Earlier rows show the
+    same one-day offset against the calendar's statement dates (e.g. "September 17" vs statement link dated
+    20260916), so December 10 looks like the effective date, but the page text fetched did not say so
+    explicitly. Prior row quoted: "September 17 | 25 | 0 | 3.75-4.00". H.15 effective fed funds moved
+    3.89 (Dec 9) to 4.14 (Dec 10), consistent with the change. Stored copies retrieved 2026-12-14 18:33 UTC
+    (statement) and 2026-12-15 01:40 UTC (table).
+
+- name: sep_median_fed_funds
+  status: found
+  value_text: "Federal funds rate | Median: 4.1 | 4.6 | 4.1 | 3.6 | 3.4 (columns: 2026 | 2027 | 2028 | 2029 | Longer run) || September projection | Median: 4.1 | 4.1 | 3.9 | 3.6 | 3.2"
+  value_refers_to: "December 9, 2026 Summary of Economic Projections; median projected fed funds rate at year-end 2026, 2027, 2028, 2029 and longer run"
+  published: "2026-12-09"
+  url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+  fetched_at: "2026-12-15T07:37:30Z"
+  notes: >-
+    Table 1, accessible version. Page title quoted: "The Fed - December 9, 2026: FOMC Projections materials,
+    accessible version"; "For release at 2:00 p.m., EST, December 9, 2026". Read twice with different prompts;
+    both reads gave the same medians. The fetch tool said it split rows into blocks and trimmed padding, so the
+    cell values are verbatim but the row layout in value_text is reassembled (labels "Median" and the column
+    list are mine). Central tendency quoted: "4.1 | 4.6-4.9 | 3.9-4.6 | 3.4-3.9 | 3.1-3.6"; range
+    "4.1 | 3.6-4.9 | 3.6-4.9 | 3.1-4.1 | 3.0-4.0" (source uses en dashes). Same table, medians:
+    PCE inflation "3.7 | 2.4 | 2.2 | 2.0 | 2.0", core PCE "3.3 | 2.7 | 2.3 | 2.0" (single read only).
+    URL found via https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm. Stored copy retrieved
+    2026-12-14 09:12 UTC.
+
+- name: market_implied_path
+  status: found
+  value_text: "Treasury constant maturities, Nominal, 2-year: 4.79 | 4.83 | 4.78 | 4.78 | 4.74 || Treasury bills (secondary market), 3-month: 4.26 | 4.26 | 4.26 | 4.25 | 4.26 || Federal funds (effective): 3.89 | 3.89 | 3.89 | 4.14 | 4.14"
+  value_refers_to: "Daily values for 2026-12-07 through 2026-12-11 (columns: 2026 Dec 7 | Dec 8 | Dec 9 | Dec 10 | Dec 11)"
+  published: "2026-12-14"
+  url: "https://www.federalreserve.gov/releases/h15/ ; https://fred.stlouisfed.org/series/DGS2"
+  fetched_at: "2026-12-15T07:37:30Z"
+  notes: >-
+    PROXY, not a market-implied policy path. No fed funds futures or OIS data was obtained; these are Treasury
+    yields from the Board's H.15 release (release date quoted as "December 14, 2026"), which embed term premia
+    and bill supply effects. Other rows quoted, same five dates: T-bills 4-week "4.10 | 4.10 | 4.10 | 4.11 | 4.11",
+    6-month "4.39 | 4.39 | 4.40 | 4.39 | 4.40", 1-year "4.46 | 4.48 | 4.48 | 4.47 | 4.47"; constant maturities
+    1-month "4.28 | 4.29 | 4.30 | 4.29 | 4.29", 3-month "4.37 | 4.37 | 4.38 | 4.36 | 4.37", 6-month
+    "4.54 | 4.54 | 4.54 | 4.54 | 4.55", 1-year "4.68 | 4.71 | 4.70 | 4.70 | 4.69", 5-year
+    "4.84 | 4.85 | 4.78 | 4.78 | 4.73", 10-year "5.01 | 5.01 | 4.92 | 4.93 | 4.88"; inflation indexed 5-year
+    "2.73 | 2.72 | 2.64 | 2.64 | 2.64", 10-year "2.89 | 2.88 | 2.81 | 2.80 | 2.79". Row labels were written by
+    the fetch tool from my prompt wording, so label text may not be character-exact; values are as returned.
+    Cross-check: FRED DGS2 latest "2026-12-11: 4.74" ("Updated: Dec 14, 2026 3:17 PM CST") matches.
+    Descriptive only, no inference intended: the 1-year and 2-year yields sit above the 4.00-4.25 target range.
+    Not tried: NY Fed Survey of Market Expectations (a survey, not market pricing). Stored copies retrieved
+    2026-12-15 00:37 UTC (H.15) and 06:37 UTC (DGS2).
+
+- name: cpi_yoy
+  status: found
+  value_text: "The all items index rose 3.7 percent for the 12 months ending November. || The all items less food and energy index rose 2.9 percent over the year."
+  value_refers_to: "November 2026 (12 months ending November 2026, not seasonally adjusted)"
+  published: "2026-12-10"
+  url: "https://www.bls.gov/news.release/cpi.nr0.htm"
+  fetched_at: "2026-12-15T07:37:00Z"
+  notes: >-
+    Headline 3.7 percent, core 2.9 percent. Header quoted: "CONSUMER PRICE INDEX - NOVEMBER 2026" and "embargoed
+    until 8:30 a.m. (ET) Thursday, December 10, 2026 USDL-26-1764". Read three times; consistent each time.
+    Table A rows quoted (May to Nov 2026 monthly SA changes, then unadjusted 12 months ended Nov. 2026):
+    "All items | 0.5 | -0.4 | 0.1 | 0.4 | 0.6 | 0.4 | -0.1 | 3.7" and
+    "All items less food and energy | 0.2 | 0.0 | 0.2 | 0.3 | 0.3 | 0.3 | 0.2 | 2.9". Second core sentence quoted:
+    "The index for all items less food and energy rose 2.9 percent over the past 12 months."
+    Observation for the reviewer, not a correction: core CPI (2.9, November) is below core PCE (3.3, October),
+    the reverse of the usual ordering; both figures are as published on the pages fetched.
+    Stored copy retrieved 2026-12-14 15:31 UTC.
+
+- name: pce_yoy
+  status: found
+  value_text: "From the same month one year ago, the PCE price index for October increased 3.8 percent. || Excluding food and energy, the PCE price index increased 3.3 percent from one year ago."
+  value_refers_to: "October 2026 (change from October 2025)"
+  published: "2026-11-25"
+  url: "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+  fetched_at: "2026-12-15T07:38:30Z"
+  notes: >-
+    Headline 3.8 percent, core 3.3 percent. Release "Personal Income and Outlays, October 2026", "EMBARGOED UNTIL
+    RELEASE AT 8:30 a.m. EST, Wednesday, November 25, 2026". Headline confirmed on a second BEA page
+    (https://www.bea.gov/data/personal-consumption-expenditures-price-index: "October 2026 | +3.8%",
+    "Current release: November 25, 2026", "Next release: December 23, 2026"). Core figure comes from a single read
+    of the news release page; the two BEA landing pages tried did not show core. This is one month older than the
+    CPI reference month; the November PCE release is due 2026-12-23. Stored copy retrieved 2026-12-15 06:10 UTC.
+
+- name: breakevens
+  status: found
+  value_text: "T5YIE: 2026-12-14: 2.07 || T10YIE: 2026-12-14: 2.08"
+  value_refers_to: "2026-12-14 (daily)"
+  published: "2026-12-14"
+  url: "https://fred.stlouisfed.org/series/T5YIE ; https://fred.stlouisfed.org/series/T10YIE"
+  fetched_at: "2026-12-15T07:37:00Z"
+  notes: >-
+    5-year breakeven 2.07 percent, 10-year 2.08 percent. Both pages: "Updated: Dec 14, 2026 4:03 PM CST",
+    units "Percent, Not Seasonally Adjusted", frequency "Daily". The series prefixes in value_text are mine; the
+    date and value are as returned. Prior days, T5YIE: "2026-12-11: 2.09", "2026-12-10: 2.14", "2026-12-09: 2.14",
+    "2026-12-08: 2.13"; T10YIE: 2026-12-11: 2.09, 2026-12-10: 2.13, 2026-12-09: 2.11, 2026-12-08: 2.13.
+    Arithmetic cross-check against H.15 for 2026-12-11: 5-year 4.73 minus 2.64 = 2.09, 10-year 4.88 minus 2.79 = 2.09,
+    both matching. Stored copies retrieved 2026-12-15 06:16 UTC and 05:42 UTC.
+
+- name: fiscal_deficit
+  status: found
+  value_text: "15 | 59496772 | null | FY 2026 | null || 28 | 59496841 | 59496772 | Year-to-Date | 1992473224352.42"
+  value_refers_to: "Fiscal year 2026 (October 2025 to September 2026), cumulative through 2026-09-30"
+  published: null
+  url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1?filter=record_date:eq:2026-09-30&sort=src_line_nbr"
+  fetched_at: "2026-12-15T07:38:30Z"
+  notes: >-
+    FY2026 deficit 1,992,473,224,352.42 (about $1.99 trillion) from Monthly Treasury Statement Table 1, record_date
+    2026-09-30. value_text is the fetch tool's row rendering of the JSON (columns: src_line_nbr | classification_id |
+    parent_id | classification_desc | current_month_dfct_sur_amt), not raw JSON. Checks done locally: the twelve
+    FY 2026 monthly amounts sum exactly to the Year-to-Date figure; gross receipts 5403326758960.81 minus gross
+    outlays 7395799983313.23 gives -1992473224352.42, so a positive amount is a deficit. Prior year in the same
+    table: FY 2025 Year-to-Date 1775369189818.35. Doubts: (1) units assumed to be dollars; the data dictionary was
+    not fetched. (2) An earlier fetch covering record_date 2026-10-31 showed a Year-to-Date value of
+    1992568965685.35 in fiscal-year-2027 records, which may be a revised FY2026 total (difference about $96 million),
+    but that fetch dropped the header labels, so the mapping is not confirmed. (3) MTS publication date not shown
+    in the API. Not tried: CBO Monthly Budget Review and the Treasury press release on final FY2026 results (no
+    corroboration from a second institution). One attempt with a longer URL was rejected by the fetch proxy
+    ("url exceeds the maximum fetchable length"). First API fetch was a stored copy retrieved 2026-11-13 19:55 UTC;
+    the fetch quoted here carried no stored-copy note.
+
+- name: term_premium
+  status: found
+  value_text: "2026-12-04: 0.9048 || Term Premium on a 10 Year Zero Coupon Bond (THREEFYTP10)"
+  value_refers_to: "2026-12-04 (daily; Kim-Wright model estimate, FRED series THREEFYTP10)"
+  published: "2026-12-09"
+  url: "https://fred.stlouisfed.org/series/THREEFYTP10"
+  fetched_at: "2026-12-15T07:37:00Z"
+  notes: >-
+    Kim-Wright 10-year term premium 0.9048 percent. "Updated: Dec 9, 2026 2:03 PM CST", units "Percent, Not
+    Seasonally Adjusted", frequency "Daily". Prior days: 2026-12-03: 0.9325, 2026-12-02: 0.9265, 2026-12-01: 0.9126,
+    2026-11-30: 0.8753. The series lags; the latest value predates the 2026-12-09 FOMC decision, so it does not
+    reflect the rate increase or the SEP. Single read. NY Fed ACM estimate: NOT FOUND. Tried
+    https://www.newyorkfed.org/research/data_indicators/term-premia-tabs (stored copy from 2026-10-26); the page
+    text has no numeric values, only an interactive chart link. The ACM data file was not fetched. Do not treat the
+    Kim-Wright number as the ACM number; the two models can differ materially. Stored copy retrieved
+    2026-12-14 15:55 UTC.

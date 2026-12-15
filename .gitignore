@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/*
+!data/raw/.gitkeep
+data/store/*
+!data/store/.gitkeep
+data/cache/
+logs/llm_cache/
+experiments/*/runs/*/predictions.parquet
