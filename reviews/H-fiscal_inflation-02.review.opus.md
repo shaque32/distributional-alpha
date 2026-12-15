@@ -1,0 +1,47 @@
+# Card adversary review: H-fiscal_inflation-02
+
+- Card: H-fiscal_inflation-02, version 1 (status proposed, claim level 3)
+- Date: 2026-12-15
+- Reviewer: card adversary, template card_adversary v1, model claude-opus-5-5 (did not author the card)
+- Inputs read: hypotheses/H-fiscal_inflation-02.yaml, reviews/H-fiscal_inflation-02.citations.md, SPEC.md sections 1 to 3. Nothing else was opened, including H-rates_front_end-01 and -04, H-fiscal_inflation-01 and FACTS.yaml.
+- Citation caveat: the citation review checked quotes through a summarizing fetch limited to about 125 characters, not against raw page text. Its "citations: pass" is provisional. The load-bearing items are the R-CPI-I start date (December 2005) and the annual release. The claim that the relative-importance file runs from December 2005 to December 2024 is itself a WebFetch paraphrase. Code must check it against the file before the feasibility notes are relied on.
+- Statements marked "reviewer recollection" are unverified.
+
+## Verdict: revise
+
+Strongest reason: the only part of the card that addresses the central question, the quintile-weighted squeeze q added on top of the unweighted gap, cannot be tested with point-in-time weights. By the card's own figures, honest weights give about 15 non-overlapping years and a minimum detectable out-of-sample R-squared near 0.38. Even that count is generous. My recollection is that the R-CPI-I is a recent BLS research release, so its weights were not public at any development-sample decision date at all. The long-sample part that can be tested is the unweighted headline-minus-core gap, which is not distributional. Its baseline also omits headline CPI, which spec section 2 requires and which already spans the gap's linear term.
+
+## Attacks
+
+1. Is the target a market error net of premia? It is a Treasury proxy. rx12 from the zero-coupon curve is the 1-to-2-year forward minus the realized 1-year yield a year later, so its realized leg prices months 12 to 24, not the next year's policy path that the causal chain describes. The card is also ambiguous about the source. The target says "Federal Reserve zero-coupon curve", while the expectation field says "H.15 bill yields and the Federal Reserve zero-coupon curve". By my recollection the fitted curve excludes bills, so its 1-year point is extrapolated from coupon securities and is least reliable early in the sample. One construction must be frozen and shared with every rates card. The card correctly treats the unconditional mean as premium. The core-CPI change and SEP checks are labelled as level 3 and Committee-view checks, which is correct.
+
+2. Does the baseline already hold the signal? Yes, for the mechanism test. The spec baseline requires lagged CPI releases. If both headline and core 12-month CPI are in the baseline, headline minus core is an exact linear combination of them, so g1 is not identified as an increment. Only the gap*K interaction adds anything. The card's mechanism test (1) gets a positive increment only by leaving headline CPI out. With energy CPI already in the baseline, the gap's remaining content is mostly food. The card states the missing baseline items (real PCE, survey forecasts, credit spreads) only in part.
+
+3. Stock versus flow. No misuse: q is a flow. The budget-share weights are slow structural features and correctly lagged.
+
+4. Construct validity of the split. Reasonable in principle. Since the Q1 minus Q5 weights sum to zero, q is an MPC-relevant relative-price measure. In practice its distinctive content beyond the gap is mostly rent minus owners' equivalent rent plus food at home, as the card notes. The rent component lags market rents, so it is partly a lagged housing-cycle variable (the card's competing explanation 5). Prices are national averages (the card notes this). The card's own cited model evidence (Auclert and Rognlie) says the MPC-redistribution channel is "quantitatively small", which lowers the prior that the increment is detectable with any sample this lab has.
+
+5. Effective sample and testability. The mechanism test has n_eff 61 but only about six squeeze episodes, per the card. The distributional increment is close to untestable, as the card says itself. No initial training window is stated. With data from 1962, a burn-in of any reasonable length puts the 1960s and part of the 1970s in training only, which changes which episodes are scored. The burn-in must be frozen.
+
+6. Regime dependence and unpredicted flips. K (core CPI above 3.0) is largely an era marker: on that rule most of the period from the late 1960s to the mid-1990s is K = 1. It also switches late. Reviewer recollection, to be checked by code: (a) in early 2021, core CPI was below 3 (K = 0) while the energy gap had turned positive, and short rates then ended far above forwards. That is the wrong sign for g1 > 0. (b) In 1990 (K = 1), an oil squeeze was followed by FOMC easing, the wrong sign for g1 + g2 <= 0. (c) In 2014 to 2015 (K = 0), a negative squeeze (oil collapse) was followed by slower tightening than priced, again the wrong sign. If these hold, the sign rule may already conflict with the episodes it must sort, and the card's own competing explanation ("the regime threshold is tuned") becomes the main risk. The card is right that K must be frozen jointly with the core-PCE rule of H-rates_front_end-04 before any target data is loaded. Today the two rules disagree.
+
+7. Look-ahead and vintages. Not-seasonally-adjusted CPI item indexes are not revised, and the card is right about that. CPI release dates must come from the BLS calendar, and the card says so. The weights are the problem (see the verdict). Lagging R-CPI-I weights by two years does not make them point-in-time if the series was first published long after the decision dates. Weights that are reconstructed but honest must come from inputs that were public with known release dates. The obvious candidate is the BLS Consumer Expenditure Survey tables by income quintile. By reviewer recollection these exist annually from the mid-1980s; this must be verified.
+
+8. Licensing and feasibility. BLS and Federal Reserve sources are public. Feasible for the gap test. Feasibility of the weighted test depends on point 7. history_start 1962-01 is unverified.
+
+9. Competing explanations. The card's list is good. Add: the Fed's reaction to headline inflation itself (point 6c). In low-inflation regimes, an energy-driven headline swing can move policy in the opposite direction to the demand channel, which would make the K = 0 sign ambiguous a priori. Also, the CBO tariff citation is aggregate (the citation review marks it "partially" with no unit match), so it does not support the distributional link.
+
+## Registered test I would accept for freezing
+
+This is conditional on code verifying that Consumer Expenditure Survey income-quintile tables with documented release dates exist from the late 1980s or earlier. If they do not, then none: the honest-weight window is too short, and the card should run as exploratory with the unweighted gap reported only as a non-distributional level 3 mechanism check.
+
+- Predictor: q_CE(t) = sum over k of (w_k,Q1 - w_k,Q5) * pi_k(t). The weights w are the lowest and highest income-quintile expenditure shares from the latest CE annual table published before t. The groups k are a frozen list of not-seasonally-adjusted CPI-U item groups: food at home, household energy, motor fuel, rent of primary residence, and one residual group whose inflation comes from published CPI-U relative importance. pi_k is the 12-month change from the latest release before t. The CE-to-CPI mapping is frozen before any target data is loaded, and each alternative mapping is a trial. The R-CPI-I quintile gap is used only to validate q after 2005.
+- Regime: K(t) = 1 if the latest 12-month core CPI exceeds 3.0 percent, or whatever single rule the lab freezes for all cards before data load. The term q*K is included.
+- Target: the single rates target frozen for every rates card. If it is the card's rx12, one zero-coupon source and maturity construction is named.
+- Horizon: 12 months, month-end origins through 2022-12.
+- Sign: coefficient on q above zero. Coefficient on q plus coefficient on q*K at or below zero.
+- Baseline: the lagged non-overlapping target; the 2-year minus 3-month slope and forward-spread factor, estimated recursively; 12-month headline CPI and 12-month core CPI (so the unweighted gap is spanned); the 12-month energy CPI change; payroll growth; unemployment rate; the K intercept; and the unweighted gap*K. With these, q has to add to the unweighted regime mechanism. The SEP gap is a separate post-2012 check, not part of the nested baseline.
+- Test: expanding walk-forward with an initial training window frozen before data load, and the ridge penalty set by a frozen rule inside each window. Score the out-of-sample R-squared of adding {q, q*K} against the nested baseline with a one-sided Clark-West test. Take the most conservative of non-overlapping annual origins and Hodrick-corrected monthly origins. Use IVX for the coefficient signs.
+- Threshold: pass only if out-of-sample R-squared > 0, Clark-West p < 0.05, both signs hold, and the result survives dropping each policy cycle inside the scored window. A pass of the unweighted mechanism alone is reported as "price squeeze matters, distribution adds nothing" and does not count toward the central question.
+
+verdict: revise

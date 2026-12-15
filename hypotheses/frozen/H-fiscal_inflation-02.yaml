@@ -1,0 +1,26 @@
+# Frozen confirmatory test C2 (Gate 1, director decision 2026-12-15). Source: card v1 plus the registered test in
+# reviews/H-fiscal_inflation-02.review.opus.md, with the fable review's split-construction warning applied.
+id: H-fiscal_inflation-02
+role_in_program: "Distributional price squeeze (inflation incidence by income) predicting the same rates proxy target as C1"
+predictor: >-
+  q_CE(t) = sum_k (w_k,Q1 - w_k,Q5) * pi_k(t). w = lowest and highest income-quintile expenditure shares from the
+  latest BLS Consumer Expenditure Survey annual table published before t; k in a frozen list of NSA CPI-U groups
+  (food at home, household energy, motor fuel, rent of primary residence, residual); pi_k = latest published
+  12-month change before t. Mapping frozen in hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml before any
+  target data load; each alternative mapping is a counted trial. Regime K(t) = C(t) of C1 (core CPI rule).
+target: "Identical to C1 (rx12 from the Board zero-coupon curve)."
+horizon_months: 12
+decision_dates: "Last business day of January, April, July, October (aligned with C1)"
+sample: "Development sample as C1."
+sign: "coefficient on q > 0; coefficient on q plus coefficient on q*K <= 0"
+baseline: >-
+  C1 baseline plus 12-month energy CPI change and the unweighted gap (equal-weight food+energy+rent inflation
+  minus core) times K, so q must add to the non-distributional price-squeeze mechanism.
+model: "OLS, no ridge (aligned with C1)."
+test: "As C1: expanding walk-forward, OOS R-squared of adding {q, q*K} vs nested baseline, one-sided Clark-West, most conservative HAC/Hodrick/non-overlapping inference, IVX for signs."
+threshold: >-
+  OOS R-squared > 0, Clark-West p < 0.05, both sign conditions, survives deleting each policy cycle, Holm across
+  the registry. A pass of only the unweighted mechanism is reported as "price squeeze matters, distribution adds
+  nothing" and does not count toward the central question.
+preconditions:
+  - "Code verifies that CE income-quintile tables with documented publication dates exist back far enough to give ten non-overlapping origins; if not, this test is downgraded to exploratory before any target data load, and the downgrade is logged."
