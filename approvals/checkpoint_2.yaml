@@ -1,0 +1,14 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml)
+gate: checkpoint_2
+approver: director
+decision: approved
+decided_on: '2026-12-15'
+approved_sha: f1cc4899092a909624da200281783db797f928cc
+scope: Wave 2 cards and the Wave 2b amendment plan
+evidence:
+- reports/CHECKPOINT_2.md
+- 'lab validate: all cards valid'
+- 'lab check-paths: no writes outside role paths'
+- research/automation_history/EPISODES.md
+reasoning: Thirteen more schema-valid cards; losing episodes documented; amendments and a licensing follow-up are
+  research-only.
