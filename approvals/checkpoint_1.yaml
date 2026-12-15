@@ -1,0 +1,14 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml)
+gate: checkpoint_1
+approver: director
+decision: approved
+decided_on: '2026-12-15'
+approved_sha: fb9f317a5c2faca57698d5233a12677a1a8787f2
+scope: Wave 1 cards and the Wave 2 focus
+evidence:
+- reports/CHECKPOINT_1.md
+- 'lab validate: all cards valid'
+- 'lab check-paths: no writes outside role paths'
+- data/MARKET_DATA_GAP.md
+reasoning: Twelve schema-valid cards; data constraints documented; Wave 2 is research only and touches no data,
+  money or holdout.
