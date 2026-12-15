@@ -99,6 +99,30 @@ def test_run_uses_conservative_inference_and_explicit_embargo(c1_run):
     assert m["walk_forward"]["settings"]["target_end_source"] == "explicit"
 
 
+def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
+    """Wave 4 audit fixes (findings 2, 5, 7): every card precondition passed before targets, every unrecorded reading
+    is in metrics.json with its code facts, and the revised baseline series are flagged and listed as limitations."""
+    out, m, _ = c1_run
+    pre = m["preconditions"]
+    assert pre["binding_all_pass"] is True and [c["status"] for c in pre["card"]] == ["pass", "pass"]
+    assert pre["checks"]["mde_recorded_before_targets"]["status"] == "pass"
+    assert json.loads((out / "preconditions.json").read_text())["card"][1]["card_index"] == 1
+    it = m["interpretations"]
+    assert set(R.REQUIRED_INTERPRETATIONS) <= set(it["declared"])
+    assert it["facts"]["c_rule_rounding_applied"] == "none"
+    assert isinstance(it["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"], int)
+    hod = m["coefficients"]["hodrick_1b"]
+    assert hod["dependent_variable"] == "r1q" and hod["null_resid"] == "demean"
+    spec = m["coefficients"]["persistence"]["by_term"]["W_1mC"]["specification"]
+    assert spec["stambaugh"]["controls"] == [] and spec["ivx"]["dependent_variable"] == "r1q"
+    assert all("spec" in s for s in m["subperiods"] if s.get("has_data"))
+    lim = {x["series"] for x in m["limitations"]}
+    assert lim == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
+    av = m["availability"]
+    assert av["CES_TOTAL_NONFARM_SA"]["revised_values_at_latest_vintage"] is True
+    assert av["CPI_U_NSA_CORE"]["revised_values_at_latest_vintage"] is False
+
+
 def test_null_effect_is_not_promoted(tmp_path):
     root, world, tr = build_world(tmp_path / "null", effect_b=0.0, seed=21)
     m = R.run_experiment(_cfg("C1", n_sims=50), tmp_path / "run", root, store=C.read_store(root))
@@ -151,6 +175,7 @@ def test_c2_downgrades_before_target_load_without_documented_ce_dates(synthetic_
     m = R.run_experiment(cfg, tmp_path / "run", root, store=store)
     assert m["status"] == "downgraded_exploratory"
     assert m["preconditions"]["checks"]["ce_documented_origins"]["n_nonoverlapping_documented"] == 0
+    assert m["preconditions"]["card"][0]["status"] == "fail" and "threshold" not in m
     for f in ("mde.json", "predictions.parquet", "features.parquet"):
         assert not (tmp_path / "run" / f).exists()
     assert (tmp_path / "run" / "metrics.json").exists()

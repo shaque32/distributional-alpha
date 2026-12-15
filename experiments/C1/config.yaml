@@ -29,7 +29,8 @@ target:
 
 features:
   W: {winsor_sd: 3.0, min_history_quarters: 8}   # card: recursive standardization, winsorized at 3 SD
-  C: {threshold_pct: 3.0}                         # card: C = 1 if 12-month NSA core CPI-U change > 3.0 percent
+  C: {threshold_pct: 3.0, rounding: one_decimal}         # card: C = 1 if 12-month NSA core CPI-U change > 3.0 percent;
+                                                  # rounding: see interpretations.c_rule_rounding
   cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}   # card: CP factor from 1- to 5-year forwards, recursive
 
 regime_column: C
@@ -76,8 +77,79 @@ holm:
   pvalue: iut_max       # family p = max(Clark-West p, sign-test p): the p-value of the intersection-union test
 
 preconditions:
-  checks: [decile_history_and_revisions]
-  on_unverified: record # record and label confirmatory_status precondition_unverified; "refuse" stops the run
+  checks: [decile_history_and_revisions]   # the MDE check (mde_recorded_before_targets) always runs after the design
+  # Confirmatory: refuse is enforced in code whatever this says. A card precondition that failed, is unverified or is
+  # not mapped below stops the run before any target value; no pass or fail is reported and no trial is counted
+  # (the stop is recorded under experiments/C1/precondition_checks/).
+  on_unverified: refuse
+  card_map:   # card precondition (index in hypotheses/frozen/H-rates_front_end-01.yaml, sha256 prefix of its text)
+    - {card_index: 0, text_sha256: 0be4c03a99eaabd6, checks: [decile_history_start, decile_not_revised_or_first_prints]}
+    - {card_index: 1, text_sha256: 2f24ead6fd0f64d0, checks: [mde_recorded_before_targets]}
+
+# Readings of the frozen card that no recorded director decision covers (audit/wave4_pipeline.md finding 7 and
+# related findings 8, 9, 17 and 5), recorded before any data load. Where a `setting` is named, src.run refuses the run
+# if the config's value differs from `value`; src.run copies this block into metrics.json (interpretations.declared)
+# with facts computed from features only (interpretations.facts). Changing a reading after target data are loaded is a
+# new trial.
+interpretations:
+  c_rule_rounding:
+    setting: features.C.rounding
+    value: none
+    reading: >-
+      C uses the 12-month percent change computed from the published NSA core index levels, unrounded. BLS publishes
+      the change rounded to one decimal, so a computed change above the threshold that rounds down to it gives C = 1
+      here and C = 0 under the published figure. metrics.json interpretations.facts counts the decision dates the two
+      readings classify differently. The alternative (features.C.rounding: one_decimal) is implemented; choosing it
+      is a director decision to be made before target data are loaded.
+  hodrick_series:
+    reading: >-
+      Hodrick (1992) 1B is computed on r1q, a constructed quarterly return (src/features/curve.py r1q_from_params):
+      the four pieces of one rx12 trade sum to rx12, so the four-quarter sum of r1q is a smoothed average of
+      neighbouring rx12 trades, not rx12 itself. Null residual "demean" (the joint null that nothing predicts). The
+      Hodrick coefficient and p are therefore for that dependent variable; the sign test takes the largest p across
+      methods, so Hodrick alone cannot create a pass.
+  subperiod_specification:
+    reading: >-
+      Subperiod sign: OLS of rx12 on the baseline (without C) plus W_1mC on the C = 0 decision dates of the
+      subperiod; when the subperiod has too few C = 0 dates for the baseline (no more than the number of baseline
+      terms plus three), W_1mC alone; with fewer than three dates the subperiod has no data. The specification used is
+      recorded per subperiod (subperiods[].spec).
+  w_standardization:
+    reading: >-
+      W is the z-score of W_raw with the expanding mean and standard deviation (ddof 1) of every W_raw known at the
+      decision date, the current quarter included; clipped at the winsor_sd setting; missing until min_history_quarters
+      quarters of W_raw exist. If the newest published quarter has no year-earlier value, the newest quarter that has
+      one is used.
+  stambaugh_ivx:
+    reading: >-
+      Stambaugh bias correction: rx12 on the term column alone (no baseline controls); it enters the sign clause as a
+      sign condition (corrected coefficient in the registered direction) only when the AR(1) of W exceeds the
+      ar1_threshold setting. IVX: single-predictor Wald test on the quarterly series r1q, horizon ivx_horizon_periods;
+      its directional p joins the largest-p rule under the same condition (or always if ivx_always).
+  target_and_lag_tolerance:
+    reading: >-
+      rx12 uses the curve row on the decision date or, if none, the latest row up to five calendar days earlier (same
+      at the target end); lag_rx12 needs a curve row within ten days of twelve months before the newest available
+      curve row.
+  undated_period_availability:
+    reading: >-
+      Periods without a documented release date (mostly the early sample of the BLS archives) are available at period
+      end plus the lag (catalog, else the largest lag observed in the release calendar, else the labelled assumption)
+      plus one period. This is later than "by historical release dates" would give, so W and C use a staler period
+      in the early sample; it cannot create look-ahead.
+  curve_baseline_lag:
+    reading: >-
+      The assumed GSW publication lag (sources.yaml, director decision 1 placeholder) makes the curve baseline terms
+      (slope_2y_3m, forwards, lag_rx12) stale at each decision date by that lag plus one day, while the target is
+      entered at the decision date's close. Safe against look-ahead; it weakens the nested baseline, which makes the
+      incremental test easier, not harder. Before 2006 the Board curve did not exist in real time; its availability
+      there is a convention.
+  revised_baseline_series:
+    reading: >-
+      Payrolls and the unemployment rate enter at their latest revision with first-release availability (director
+      decision 4). Each run lists them in metrics.json limitations and flags them per series
+      (availability.<series>.revised_values_at_latest_vintage). That this makes C1 harder to pass is an assumption,
+      not a result.
 
 threshold:
   kind: C1

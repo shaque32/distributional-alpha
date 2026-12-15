@@ -113,6 +113,12 @@ BLS_CPS_WEEKLY_EARNINGS_DECILES:
 BLS_CES_PAYROLLS:
   prefix: ce
   release_code: empsit
+  # Director decision 4 (Wave 4); written into every run's metrics.json (availability, limitations) by src.run.
+  vintage_limitation: >-
+    Revised series (monthly revisions and annual benchmarks) entered at the latest revision with first-release
+    availability dates (no first-print archive is cleared). The baseline payroll term therefore carries revision
+    information that was not available at the decision date. Assumed, not shown, to bias the baseline toward
+    hindsight, which would make C1 and C2 harder to pass.
   frequency: M
   start_year: 1975
   mapping_files: [industry, datatype]
@@ -126,6 +132,12 @@ BLS_CES_PAYROLLS:
 BLS_CPS_UNEMPLOYMENT:
   prefix: ln
   release_code: empsit
+  # Director decision 4 (Wave 4); written into every run's metrics.json (availability, limitations) by src.run.
+  vintage_limitation: >-
+    Seasonally adjusted series whose history is revised (annual seasonal-factor revisions) entered at the latest
+    revision with first-release availability dates (no first-print archive is cleared). The baseline unemployment term
+    therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias
+    the baseline toward hindsight, which would make C1 and C2 harder to pass.
   frequency: M
   start_year: 1975
   mapping_files: []

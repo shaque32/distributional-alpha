@@ -161,6 +161,8 @@ preconditions:
   - ce_documented_origins
   - decile_history_and_revisions
   ce_min_nonoverlapping: 10
-  on_unverified: record
+  on_unverified: record     # exploratory: card preconditions are recorded, not enforced
+  card_map:
+  - {card_index: 0, text_sha256: 377e1f230807555c, checks: [ce_documented_origins], on_fail: downgrade}
 threshold:
   kind: C2

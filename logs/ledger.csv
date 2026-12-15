@@ -30,3 +30,4 @@ ts,wave,role,model,source,agent_ref,input_tokens,output_tokens,total_tokens,dura
 2026-12-15T10:16:00Z,4,builder_b,claude-opus-5-5,subagent_tool,ab0c9ec1a2e554b58,,,365717,2939.39,,cost not reported
 2026-12-15T10:16:00Z,4,code_auditor_engine,claude-fable-5-2,subagent_tool,a6fe36ba5c951c4ad,,,92975,454.068,,cost not reported
 2026-12-15T10:51:11Z,4,builder_fixes,claude-opus-5-5,subagent_tool,ac21cf666d0718815,,,260777,2083.8,,cost not reported
+2026-12-15T11:04:46Z,4,code_auditor_pipeline,claude-fable-5-2,subagent_tool,a8a9fa8adb751ccd5,,,298377,796.825,,cost not reported

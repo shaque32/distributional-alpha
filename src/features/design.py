@@ -2,7 +2,8 @@
 
 build_features(): one row per decision date, every column built through src.asof.as_of at decision_ts
 (curve.features_at, labor.w_at, labor.labor_at, prices.cpi_at, prices.q_ce_at, prices.gap_at); then the regime
-C (src/regimes/core_cpi.py) and the predictor terms (W_1mC = W (1 - C); q_CE, q_x_K = q_CE K; gap_x_K = gap K).
+C (src/regimes/core_cpi.py; core_g12 rounded per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE,
+q_x_K = q_CE K; gap_x_K = gap K).
 
 build_targets(): rx12, rx2..rx5 and r1q from the latest curve vintage (src/features/curve.py), NaN for any window that
 reaches the holdout start.
@@ -52,7 +53,10 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
         rows.append(rec)
     df = pd.DataFrame(rows).set_index("date")
     thr = float(fc.get("C", {}).get("threshold_pct", 3.0))
-    df["C"] = regime_c(df["core_g12"], thr)
+    core = df["core_g12"].astype(float)
+    if c_rounding(cfg) == "one_decimal":     # the published one-decimal figure (half up)
+        core = np.floor(core * 10.0 + 0.5) / 10.0
+    df["C"] = regime_c(core, thr)
     df["W_1mC"] = df["W"] * (1.0 - df["C"])
     if mapping is not None:
         df["K"] = df["C"]
@@ -60,6 +64,19 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
         df["q_x_1mK"] = df["q_CE"] * (1.0 - df["K"])
         df["gap_x_K"] = df["gap"] * df["K"]
     return df
+
+
+C_ROUNDING = ("none", "one_decimal")
+
+
+def c_rounding(cfg: dict) -> str:
+    """Reading of "latest published 12-month change" in the C (and K) rule: "none" = the change computed from NSA
+    index levels, unrounded (default; the Wave 4 builder's reading); "one_decimal" = rounded half up to one decimal,
+    as BLS publishes it. Recorded in metrics.json interpretations; anything else refuses."""
+    v = str((cfg.get("features", {}).get("C", {}) or {}).get("rounding", "none"))
+    if v not in C_ROUNDING:
+        raise ValueError(f"features.C.rounding must be one of {C_ROUNDING}, got {v!r}")
+    return v
 
 
 def build_targets(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, holdout_start: pd.Timestamp) -> pd.DataFrame:

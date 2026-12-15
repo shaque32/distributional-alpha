@@ -95,7 +95,12 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
         if rf is None:
             return pd.DataFrame(columns=["period", "release_date"])
         cal = RC.parse_archive_index(self.raw.read(rf).decode("utf-8", errors="replace"), code, self.freq)
-        return cal[pd.to_datetime(cal["release_date"]) < C.holdout_start(self.root)]
+        if cal.empty:
+            return cal
+        rd = pd.to_datetime(cal["release_date"], errors="coerce")
+        if rd.isna().any():                       # fails closed (parse_archive_index already refuses bad dates)
+            raise C.HoldoutFilterError(f"{self.catalog_id}: release calendar row without a parseable date")
+        return cal[rd < C.holdout_start(self.root)]
 
     def fetch_extra(self, resolved, end) -> list[C.RawFile]:
         cfg = self.s.get("first_print_check") or {}
