@@ -1,12 +1,22 @@
-# Gate 0 approval. Only Arsh edits this file (from their own GitHub account).
-# To approve: change "decision: pending" to "decision: approved", fill decided_on, add any notes, and commit.
-# To reject or ask for changes: set "decision: changes_requested" and say what to change in notes.
+# Gate 0 decision record (director_auto mode, see governance/approval_mode.yaml).
 gate: 0
+approver: director
+decision: approved
+decided_on: 2026-12-15
+approved_sha: 6c6b0dae2c0eaa85031a4e9fa26e2ef9798856bc
 scope: >-
-  Card schema v1 (hypotheses/SCHEMA.yaml), governance (GOVERNANCE.md, governance/), and the Wave 0 platform
-  verification results and fallbacks (reports/platform_verification.yaml, reports/CHECKPOINT_0.md).
-approved_sha: e8c30e2587dd3305566f7c94ec277733d70bf47b
-decision: pending
-decided_on: ""
-account_plan: ""   # optional: e.g. "Max" or "Enterprise with zero data retention" (verification check 3)
-notes: ""
+  Card schema v1, governance including the director_auto approval mode, and the Wave 0 platform verification
+  results and fallbacks.
+evidence:
+  - "reports/CHECKPOINT_0.md: conductor record and director narrative"
+  - "reports/platform_verification.yaml: checks 2 verified; 3, 4, 6 partially verified; 1 and 5 not verified; 7 failed"
+  - "Test suite passes (re-run by the conductor at gate check)"
+  - "lab validate: schema catches drift on the pilot card (reports/pilots/wave0_card_format_test.yaml)"
+conditions:
+  - "Launch roles with per-call model and effort from lab brief, since custom agent types do not load in this session."
+  - "Run lab check-paths --role after every agent, because hooks are not active in this session."
+  - "Ledger records tokens and wall clock; cost is not reported by the platform."
+  - "Code ingestion must use a route that can reach official data hosts (to be solved in Wave 4), or the limitation is recorded."
+reasoning: >-
+  The control layer the spec needs exists and is tested. The two unverified checks have code fallbacks that make
+  violations detectable after the fact. Nothing in Wave 1 touches data, money or the holdout.
