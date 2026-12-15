@@ -38,5 +38,10 @@ subperiods:
 loco: {drop: window}
 mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: W, active_mask_from_regime: true}
 holm: {pvalue: iut_max}
-preconditions: {checks: [decile_history_and_revisions], on_unverified: record}
+preconditions:          # exploratory: card preconditions are recorded (pass, fail or unverified), not enforced
+  checks: [decile_history_and_revisions]
+  on_unverified: record
+  card_map:
+    - {card_index: 0, text_sha256: 0be4c03a99eaabd6, checks: [decile_history_start, decile_not_revised_or_first_prints]}
+    - {card_index: 1, text_sha256: 2f24ead6fd0f64d0, checks: [mde_recorded_before_targets]}
 threshold: {kind: C1}

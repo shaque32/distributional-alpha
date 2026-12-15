@@ -17,7 +17,7 @@ import re
 
 import pandas as pd
 
-from src.ingestion.common import PERIOD_OFFSET, period_end, strip_tags
+from src.ingestion.common import PERIOD_OFFSET, HoldoutFilterError, period_end, strip_tags
 
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
           "november", "december"]
@@ -90,7 +90,10 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None 
             try:
                 rel = pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
             except ValueError:
-                continue
+                # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
+                # calendar_series(before=...) works on these dates)
+                raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY date; "
+                                         "nothing stored") from None
             per = _parse_period(text, freq)
             rule = "text"
             if per is None:
@@ -106,8 +109,12 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None 
 
 
 def calendar_series(cal: pd.DataFrame, before: pd.Timestamp | None = None) -> pd.Series:
-    """period -> release_date, optionally keeping only releases strictly before `before` (the holdout start)."""
+    """period -> release_date, optionally keeping only releases strictly before `before` (the holdout start).
+    Fails closed: a row without a parseable release date or period raises HoldoutFilterError."""
     if cal.empty:
         return pd.Series(dtype="datetime64[ns]")
-    c = cal if before is None else cal[pd.to_datetime(cal["release_date"]) < pd.Timestamp(before)]
+    rd = pd.to_datetime(cal["release_date"], errors="coerce")
+    if rd.isna().any() or pd.to_datetime(cal["period"], errors="coerce").isna().any():
+        raise HoldoutFilterError("release calendar row without a parseable release date or period")
+    c = cal if before is None else cal[rd < pd.Timestamp(before)]
     return pd.Series(pd.to_datetime(c["release_date"]).values, index=pd.DatetimeIndex(c["period"]))

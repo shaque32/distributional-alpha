@@ -48,7 +48,7 @@ decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
 target: {name: rx12, source: gsw, horizon_months: 12, horizon_periods: 4}
 features:
   W: {winsor_sd: 3.0, min_history_quarters: 8}
-  C: {threshold_pct: 3.0}                 # card: K(t) = C(t) of C1
+  C: {threshold_pct: 3.0, rounding: one_decimal} # card: K(t) = C(t) of C1; rounding: see interpretations.c_rule_rounding
   cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}
 regime_column: K
 predictors: [q_CE, q_x_K]
@@ -71,7 +71,62 @@ loco: {drop: window}
 mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: q_CE, active_mask_from_regime: false}
 holm: {pvalue: iut_max}
 preconditions:
-  checks: [ce_documented_origins, decile_history_and_revisions]
+  checks: [ce_documented_origins, decile_history_and_revisions]   # the decile checks are recorded, not card terms
   ce_min_nonoverlapping: 10               # card: ten non-overlapping origins with documented CE publication dates
-  on_unverified: record
+  # Confirmatory: refuse is enforced in code whatever this says. A card precondition that is unverified or not mapped
+  # stops the run before any target value (status precondition_not_met); a failed CE check downgrades the test to
+  # exploratory as the card says (status downgraded_exploratory). Neither reports pass or fail or counts a trial.
+  on_unverified: refuse
+  card_map:   # card precondition (index in hypotheses/frozen/H-fiscal_inflation-02.yaml, sha256 prefix of its text)
+    - {card_index: 0, text_sha256: 377e1f230807555c, checks: [ce_documented_origins], on_fail: downgrade}
+
+# Readings of the frozen card that no recorded director decision covers (audit/wave4_pipeline.md finding 7 and
+# related findings), recorded before any data load; see experiments/C1/config.yaml for the shared ones. src.run copies
+# this block into metrics.json and refuses the run if a named setting differs from its value.
+interpretations:
+  c_rule_rounding:
+    setting: features.C.rounding
+    value: none
+    reading: >-
+      K (= C of C1) uses the 12-month percent change computed from the published NSA core index levels, unrounded;
+      BLS publishes it rounded to one decimal, so a computed change above the threshold that rounds down to it gives
+      K = 1 here and K = 0 under the published figure. metrics.json interpretations.facts counts the decision dates the
+      two readings classify differently. The alternative (one_decimal) is implemented; choosing it is a director
+      decision to be made before target data are loaded.
+  hodrick_series:
+    reading: >-
+      Hodrick (1992) 1B is computed on r1q, a constructed quarterly return whose four-quarter sum is a smoothed average
+      of neighbouring rx12 trades, not rx12; null residual "demean". Its coefficient and p are for that dependent
+      variable; the sign test takes the largest p across methods.
+  subperiod_specification:
+    reading: >-
+      Subperiod signs are informational for C2 (not a card clause): OLS of rx12 on the baseline (without K) plus
+      q_CE on the K = 0 dates, term only when too few dates; the specification used is recorded per subperiod.
+  w_standardization:
+    reading: >-
+      W is not a C2 predictor. med_wage_g4 (baseline) is the 4-quarter log change of the median from the newest
+      published quarter that has a year-earlier value.
+  stambaugh_ivx:
+    reading: >-
+      Card "IVX for signs": the q_CE sign uses IVX on q_CE (1 - K) (sign_terms.q_CE.ivx_column), single-predictor on
+      the quarterly series r1q, and its directional p always joins the largest-p rule (ivx_always). Stambaugh: rx12 on
+      the same column alone, no controls, a sign condition only when the AR(1) of q_CE exceeds ar1_threshold. The
+      second sign condition (q + qK <= 0) is a point-estimate condition (director decision 3) and uses no IVX.
+  target_and_lag_tolerance:
+    reading: >-
+      As C1: curve row on the decision date or up to five calendar days earlier; lag_rx12 within ten days.
+  undated_period_availability:
+    reading: >-
+      Periods without a documented release date are available at period end plus the lag plus one period. CE years
+      without a documented release date enter q_CE through that rule; the card precondition counts documented
+      origins only, the test then uses every year (audit finding 8).
+  curve_baseline_lag:
+    reading: >-
+      As C1: the assumed GSW lag makes the curve baseline stale by that lag plus one day; safe against look-ahead,
+      weakens the baseline.
+  revised_baseline_series:
+    reading: >-
+      Payrolls and the unemployment rate enter at their latest revision with first-release availability (director
+      decision 4), listed in metrics.json limitations and flagged per series. That this makes C2 harder to pass is an
+      assumption, not a result.
 threshold: {kind: C2}

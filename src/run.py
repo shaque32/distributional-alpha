@@ -1,15 +1,26 @@
 """Entry point for every recorded result: python -m src.run experiments/<id>/config.yaml (spec section 10).
 
-Run contract (unchanged from Wave 0): refuse on a dirty git tree; run tests/test_leakage.py and
-tests/test_known_answer.py and refuse if they fail; create experiments/<id>/runs/<UTC timestamp>/; increment the trial
+Run contract (Wave 0, with the Wave 4 precondition gate): refuse on a dirty git tree; run tests/test_leakage.py and
+tests/test_known_answer.py and refuse if they fail; run steps 1 to 4 below (prepare(): no target value) and, if a
+confirmatory config's card preconditions are not all met, record the stop under experiments/<id>/precondition_checks/
+without counting a trial and stop; otherwise create experiments/<id>/runs/<UTC timestamp>/; increment the trial
 counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
-trial number. A preflight (inputs exist, frozen card and frozen mapping present) refuses before anything is counted.
+trial number. A preflight (inputs exist, frozen card and frozen mapping present; a confirmatory config records every
+required interpretation and maps the card's preconditions to checks) refuses before anything is counted.
+
+Preconditions (audit wave4_pipeline finding 2): every precondition of the frozen card is mapped in the config
+(preconditions.card_map, matched by the sha256 of the card text) to checks run by code. For a confirmatory config a
+card precondition that failed, could not be verified, or is not mapped stops the run before any target value: no pass
+or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so) and no trial
+is counted. Exploratory configs record the same statuses and continue.
 
 Experiment body (builder, Wave 4), run_experiment():
   1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
   2. build every feature through src.asof.as_of at each decision date (src/features/design.py);
-  3. preconditions (C1: decile history start and revision status; C2: CE tables with documented release dates give
-     at least ten non-overlapping origins, else the test is downgraded to exploratory and stops here) -> preconditions.json;
+  3. preconditions (C1: decile history start and revision status, and the MDE of step 4; C2: CE tables with
+     documented release dates give at least ten non-overlapping origins, else the test is downgraded to exploratory
+     and stops here); each card precondition is pass, fail or unverified -> preconditions.json; the readings of the
+     card that no recorded decision covers (config `interpretations`) and the run's limitations go into metrics.json;
   4. the walk-forward design is fixed from dates and features only (src.models.walkforward.design_from_dates: first
      origin and every training window, with the explicit embargo rule target_end(s) + embargo_days < t, target_end
      = the decision date horizon months later), and the minimum detectable effect is simulated for exactly that
@@ -94,6 +105,14 @@ def _write_json(path: Path, obj) -> None:
 # ---------------------------------------------------------------------------------------------------------------
 def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
     problems = []
+    if cfg.get("confirmatory"):
+        missing = [k for k in REQUIRED_INTERPRETATIONS if k not in (cfg.get("interpretations") or {})]
+        if missing:
+            problems.append(f"confirmatory config does not record the interpretations {missing}")
+        card_p = root / cfg.get("frozen_card", "")
+        card = yaml.safe_load(card_p.read_text()) if card_p.is_file() else {}
+        if (card or {}).get("preconditions") and not (cfg.get("preconditions") or {}).get("card_map"):
+            problems.append("confirmatory config maps no card precondition to a check (preconditions.card_map)")
     for p in cfg.get("inputs", []):
         if not (root / p).exists():
             problems.append(f"input missing: {p}")
@@ -216,26 +235,149 @@ def registry_family_pvalues(root: Path, own_id: str, own_p: float, exclude_run: 
     return {"ids": ids, "pvalues": pv, "sources": src, "complete": all(h in found or h == own_id for h in ids)}
 
 
-def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFrame | None = None,
-                   trial_number: int | None = None) -> dict:
+class _ListHandler(logging.Handler):
+    """Collects formatted log lines before the run directory exists (prepare() runs before the trial is counted)."""
+
+    def __init__(self):
+        super().__init__()
+        self.lines: list[str] = []
+        fmt = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
+        fmt.converter = time.gmtime
+        self.setFormatter(fmt)
+
+    def emit(self, record):
+        self.lines.append(self.format(record))
+
+
+STOP_STATUSES = ("precondition_not_met", "downgraded_exploratory")
+
+
+def card_precondition_status(cfg: dict, card: dict, checks: dict) -> list[dict]:
+    """One entry per precondition of the frozen card (in card order), evaluated from the config's card_map.
+
+    A card precondition with no mapping, a mapping whose text_sha256 does not match the card text, or a mapped check
+    that was not run is "unverified". Otherwise "pass" if every mapped check passed, "fail" if any failed,
+    "pending" if the only open check is one evaluated later in prepare() (the MDE), else "unverified"."""
+    items = list(card.get("preconditions") or [])
+    cmap = {}
+    for e in (cfg.get("preconditions", {}) or {}).get("card_map") or []:
+        i = int(e["card_index"])
+        if i < 0 or i >= len(items):
+            raise ValueError(f"preconditions.card_map names card precondition {i}; the card has {len(items)}")
+        cmap[i] = e
+    out = []
+    for i, text in enumerate(items):
+        sha = hashlib.sha256(str(text).encode()).hexdigest()[:16]
+        e = cmap.get(i)
+        rec = {"card_index": i, "text": text, "text_sha256": sha, "binding": True,
+               "on_fail": (e or {}).get("on_fail", "refuse"), "checks": list((e or {}).get("checks") or [])}
+        if e is None or not rec["checks"]:
+            rec.update(status="unverified", reason="no check is mapped to this card precondition in the config")
+        elif str(e.get("text_sha256", "")) != sha:
+            rec.update(status="unverified", reason="config card_map text_sha256 does not match the frozen card text")
+        else:
+            st = {c: (checks.get(c) or {}).get("status", "not run") for c in rec["checks"]}
+            rec["check_status"] = st
+            vals = set(st.values())
+            if vals == {"pass"}:
+                rec["status"] = "pass"
+            elif vals & {"fail", "fail_downgrade"}:
+                rec["status"] = "fail"
+            elif vals <= {"pass", "pending"}:
+                rec["status"] = "pending"
+            else:
+                rec["status"] = "unverified"
+        out.append(rec)
+    return out
+
+
+def _precondition_decision(cfg: dict, cards: list[dict], confirmatory: bool) -> tuple[str | None, str | None]:
+    """(stop status or None, reason). Confirmatory: any binding card precondition failed or unverified stops the run
+    before any target value (downgrade where the card says so); exploratory: recorded only, unless the config sets
+    on_unverified: refuse."""
+    bad = [c for c in cards if c["status"] in ("fail", "unverified")]
+    if not bad:
+        return None, None
+    down = [c for c in bad if c["status"] == "fail" and c.get("on_fail") == "downgrade"]
+    if confirmatory or (cfg.get("preconditions", {}) or {}).get("on_unverified", "record") == "refuse":
+        if down and confirmatory:
+            return "downgraded_exploratory", "card precondition failed; the card downgrades the test to exploratory: " \
+                + "; ".join(c["text"][:120] for c in down)
+        return "precondition_not_met", "card precondition(s) " + ", ".join(
+            f"{c['card_index']} ({c['status']})" for c in bad) + " not met: no pass or fail is reported"
+    return None, None
+
+
+def _resolve_setting(cfg: dict, path: str):
+    cur = cfg
+    for k in str(path).split("."):
+        if not isinstance(cur, dict) or k not in cur:
+            return None
+        cur = cur[k]
+    return cur
+
+
+def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
+    """The readings of the frozen card that the config declares (config `interpretations`), each checked against the
+    setting the code uses (a mismatch refuses the run before anything is counted), plus facts computed from features
+    only (no target): how many decision dates the C rounding reading decides."""
+    from src.features.design import c_rounding
+    from src.regimes.core_cpi import regime_c
+    decl = dict(cfg.get("interpretations") or {})
+    for k, v in decl.items():
+        if isinstance(v, dict) and v.get("setting") is not None and "value" in v:
+            got = _resolve_setting(cfg, v["setting"])
+            if got != v["value"]:
+                raise ValueError(f"interpretation {k}: declared {v['setting']} = {v['value']!r} but the config "
+                                 f"sets {got!r}")
+    facts = {"code_constants": {"hodrick_1b_dependent_variable": "r1q", "hodrick_1b_null_resid": "demean",
+                                "ivx_dependent_variable": "r1q", "ivx_regressors": "one term column, no controls",
+                                "stambaugh_dependent_variable": "rx12", "stambaugh_controls": [],
+                                "w_moments_include_current_quarter": True,
+                                "target_curve_row_tolerance_days": 5, "lag_rx12_curve_row_tolerance_days": 10}}
+    rounding = c_rounding(cfg)
+    facts["c_rule_rounding_applied"] = rounding
+    if feats is not None and "core_g12" in feats:
+        thr = float(cfg.get("features", {}).get("C", {}).get("threshold_pct", 3.0))
+        x = feats["core_g12"].to_numpy(dtype=float)
+        a = regime_c(x, thr)
+        b = regime_c(np.floor(x * 10.0 + 0.5) / 10.0, thr)
+        ok = np.isfinite(a) & np.isfinite(b)
+        facts["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] = int((a[ok] != b[ok]).sum())
+        facts["c_rule_dates_with_core_change"] = int(ok.sum())
+    return {"declared": decl, "facts": facts,
+            "note": "readings not covered by a recorded decision (audit/wave4_pipeline.md finding 7 and related "
+                    "findings), recorded before any target data load; changing one after target data are loaded is a "
+                    "new trial"}
+
+
+REQUIRED_INTERPRETATIONS = ("c_rule_rounding", "hodrick_series", "subperiod_specification", "w_standardization",
+                            "stambaugh_ivx", "target_and_lag_tolerance", "undated_period_availability",
+                            "curve_baseline_lag", "revised_baseline_series")
+
+
+def prepare(cfg: dict, root: Path = ROOT, store: pd.DataFrame | None = None) -> dict:
+    """Steps 1 to 4 (card, store, mapping, features, preconditions, design, MDE): no target value is computed and
+    nothing is counted. main() calls this before the trial counter moves; a confirmatory config whose binding card
+    preconditions are not all met stops here (ctx["stop"]) and is recorded without a trial."""
     from src.asof import validate_store
-    from src.evaluation import inference as inf
-    from src.features import curve
     from src.features.calendar import decision_dates
-    from src.features.design import (AUX, FWD, build_features, build_targets, full_sample_cp, make_cp_feature_fn,
-                                     realizable)
+    from src.features.design import AUX, FWD, build_features, realizable
     from src.features.pit import PointInTime
     from src.ingestion.common import holdout_open, holdout_start
     from src.models import walkforward as wf
-    from src.regimes.core_cpi import label_periods
 
-    run_dir = Path(run_dir)
-    run_dir.mkdir(parents=True, exist_ok=True)
-    log = _logger(run_dir)
-    alpha = float(cfg.get("inference", {}).get("alpha", 0.05))
+    handler = _ListHandler()
+    log = logging.getLogger(f"src.run.prepare.{id(handler)}")
+    log.setLevel(logging.INFO)
+    log.handlers.clear()
+    log.addHandler(handler)
+    log.propagate = False
+    ctx: dict = {"log_lines": handler.lines, "stop": None}
     m: dict = {"experiment_id": cfg["experiment_id"], "hypothesis_id": cfg["hypothesis_id"],
                "confirmatory": bool(cfg.get("confirmatory", False)), "status": "running",
-               "trial_number": trial_number, "config_sha256": _cfg_hash(cfg)}
+               "trial_number": None, "config_sha256": _cfg_hash(cfg)}
+    ctx["m"] = m
 
     # 1. card, store, mapping ------------------------------------------------------------------------------------
     card_path = root / cfg["frozen_card"]
@@ -275,48 +417,102 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
     sample = sample.loc[complete.loc[sample.index]]
     log.info("sample %s to %s, %d dates, %d incomplete dates dropped", sample.index.min().date(),
              sample.index.max().date(), len(sample), len(dropped))
+    m["interpretations"] = interpretation_record(cfg, sample)
+    m["availability"] = availability_summary(store, cfg)
+    m["limitations"] = limitations(m["availability"])
 
-    # 3. preconditions -------------------------------------------------------------------------------------------
+    # 3. preconditions from data (no target) ------------------------------------------------------------------------
     real = realizable(pit, sample.index, cfg, hs)
-    pre = preconditions(cfg, sample, real, pit, root,
-                        target_ends(sample.index, int(cfg.get("target", {}).get("horizon_months", 12))))
-    _write_json(run_dir / "preconditions.json", pre)
-    m["preconditions"] = pre
-    if pre.get("downgrade"):
-        m["status"] = "downgraded_exploratory"
-        m["note"] = pre["downgrade"]
-        log.warning("downgraded to exploratory before any target data load: %s", pre["downgrade"])
-        _write_json(run_dir / "metrics.json", m)
-        return m
-    unverified = [k for k, v in pre["checks"].items() if v.get("status") == "unverified"]
-    failed = [k for k, v in pre["checks"].items() if v.get("status") == "fail"]
-    if failed:
-        raise PreconditionFailed(f"preconditions failed: {failed}")
-    if unverified and cfg.get("preconditions", {}).get("on_unverified", "record") == "refuse":
-        raise PreconditionFailed(f"preconditions unverified: {unverified}")
-    m["confirmatory_status"] = ("exploratory" if not m["confirmatory"] else
-                                "precondition_unverified" if unverified else "valid")
-
-    # 4. design and MDE, before any target value -----------------------------------------------------------------
-    wc = cfg.get("walk_forward", {})
-    emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
     hm = int(cfg.get("target", {}).get("horizon_months", 12))
     tend = target_ends(sample.index, hm)
-    fo = wc.get("first_origin", {})
-    rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), hm,
-                                      condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)),
-                                      target_end=tend)
-    wfd = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend)
-    first_test = wfd["first_origin"]
-    m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
-                   "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
-                   "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
-                   "first_forecast_origin_from_dates": first_test, "embargo_days": emb, "cw_lags": cwl,
-                   "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; "
-                                   "target_end(s) = decision date horizon_months after s (shift_decision_date)",
-                   "horizon_months": hm, "holdout_start": hs, "regime_column": regime, "predictors": preds,
-                   "baseline": base}
-    mde = compute_mde(cfg, sample, real, wfd, preds, base, regime, root)
+    pre = preconditions(cfg, sample, real, pit, root, tend)
+    pre["checks"]["mde_recorded_before_targets"] = {"status": "pending",
+                                                    "rule": "MDE simulated for this design before any target value"}
+    pre["card"] = card_precondition_status(cfg, card, pre["checks"])
+    stop, why = _precondition_decision(cfg, pre["card"], m["confirmatory"])
+    ctx.update({"card": card, "store": store, "pit": pit, "mapping": mapping, "hs": hs, "sample": sample,
+                "real": real, "dropped": dropped, "regime": regime, "preds": preds, "base": base, "fwd": fwd,
+                "aux": aux, "use_cp": use_cp, "hm": hm, "tend": tend, "pre": pre})
+    if stop is None:
+        # 4. design and MDE, before any target value ------------------------------------------------------------
+        wc = cfg.get("walk_forward", {})
+        emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
+        fo = wc.get("first_origin", {})
+        rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), hm,
+                                          condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)),
+                                          target_end=tend)
+        wfd = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend)
+        m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
+                       "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
+                       "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
+                       "first_forecast_origin_from_dates": wfd["first_origin"], "embargo_days": emb, "cw_lags": cwl,
+                       "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; "
+                                       "target_end(s) = decision date horizon_months after s (shift_decision_date)",
+                       "horizon_months": hm, "holdout_start": hs, "regime_column": regime, "predictors": preds,
+                       "baseline": base}
+        mde = compute_mde(cfg, sample, real, wfd, preds, base, regime, root)
+        ok = bool(mde.get("design")) and "grid" in mde
+        pre["checks"]["mde_recorded_before_targets"] = {
+            "status": "pass" if ok else "fail", "rule": "MDE simulated for this design before any target value",
+            "mde_status": mde.get("status", "computed"), "detectable": mde.get("detectable")}
+        pre["card"] = card_precondition_status(cfg, card, pre["checks"])
+        stop, why = _precondition_decision(cfg, pre["card"], m["confirmatory"])
+        log.info("MDE computed from dates and features only: %s",
+                 {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
+        ctx.update({"emb": emb, "cwl": cwl, "rule": rule, "wfd": wfd, "first_test": wfd["first_origin"],
+                    "mde": mde})
+    else:
+        pre["checks"]["mde_recorded_before_targets"] = {
+            "status": "not evaluated", "rule": "MDE simulated for this design before any target value",
+            "reason": "an earlier card precondition was not met"}
+    binding = [c for c in pre["card"] if c["binding"]]
+    pre["binding_all_pass"] = all(c["status"] == "pass" for c in binding)
+    pre["enforcement"] = ("confirmatory: every card precondition must pass before any target value; otherwise the "
+                          "run stops, is recorded without a trial and reports no pass or fail" if m["confirmatory"]
+                          else "exploratory: preconditions recorded, not enforced")
+    pre["stop"] = stop
+    pre["stop_reason"] = why
+    m["preconditions"] = pre
+    ctx["stop"] = stop
+    if stop is not None:
+        m["status"] = stop
+        m["confirmatory_status"] = stop
+        m["note"] = why
+        log.warning("stopped before any target value: %s", why)
+    else:
+        m["confirmatory_status"] = "valid" if m["confirmatory"] else "exploratory"
+    return ctx
+
+
+def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFrame | None = None,
+                   trial_number: int | None = None, prepared: dict | None = None) -> dict:
+    from src.evaluation import inference as inf
+    from src.features.design import build_targets, full_sample_cp, make_cp_feature_fn
+    from src.models import walkforward as wf
+
+    ctx = prepared if prepared is not None else prepare(cfg, root, store)
+    run_dir = Path(run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    with open(run_dir / "log.txt", "a") as f:
+        f.writelines(ln + "\n" for ln in ctx["log_lines"])
+    log = _logger(run_dir)
+    alpha = float(cfg.get("inference", {}).get("alpha", 0.05))
+    m = ctx["m"]
+    m["trial_number"] = trial_number
+    m["trial_counted"] = trial_number is not None
+    pre = ctx["pre"]
+    _write_json(run_dir / "preconditions.json", pre)
+    if ctx["stop"] is not None:
+        _write_json(run_dir / "metrics.json", m)
+        log.warning("no target value computed; status %s", m["status"])
+        return m
+    if m["confirmatory"] and not pre.get("binding_all_pass"):
+        raise PreconditionFailed("confirmatory run reached step 4 with a card precondition not met")
+    store, pit, hs, sample, real = ctx["store"], ctx["pit"], ctx["hs"], ctx["sample"], ctx["real"]
+    regime, preds, base, fwd, aux, use_cp = (ctx["regime"], ctx["preds"], ctx["base"], ctx["fwd"], ctx["aux"],
+                                             ctx["use_cp"])
+    hm, tend, emb, cwl, rule, first_test, mde = (ctx["hm"], ctx["tend"], ctx["emb"], ctx["cwl"], ctx["rule"],
+                                                 ctx["first_test"], ctx["mde"])
     _write_json(run_dir / "mde.json", mde)
     m["mde"] = mde
     log.info("MDE recorded before targets: %s", {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
@@ -370,6 +566,8 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
         m["unweighted_mechanism"] = _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp, tend)
 
     # 9. threshold, Holm --------------------------------------------------------------------------------------------
+    if m["confirmatory"] and not (m.get("preconditions") or {}).get("binding_all_pass"):
+        raise PreconditionFailed("refusing to report pass or fail: a card precondition is not met")
     m["threshold"], own_p = evaluate_threshold(cfg, m, alpha)
     fam = registry_family_pvalues(root, cfg["hypothesis_id"], own_p, exclude_run=run_dir)
     adj = inf.holm(fam["pvalues"])
@@ -384,7 +582,6 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
     clauses = m["threshold"]["clauses"]
     m["threshold"]["pass"] = bool(all(c["pass"] for c in clauses.values() if c["pass"] is not None))
     m["promotion_gate_spec7"] = promotion_gate(cfg, m)
-    m["availability"] = availability_summary(store, cfg)
     m["status"] = "completed"
 
     # 10. outputs --------------------------------------------------------------------------------------------------
@@ -498,7 +695,7 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
                   tend: pd.Series | None = None) -> dict:
     from src.models.walkforward import count_nonoverlapping
     checks: dict = {}
-    out = {"checks": checks, "downgrade": None}
+    out = {"checks": checks}
     kinds = cfg.get("preconditions", {}).get("checks", [])
     if "decile_history_and_revisions" in kinds:
         from src.features.labor import D1, MED
@@ -526,8 +723,9 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
                                            "first_documented_origin": sample.index[ok.to_numpy()].min()
                                            if ok.any() else None}
         if n < n_min:
-            out["downgrade"] = (f"CE quintile tables with documented release dates give {n} non-overlapping origins, "
-                                f"fewer than {n_min}: C2 downgraded to exploratory before any target data load")
+            checks["ce_documented_origins"]["reading"] = (
+                "CE quintile tables with documented release dates give fewer non-overlapping origins than required; "
+                "card C2 downgrades the test to exploratory before any target data load")
     return out
 
 
@@ -588,7 +786,7 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series
         hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
         methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
         hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
-               "null_resid": hr["null_resid"],
+               "null_resid": hr["null_resid"], "dependent_variable": "r1q", "regressors": names,
                "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12); "
                        "null_resid 'demean' is the joint null that nothing predicts (Hodrick 1992); the sign test "
                        "never decides on Hodrick 1B alone (largest p across methods)"}
@@ -677,6 +875,9 @@ def _persistence(cfg, data, blk, preds, regime, terms, alpha) -> dict:
         except ValueError as exc:
             r["ivx"] = {"status": f"not computed: {exc}"}
         r["x_column"] = xcol
+        r["specification"] = {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
+                              "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
+                                      "horizon_periods": int(ic.get("ivx_horizon_periods", h))}}
         res[tname] = r
     out["by_term"] = res
     out["status"] = "ok"
@@ -852,13 +1053,35 @@ def promotion_gate(cfg, m) -> dict:
 
 
 def availability_summary(store: pd.DataFrame, cfg) -> dict:
+    """Per series: availability rules used, vintage mode, source, resolved IDs, and whether its values are revised
+    values stored at the latest revision with first-release availability (sources.yaml vintage_limitation; director
+    decision 4, audit finding 5)."""
+    from src.ingestion.common import load_settings
+    settings = load_settings()
     out = {}
     for (sid, rule), n in store.groupby(["series_id", "available_at_rule"]).size().items():
         out.setdefault(sid, {"rules": {}})["rules"][rule] = int(n)
     for sid, g in store.groupby("series_id"):
+        out.setdefault(sid, {"rules": {}})
         out[sid]["vintage_mode"] = sorted(g["vintage_mode"].dropna().unique().tolist())
         out[sid]["source"] = sorted(g["source"].dropna().unique().tolist())
         out[sid]["source_series_id"] = sorted(g["source_series_id"].dropna().astype(str).unique().tolist())[:5]
+        notes = [str((settings.get(src) or {}).get("vintage_limitation") or "").strip() for src in out[sid]["source"]]
+        notes = [n for n in notes if n]
+        out[sid]["revised_values_at_latest_vintage"] = bool(notes)
+        if notes:
+            out[sid]["vintage_limitation"] = notes[0] if len(notes) == 1 else notes
+    return out
+
+
+def limitations(avail: dict) -> list[dict]:
+    """Run-level limitations derived from the store (written into every metrics.json, so a model card cannot omit
+    them): series whose revised values enter at the latest revision with first-release availability."""
+    out = []
+    for sid, a in sorted(avail.items()):
+        if a.get("revised_values_at_latest_vintage"):
+            out.append({"series": sid, "source": a.get("source"), "kind": "revised_series_at_latest_vintage",
+                        "limitation": a.get("vintage_limitation")})
     return out
 
 
@@ -938,6 +1161,10 @@ def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1
                     "inputs_sha256", {}).get(cfg.get("store")) if (recorded[0] / "run_meta.json").exists() else None}
         _write_json(out / "reproduction_meta.json", meta)
         mm = run_experiment(cfg, out, root, store=store, trial_number=None)
+        if mm.get("status") != recorded[1].get("status"):
+            print(f"{cp}: reproduction status {mm.get('status')} differs from the recorded {recorded[1].get('status')}",
+                  file=sys.stderr)
+            status = 1
         cmp = _compare(recorded[1], mm)
         worst = max((abs(v["delta"]) for v in cmp.values() if v["delta"] is not None), default=0.0)
         _write_json(out / "comparison.json", {"max_abs_delta": worst, "tolerance": tol, "deltas": cmp})
@@ -951,6 +1178,26 @@ def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1
 # ---------------------------------------------------------------------------------------------------------------
 # entry point
 # ---------------------------------------------------------------------------------------------------------------
+def record_uncounted(cfg: dict, out: Path, ctx: dict | None, extra: dict, tb: str | None) -> Path:
+    """Record a stop before the trial counter moved (precondition not met, card downgrade, or an error in steps 1 to
+    4) under experiments/<id>/precondition_checks/<timestamp>/: preconditions.json, metrics.json (trial_counted
+    false, trial_number null, no threshold) and log.txt. Nothing here is a result."""
+    out.mkdir(parents=True, exist_ok=False)
+    m = dict(ctx["m"]) if ctx else {"experiment_id": cfg.get("experiment_id"), "hypothesis_id": cfg.get("hypothesis_id"),
+                                    "confirmatory": bool(cfg.get("confirmatory")), "config_sha256": _cfg_hash(cfg)}
+    m.update(extra)
+    m["trial_number"] = None
+    m["trial_counted"] = False
+    if ctx:
+        _write_json(out / "preconditions.json", ctx["pre"])
+    _write_json(out / "metrics.json", m)
+    with open(out / "log.txt", "w") as f:
+        f.writelines(ln + "\n" for ln in (ctx or {}).get("log_lines", []))
+        if tb:
+            f.write(tb)
+    return out
+
+
 def main(argv: list[str]) -> int:
     if argv and argv[0] == "--reproduce":
         if len(argv) < 2:
@@ -974,7 +1221,23 @@ def main(argv: list[str]) -> int:
     if tests.returncode != 0:
         print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
         return 1
-    run_dir = cfg_path.parent / "runs" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    # steps 1 to 4 (features, preconditions, design, MDE; no target value) run before the trial counter moves
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    try:
+        ctx = prepare(cfg, ROOT)
+    except Exception as exc:
+        rec = record_uncounted(cfg, cfg_path.parent / "precondition_checks" / stamp, None,
+                               {"status": "failed_before_count", "error": f"{type(exc).__name__}: {exc}"},
+                               traceback.format_exc())
+        print(f"stopped before any target value; no trial counted: {rec.relative_to(ROOT)}: "
+              f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    if ctx["stop"] is not None:
+        rec = record_uncounted(cfg, cfg_path.parent / "precondition_checks" / stamp, ctx, {}, None)
+        print(json.dumps({"precondition_record": str(rec.relative_to(ROOT)), "status": ctx["stop"],
+                          "trial_counted": False}))
+        return 0 if ctx["stop"] == "downgraded_exploratory" else 1
+    run_dir = cfg_path.parent / "runs" / stamp
     run_dir.mkdir(parents=True)
     state = load_state()
     state["trial_count"] = int(state.get("trial_count", 0)) + 1
@@ -986,7 +1249,7 @@ def main(argv: list[str]) -> int:
             "config_sha256": _cfg_hash(cfg)}
     _write_json(run_dir / "run_meta.json", meta)
     try:
-        metrics = run_experiment(cfg, run_dir, ROOT, trial_number=state["trial_count"])
+        metrics = run_experiment(cfg, run_dir, ROOT, trial_number=state["trial_count"], prepared=ctx)
     except Exception as exc:
         failure = {"experiment_id": cfg.get("experiment_id"), "hypothesis_id": cfg.get("hypothesis_id"),
                    "confirmatory": bool(cfg.get("confirmatory")), "status": "failed",

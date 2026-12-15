@@ -13,7 +13,15 @@ Steps, each stored raw with sha256 in the MANIFEST:
 4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py) gives the documented release
    date of each period; undated periods use the lag rules in common.Availability.
 5. Store: build_vintages() over all stored value versions (snapshot vintages: a value that changes between
-   snapshots becomes a new vintage at the later ingest time).
+   snapshots becomes a new vintage at the later ingest time; an observation first seen in a later snapshot although an
+   earlier snapshot covered its period cannot have been available before that earlier fetch, see
+   common.build_vintages).
+
+Date filters fail closed (audit wave4_pipeline findings 1 and 11): in flat-file mode the first line must be the header
+and every data line must carry a recognised year and period code (common.period_end_of_code; a period that touches
+the holdout is dropped); API responses are refused, before storage, if a data point has an unrecognised year or period
+or (while the holdout is sealed) a period touching the holdout. Every raw file's MANIFEST note records the HTTP
+Last-Modified, Date and ETag the server sent (director decision 1); release dates themselves come from the archive.
 """
 from __future__ import annotations
 
@@ -32,6 +40,7 @@ from src.ingestion import common as C
 from src.ingestion import release_calendar as RC
 
 PERIOD_FREQ = {"M": "M", "Q": "Q", "A": "A"}
+OPEN_COVERAGE = pd.Timestamp("2262-01-01")    # flat file stored whole (holdout open): every period covered
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -174,9 +183,39 @@ def parse_api_response(content: bytes) -> pd.DataFrame:
     recs = []
     for s in (js.get("Results") or {}).get("series", []):
         for d in s.get("data", []):
+            try:
+                C.period_end_of_code(d.get("year"), d.get("period"))
+            except ValueError as exc:
+                raise C.HoldoutFilterError(f"BLS API series {s.get('seriesID')}: {exc}; nothing stored") from None
             recs.append({"bls_id": s.get("seriesID"), "year": int(d["year"]), "period": d["period"],
                          "value": d.get("value")})
     return pd.DataFrame(recs, columns=["bls_id", "year", "period", "value"])
+
+
+def check_api_holdout(content: bytes, cut: pd.Timestamp | None) -> pd.DataFrame:
+    """parse_api_response, then refuse (HoldoutFilterError) any data point whose period touches the cut."""
+    df = parse_api_response(content)
+    if cut is not None and len(df):
+        ends = [C.period_end_of_code(y, p) for y, p in zip(df["year"], df["period"])]
+        if max(ends) >= pd.Timestamp(cut):
+            raise C.HoldoutFilterError(f"BLS API response holds periods on or after {pd.Timestamp(cut).date()}; "
+                                       "not stored")
+    return df
+
+
+def flatfile_line_dates(what: str):
+    """Line classifier of the flat-file holdout cut: header first (series_id, year, period, value), then one
+    (year, period) per data line, dated by the end of its period."""
+    def is_header(ln: str) -> bool:
+        cols = [c.strip().lower() for c in ln.split("\t")]
+        return cols[:3] == ["series_id", "year", "period"] and "value" in cols
+
+    def parse(ln: str) -> pd.Timestamp:
+        parts = ln.split("\t")
+        if len(parts) < 4:
+            raise ValueError(f"{len(parts)} tab-separated fields")
+        return C.period_end_of_code(parts[1], parts[2])
+    return C.dated_lines_after_header(is_header, parse, what, sep="\t", header_first=True)
 
 
 def parse_flat_data(content: bytes, wanted: set[str]) -> pd.DataFrame:
@@ -239,14 +278,17 @@ class LabstatIngestor:
             return rec
         if self.fetcher is None:
             raise C.FetchError(f"{self.catalog_id}: {logical} not stored and no fetcher given (offline)")
-        content = self.fetcher.request(url, data=data, headers=headers)
+        resp = self.fetcher.request_full(url, data=data, headers=headers)
+        fetched_at = self.now or C.utcnow()
+        content = resp.body
         if validate is not None:
             validate(content)          # a refused response (for example the API daily limit) is never stored
         extra = {}
         if transform is not None:
             content, extra = transform(content)
+        pub = C.publication_info(resp.headers, fetched_at)
         rf, _ = self.raw.save(source=self.catalog_id, logical=logical, filename=filename, content=content, url=url,
-                              ingestor=self.name, notes={**(notes or {}), **extra}, fetched_at=self.now)
+                              ingestor=self.name, notes={**(notes or {}), **extra, **pub}, fetched_at=fetched_at)
         return rf
 
     def _base(self) -> str:
@@ -277,17 +319,18 @@ class LabstatIngestor:
             names = [f for f in files if rx.search(f)]
             if len(names) != 1:
                 raise C.ResolutionError(f"{self.catalog_id}: data file regex matched {names}")
-            def line_date(ln: str):
-                parts = ln.split("\t")
-                if len(parts) < 3 or not parts[1].strip().isdigit():
-                    return None
-                return pd.Timestamp(int(parts[1].strip()), 1, 1)
+            fn = names[0]
+            classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
+            sealed = not C.holdout_open()
 
             def transform(content):
-                return C.holdout_cut_lines(content, line_date, hs)
-            if C.holdout_open():
-                transform = None
-            fn = names[0]
+                # fails closed: header first, every data line dated; while sealed the file (which runs to the
+                # present) must lose at least one holdout line
+                stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
+                                                   require_drop=sealed, what=f"{self.catalog_id}:{fn}")
+                if not sealed:
+                    note["holdout_cut"] = None
+                return stored, note
             return [self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform)]
         key = os.environ.get(self.s["bls"].get("api_key_env", "BLS_API_KEY"), "").strip()
         ver = "v2" if key else "v1"
@@ -306,9 +349,10 @@ class LabstatIngestor:
                 y1 = min(y0 + int(lim["years"]) - 1, end_year)
                 body = {"seriesid": chunk, "startyear": str(y0), "endyear": str(y1)}
                 payload = dict(body, registrationkey=key) if key else body
+                cut_api = None if C.holdout_open() else hs
                 rf = self._get(f"api_{ver}_{tag}_{y0}_{y1}", "response.json", url, notes={"query": body},
                                data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"},
-                               validate=parse_api_response)
+                               validate=lambda b, c=cut_api: check_api_holdout(b, c))
                 out.append(rf)
         return out
 
@@ -377,7 +421,7 @@ class LabstatIngestor:
                 groups[-1].append(rf)
             else:
                 groups.append([rf])
-        versions = []
+        versions, snaps = [], []
         for g in groups:
             # within a snapshot, the latest file per logical name wins
             last = {}
@@ -393,7 +437,44 @@ class LabstatIngestor:
             obs, _ = C.drop_holdout_rows(obs, "obs_date", self.root)
             sha = C.sha256_bytes("".join(sorted(rf.sha256 for rf in last.values())).encode())
             versions.append((g[-1].fetched_at, sha, obs))
+            snaps.append(self._coverage(list(last.values()), resolved))
+        self._snapshots = snaps
         return versions
+
+    def _coverage(self, files: list[C.RawFile], resolved: dict[str, str]) -> dict | None:
+        """Obs-date range in which a snapshot is complete for every resolved series (first-seen floor, decision 1):
+        API mode, the common year range of the queries that hold all resolved IDs; flat-file mode, before the cut."""
+        observed_from = min(rf.fetched_at for rf in files)
+        hs = C.holdout_start(self.root)
+        api = [rf for rf in files if rf.logical.startswith("api_")]
+        if api:
+            ids = set(resolved.values())
+            years: dict[str, set] = {}
+            for rf in api:
+                q = (rf.notes or {}).get("query") or {}
+                try:
+                    ys = set(range(int(q["startyear"]), int(q["endyear"]) + 1))
+                except (KeyError, TypeError, ValueError):
+                    return None
+                for sid in q.get("seriesid") or []:
+                    years.setdefault(sid, set()).update(ys)
+            if not ids or any(i not in years for i in ids):
+                return None
+            common = set.intersection(*(years[i] for i in ids))
+            if not common:
+                return None
+            y0, y1 = min(common), max(common)
+            if set(range(y0, y1 + 1)) != common:
+                return None
+            until = min(pd.Timestamp(y1 + 1, 1, 1), hs) if not C.holdout_open() else pd.Timestamp(y1 + 1, 1, 1)
+            return {"observed_from": observed_from, "published_at": None,
+                    "covered_from": pd.Timestamp(y0, 1, 1), "covered_until": until}
+        notes = [rf.notes or {} for rf in files]
+        if not notes or not all("holdout_cut" in n and "complete_response" in n for n in notes):
+            return None            # files stored before the fail-closed filter: no coverage claimed
+        cuts = [pd.Timestamp(n["holdout_cut"]) if n["holdout_cut"] else OPEN_COVERAGE for n in notes]
+        return {"observed_from": observed_from, "published_at": None, "covered_from": None,
+                "covered_until": min(cuts)}
 
     def extra_versions(self, resolved, entry) -> list[tuple[pd.Timestamp, str, pd.DataFrame]]:
         """Hook for documented first prints (see bls_cps_earnings)."""
@@ -402,9 +483,12 @@ class LabstatIngestor:
     def build_rows(self, entry: dict) -> pd.DataFrame:
         resolved, info = self.resolve()
         avail = self.availability(entry)
-        versions = self.extra_versions(resolved, entry) + self.value_versions(resolved)
+        extra = self.extra_versions(resolved, entry)
+        values = self.value_versions(resolved)
+        versions = extra + values
+        snaps = [None] * len(extra) + list(getattr(self, "_snapshots", [None] * len(values)))
         mode = "snapshot+reconstructed"
-        rows = C.build_vintages(versions, avail, self.catalog_id, mode)
+        rows = C.build_vintages(versions, avail, self.catalog_id, mode, snapshots=snaps)
         self.report["availability"] = avail.report
         self.report["rows"] = int(len(rows))
         self.report["rules"] = rows["available_at_rule"].value_counts().to_dict() if len(rows) else {}
