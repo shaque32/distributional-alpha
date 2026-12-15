@@ -1,9 +1,10 @@
 {
   "schema_version": 1,
-  "current_wave": "1",
+  "current_wave": "2",
   "wave_status": {
     "0": "awaiting_gate_0",
-    "1": "running"
+    "1": "done",
+    "2": "running"
   },
   "gates_passed": [],
   "trial_count": 0,
@@ -16,6 +17,10 @@
   "approvals": {
     "approvals/gate_0.yaml": {
       "commit": "17bc5648d720fa76052d694e3d2753f3311a42b5",
+      "strength": "director-auto"
+    },
+    "approvals/checkpoint_1.yaml": {
+      "commit": "3488ef64356f35bea7790a3a89f7c148c51950e1",
       "strength": "director-auto"
     }
   }
