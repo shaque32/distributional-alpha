@@ -1,0 +1,8 @@
+# Sealed holdout (spec section 7). Committed at Gate 1, before Wave 4.
+holdout_start: 2024-01-01
+holdout_end: present
+rule: >-
+  No series observation dated on or after holdout_start may be ingested, and no target may be computed for a
+  decision date whose target window reaches holdout_start, until approvals/gate_3.yaml names the frozen
+  hypothesis. Only the conductor ingests holdout data, once per frozen hypothesis, logging each access in
+  governance/holdout_access.log. A second look is a new trial.

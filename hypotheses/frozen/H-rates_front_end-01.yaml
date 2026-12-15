@@ -1,0 +1,46 @@
+# Frozen confirmatory test C1 (Gate 1, director decision 2026-12-15). Source: card v2 plus the registered test
+# accepted in reviews/H-rates_front_end-01.review.fable.md and .review.opus.md (union of their stricter terms).
+# Any change after this commit is a new hypothesis id.
+id: H-rates_front_end-01
+role_in_program: "Spec H1 (Stevenson-type mechanism), on a free Treasury proxy target"
+predictor: >-
+  W(t)*(1 - C(t)). W(t) = -100*[4-quarter log change of first-decile usual weekly earnings minus 4-quarter log change
+  of median usual weekly earnings], full-time wage and salary workers 16+, NSA, BLS CPS Usual Weekly Earnings
+  (Table 5), latest quarter published before t by historical release dates; standardized recursively
+  (expanding mean and SD) and winsorized at 3 SD. C(t) = 1 if the latest published 12-month NSA core CPI-U change
+  (BLS) before t exceeds 3.0 percent, else 0. No SEP clause. No fiscal clause.
+target: >-
+  rx12(t) = 2*y2(t) - y1(t+12m) - y1(t), continuously compounded zero-coupon yields from the Federal Reserve Board
+  nominal yield curve (feds200628, Gurkaynak-Sack-Wright), end-of-day on the decision date. No fallback source.
+horizon_months: 12
+decision_dates: "Last business day of January, April, July, October"
+sample: "Development sample: all decision dates whose target is realized by 2023-12-31 (origins through 2022-10)."
+sign: "b > 0"
+baseline: >-
+  Lagged non-overlapping rx12; 2-year minus 3-month zero-coupon slope; recursive forward-spread factor
+  (Cochrane-Piazzesi type from 1- to 5-year forwards, estimated in each training window); latest published
+  payroll growth (12-month), unemployment rate, 12-month headline and core CPI; 4-quarter growth of median usual
+  weekly earnings; C intercept. Labelled "reduced baseline relative to spec section 2: no survey, credit spread or
+  Ludvigson-Ng term" because no usable source is cleared.
+model: "OLS, no ridge."
+test: >-
+  Expanding walk-forward. First forecast origin: the first decision date whose training window holds at least ten
+  non-overlapping C = 0 origins with realized targets. Out-of-sample R-squared of baseline + W(1-C) against the
+  nested baseline, one-sided Clark-West with Newey-West HAC (lag at least 6 quarters). Coefficient b: most
+  conservative of Hodrick (1992), Newey-West (>= 6 quarterly lags) and the non-overlapping January regression;
+  Stambaugh correction and IVX if the AR(1) of W exceeds 0.9.
+threshold: >-
+  Pass requires all of: OOS R-squared > 0 and Clark-West p < 0.05; b > 0 at one-sided 5 percent; point estimate of
+  b > 0 on the C = 0 dates of each subperiod 1990-2007, 2008-2015, 2016-2022 that has data; the result survives
+  deleting each policy cycle in governance/policy_cycles.yaml; family-wise control (Holm) across the registry;
+  t-statistic above 3.0 for the spec promotion gate.
+reading_fixed_in_advance: >-
+  A pass is claim level 3 ("conditional predictability on a Treasury proxy, development sample, author-known
+  period"). Level 4 additionally needs a survey-error or futures replication and at least eight non-overlapping
+  C = 0 origins after the freeze date. Holdout dates with C = 1 are reported as not informative for b. A fail is
+  reported as "the Stevenson-type mechanism does not generalize for this target" (spec section 3), with the
+  interval for b and the minimum detectable effect.
+preconditions:
+  - "Code confirms the decile series history start and that published values are not revised (or archives first prints)."
+  - "Code computes the minimum detectable OOS R-squared by simulation for this design and records it before the test runs."
+exploratory_only: ["delinquency-transition terms", "SEP terms", "Treasury transfer-flow terms", "H.15 par-yield variant"]

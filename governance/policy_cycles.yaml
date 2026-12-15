@@ -1,0 +1,11 @@
+# Dated policy cycles for leave-one-cycle-out (frozen at Gate 1, before any target data load).
+cycles:
+  - {name: easing_1990_1993, start: 1990-07-01, end: 1993-12-31}
+  - {name: tightening_1994_1995, start: 1994-01-01, end: 1995-06-30}
+  - {name: mid_1995_2000, start: 1995-07-01, end: 2000-12-31}
+  - {name: easing_2001_2003, start: 2001-01-01, end: 2004-05-31}
+  - {name: tightening_2004_2006, start: 2004-06-01, end: 2007-08-31}
+  - {name: easing_zlb_2007_2015, start: 2007-09-01, end: 2015-11-30}
+  - {name: tightening_2015_2018, start: 2015-12-01, end: 2019-06-30}
+  - {name: easing_2019_2021, start: 2019-07-01, end: 2022-02-28}
+  - {name: tightening_2022_2023, start: 2022-03-01, end: 2023-12-31}
