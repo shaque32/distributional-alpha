@@ -1,0 +1,1480 @@
+diff --git a/src/evaluation/inference.py b/src/evaluation/inference.py
+new file mode 100644
+index 0000000..338737c
+--- /dev/null
++++ b/src/evaluation/inference.py
+@@ -0,0 +1,677 @@
++"""Inference engine for the confirmatory tests (spec section 7). Written from first principles with numpy and scipy.
++
++Conventions used throughout this module
++---------------------------------------
++- Forecast origins are indexed t = 0..T-1 in time order at the sampling frequency of the decision dates.
++- A one-period outcome r1[t] is the outcome realized between origin t and origin t+1. The h-period overlapping
++  target at origin t is therefore r1[t] + ... + r1[t+h-1] (h = horizon measured in origin periods).
++- A target y[t] "aligned to" a predictor x[t] is the outcome realized after x[t] is observed.
++- Nothing in this module reads data files, the network, or any date; callers pass arrays.
++
++Public functions
++----------------
++newey_west_cov, clark_west, oos_r2, long_horizon_sum, hodrick_1b, hodrick_1b_cov, hodrick_1b_se, nonoverlap_ols,
++stambaugh_bias_correction, ivx_wald, holm, holm_reject, most_conservative, WalkForwardDesign, simulate_power,
++min_detectable_oos_r2_by_simulation.
++"""
++from __future__ import annotations
++
++import math
++from dataclasses import asdict, dataclass, field
++from typing import Mapping, Sequence
++
++import numpy as np
++import pandas as pd
++from scipy import stats
++
++__all__ = [
++    "newey_west_cov", "clark_west", "oos_r2", "long_horizon_sum", "hodrick_1b", "hodrick_1b_cov", "hodrick_1b_se",
++    "nonoverlap_ols", "stambaugh_bias_correction", "ivx_wald", "holm", "holm_reject", "most_conservative",
++    "WalkForwardDesign", "simulate_power", "min_detectable_oos_r2_by_simulation",
++    "IVX_C_Z", "IVX_BETA",
++]
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# helpers
++# ---------------------------------------------------------------------------------------------------------------
++def _as_2d(X) -> np.ndarray:
++    X = np.asarray(X, dtype=float)
++    if X.ndim == 1:
++        X = X[:, None]
++    if X.ndim != 2:
++        raise ValueError("X must be one- or two-dimensional")
++    return X
++
++
++def _as_1d(v, name: str = "array") -> np.ndarray:
++    v = np.asarray(v, dtype=float).reshape(-1)
++    return v
++
++
++def _ols(y: np.ndarray, X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
++    beta = np.linalg.lstsq(X, y, rcond=None)[0]
++    return beta, y - X @ beta
++
++
++def _bartlett_weights(lags: int) -> np.ndarray:
++    return 1.0 - np.arange(1, lags + 1) / (lags + 1.0)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Newey-West
++# ---------------------------------------------------------------------------------------------------------------
++def newey_west_cov(X, resid, lags: int) -> np.ndarray:
++    """Newey-West (1987) HAC covariance of OLS coefficients, Bartlett kernel, no small-sample correction.
++
++    cov = (X'X)^-1 S (X'X)^-1 with S = sum_t g_t g_t' + sum_{l=1..L} (1 - l/(L+1)) (G_l + G_l'), g_t = x_t u_t and
++    G_l = sum_t g_t g_{t-l}'. With lags = 0 this is White's HC0.
++    """
++    X = _as_2d(X)
++    u = _as_1d(resid)
++    if u.shape[0] != X.shape[0]:
++        raise ValueError("X and resid have different lengths")
++    lags = int(lags)
++    if lags < 0:
++        raise ValueError("lags must be >= 0")
++    g = X * u[:, None]
++    S = g.T @ g
++    for lag, w in zip(range(1, lags + 1), _bartlett_weights(lags)):
++        if lag >= g.shape[0]:
++            break
++        G = g[lag:].T @ g[:-lag]
++        S += w * (G + G.T)
++    bread = np.linalg.pinv(X.T @ X)
++    return bread @ S @ bread
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Out-of-sample evaluation
++# ---------------------------------------------------------------------------------------------------------------
++def oos_r2(y, f_model, f_bench) -> float:
++    """Campbell-Thompson (2008) out-of-sample R-squared: 1 - sum (y - f_model)^2 / sum (y - f_bench)^2."""
++    y, f1, f0 = _as_1d(y), _as_1d(f_model), _as_1d(f_bench)
++    if not (y.shape == f1.shape == f0.shape):
++        raise ValueError("y, f_model and f_bench must have the same length")
++    den = np.sum((y - f0) ** 2)
++    if den == 0:
++        return float("nan")
++    return float(1.0 - np.sum((y - f1) ** 2) / den)
++
++
++def clark_west(y, f_restricted, f_unrestricted, lags: int) -> dict:
++    """Clark-West (2007) MSPE-adjusted test of equal predictive accuracy for nested models.
++
++    adj_t = (y_t - f0_t)^2 - [(y_t - f1_t)^2 - (f0_t - f1_t)^2]. The statistic is the mean of adj_t; its t-statistic
++    uses the Newey-West variance of the mean (Bartlett, `lags`, no small-sample correction). The p-value is one-sided
++    (H1: the unrestricted model has smaller population MSPE), from the standard normal.
++    """
++    y, f0, f1 = _as_1d(y), _as_1d(f_restricted), _as_1d(f_unrestricted)
++    if not (y.shape == f0.shape == f1.shape):
++        raise ValueError("y and the two forecasts must have the same length")
++    if not (np.all(np.isfinite(y)) and np.all(np.isfinite(f0)) and np.all(np.isfinite(f1))):
++        raise ValueError("clark_west needs finite inputs; drop unrealized targets first")
++    e0, e1 = y - f0, y - f1
++    adj = e0 ** 2 - (e1 ** 2 - (f0 - f1) ** 2)
++    P = adj.shape[0]
++    mean = float(adj.mean())
++    var = float(newey_west_cov(np.ones((P, 1)), adj - mean, lags)[0, 0])
++    if var > 0:
++        t = mean / math.sqrt(var)
++        p = float(stats.norm.sf(t))
++    else:
++        t, p = float("nan"), float("nan")
++    return {"stat": mean, "t_stat": float(t), "p_value": p, "se": math.sqrt(var) if var > 0 else float("nan"),
++            "n": int(P), "lags": int(lags), "mspe_restricted": float(np.mean(e0 ** 2)),
++            "mspe_unrestricted": float(np.mean(e1 ** 2))}
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Hodrick (1992) 1B standard errors for overlapping long-horizon regressions
++# ---------------------------------------------------------------------------------------------------------------
++def long_horizon_sum(r1, horizon: int) -> np.ndarray:
++    """h-period overlapping sums: out[t] = r1[t] + ... + r1[t+h-1], t = 0..T-h."""
++    r1 = _as_1d(r1)
++    h = int(horizon)
++    if h < 1 or h > r1.shape[0]:
++        raise ValueError("horizon must be between 1 and len(r1)")
++    c = np.concatenate([[0.0], np.cumsum(r1)])
++    return c[h:] - c[:-h]
++
++
++def hodrick_1b(X, r1, horizon: int, null_resid: str = "demean") -> dict:
++    """OLS of the h-period overlapping target on X, with Hodrick (1992) estimator 1B of the coefficient covariance.
++
++    Inputs: X (T, p) regressors at origins t = 0..T-1 (include a constant column if wanted); r1 (T,) one-period
++    outcomes, r1[t] realized between t and t+1. The regression uses origins t = 0..T-h with target
++    long_horizon_sum(r1, h)[t].
++
++    Estimator 1B imposes the null of no predictability: the overlapping error is a sum of one-period errors u,
++    so sum_t x_t e_{t,h} = sum_s u_s R_s with the rolled-back regressor R_s = sum of x_t over the regression origins
++    t with t <= s <= t+h-1 (in the interior, x_s + x_{s-1} + ... + x_{s-h+1}). Because R_s is known at s, the
++    score has no serial correlation under the null and
++        cov(b) = (X'X)^-1 [ sum_s u_s^2 R_s R_s' ] (X'X)^-1.
++    This uses the exact finite-sample weights (edge origins included) rather than dropping the first h-1 terms.
++
++    null_resid: "demean" (default; u = r1 - mean(r1), the null of a constant expected one-period outcome, as in
++    Hodrick 1992) or "ols" (u = residual of the one-period regression of r1 on X).
++    """
++    X = _as_2d(X)
++    r1 = _as_1d(r1)
++    T, p = X.shape
++    h = int(horizon)
++    if r1.shape[0] != T:
++        raise ValueError("X and r1 must have the same number of origins")
++    if not (np.all(np.isfinite(X)) and np.all(np.isfinite(r1))):
++        raise ValueError("hodrick_1b needs finite inputs")
++    n = T - h + 1
++    if n <= p:
++        raise ValueError("too few overlapping origins for the number of regressors")
++    Xr = X[:n]
++    y_h = long_horizon_sum(r1, h)
++    beta, _ = _ols(y_h, Xr)
++    if null_resid == "demean":
++        u = r1 - r1.mean()
++    elif null_resid == "ols":
++        _, u = _ols(r1, X)
++    else:
++        raise ValueError("null_resid must be 'demean' or 'ols'")
++    # R_s = sum_{t=max(0, s-h+1)}^{min(s, n-1)} Xr[t], s = 0..T-1
++    c = np.vstack([np.zeros((1, p)), np.cumsum(Xr, axis=0)])
++    s = np.arange(T)
++    hi = np.minimum(s, n - 1) + 1
++    lo = np.maximum(0, s - h + 1)
++    R = c[hi] - c[lo]
++    g = R * u[:, None]
++    S = g.T @ g
++    bread = np.linalg.pinv(Xr.T @ Xr)
++    cov = bread @ S @ bread
++    se = np.sqrt(np.diag(cov))
++    with np.errstate(divide="ignore", invalid="ignore"):
++        t = beta / se
++    return {"beta": beta, "cov": cov, "se": se, "t_stat": t, "n": int(n), "horizon": h, "null_resid": null_resid}
++
++
++def hodrick_1b_cov(X, r1, horizon: int, null_resid: str = "demean") -> np.ndarray:
++    """Coefficient covariance from hodrick_1b."""
++    return hodrick_1b(X, r1, horizon, null_resid)["cov"]
++
++
++def hodrick_1b_se(X, r1, horizon: int, null_resid: str = "demean") -> np.ndarray:
++    """Coefficient standard errors from hodrick_1b."""
++    return hodrick_1b(X, r1, horizon, null_resid)["se"]
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Non-overlapping regression (one origin per year)
++# ---------------------------------------------------------------------------------------------------------------
++def nonoverlap_ols(y, X, dates, month: int | None = None, cov_type: str = "classic") -> dict:
++    """OLS on one origin per calendar year (the origin in `month`), so that 12-month targets do not overlap.
++
++    Rows with a non-finite target or regressor are dropped first. If `month` is None, the month of the first usable
++    origin is used. If a year has several origins in that month, the first is kept. cov_type: "classic"
++    (s^2 (X'X)^-1 with s^2 = SSR/(n-k)) or "hc0". p-values use Student t with n-k degrees of freedom.
++    """
++    y = _as_1d(y)
++    X = _as_2d(X)
++    idx = pd.DatetimeIndex(dates)
++    if not (y.shape[0] == X.shape[0] == len(idx)):
++        raise ValueError("y, X and dates must have the same length")
++    ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
++    pos = np.flatnonzero(ok)
++    if pos.size == 0:
++        raise ValueError("no usable rows")
++    if month is None:
++        month = int(idx[pos[0]].month)
++    sel, years = [], set()
++    for i in pos:
++        d = idx[i]
++        if d.month == month and d.year not in years:
++            sel.append(i)
++            years.add(d.year)
++    sel = np.asarray(sel, dtype=int)
++    n, k = sel.size, X.shape[1]
++    if n <= k:
++        raise ValueError("too few non-overlapping origins for the number of regressors")
++    ys, Xs = y[sel], X[sel]
++    beta, u = _ols(ys, Xs)
++    bread = np.linalg.pinv(Xs.T @ Xs)
++    dof = n - k
++    if cov_type == "classic":
++        cov = bread * float(u @ u) / dof
++    elif cov_type == "hc0":
++        cov = newey_west_cov(Xs, u, 0)
++    else:
++        raise ValueError("cov_type must be 'classic' or 'hc0'")
++    se = np.sqrt(np.diag(cov))
++    with np.errstate(divide="ignore", invalid="ignore"):
++        t = beta / se
++    return {"beta": beta, "se": se, "cov": cov, "t_stat": t, "n": int(n), "dof": int(dof), "month": int(month),
++            "rows": sel, "dates": idx[sel], "p_two_sided": 2 * stats.t.sf(np.abs(t), dof),
++            "p_one_sided_positive": stats.t.sf(t, dof), "cov_type": cov_type}
++
++
++def most_conservative(results: Mapping[str, float]) -> tuple[str, float]:
++    """Given {method name: t-statistic for the hypothesized sign}, return the (name, t) with the smallest t.
++
++    The most conservative inference for a one-sided sign test is the one with the smallest t-statistic in the
++    direction of the registered sign (pass t for b > 0, or -t for b < 0). Non-finite values count as least favourable.
++    """
++    if not results:
++        raise ValueError("no results")
++    def key(item):
++        v = item[1]
++        return -np.inf if not np.isfinite(v) else v
++    name, t = min(results.items(), key=key)
++    return name, float(t)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Stambaugh (1999) bias correction, single persistent predictor
++# ---------------------------------------------------------------------------------------------------------------
++def stambaugh_bias_correction(y, x, horizon: int = 1) -> dict:
++    """Bias-corrected slope of y on [1, x] for a single AR(1) predictor (Stambaugh 1999 / Kendall 1954).
++
++    Inputs: x (N,) the predictor at origins t = 0..N-1 (finite); y (N,) the target aligned to x (realized after
++    x[t]; NaN where not realized). horizon = h, the number of origin periods the target spans (1 = one-period).
++
++    Model: x[t+1] = c + rho x[t] + v[t+1]. The regression error e_t is projected on the predictor innovations
++    v[t+1..t+h]: e_t = sum_j phi_j v[t+j] + eta_t. To first order in 1/n,
++        E[b_hat - b] = - sum_{j=1..h} phi_j (1 + rho + 2 rho^j) / n,
++    which for h = 1 is Stambaugh's -phi (1 + 3 rho)/n. Derivation (written for this engine, documented here so it
++    can be audited): E[sum (x_t - xbar) v_{t+j} / sum (x_t - xbar)^2] = -(1 + rho)/n from the sample mean plus
++    -2 rho^j / n from the ratio expansion, for Gaussian AR(1) x. rho in the formula is the Kendall-corrected
++    estimate rho_c = rho_hat + (1 + 3 rho_hat)/n + 3 (1 + 3 rho_hat)/n^2, capped at 0.999.
++    """
++    y = _as_1d(y)
++    x = _as_1d(x)
++    N = x.shape[0]
++    h = int(horizon)
++    if y.shape[0] != N:
++        raise ValueError("y and x must have the same length")
++    if not np.all(np.isfinite(x)):
++        raise ValueError("x must be finite")
++    rows = np.flatnonzero(np.isfinite(y))
++    n = rows.size
++    if n < 10:
++        raise ValueError("too few observations")
++    Xr = np.column_stack([np.ones(n), x[rows]])
++    (a_hat, b_hat), e = _ols(y[rows], Xr)
++    (c_hat, rho_hat), v_tail = _ols(x[1:], np.column_stack([np.ones(N - 1), x[:-1]]))
++    v = np.full(N, np.nan)
++    v[1:] = v_tail
++    # projection of e_t on v[t+1..t+h]
++    ok = rows[rows + h <= N - 1]
++    keep = np.isin(rows, ok)
++    V = np.column_stack([v[ok + j] for j in range(1, h + 1)])
++    phi = np.linalg.lstsq(np.column_stack([np.ones(ok.size), V]), e[keep], rcond=None)[0][1:]
++    rho_c = min(rho_hat + (1 + 3 * rho_hat) / n + 3 * (1 + 3 * rho_hat) / n ** 2, 0.999)
++    js = np.arange(1, h + 1)
++    bias = -float(np.sum(phi * (1 + rho_c + 2 * rho_c ** js)) / n)
++    return {"beta_ols": float(b_hat), "beta_corrected": float(b_hat - bias), "bias": bias, "alpha_ols": float(a_hat),
++            "rho_hat": float(rho_hat), "rho_corrected": float(rho_c), "phi": phi, "n": int(n), "horizon": h}
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# IVX (Kostakis, Magdalinos and Stamatogiannis 2015), single predictor
++# ---------------------------------------------------------------------------------------------------------------
++# Documented parameter choice. The IVX instrument is built with R_z = 1 + c_z / n^beta. We use c_z = -1 and
++# beta = 0.95, the setting KMS (2015) report using in their applications (to be checked against the paper by the
++# code auditor before any citation). Smaller beta gives better size and less power; beta close to 1 the reverse.
++# The size of this implementation under a persistent, endogenous null is checked by Monte Carlo in
++# tests/test_engine_inference.py rather than taken on trust.
++IVX_C_Z = -1.0
++IVX_BETA = 0.95
++
++
++def ivx_wald(y, x, horizon: int = 1, c_z: float = IVX_C_Z, beta: float = IVX_BETA,
++             bandwidth: int | None = None) -> dict:
++    """IVX Wald test of H0: no predictability, single predictor, short or long horizon.
++
++    Inputs: x (N,) predictor at origins t = 0..N-1; y (N,) the ONE-PERIOD outcome aligned to x (y[t] realized
++    between t and t+1). Pairs t = 0..N-2 are used (each needs the next predictor innovation), so y[N-1] is ignored
++    and may be NaN. horizon K: the dependent variable is sum_{i<K} y[t+i] and the regressor sum_{i<K} x[t+i]
++    (KMS long-horizon form, under which the one-period coefficient is what is tested).
++
++    Steps (KMS 2015 notation in brackets):
++      1. one-period OLS of y on [1, x] -> residuals e [e_t]; AR(1) of x with intercept -> innovations u [u_t].
++         (KMS fit the AR(1) without intercept; the intercept here makes u robust to a predictor with non-zero mean.)
++      2. sigma_ee = mean(e^2); Omega_uu and Omega_eu are Bartlett long-run (co)variances with bandwidth
++         floor(n^(1/3)) (Omega_eu keeps only u_t e_{t-l}, as e is a martingale difference under the model).
++      3. instrument z[0] = 0, z[t] = R_z z[t-1] + (x[t] - x[t-1]), R_z = 1 + c_z / n^beta.
++      4. A = (Y~' Z) / (X~' Z), Y~ and X~ the demeaned aggregated series, Z the (not demeaned) instrument.
++      5. M = ZK'ZK sigma_ee - n_K mean(ZK)^2 (sigma_ee - Omega_eu^2 / Omega_uu), ZK[t] = sum_{i<K} z[t+i].
++         Q = M / (Z' X~)^2. Wald = A^2 / Q ~ chi2(1) under H0.
++    Returns beta (A), wald, p_value (chi2, two-sided), t_stat = A / sqrt(Q), p_one_sided_positive (normal tail of
++    t) and the conservative directional p-values p_sign_positive / p_sign_negative (= the two-sided Wald p-value
++    when A has that sign, else 1).
++
++    Use the conservative directional p-values for registered sign tests. Under strong endogeneity near a unit root
++    the finite-sample distribution of t is shifted in the direction of the endogeneity bias (with a smaller spread,
++    so the two-sided Wald test keeps its size), which makes the normal one-sided p-value too liberal in one
++    direction. The Monte Carlo in tests/test_engine_inference.py checks both the Wald size and the conservative
++    directional size.
++    """
++    y = _as_1d(y)
++    x = _as_1d(x)
++    N = x.shape[0]
++    K = int(horizon)
++    if y.shape[0] != N:
++        raise ValueError("y and x must have the same length")
++    if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y[:-1])):
++        raise ValueError("ivx_wald needs finite x and finite y[:-1]")
++    n = N - 1
++    if n - K + 1 < 10:
++        raise ValueError("too few observations")
++    yy, xl, xn = y[:-1], x[:-1], x[1:]
++    _, e = _ols(yy, np.column_stack([np.ones(n), xl]))          # e[t] realized between t and t+1
++    _, u = _ols(xn, np.column_stack([np.ones(n), xl]))          # u[t] = innovation of x[t+1]; contemporaneous with e[t]
++    m = int(math.floor(n ** (1.0 / 3.0))) if bandwidth is None else int(bandwidth)
++    sig_ee = float(e @ e) / n
++    sig_uu = float(u @ u) / n
++    sig_eu = float(e @ u) / n
++    om_uu, om_eu = sig_uu, sig_eu
++    for lag, w in zip(range(1, m + 1), _bartlett_weights(m)):
++        om_uu += 2 * w * float(u[lag:] @ u[:-lag]) / n
++        om_eu += w * float(u[lag:] @ e[:-lag]) / n
++    rz = 1.0 + c_z / n ** beta
++    dx = np.diff(x)
++    z = np.zeros(N)
++    for t in range(1, N):
++        z[t] = rz * z[t - 1] + dx[t - 1]
++    z = z[:n]
++    nK = n - K + 1
++    YK = long_horizon_sum(yy, K)
++    XK = long_horizon_sum(xl, K)
++    ZK = long_horizon_sum(z, K)
++    Z = z[:nK]
++    Yt = YK - YK.mean()
++    Xt = XK - XK.mean()
++    zx = float(Z @ Xt)
++    A = float(Yt @ Z) / zx
++    fm = sig_ee - om_eu ** 2 / om_uu
++    zbar = ZK.mean()
++    M = float(ZK @ ZK) * sig_ee - nK * zbar ** 2 * fm
++    Q = M / zx ** 2
++    wald = A ** 2 / Q
++    t = A / math.sqrt(Q) if Q > 0 else float("nan")
++    p_wald = float(stats.chi2.sf(wald, 1))
++    return {"beta": A, "wald": float(wald), "p_value": p_wald, "t_stat": float(t),
++            "p_one_sided_positive": float(stats.norm.sf(t)),
++            "p_sign_positive": p_wald if A > 0 else 1.0, "p_sign_negative": p_wald if A < 0 else 1.0,
++            "n": int(nK), "horizon": K, "c_z": float(c_z),
++            "beta_z": float(beta), "rz": float(rz), "bandwidth": m,
++            "corr_eu": float(sig_eu / math.sqrt(sig_ee * sig_uu))}
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Holm step-down
++# ---------------------------------------------------------------------------------------------------------------
++def holm(pvalues: Sequence[float]) -> np.ndarray:
++    """Holm (1979) step-down adjusted p-values, returned in the input order.
++
++    Sorted p_(1) <= ... <= p_(m): adj_(i) = max_{j <= i} min(1, (m - j + 1) p_(j)).
++    """
++    p = _as_1d(pvalues)
++    if p.size == 0:
++        return p
++    if np.any(~np.isfinite(p)) or np.any(p < 0) or np.any(p > 1):
++        raise ValueError("p-values must be finite and in [0, 1]")
++    m = p.size
++    order = np.argsort(p, kind="mergesort")
++    adj_sorted = np.minimum(1.0, np.maximum.accumulate((m - np.arange(m)) * p[order]))
++    out = np.empty(m)
++    out[order] = adj_sorted
++    return out
++
++
++def holm_reject(pvalues: Sequence[float], alpha: float = 0.05) -> np.ndarray:
++    """Holm rejections at family-wise level alpha (textbook rule: reject while p_(i) <= alpha / (m - i + 1))."""
++    return holm(pvalues) <= alpha
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Minimum detectable OOS R-squared by simulation of the walk-forward design
++# ---------------------------------------------------------------------------------------------------------------
++@dataclass(frozen=True)
++class WalkForwardDesign:
++    """The walk-forward design to simulate, in origin periods.
++
++    n_origins: decision dates with realized targets in the development sample (training plus test).
++    first_test: index of the first forecast origin (from the first-origin rule applied to the real dates).
++    horizon: target horizon in origin periods; consecutive targets overlap by horizon - 1 periods.
++    predictor_ar1: AR(1) coefficient of the predictor at the origin frequency.
++    n_baseline: baseline regressors besides the constant (true coefficients zero; they add estimation noise).
++    baseline_ar1: AR(1) coefficient of each baseline regressor.
++    embargo: extra periods between the realization of a training target and the test origin. Training for origin t
++        uses origins s with s + horizon + embargo < t (the strict rule of src.asof.assert_embargo).
++    cw_lags: Newey-West lags for Clark-West; default ceil(1.5 * horizon) (spec section 7).
++    innov_corr: correlation between the predictor innovation and the contemporaneous one-period target shock.
++    active_mask: optional 0/1 sequence of length n_origins; the predictor is x * mask (for interaction designs such
++        as W(1 - C)). The population effect is then measured over all origins.
++    require_positive_oos_r2: detection requires OOS R-squared > 0 as well as Clark-West p < alpha.
++    """
++    n_origins: int
++    first_test: int
++    horizon: int = 1
++    predictor_ar1: float = 0.0
++    n_baseline: int = 0
++    baseline_ar1: float = 0.0
++    embargo: int = 0
++    cw_lags: int | None = None
++    innov_corr: float = 0.0
++    active_mask: tuple | None = field(default=None)
++    require_positive_oos_r2: bool = True
++
++    def resolved_cw_lags(self) -> int:
++        return int(self.cw_lags) if self.cw_lags is not None else int(math.ceil(1.5 * self.horizon))
++
++    def validate(self) -> None:
++        if self.horizon < 1:
++            raise ValueError("horizon must be >= 1")
++        if not (-1 < self.predictor_ar1 < 1) or not (-1 < self.baseline_ar1 < 1):
++            raise ValueError("AR(1) coefficients must be in (-1, 1) for a stationary simulation")
++        if not (-1 < self.innov_corr < 1):
++            raise ValueError("innov_corr must be in (-1, 1)")
++        if not (0 < self.first_test < self.n_origins):
++            raise ValueError("first_test must be inside the sample")
++        k_u = self.n_baseline + 2
++        if self.first_test - self.horizon - self.embargo < k_u + 1:
++            raise ValueError("the first forecast origin has too few embargoed training origins for the model")
++        if self.active_mask is not None and len(self.active_mask) != self.n_origins:
++            raise ValueError("active_mask must have length n_origins")
++
++
++def _coerce_design(design) -> WalkForwardDesign:
++    if isinstance(design, WalkForwardDesign):
++        d = design
++    else:
++        d = dict(design)
++        if d.get("active_mask") is not None:
++            d["active_mask"] = tuple(float(v) for v in d["active_mask"])
++        d = WalkForwardDesign(**d)
++    d.validate()
++    return d
++
++
++def _effect_scale(d: WalkForwardDesign) -> float:
++    """Population variance of the (masked) predictor relative to the unit-variance target error."""
++    var_x = 1.0 / (1.0 - d.predictor_ar1 ** 2)
++    share = 1.0 if d.active_mask is None else float(np.mean(np.asarray(d.active_mask, float) ** 2))
++    return var_x * share
++
++
++def _r2_to_beta(r2: float, scale: float) -> float:
++    return math.sqrt(r2 / ((1.0 - r2) * scale)) if r2 > 0 else 0.0
++
++
++def _simulate_batch(d: WalkForwardDesign, rng: np.random.Generator, S: int):
++    """Simulate S replications; return the pieces that make forecasts linear in the effect b.
++
++    Target at origin t: y_t = b * xm_t + e_t, e_t = sum_{j=1..h} eps_{t+j}, Var(e_t) = 1.
++    Returns arrays over the test origins (S, P): xm, e, and forecast loadings (a_u, c_u, a_r, c_r) such that
++    f_unrestricted = b a_u + c_u and f_restricted = b a_r + c_r.
++    """
++    N, h, F = d.n_origins, d.horizon, d.first_test
++    L = N + h + 1
++    rho = d.predictor_ar1
++    v = rng.standard_normal((S, L))
++    x = np.empty((S, L))
++    x[:, 0] = v[:, 0] / math.sqrt(1 - rho ** 2)
++    for t in range(1, L):
++        x[:, t] = rho * x[:, t - 1] + v[:, t]
++    eta = rng.standard_normal((S, L))
++    eps = (d.innov_corr * v + math.sqrt(1 - d.innov_corr ** 2) * eta) / math.sqrt(h)
++    ce = np.concatenate([np.zeros((S, 1)), np.cumsum(eps, axis=1)], axis=1)
++    t_idx = np.arange(N)
++    e = ce[:, t_idx + h + 1] - ce[:, t_idx + 1]           # eps[t+1] + ... + eps[t+h]
++    xm = x[:, :N].copy()
++    if d.active_mask is not None:
++        xm *= np.asarray(d.active_mask, float)[None, :]
++    cols = [np.ones((S, N))]
++    if d.n_baseline:
++        rb = d.baseline_ar1
++        vb = rng.standard_normal((S, N, d.n_baseline))
++        B = np.empty_like(vb)
++        B[:, 0] = vb[:, 0] / math.sqrt(1 - rb ** 2)
++        for t in range(1, N):
++            B[:, t] = rb * B[:, t - 1] + vb[:, t]
++        cols += [B[:, :, j] for j in range(d.n_baseline)]
++    Xr = np.stack(cols, axis=2)                              # (S, N, k_r)
++    Xu = np.concatenate([Xr, xm[:, :, None]], axis=2)        # (S, N, k_u)
++    test = np.arange(F, N)
++    last_train = test - h - 1 - d.embargo                    # last usable training origin for each test origin
++
++    def loadings(Xm):
++        k = Xm.shape[2]
++        A = np.cumsum(Xm[:, :, :, None] * Xm[:, :, None, :], axis=1)[:, last_train]      # (S, P, k, k)
++        rhs = np.stack([np.cumsum(Xm * xm[:, :, None], axis=1)[:, last_train],
++                        np.cumsum(Xm * e[:, :, None], axis=1)[:, last_train]], axis=3)    # (S, P, k, 2)
++        G = np.linalg.solve(A + 1e-12 * np.eye(k), rhs)
++        Xt = Xm[:, test]                                                                  # (S, P, k)
++        a = np.einsum("spk,spk->sp", Xt, G[..., 0])
++        c = np.einsum("spk,spk->sp", Xt, G[..., 1])
++        return a, c
++
++    a_u, c_u = loadings(Xu)
++    a_r, c_r = loadings(Xr)
++    return xm[:, test], e[:, test], a_u, c_u, a_r, c_r
++
++
++def _detect(b: float, pieces, lags: int, alpha: float, require_pos: bool):
++    xm, e, a_u, c_u, a_r, c_r = pieces
++    y = b * xm + e
++    f1 = b * a_u + c_u
++    f0 = b * a_r + c_r
++    e0, e1 = y - f0, y - f1
++    adj = e0 ** 2 - (e1 ** 2 - (f0 - f1) ** 2)
++    P = adj.shape[1]
++    mean = adj.mean(axis=1)
++    dm = adj - mean[:, None]
++    lrv = np.sum(dm * dm, axis=1)
++    for lag, w in zip(range(1, lags + 1), _bartlett_weights(lags)):
++        if lag >= P:
++            break
++        lrv += 2 * w * np.sum(dm[:, lag:] * dm[:, :-lag], axis=1)
++    var = lrv / P ** 2
++    with np.errstate(divide="ignore", invalid="ignore"):
++        t = mean / np.sqrt(var)
++    p = stats.norm.sf(t)
++    r2 = 1.0 - np.sum(e1 ** 2, axis=1) / np.sum(e0 ** 2, axis=1)
++    det = p < alpha
++    if require_pos:
++        det &= r2 > 0
++    return det, r2
++
++
++class _PowerSim:
++    """Common-random-number simulator: draws are made once and reused for every effect size."""
++
++    def __init__(self, d: WalkForwardDesign, n_sims: int, seed: int, batch: int = 250):
++        self.d = d
++        rng = np.random.default_rng(seed)
++        self.batches = []
++        left = int(n_sims)
++        while left > 0:
++            s = min(batch, left)
++            self.batches.append(_simulate_batch(d, rng, s))
++            left -= s
++        self.lags = d.resolved_cw_lags()
++        self.scale = _effect_scale(d)
++
++    def run(self, r2: float, alpha: float):
++        b = _r2_to_beta(r2, self.scale)
++        dets, r2s = [], []
++        for pieces in self.batches:
++            det, oos = _detect(b, pieces, self.lags, alpha, self.d.require_positive_oos_r2)
++            dets.append(det)
++            r2s.append(oos)
++        det = np.concatenate(dets)
++        oos = np.concatenate(r2s)
++        return float(det.mean()), oos
++
++
++def simulate_power(design, effects_r2: Sequence[float], alpha: float = 0.05, n_sims: int = 1000,
++                   seed: int = 0) -> pd.DataFrame:
++    """Detection rate of the walk-forward test (Clark-West p < alpha, and OOS R-squared > 0 if required) for each
++    population effect, expressed as the population R-squared of the predictor term: b^2 Var(x m) / (b^2 Var(x m) + 1).
++    """
++    d = _coerce_design(design)
++    sim = _PowerSim(d, n_sims, seed)
++    rows = []
++    for r2 in effects_r2:
++        pw, oos = sim.run(float(r2), alpha)
++        rows.append({"population_r2": float(r2), "beta": _r2_to_beta(float(r2), sim.scale), "power": pw,
++                     "median_oos_r2": float(np.median(oos)), "mean_oos_r2": float(np.mean(oos))})
++    return pd.DataFrame(rows)
++
++
++def min_detectable_oos_r2_by_simulation(design, power: float = 0.8, alpha: float = 0.05, n_sims: int = 1000, *,
++                                        seed: int = 0, r2_max: float = 0.6, tol: float = 1e-3) -> dict:
++    """Smallest population effect detected with probability >= `power` by the walk-forward test of `design`.
++
++    The design (WalkForwardDesign or a dict of its fields) is simulated as specified: n_origins, first forecast
++    origin, overlapping h-period targets (sums of h one-period shocks), AR(1) predictor persistence, embargoed
++    expanding-window OLS for the nested baseline and baseline + predictor models, Clark-West with Newey-West lags.
++    Detection = one-sided Clark-West p < alpha (and OOS R-squared > 0 when design.require_positive_oos_r2).
++
++    The effect is the population R-squared of the predictor term (see simulate_power). Common random numbers are
++    used across effect sizes; the power curve is scanned on a grid up to r2_max and refined by bisection to `tol`.
++    Returns mde_population_r2 (None if not reached by r2_max: the design cannot detect any effect up to r2_max,
++    i.e. untestable at this power), mde_beta, power_at_mde, the median and mean simulated OOS R-squared at the MDE,
++    the size (detection rate at zero effect), and the scanned grid.
++    """
++    d = _coerce_design(design)
++    if not (0 < power < 1) or not (0 < alpha < 1):
++        raise ValueError("power and alpha must be in (0, 1)")
++    sim = _PowerSim(d, n_sims, seed)
++    size, _ = sim.run(0.0, alpha)
++    grid = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
++    grid = [g for g in grid if g < r2_max] + [r2_max]
++    scanned = [(0.0, size)]
++    lo, hi = 0.0, None
++    for g in grid:
++        pw, _ = sim.run(g, alpha)
++        scanned.append((g, pw))
++        if pw >= power:
++            hi = g
++            break
++        lo = g
++    out = {"design": asdict(d), "power_target": power, "alpha": alpha, "n_sims": int(n_sims), "seed": int(seed),
++           "size": size, "cw_lags": sim.lags, "grid": scanned}
++    if hi is None:
++        out.update({"mde_population_r2": None, "mde_beta": None, "power_at_mde": None, "median_oos_r2_at_mde": None,
++                    "mean_oos_r2_at_mde": None, "detectable": False})
++        return out
++    while hi - lo > tol:
++        mid = 0.5 * (lo + hi)
++        pw, _ = sim.run(mid, alpha)
++        if pw >= power:
++            hi = mid
++        else:
++            lo = mid
++    pw, oos = sim.run(hi, alpha)
++    out.update({"mde_population_r2": float(hi), "mde_beta": _r2_to_beta(hi, sim.scale), "power_at_mde": pw,
++                "median_oos_r2_at_mde": float(np.median(oos)), "mean_oos_r2_at_mde": float(np.mean(oos)),
++                "detectable": True})
++    return out
+diff --git a/src/models/walkforward.py b/src/models/walkforward.py
+new file mode 100644
+index 0000000..d86aa66
+--- /dev/null
++++ b/src/models/walkforward.py
+@@ -0,0 +1,294 @@
++"""Expanding-window OLS walk-forward for nested models (spec section 7).
++
++At each decision date (test origin) the restricted model (constant + baseline) and the unrestricted model
++(constant + baseline + predictor terms) are fitted by OLS on every earlier origin whose target was realized before
++the test origin: a training origin s is used only if s + horizon_months + embargo_days < test origin, and
++src.asof.assert_embargo is called on the latest training origin at every step. Forecasting starts at the first
++decision date for which `first_origin_rule(train, test_date)` returns True and continues at every later date.
++
++Leave-one-cycle-out reruns the whole walk-forward (including the first-origin rule) with the origins of one
++policy cycle from governance/policy_cycles.yaml deleted, and returns one row of results per cycle.
++
++Holdout guard: the walk-forward refuses rows dated on or after holdout_start (governance/holdout.lock) and any
++realized target whose window reaches holdout_start, unless allow_holdout=True, which in turn requires
++approvals/gate_3.yaml to exist.
++"""
++from __future__ import annotations
++
++import math
++from dataclasses import dataclass, field
++from pathlib import Path
++from typing import Callable, Sequence
++
++import numpy as np
++import pandas as pd
++import yaml
++
++from src.asof import LeakageError, assert_embargo
++from src.evaluation.inference import clark_west, oos_r2
++
++ROOT = Path(__file__).resolve().parents[2]
++HOLDOUT_LOCK = ROOT / "governance" / "holdout.lock"
++POLICY_CYCLES = ROOT / "governance" / "policy_cycles.yaml"
++GATE_3 = ROOT / "approvals" / "gate_3.yaml"
++SPEC_HOLDOUT_START = pd.Timestamp("2024-01-01")  # spec section 7; used only if the lock file is missing (fail closed)
++
++FirstOriginRule = Callable[[pd.DataFrame, pd.Timestamp], bool]
++FeatureFn = Callable[[pd.DataFrame, pd.DataFrame], "tuple[pd.DataFrame, pd.DataFrame]"]
++
++
++class HoldoutError(LeakageError):
++    pass
++
++
++class NoForecastOrigins(ValueError):
++    pass
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# governance inputs (read only)
++# ---------------------------------------------------------------------------------------------------------------
++def holdout_start(path: Path = HOLDOUT_LOCK) -> pd.Timestamp:
++    if not Path(path).exists():
++        return SPEC_HOLDOUT_START
++    lock = yaml.safe_load(Path(path).read_text())
++    return pd.Timestamp(lock["holdout_start"])
++
++
++def load_policy_cycles(path: Path = POLICY_CYCLES) -> list[dict]:
++    cycles = yaml.safe_load(Path(path).read_text())["cycles"]
++    return [{"name": c["name"], "start": pd.Timestamp(c["start"]), "end": pd.Timestamp(c["end"])} for c in cycles]
++
++
++def assert_outside_holdout(index: pd.DatetimeIndex, target: pd.Series | None, horizon_months: int,
++                           allow_holdout: bool = False) -> None:
++    """Refuse holdout rows and realized targets whose window reaches holdout_start (governance/holdout.lock)."""
++    if allow_holdout:
++        if not GATE_3.exists():
++            raise HoldoutError("allow_holdout=True requires approvals/gate_3.yaml")
++        return
++    hs = holdout_start()
++    if len(index) and index.max() >= hs:
++        raise HoldoutError(f"data contains decision dates on or after holdout_start {hs.date()}")
++    if target is not None:
++        realized = target.notna().to_numpy()
++        ends = index + pd.DateOffset(months=int(horizon_months))
++        if np.any(realized & (ends >= hs)):
++            raise HoldoutError(f"a realized target window reaches holdout_start {hs.date()}")
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# first-origin rules
++# ---------------------------------------------------------------------------------------------------------------
++def count_nonoverlapping(dates: Sequence[pd.Timestamp], horizon_months: int) -> int:
++    """Largest number of origins whose horizon windows do not overlap (greedy in time, optimal for equal lengths)."""
++    count, last_end = 0, None
++    for d in sorted(pd.DatetimeIndex(dates)):
++        if last_end is None or d >= last_end:
++            count += 1
++            last_end = d + pd.DateOffset(months=int(horizon_months))
++    return count
++
++
++def min_nonoverlapping_rule(n_min: int, horizon_months: int,
++                            condition: Callable[[pd.DataFrame], pd.Series] | None = None) -> FirstOriginRule:
++    """First-origin rule: the training window holds at least n_min non-overlapping origins (with realized targets,
++    which every training row has by construction) satisfying `condition` (a boolean function of the training rows).
++
++    Example for C1: min_nonoverlapping_rule(10, 12, condition=lambda tr: tr["C"] == 0).
++    """
++    def rule(train: pd.DataFrame, test_date: pd.Timestamp) -> bool:
++        rows = train if condition is None else train[np.asarray(condition(train), dtype=bool)]
++        return count_nonoverlapping(rows.index, horizon_months) >= n_min
++    return rule
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# walk-forward
++# ---------------------------------------------------------------------------------------------------------------
++@dataclass
++class WalkForwardResult:
++    predictions: pd.DataFrame          # per test origin: y, f_restricted, f_unrestricted, n_train, train_end, ranks
++    coefs_unrestricted: pd.DataFrame   # per test origin
++    coefs_restricted: pd.DataFrame
++    first_origin: pd.Timestamp
++    oos_r2: float
++    clark_west: dict
++    cw_lags: int
++    n_test: int
++    settings: dict = field(default_factory=dict)
++
++
++def _design(df: pd.DataFrame, cols: list[str], constant: bool) -> np.ndarray:
++    X = df[cols].to_numpy(dtype=float) if cols else np.empty((len(df), 0))
++    if constant:
++        X = np.column_stack([np.ones(len(df)), X])
++    return X
++
++
++def _fit(y: np.ndarray, X: np.ndarray) -> tuple[np.ndarray, int]:
++    beta, _, rank, _ = np.linalg.lstsq(X, y, rcond=None)
++    return beta, int(rank)
++
++
++def _default_cw_lags(index: pd.DatetimeIndex, horizon_months: int) -> int:
++    """ceil(1.5 * horizon in origin periods), the origin spacing taken as the median gap in months."""
++    if len(index) < 2:
++        return 0
++    gaps = np.diff(index.year * 12 + index.month)
++    spacing = max(float(np.median(gaps)), 1.0)
++    return int(math.ceil(1.5 * horizon_months / spacing))
++
++
++def walk_forward(data: pd.DataFrame, target: str, baseline: list[str], predictors: list[str], horizon_months: int,
++                 first_origin_rule: FirstOriginRule, *, embargo_days: int = 0, cw_lags: int | None = None,
++                 constant: bool = True, feature_fn: FeatureFn | None = None,
++                 allow_holdout: bool = False) -> WalkForwardResult:
++    """Expanding-window OLS walk-forward of baseline vs baseline + predictors.
++
++    data: one row per decision date (sorted, unique DatetimeIndex) holding the target and point-in-time features.
++    A NaN target means "not realized"; such rows are never used for training and are forecast but not scored.
++    feature_fn(train, test) -> (train, test), optional: builds training-window-dependent features (for example a
++    recursive Cochrane-Piazzesi factor). It receives only the embargoed training rows and the test row with the
++    target column removed.
++    cw_lags: Newey-West lags for Clark-West; default ceil(1.5 * horizon in origin periods).
++    """
++    if not isinstance(data.index, pd.DatetimeIndex):
++        raise TypeError("data must be indexed by decision date (DatetimeIndex)")
++    if not data.index.is_unique:
++        raise ValueError("duplicate decision dates")
++    df = data.sort_index()
++    assert_outside_holdout(df.index, df[target], horizon_months, allow_holdout)
++    overlap = set(baseline) & set(predictors)
++    if overlap:
++        raise ValueError(f"columns in both baseline and predictors: {sorted(overlap)}")
++    cols_r = list(baseline)
++    cols_u = list(baseline) + list(predictors)
++    k_u = len(cols_u) + int(constant)
++    realized_end = df.index + pd.DateOffset(months=int(horizon_months)) + pd.Timedelta(days=int(embargo_days))
++    has_target = df[target].notna().to_numpy()
++    y_all = df[target].to_numpy(dtype=float)
++    if feature_fn is None:
++        # fixed features: build the design matrices once; both models use the same complete training rows
++        Xu_all = _design(df, cols_u, constant)
++        Xr_all = _design(df, cols_r, constant)
++        complete = has_target & np.all(np.isfinite(Xu_all), axis=1)
++
++    rec, cu, cr = [], [], []
++    first = None
++    for i, test_date in enumerate(df.index):
++        mask = has_target & (realized_end < test_date)
++        if not mask.any():
++            continue
++        train_end = df.index[mask].max()
++        assert_embargo(train_end, test_date, int(horizon_months), int(embargo_days))
++        if first is None:
++            if not first_origin_rule(df.loc[mask], test_date):
++                continue
++            first = test_date
++        if feature_fn is None:
++            rows = mask & complete
++            n_tr = int(rows.sum())
++            if n_tr < k_u + 1:
++                raise ValueError(f"{test_date.date()}: {n_tr} complete training rows for {k_u} parameters")
++            y_tr = y_all[rows]
++            Xu_tr, Xr_tr = Xu_all[rows], Xr_all[rows]
++            x_u, x_r = Xu_all[i], Xr_all[i]
++            tr_end = df.index[rows].max()
++        else:
++            test = df.loc[[test_date]].drop(columns=[target])
++            train, test = feature_fn(df.loc[mask].copy(), test.copy())
++            if train.index.max() > train_end or len(test) != 1 or test.index[0] != test_date or target in test:
++                raise LeakageError("feature_fn changed the training window or the test row")
++            tr = train.dropna(subset=[target] + cols_u)
++            n_tr = len(tr)
++            if n_tr < k_u + 1:
++                raise ValueError(f"{test_date.date()}: {n_tr} complete training rows for {k_u} parameters")
++            y_tr = tr[target].to_numpy(dtype=float)
++            Xu_tr, Xr_tr = _design(tr, cols_u, constant), _design(tr, cols_r, constant)
++            x_u, x_r = _design(test, cols_u, constant)[0], _design(test, cols_r, constant)[0]
++            tr_end = tr.index.max()
++        b_u, rank_u = _fit(y_tr, Xu_tr)
++        b_r, rank_r = _fit(y_tr, Xr_tr)
++        rec.append({"date": test_date, "y": y_all[i], "f_restricted": float(x_r @ b_r),
++                    "f_unrestricted": float(x_u @ b_u), "n_train": n_tr, "train_end": tr_end,
++                    "rank_restricted": rank_r, "rank_unrestricted": rank_u})
++        cu.append(b_u)
++        cr.append(b_r)
++    if first is None:
++        raise NoForecastOrigins("the first-origin rule never held")
++    pred = pd.DataFrame(rec).set_index("date")
++    names = ["const"] if constant else []
++    scored = pred.dropna(subset=["y", "f_restricted", "f_unrestricted"])
++    lags = _default_cw_lags(df.index, horizon_months) if cw_lags is None else int(cw_lags)
++    if len(scored) < 2:
++        raise NoForecastOrigins("fewer than two scored forecasts")
++    y, f0, f1 = (scored[c].to_numpy(dtype=float) for c in ("y", "f_restricted", "f_unrestricted"))
++    return WalkForwardResult(
++        predictions=pred,
++        coefs_unrestricted=pd.DataFrame(np.vstack(cu), index=pred.index, columns=names + cols_u),
++        coefs_restricted=pd.DataFrame(np.vstack(cr), index=pred.index, columns=names + cols_r),
++        first_origin=first, oos_r2=oos_r2(y, f1, f0), clark_west=clark_west(y, f0, f1, lags), cw_lags=lags,
++        n_test=len(scored),
++        settings={"target": target, "baseline": cols_r, "predictors": list(predictors),
++                  "horizon_months": int(horizon_months), "embargo_days": int(embargo_days), "constant": constant})
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# leave-one-cycle-out
++# ---------------------------------------------------------------------------------------------------------------
++@dataclass
++class LeaveOneCycleOutResult:
++    table: pd.DataFrame                       # one row per cycle
++    results: dict[str, WalkForwardResult]     # cycle name -> walk-forward result (cycles that produced forecasts)
++
++
++def _full_sample_betas(df: pd.DataFrame, target: str, baseline: list[str], predictors: list[str],
++                       constant: bool) -> dict:
++    tr = df.dropna(subset=[target] + list(baseline) + list(predictors))
++    cols = list(baseline) + list(predictors)
++    if len(tr) <= len(cols) + int(constant):
++        return {f"beta_{p}": float("nan") for p in predictors}
++    b, _ = _fit(tr[target].to_numpy(dtype=float), _design(tr, cols, constant))
++    off = int(constant) + len(baseline)
++    return {f"beta_{p}": float(b[off + j]) for j, p in enumerate(predictors)}
++
++
++def leave_one_cycle_out(data: pd.DataFrame, target: str, baseline: list[str], predictors: list[str],
++                        horizon_months: int, first_origin_rule: FirstOriginRule, *, cycles: list[dict] | None = None,
++                        drop: str = "origin", **kwargs) -> LeaveOneCycleOutResult:
++    """Rerun the walk-forward once per policy cycle with that cycle's origins deleted.
++
++    drop="origin" deletes decision dates inside [start, end]; drop="window" also deletes origins whose target window
++    [t, t + horizon] intersects the cycle. Each row reports the walk-forward OOS R-squared and Clark-West result on the
++    reduced data, and the full-sample OLS coefficient of each predictor on the reduced data (beta_<name>).
++    """
++    if cycles is None:
++        cycles = load_policy_cycles()
++    idx = data.index
++    rows, results = [], {}
++    for c in cycles:
++        start, end = pd.Timestamp(c["start"]), pd.Timestamp(c["end"])
++        if drop == "origin":
++            out = (idx >= start) & (idx <= end)
++        elif drop == "window":
++            out = (idx <= end) & (idx + pd.DateOffset(months=int(horizon_months)) >= start)
++        else:
++            raise ValueError("drop must be 'origin' or 'window'")
++        reduced = data.loc[~out]
++        row = {"cycle": c["name"], "start": start, "end": end, "n_dropped": int(out.sum()),
++               "n_remaining": int(len(reduced))}
++        try:
++            res = walk_forward(reduced, target, baseline, predictors, horizon_months, first_origin_rule, **kwargs)
++        except NoForecastOrigins as exc:
++            row.update({"status": f"no forecasts: {exc}", "first_origin": pd.NaT, "n_test": 0,
++                        "oos_r2": float("nan"), "cw_stat": float("nan"), "cw_t": float("nan"),
++                        "cw_p": float("nan")})
++        else:
++            results[c["name"]] = res
++            row.update({"status": "ok", "first_origin": res.first_origin, "n_test": res.n_test,
++                        "oos_r2": res.oos_r2, "cw_stat": res.clark_west["stat"], "cw_t": res.clark_west["t_stat"],
++                        "cw_p": res.clark_west["p_value"]})
++        row.update(_full_sample_betas(reduced, target, baseline, predictors, kwargs.get("constant", True)))
++        rows.append(row)
++    return LeaveOneCycleOutResult(table=pd.DataFrame(rows), results=results)
+diff --git a/tests/test_engine_inference.py b/tests/test_engine_inference.py
+new file mode 100644
+index 0000000..6d7fe22
+--- /dev/null
++++ b/tests/test_engine_inference.py
+@@ -0,0 +1,290 @@
++"""Engine tests for src/evaluation/inference.py (builder, Wave 4). statsmodels is used here only as a reference.
++
++Monte Carlo tests use fixed seeds and small replication counts; bands are wide enough for the Monte Carlo error at
++those counts and tight enough to catch a wrong formula.
++"""
++import numpy as np
++import pandas as pd
++import pytest
++from scipy.signal import lfilter
++
++from src.evaluation import inference as inf
++
++
++def _ar1(n, rho, rng):
++    """Stationary AR(1) with unit innovations: x[0] = v[0] / sqrt(1 - rho^2), x[t] = rho x[t-1] + v[t]."""
++    v = rng.standard_normal(n)
++    x = lfilter([1.0], [1.0, -rho], v) + (v[0] / np.sqrt(1 - rho ** 2) - v[0]) * rho ** np.arange(n)
++    return x, v
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Newey-West, Clark-West, OOS R-squared
++# ---------------------------------------------------------------------------------------------------------------
++def test_newey_west_lag0_is_white_hc0():
++    import statsmodels.api as sm
++    rng = np.random.default_rng(1)
++    n = 300
++    x = rng.standard_normal(n)
++    y = 1 + 0.5 * x + rng.standard_normal(n) * (1 + np.abs(x))
++    X = sm.add_constant(x)
++    fit = sm.OLS(y, X).fit(cov_type="HC0")
++    np.testing.assert_allclose(inf.newey_west_cov(X, fit.resid, 0), fit.cov_params(), atol=1e-10)
++
++
++@pytest.mark.parametrize("lags", [0, 3, 6])
++def test_clark_west_equals_hac_t_of_adjusted_loss_differential(lags):
++    import statsmodels.api as sm
++    rng = np.random.default_rng(10 + lags)
++    P = 150
++    y = rng.standard_normal(P)
++    f0 = rng.standard_normal(P) * 0.3
++    f1 = f0 + rng.standard_normal(P) * 0.2
++    adj = (y - f0) ** 2 - ((y - f1) ** 2 - (f0 - f1) ** 2)
++    ref = sm.OLS(adj, np.ones(P)).fit(cov_type="HAC", cov_kwds={"maxlags": lags, "use_correction": False})
++    res = inf.clark_west(y, f0, f1, lags)
++    assert res["stat"] == pytest.approx(adj.mean(), abs=1e-12)
++    assert res["t_stat"] == pytest.approx(ref.tvalues[0], rel=1e-9)
++    from scipy import stats
++    assert res["p_value"] == pytest.approx(stats.norm.sf(ref.tvalues[0]), rel=1e-9)
++
++
++def test_oos_r2_definition():
++    y = np.array([1.0, 2.0, 3.0, 4.0])
++    bench = np.full(4, 2.5)
++    assert inf.oos_r2(y, y, bench) == 1.0
++    assert inf.oos_r2(y, bench, bench) == 0.0
++    # hand computation: model errors (0.5, 0, 0, -0.5), bench errors (-1.5, -0.5, 0.5, 1.5)
++    f = np.array([0.5, 2.0, 3.0, 4.5])
++    assert inf.oos_r2(y, f, bench) == pytest.approx(1 - 0.5 / 5.0)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Hodrick (1992) 1B
++# ---------------------------------------------------------------------------------------------------------------
++def test_hodrick_without_overlap_is_white_with_one_period_residuals():
++    rng = np.random.default_rng(2)
++    T = 400
++    x = rng.standard_normal(T)
++    r = 0.2 + rng.standard_normal(T) * (1 + 0.5 * np.abs(x))
++    X = np.column_stack([np.ones(T), x])
++    res = inf.hodrick_1b(X, r, 1, null_resid="ols")
++    b = np.linalg.lstsq(X, r, rcond=None)[0]
++    np.testing.assert_allclose(res["beta"], b, atol=1e-12)
++    np.testing.assert_allclose(res["cov"], inf.newey_west_cov(X, r - X @ b, 0), atol=1e-12)
++
++
++def test_hodrick_and_newey_west_agree_in_large_samples_without_overlap():
++    rng = np.random.default_rng(3)
++    T = 40000
++    x, _ = _ar1(T, 0.8, rng)
++    r = 0.1 + rng.standard_normal(T) * np.sqrt(0.5 + 0.5 * (x / x.std()) ** 2)  # null true, heteroskedastic
++    X = np.column_stack([np.ones(T), x])
++    se_h = inf.hodrick_1b_se(X, r, 1)                      # null-imposed residuals
++    b = np.linalg.lstsq(X, r, rcond=None)[0]
++    se_nw = np.sqrt(np.diag(inf.newey_west_cov(X, r - X @ b, 6)))
++    np.testing.assert_allclose(se_h, se_nw, rtol=0.03)
++
++
++def test_hodrick_matches_monte_carlo_dispersion_with_overlap():
++    rng = np.random.default_rng(4)
++    T, h, reps = 800, 4, 400
++    betas, ses = [], []
++    for _ in range(reps):
++        x, _ = _ar1(T, 0.9, rng)
++        r = rng.standard_normal(T)
++        res = inf.hodrick_1b(np.column_stack([np.ones(T), x]), r, h)
++        betas.append(res["beta"][1])
++        ses.append(res["se"][1])
++    ratio = np.mean(ses) / np.std(betas)
++    assert 0.88 < ratio < 1.12
++
++
++def test_long_horizon_sum():
++    np.testing.assert_allclose(inf.long_horizon_sum([1, 2, 3, 4, 5], 3), [6, 9, 12])
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Non-overlapping regression
++# ---------------------------------------------------------------------------------------------------------------
++def test_nonoverlap_ols_one_origin_per_year_matches_statsmodels():
++    import statsmodels.api as sm
++    rng = np.random.default_rng(5)
++    dates = pd.date_range("1960-01-31", periods=160, freq="3ME")   # Jan, Apr, Jul, Oct month ends
++    x = rng.standard_normal(160)
++    y = 0.4 * x + rng.standard_normal(160)
++    y[-3:] = np.nan                                                 # unrealized targets are dropped
++    X = np.column_stack([np.ones(160), x])
++    res = inf.nonoverlap_ols(y, X, dates, month=1)
++    assert all(d.month == 1 for d in res["dates"])
++    assert len(set(d.year for d in res["dates"])) == res["n"]
++    sel = res["rows"]
++    ref = sm.OLS(y[sel], X[sel]).fit()
++    np.testing.assert_allclose(res["beta"], ref.params, atol=1e-12)
++    np.testing.assert_allclose(res["se"], ref.bse, atol=1e-12)
++    np.testing.assert_allclose(res["p_two_sided"], ref.pvalues, atol=1e-10)
++
++
++def test_most_conservative_picks_smallest_t():
++    name, t = inf.most_conservative({"hodrick": 2.1, "newey_west": 2.6, "nonoverlap": 1.7})
++    assert name == "nonoverlap" and t == 1.7
++    assert inf.most_conservative({"a": 3.0, "b": float("nan")})[0] == "b"
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Stambaugh bias correction
++# ---------------------------------------------------------------------------------------------------------------
++def _predictive(n, rho, corr, b, h, rng):
++    """x AR(1); one-period y1[t] = b x[t] + eps[t+1] with corr(eps, v) = corr; h-period target aligned to x."""
++    L = n + h
++    v = rng.standard_normal(L)
++    eps = corr * v + np.sqrt(1 - corr ** 2) * rng.standard_normal(L)
++    x = np.empty(L)
++    x[0] = v[0] / np.sqrt(1 - rho ** 2)
++    for t in range(1, L):
++        x[t] = rho * x[t - 1] + v[t]
++    y1 = b * x[:-1] + eps[1:]
++    c = np.concatenate([[0.0], np.cumsum(y1)])
++    yh = np.full(L, np.nan)
++    yh[: L - h] = c[h:L] - c[: L - h]
++    return yh, x, np.append(y1, np.nan)
++
++
++@pytest.mark.parametrize("h", [1, 4])
++def test_stambaugh_correction_removes_most_of_the_bias(h):
++    rng = np.random.default_rng(6 + h)
++    reps, n = 1500, 120
++    bo, bc = [], []
++    for _ in range(reps):
++        yh, x, _ = _predictive(n, 0.95, -0.9, 0.0, h, rng)
++        r = inf.stambaugh_bias_correction(yh, x, horizon=h)
++        bo.append(r["beta_ols"])
++        bc.append(r["beta_corrected"])
++    bias_ols, bias_c = np.mean(bo), np.mean(bc)
++    assert bias_ols > 4 * np.std(bo) / np.sqrt(reps)        # the uncorrected estimator is visibly biased
++    assert abs(bias_c) < 0.3 * abs(bias_ols)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# IVX
++# ---------------------------------------------------------------------------------------------------------------
++def _ivx_rates(rho, corr, b, K, reps, n, seed):
++    rng = np.random.default_rng(seed)
++    wald = pos = neg = naive = 0
++    for _ in range(reps):
++        _, x, y1 = _predictive(n, rho, corr, b, 1, rng)
++        x = x[: n + 1]
++        y1 = y1[: n + 1]
++        r = inf.ivx_wald(y1, x, horizon=K)
++        wald += r["p_value"] < 0.05
++        pos += r["p_sign_positive"] < 0.05
++        neg += r["p_sign_negative"] < 0.05
++        X = np.column_stack([np.ones(n), x[:-1]])
++        bb = np.linalg.lstsq(X, y1[:-1], rcond=None)[0]
++        se = np.sqrt(inf.newey_west_cov(X, y1[:-1] - X @ bb, 0)[1, 1])
++        naive += bb[1] / se > 1.645
++    return wald / reps, pos / reps, neg / reps, naive / reps
++
++
++@pytest.mark.parametrize("corr,K", [(-0.9, 1), (0.9, 1), (-0.9, 4)])
++def test_ivx_size_under_persistent_endogenous_null(corr, K):
++    wald, pos, neg, naive = _ivx_rates(0.98, corr, 0.0, K, reps=600, n=250, seed=21)
++    assert 0.02 <= wald <= 0.08
++    assert pos <= 0.065 and neg <= 0.065                    # conservative directional tests
++    if corr < 0:
++        assert naive > 0.10                                  # the null is a hard one for naive OLS t-tests
++
++
++def test_ivx_power_against_a_fixed_alternative():
++    _, pos_weak, _, _ = _ivx_rates(0.98, -0.9, 0.02, 1, reps=200, n=250, seed=22)
++    _, pos, _, _ = _ivx_rates(0.98, -0.9, 0.04, 1, reps=200, n=250, seed=22)
++    assert pos > 0.7 and pos > pos_weak > 0.1
++
++
++def test_ivx_documented_parameters():
++    rng = np.random.default_rng(23)
++    _, x, y1 = _predictive(200, 0.9, 0.0, 0.0, 1, rng)
++    r = inf.ivx_wald(y1[:201], x[:201])
++    assert r["c_z"] == inf.IVX_C_Z == -1.0
++    assert r["beta_z"] == inf.IVX_BETA == 0.95
++    assert r["rz"] == pytest.approx(1 - 1 / 200 ** 0.95)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Holm
++# ---------------------------------------------------------------------------------------------------------------
++def test_holm_textbook_example():
++    # m = 4, p = (0.01, 0.04, 0.03, 0.005). Sorted: 0.005, 0.01, 0.03, 0.04.
++    # Step-down multipliers 4, 3, 2, 1: 0.020, 0.030, 0.060, 0.040 -> running max 0.020, 0.030, 0.060, 0.060.
++    # At alpha = 0.05: 0.005 <= 0.05/4 reject; 0.01 <= 0.05/3 reject; 0.03 > 0.05/2 stop.
++    p = [0.01, 0.04, 0.03, 0.005]
++    np.testing.assert_allclose(inf.holm(p), [0.03, 0.06, 0.06, 0.02])
++    assert list(inf.holm_reject(p, 0.05)) == [True, False, False, True]
++    from statsmodels.stats.multitest import multipletests
++    np.testing.assert_allclose(inf.holm(p), multipletests(p, method="holm")[1])
++
++
++def test_holm_caps_at_one_and_keeps_order():
++    p = [0.5, 0.9, 0.2]
++    adj = inf.holm(p)
++    assert np.all(adj <= 1) and adj[2] == pytest.approx(0.6) and adj[0] == pytest.approx(1.0)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# Minimum detectable OOS R-squared
++# ---------------------------------------------------------------------------------------------------------------
++def test_mde_decreases_with_sample_size():
++    mdes = []
++    for n in (60, 120, 240):
++        d = dict(n_origins=n, first_test=n // 3, horizon=4, predictor_ar1=0.9, n_baseline=2)
++        res = inf.min_detectable_oos_r2_by_simulation(d, power=0.8, alpha=0.05, n_sims=400, seed=31)
++        assert res["detectable"]
++        assert res["power_at_mde"] >= 0.8
++        mdes.append(res["mde_population_r2"])
++    assert mdes[0] > mdes[1] > mdes[2]
++
++
++def test_mde_reports_untestable_design():
++    d = dict(n_origins=30, first_test=20, horizon=4, predictor_ar1=0.95, n_baseline=3)
++    res = inf.min_detectable_oos_r2_by_simulation(d, n_sims=200, seed=32, r2_max=0.05)
++    assert res["detectable"] is False and res["mde_population_r2"] is None
++
++
++def test_mde_power_curve_rises_and_size_is_reported():
++    d = inf.WalkForwardDesign(n_origins=160, first_test=50, horizon=4, predictor_ar1=0.8, n_baseline=1)
++    curve = inf.simulate_power(d, [0.0, 0.05, 0.3], n_sims=300, seed=33)
++    assert curve["power"].iloc[0] < curve["power"].iloc[1] < curve["power"].iloc[2]
++
++
++def test_mde_simulation_reproduces_the_walk_forward_engine():
++    """The vectorized simulation must give the same forecasts as src.models.walkforward on the same draws."""
++    from src.models.walkforward import walk_forward
++    d = inf.WalkForwardDesign(n_origins=70, first_test=25, horizon=4, predictor_ar1=0.7, n_baseline=1)
++    rng = np.random.default_rng(34)
++    S = 2
++    pieces = inf._simulate_batch(d, np.random.default_rng(34), S)
++    # regenerate the same draws to build the data frame the engine sees
++    L = d.n_origins + d.horizon + 1
++    v = rng.standard_normal((S, L))
++    x = np.empty((S, L))
++    x[:, 0] = v[:, 0] / np.sqrt(1 - d.predictor_ar1 ** 2)
++    for t in range(1, L):
++        x[:, t] = d.predictor_ar1 * x[:, t - 1] + v[:, t]
++    eta = rng.standard_normal((S, L))
++    eps = (d.innov_corr * v + np.sqrt(1 - d.innov_corr ** 2) * eta) / np.sqrt(d.horizon)
++    vb = rng.standard_normal((S, d.n_origins, 1))
++    B = np.empty_like(vb)
++    B[:, 0] = vb[:, 0]
++    for t in range(1, d.n_origins):
++        B[:, t] = vb[:, t]
++    N, h = d.n_origins, d.horizon
++    dates = pd.date_range("1950-01-01", periods=N, freq="QS-JAN")   # date + 12 months == date four origins later
++    b = 0.35
++    xm, e, a_u, c_u, a_r, c_r = pieces
++    for s in range(S):
++        e_s = np.array([eps[s, t + 1: t + h + 1].sum() for t in range(N)])
++        df = pd.DataFrame({"y": b * x[s, :N] + e_s, "b1": B[s, :, 0], "x": x[s, :N]}, index=dates)
++        res = walk_forward(df, "y", ["b1"], ["x"], 12, lambda tr, t: t >= dates[d.first_test], cw_lags=6)
++        np.testing.assert_allclose(res.predictions["f_unrestricted"].to_numpy(), b * a_u[s] + c_u[s], atol=1e-8)
++        np.testing.assert_allclose(res.predictions["f_restricted"].to_numpy(), b * a_r[s] + c_r[s], atol=1e-8)
++        np.testing.assert_allclose(res.predictions["y"].to_numpy(), b * xm[s] + e[s], atol=1e-12)
+diff --git a/tests/test_engine_walkforward.py b/tests/test_engine_walkforward.py
+new file mode 100644
+index 0000000..5f4b99f
+--- /dev/null
++++ b/tests/test_engine_walkforward.py
+@@ -0,0 +1,195 @@
++"""Engine tests for src/models/walkforward.py (builder, Wave 4). All data are synthetic and dated before the holdout."""
++import numpy as np
++import pandas as pd
++import pytest
++
++from src.asof import LeakageError
++from src.evaluation import inference as inf
++from src.models import walkforward as wf
++
++
++def _quarterly(n, start="1900-01-31", seed=0, b=0.8, h=4, noise=0.5, c_share=None):
++    """Decision dates every three months; y = 0.5 + 0.3 b1 + b x + e, e a sum of h one-period shocks (overlap)."""
++    rng = np.random.default_rng(seed)
++    dates = pd.date_range(start, periods=n, freq="3ME")
++    x = rng.standard_normal(n)
++    b1 = rng.standard_normal(n)
++    shocks = rng.standard_normal(n + h) * noise / np.sqrt(h)
++    e = np.array([shocks[t + 1: t + h + 1].sum() for t in range(n)])
++    df = pd.DataFrame({"y": 0.5 + 0.3 * b1 + b * x + e, "b1": b1, "x": x}, index=dates)
++    if c_share is not None:
++        df["C"] = (rng.random(n) < c_share).astype(int)
++    return df
++
++
++def _start_after(n_train):
++    return lambda train, test_date: len(train) >= n_train
++
++
++def test_planted_coefficient_recovered_through_walk_forward():
++    df = _quarterly(400, seed=1)
++    res = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(40), cw_lags=6)
++    last = res.coefs_unrestricted.iloc[-1]
++    # standard error of the final-window fit, Newey-West with 6 lags (overlap of 3)
++    tr = df[df.index + pd.DateOffset(months=12) < res.predictions.index[-1]]
++    X = np.column_stack([np.ones(len(tr)), tr["b1"], tr["x"]])
++    beta = np.linalg.lstsq(X, tr["y"].to_numpy(), rcond=None)[0]
++    se = np.sqrt(np.diag(inf.newey_west_cov(X, tr["y"].to_numpy() - X @ beta, 6)))
++    np.testing.assert_allclose(last[["const", "b1", "x"]].to_numpy(), beta, atol=1e-10)
++    assert abs(last["x"] - 0.8) < 4 * se[2]
++    assert abs(last["b1"] - 0.3) < 4 * se[1]
++    assert res.oos_r2 > 0 and res.clark_west["p_value"] < 0.01
++
++
++def test_training_windows_respect_the_embargo():
++    df = _quarterly(120, start="1950-01-01", seed=2)
++    df.index = pd.date_range("1950-01-01", periods=120, freq="QS-JAN")   # date + 12 months lands on an origin
++    res = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(20))
++    pos = {d: i for i, d in enumerate(df.index)}
++    for d, row in res.predictions.iterrows():
++        assert row["train_end"] + pd.DateOffset(months=12) < d
++        assert row["n_train"] == pos[d] - 4            # origins 0..t-5: the origin four quarters back is excluded
++    # an embargo longer than one quarter (but shorter than two) drops exactly one more origin
++    with_embargo = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(20), embargo_days=100)
++    for d, row in with_embargo.predictions.iterrows():
++        assert row["n_train"] == pos[d] - 5
++
++
++def test_embargo_check_is_called(monkeypatch):
++    calls = []
++
++    def spy(train_end, test_start, horizon_months, embargo_days=0):
++        calls.append((train_end, test_start, horizon_months, embargo_days))
++        raise LeakageError("planted")
++
++    monkeypatch.setattr(wf, "assert_embargo", spy)
++    with pytest.raises(LeakageError):
++        wf.walk_forward(_quarterly(60, seed=3), "y", ["b1"], ["x"], 12, _start_after(10))
++    assert calls and calls[0][2] == 12
++
++
++def test_unrealized_targets_are_not_used_for_training_or_scoring():
++    df = _quarterly(100, seed=4)
++    df.iloc[-6:, df.columns.get_loc("y")] = np.nan
++    df.iloc[30, df.columns.get_loc("y")] = np.nan
++    res = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(20))
++    assert res.n_test == res.predictions["y"].notna().sum()
++    assert res.predictions["f_unrestricted"].notna().all()       # forecasts are still made
++    d35 = df.index[35]
++    assert res.predictions.loc[d35, "n_train"] == (35 - 4) - 1     # origins 0..30, less row 30 (no target)
++
++
++def test_first_origin_rule_counts_nonoverlapping_condition_origins():
++    df = _quarterly(200, seed=5, c_share=0.4)
++    rule = wf.min_nonoverlapping_rule(10, 12, condition=lambda tr: tr["C"] == 0)
++    res = wf.walk_forward(df, "y", ["b1", "C"], ["x"], 12, rule)
++
++    def brute(dates):
++        # largest set of C = 0 origins at least 12 months apart, by dynamic programming
++        dates = list(dates)
++        best = [0] * (len(dates) + 1)
++        for i in range(len(dates) - 1, -1, -1):
++            j = i + 1
++            while j < len(dates) and dates[j] < dates[i] + pd.DateOffset(months=12):
++                j += 1
++            best[i] = max(best[i + 1], 1 + best[j])
++        return best[0]
++
++    expected = None
++    for d in df.index:
++        train = df[df.index + pd.DateOffset(months=12) < d]
++        if len(train) and brute(train.index[train["C"] == 0]) >= 10:
++            expected = d
++            break
++    assert res.first_origin == expected
++    assert res.predictions.index[0] == expected
++
++
++def test_holdout_dates_are_refused():
++    df = _quarterly(40, start="2015-01-31", seed=6)                 # runs into 2024
++    with pytest.raises(wf.HoldoutError):
++        wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(8))
++    df = df[df.index < wf.holdout_start()]
++    with pytest.raises(wf.HoldoutError):                            # 2023 targets reach the holdout
++        wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(8))
++    reaches = df.index + pd.DateOffset(months=12) >= wf.holdout_start()
++    df.loc[reaches, "y"] = np.nan
++    wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(8))   # unrealized 2023 targets are fine
++
++
++def test_allow_holdout_requires_gate_3(monkeypatch, tmp_path):
++    monkeypatch.setattr(wf, "GATE_3", tmp_path / "gate_3.yaml")
++    with pytest.raises(wf.HoldoutError):
++        wf.walk_forward(_quarterly(40, seed=7), "y", ["b1"], ["x"], 12, _start_after(8), allow_holdout=True)
++
++
++def test_feature_fn_sees_only_embargoed_training_rows_and_no_test_target():
++    df = _quarterly(80, seed=8)
++    seen = []
++
++    def feature_fn(train, test):
++        assert "y" not in test.columns
++        assert train.index.max() + pd.DateOffset(months=12) < test.index[0]
++        mu, sd = train["x"].mean(), train["x"].std()
++        train["xz"] = (train["x"] - mu) / sd
++        test["xz"] = (test["x"] - mu) / sd
++        seen.append(test.index[0])
++        return train, test
++
++    res = wf.walk_forward(df, "y", ["b1"], ["xz"], 12, _start_after(20), feature_fn=feature_fn)
++    assert seen == list(res.predictions.index)
++
++
++def test_shuffled_target_placebo_has_no_walk_forward_skill():
++    df = _quarterly(240, seed=9)
++    df["y"] = np.random.default_rng(10).permutation(df["y"].to_numpy())
++    res = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(40))
++    assert res.oos_r2 < 0.02 and res.clark_west["p_value"] > 0.05
++
++
++def test_leave_one_cycle_out_returns_one_row_per_policy_cycle():
++    df = _quarterly(152, start="1985-01-31", seed=11, noise=1.0)      # through 2022-10, targets realized by 2023-10
++    assert df.index.max() == pd.Timestamp("2022-10-31")
++    rule = wf.min_nonoverlapping_rule(10, 12)
++    loco = wf.leave_one_cycle_out(df, "y", ["b1"], ["x"], 12, rule, cw_lags=6)
++    cycles = wf.load_policy_cycles()
++    t = loco.table
++    assert list(t["cycle"]) == [c["name"] for c in cycles]
++    for c, row in zip(cycles, t.itertuples()):
++        inside = ((df.index >= c["start"]) & (df.index <= c["end"])).sum()
++        assert row.n_dropped == inside
++        assert row.status == "ok"
++        res = loco.results[c["name"]]
++        assert not ((res.predictions.index >= c["start"]) & (res.predictions.index <= c["end"])).any()
++        assert row.oos_r2 == res.oos_r2
++    assert (t["oos_r2"] > 0).all() and (t["beta_x"] > 0).all()        # a planted effect survives every deletion
++    window = wf.leave_one_cycle_out(df, "y", ["b1"], ["x"], 12, rule, cw_lags=6, drop="window")
++    assert (window.table["n_dropped"] >= t["n_dropped"]).all()
++
++
++def test_leave_one_cycle_out_records_cycles_without_forecasts():
++    df = _quarterly(60, start="1990-01-31", seed=12)
++    rule = wf.min_nonoverlapping_rule(12, 12)                          # needs twelve years of training
++    cycles = [{"name": "early", "start": pd.Timestamp("1990-01-01"), "end": pd.Timestamp("1994-12-31")}]
++    loco = wf.leave_one_cycle_out(df, "y", ["b1"], ["x"], 12, rule, cycles=cycles)
++    assert loco.table.loc[0, "status"].startswith("no forecasts") and "early" not in loco.results
++
++
++def test_leaky_feature_fn_is_refused():
++    df = _quarterly(60, seed=13)
++
++    def leaky(train, test):                      # reaches past the embargoed window through the closure
++        return df.loc[: test.index[0] - pd.Timedelta(days=1)].copy(), test
++
++    with pytest.raises(LeakageError):
++        wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(10), feature_fn=leaky)
++
++
++def test_feature_fn_path_matches_fixed_feature_path():
++    df = _quarterly(90, seed=14)
++    df.iloc[40, df.columns.get_loc("b1")] = np.nan
++    a = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(20))
++    b = wf.walk_forward(df, "y", ["b1"], ["x"], 12, _start_after(20), feature_fn=lambda tr, te: (tr, te))
++    pd.testing.assert_frame_equal(a.predictions, b.predictions)
++    pd.testing.assert_frame_equal(a.coefs_unrestricted, b.coefs_unrestricted)
++    assert a.clark_west == b.clark_west
