@@ -29,7 +29,7 @@ def card_paths() -> list[Path]:
     return sorted((ROOT / "hypotheses").glob("H-*.yaml"))
 
 
-def validate_card(path: Path) -> list[str]:
+def validate_card(path: Path, check_citations: bool = False) -> list[str]:
     import jsonschema
     errs: list[str] = []
     try:
@@ -43,8 +43,8 @@ def validate_card(path: Path) -> list[str]:
             errs.append(f"file name {path.stem} does not match id {card.get('id')}")
         if str(card.get("id", "")).startswith("H-rates") and card.get("transmission_channel") == "not_applicable":
             errs.append("rates cards must name a transmission channel")
-        verified = _verified_urls()
-        for i, ev in enumerate(card.get("evidence") or []):
+        verified = _verified_urls() if check_citations else None
+        for i, ev in enumerate(card.get("evidence") or [] if check_citations else []):
             if isinstance(ev, dict) and ev.get("type") == "observed" and ev.get("citation_url") not in verified:
                 errs.append(f"evidence/{i}: citation_url not in data/verified_sources.csv")
     return errs
@@ -60,7 +60,7 @@ def cmd_validate(args) -> int:
     paths = [Path(p) for p in args.paths] or card_paths()
     bad = 0
     for p in paths:
-        errs = validate_card(p)
+        errs = validate_card(p, check_citations=args.citations)
         print(f"{'OK  ' if not errs else 'FAIL'} {p}")
         for e in errs:
             print(f"     - {e}")
@@ -323,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="lab", description=__doc__)
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("status"); s.add_argument("--tests", action="store_true"); s.set_defaults(fn=cmd_status)
-    s = sp.add_parser("validate"); s.add_argument("paths", nargs="*"); s.set_defaults(fn=cmd_validate)
+    s = sp.add_parser("validate"); s.add_argument("paths", nargs="*"); s.add_argument("--citations", action="store_true", help="also require observed evidence URLs to be in data/verified_sources.csv (Wave 3 onward)"); s.set_defaults(fn=cmd_validate)
     s = sp.add_parser("index"); s.set_defaults(fn=cmd_index)
     s = sp.add_parser("gate"); s.add_argument("target"); s.add_argument("--local-only", action="store_true"); s.set_defaults(fn=cmd_gate)
     s = sp.add_parser("wave-start"); s.add_argument("wave"); s.add_argument("--allow-local-approval", action="store_true"); s.set_defaults(fn=cmd_wave_start)

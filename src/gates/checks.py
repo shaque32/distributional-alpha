@@ -41,6 +41,12 @@ def citation_reviews_exist(_=None):
     return _exists("reviews/*.citations.md", "citation reviews")
 
 
+def citations_verified(_=None):
+    from src.conductor.cli import card_paths, validate_card
+    bad = [p.name for p in card_paths() if validate_card(p, check_citations=True)]
+    return not bad, f"cards failing citation check: {bad}"
+
+
 def adversary_reviews_exist(_=None):
     f = _exists("reviews/*.review.fable.md", "fable reviews")
     o = _exists("reviews/*.review.opus.md", "opus reviews")
