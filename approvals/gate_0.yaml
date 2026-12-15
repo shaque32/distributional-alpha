@@ -5,7 +5,7 @@ gate: 0
 scope: >-
   Card schema v1 (hypotheses/SCHEMA.yaml), governance (GOVERNANCE.md, governance/), and the Wave 0 platform
   verification results and fallbacks (reports/platform_verification.yaml, reports/CHECKPOINT_0.md).
-approved_sha: 67f1cc716b050bdc1cee7d7c4f0b0c78595cc8a7
+approved_sha: e8c30e2587dd3305566f7c94ec277733d70bf47b
 decision: pending
 decided_on: ""
 account_plan: ""   # optional: e.g. "Max" or "Enterprise with zero data retention" (verification check 3)
