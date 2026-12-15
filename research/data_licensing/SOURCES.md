@@ -274,3 +274,281 @@ the entry says so. 25 WebFetch calls were used (two URLs were read twice with di
 - https://stooq.com/db/h/ (bulk download page)
 - https://download.bls.gov/pub/time.series/ (BLS text files; link seen on the BLS API FAQ page)
 - https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists (given by the hub page)
+
+# SOURCES: data_licensing (Wave 2b)
+
+All fetches were made on 2026-12-15 (session date; this agent has no shell, so clock time is not recorded).
+`content_as_of` is the stored-copy time that WebFetch reported, where it reported one. The reader again capped
+quotes near 125 characters; quotes are copied exactly as the reader returned them, including its punctuation, and
+must be checked against raw page text by code. Twice the reader declined to split a whole section into fragments
+and returned a summary with a few short quotes instead (Atlanta Fed terms, Board disclaimer); those entries say so.
+25 WebFetch calls were used on 23 distinct URLs: the OECD terms page and the OECD press release were each read
+twice in this wave (two character ranges). The Atlanta Fed terms and the Board disclaimer were second reads of URLs
+first read in Wave 1.
+
+- url: https://www.bea.gov/help/faq/147
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Are the information and data presented on the BEA web site copyright-protected?"
+    - "is in the public domain and may be used or reproduced without specific permission."
+    - "Source: U.S. Bureau of Economic Analysis"
+  paraphrase_only: The answer opens with a qualifier (public domain unless stated otherwise) and says a citation is appreciated. Footer links seen - Our Policies https://www.bea.gov/about/policies-and-information ; Data Dissemination Practices https://www.bea.gov/about/policies-and-information/data-dissemination ; no link labelled Terms.
+
+- url: https://www.bea.gov/help/faq/145
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Is permission needed to reproduce information from the BEA web site?"
+    - "the information posted on the BEA web site is in the public domain."
+    - "Source: U.S. Bureau of Economic Analysis"
+  paraphrase_only: May be used or reproduced without specific permission; BEA would appreciate a citation; the BEA logo may be used on a web page to identify a link and any other use of the logo is prohibited.
+
+- url: https://www.bea.gov/open-data
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Datasets are available to download in CSV, XLS, and/or ZIP Formats."
+    - "BEA's data API provides developers easy access to BEA statistics and the meta-data that describes the statistics."
+    - "BEA makes its statistics available to the public in many formats."
+  paraphrase_only: No sentence on licence or reuse and none saying whether a key is needed for file downloads. Links listed include https://apps.bea.gov/regional/downloadzip.htm (regional data) and https://apps.bea.gov/Data.json (public data listing).
+
+- url: https://apps.bea.gov/iTable/itable.cfm?isuri=1&reqid=10&step=4&categories=flatfiles&nipa_table_list=1
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-14 18:18 UTC (stored copy)
+  quotes: []
+  paraphrase_only: Navigation and footer only; no flat-file links and no statement on registration were in the text received. Nothing relied on.
+
+- url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-15 04:21 UTC (stored copy)
+  quotes:
+    - "Distribution of personal income statistics take one of BEA's primary economic indicators – personal income –"
+    - "and measure how it is distributed across households nationally and by state."
+    - "published annual distributions and current NIPA totals to generate timely estimates at the quintile level"
+    - "Prototype statistics showing how personal income and disposable personal income are distributed across households"
+    - "in each state and the District of Columbia were updated in July 2026."
+    - "The release added new statistics for 2024 and updated the entire series from 2012 to 2023"
+    - "The distribution of personal income release revises all previous years and provides provisional data for 2024."
+  paraphrase_only: Page last modified 7/17/26; no next release date; no permission or terms text; file links include https://apps.bea.gov/data/special-topics/distribution-of-personal-income/national/summary-file.csv ; no login or key mentioned.
+
+- url: https://www.bea.gov/data/income-saving/personal-income
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-14 16:26 UTC (stored copy)
+  quotes:
+    - "Income that people get from wages and salaries, Social Security and other government benefits"
+    - "Current release: November 25, 2026"
+    - "Next release: December 23, 2026"
+    - "Previously published estimates contain historical data and have since been revised."
+  paraphrase_only: File links - Full Release https://www.bea.gov/sites/default/files/2026-11/pi1026.pdf ; Historical Comparisons https://www.bea.gov/sites/default/files/2026-11/pi1026-hist.xlsx ; Data Archive page https://apps.bea.gov/histdatacore/histChildLevels.html?HMI=2 (not fetched). No login or key mentioned.
+
+- url: https://www.philadelphiafed.org/about-us/privacy-notice
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Some of the content on this website may be copyrighted."
+    - "Permission to use such copyrighted material must be obtained from the owner."
+    - "By using this website or the information, materials, or other content available on or through it,"
+    - "you agree that such use is governed by the following terms, which include our privacy policy."
+    - "We reserve the right to change these terms without notice."
+    - "The content provided on this website may be used for informational, educational, and research purposes only."
+    - "We do not permit the use of our name in any advertising,"
+    - "as an endorsement for any product or service, or for any other commercial purpose."
+    - "or to use this website other than for its intended purposes are prohibited."
+    - "You may not access this website in a manner that could interfere with or disrupt the site."
+    - "Without limiting the foregoing, you may not engage in excessive access to the website"
+    - "in a way that could adversely affect the site for others."
+    - "We reserve the right to restrict such activity in our discretion."
+    - "All content available on or through this website is provided on an “as is,” “as available” basis."
+    - "By accessing this website, you agree that these terms will be construed and applied"
+    - "Logos created by the Federal Reserve Bank of Philadelphia are our property and may not be used without permission."
+    - "Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia."
+  paraphrase_only: The terms sit under a heading "Online Terms of Use and Privacy Notice" (heading text as given by the reader). No citation guidance. No separate Terms of Use, Legal or Copyright link in the footer.
+
+- url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia"
+    - "The Survey of Professional Forecasters is the oldest quarterly survey of macroeconomic forecasts in the United States."
+    - "View a complete list of upcoming release dates"
+  paraphrase_only: No terms, permission or citation text on the page. Began 1968 (American Statistical Association and NBER); Philadelphia Fed took over in 1990. 2026 releases - Q1 March, Q2 May, Q3 August, Q4 November. Links to data pages (mean, median, dispersion, individual, probability), documentation, errata and a "Dates of Previous Surveys" text file.
+
+- url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "Copyright © 2026 Federal Reserve Bank of Atlanta. All Rights Reserved."
+    - "The Atlanta Fed's Wage Growth Tracker is a measure of the nominal wage growth of individuals."
+    - "The data we use to compute the Atlanta Fed's Wage Growth Tracker are from the monthly Current Population Survey (CPS)"
+    - "administered by the U.S. Census Bureau for the Bureau of Labor Statistics."
+    - "The Wage Growth Tracker is updated once the Atlanta Fed's CPS dataset is constructed."
+    - "The final step is to smooth the data using a three-month moving average."
+    - "Those in the lowest 25 percent of average wages are in the 1st quartile"
+    - "those in the highest 25 percent of average wages are in the 4th quartile."
+    - "This is usually by the second Friday of the month."
+    - "The exact timing depends on when the Bureau of the Census publishes the micro data from the CPS."
+    - "Minor adjustments to methodology have been implemented to historical data from 2023 to 2025"
+    - "we temporarily paused releases, resuming updates of the Wage Growth Tracker in July 2024."
+  paraphrase_only: No terms or citation text on the page beyond a link to Terms of Use. One workbook link - https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/wage-growth-tracker/wage-growth-data.xlsx . No start date given.
+
+- url: https://www.atlantafed.org/en/terms-of-use
+  fetched_at: 2026-12-15 (second read; first read in Wave 1)
+  content_as_of: live or unstated
+  quotes:
+    - "provided that such reproductions are not for commercial gain or monetary profit"
+    - "modifying, distributing, transmitting, performing, broadcasting, publishing"
+    - "This privacy policy was last updated on December 14, 2025."
+  paraphrase_only: The reader declined to return the sections as fragments. Summary - Bank-owned material is copyrighted; reproduction permitted if not for commercial gain and with attribution; except as expressly provided, modifying, distributing, publishing and creating derivative works are prohibited; third-party material needs the owner's permission; nothing on automated access, scraping, data mining or AI; no update date on the terms themselves.
+
+- url: https://fiscaldata.treasury.gov/api-documentation/
+  fetched_at: 2026-12-15
+  content_as_of: stored copy, time unknown
+  quotes:
+    - "Our API is open, meaning that it does not require a user account or registration for a token."
+    - "429Too Many Requests - Request failed due to rate limiting"
+    - "Page size: 100"
+    - "The U.S. Department of the Treasury, Bureau of the Fiscal Service is committed to providing open data as part of its mission"
+    - "The data is offered free, without restriction,"
+    - "and available to copy, adapt, redistribute, or otherwise use for non-commercial or commercial purposes."
+    - "For example, the Monthly Treasury Statement (MTS) dataset contains multiple APIs"
+  paraphrase_only: No rate-limit number and no maximum page size stated. A 403 response is described as "Forbidden - API Key is not valid". The base URL value and the endpoint table were empty in the text received.
+
+- url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  fetched_at: 2026-12-15
+  content_as_of: live or unstated
+  quotes:
+    - "The Daily Treasury Statement (DTS) dataset contains a series of tables"
+    - "showing the daily cash and debt operations of the U.S. Treasury."
+    - "10/03/2005 — 12/11/2026Released DailyLast Updated 12/14/2026New Data Expected 12/15/2026"
+    - "All figures are rounded to the nearest million."
+    - "due to DTS structure changes which occurred in April 2022."
+    - "are not available for periods where the debt limit has been suspended."
+    - "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/"
+  paraphrase_only: No licence text, no release time, no revision note. Endpoint table and "Reports and Files" list were empty in the text received. File link seen - https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_Announcements.xlsx .
+
+- url: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-14 01:48 UTC (stored copy)
+  quotes:
+    - "Federal Reserve Board - Nominal Yield Curve"
+    - "staff research product and not an official statistical release."
+  paraphrase_only: Daily estimated nominal Treasury yield curve parameters and smoothed yields from 1961 to the present, by Board staff, based on Gürkaynak, Sack and Wright (2006), FEDS 2006-28. Updated usually weekly, typically Tuesday, through the previous Friday. Links - CSV https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv ; HTML https://www.federalreserve.gov/data/yield-curve-tables/feds200628_1.html . No copyright or terms text on the page; a link labelled "Model disclaimer" goes to https://www.federalreserve.gov/disclaimer.htm . "Last Update" shown as November 05, 2019.
+
+- url: https://www.federalreserve.gov/disclaimer.htm
+  fetched_at: 2026-12-15 (second read; first read in Wave 1)
+  content_as_of: 2026-12-14 15:12 UTC (stored copy)
+  quotes:
+    - "information on Board's website is in the public domain"
+    - "only with appropriate caution."
+    - "no warranty, express or implied,"
+  paraphrase_only: The reader declined to return the section as fragments. Summary - public domain unless otherwise indicated; cite the Board; non-Board material needs the owner's permission; a section on the FRB/US and EDO models says they are provided as is; accuracy of data is not warranted; nothing on automated access.
+
+- url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-11 06:37 UTC (stored copy)
+  quotes:
+    - "provide the numeric information from the face financials of all financial statements."
+    - "we cannot guarantee the accuracy of the data sets."
+    - "Data sets will be updated quarterly."
+  paraphrase_only: Coverage January 2009 to September 2026 per the page header. Example links - https://www.sec.gov/files/dera/data/financial-statement-data-sets/2026q3.zip and https://www.sec.gov/files/dera/data/financial-statement-data-sets/2009q1.zip . No statement on access limits or automated downloading. The data are not a substitute for the filings.
+
+- url: https://www.sec.gov/about/privacy-information
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-13 16:58 UTC (stored copy)
+  quotes:
+    - "the SEC monitors the frequency of requests for SEC.gov content to ensure automated searches do not impact"
+    - "Current guidelines limit users to a total of no more than 10 requests per second"
+    - "We reserve the right to block IP addresses that submit excessive requests."
+    - "Once the rate of requests has dropped below the threshold for 10 minutes, the user may resume accessing content"
+    - "The SEC does not allow \"unclassified\" bots or automated tools to crawl the site."
+    - "Information presented on sec.gov is considered public information and may be copied or further distributed"
+    - "Please consider appropriate citation to the SEC as the source."
+    - "Please do not use the SEC seal or any of the other logos or artwork from this site."
+  paraphrase_only: Headings "Internet Security Policy" and "Website Dissemination". The dissemination sentence continues by saying this is allowed without the SEC's permission. SEC trademarks may not be used in a business name without a licence.
+
+- url: https://www.census.gov/data/developers/terms-of-service.html
+  fetched_at: 2026-12-15
+  content_as_of: stored copy, time unknown
+  quotes:
+    - "Your use of the API may be subject to certain limitations on access, calls, or use as set forth within this Agreement"
+    - "If the Census Bureau reasonably believes that you have attempted to exceed or circumvent these limits,"
+    - "your ability to use the API may be temporarily or permanently blocked."
+    - "All of the content, documentation, code and related materials made available to you through the API"
+    - "are subject to these terms."
+    - "You may use the Census Bureau API to develop a service or service to search, display, analyze, retrieve,"
+    - "view and otherwise \"get\" information from Census Bureau data."
+    - "You may not modify or falsely represent content accessed through the API"
+    - "and still claim the source is the Census Bureau."
+    - "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+    - "Therefore, users will not use these data, alone or in combination with any other Census or non-Census data,"
+    - "to identify any individual person, household, business or other entity;"
+  paraphrase_only: No statement on whether a key is needed, no query numbers, no public-domain or copyright statement.
+
+- url: https://www.census.gov/about/policies/citation.html
+  fetched_at: 2026-12-15
+  content_as_of: 2026-10-26 19:37 UTC (stored copy)
+  quotes:
+    - "Data users who create their own estimates using data from disseminated tables"
+    - "and other data should cite the Census Bureau as the source of the original data only."
+    - "Use the suggested citation if one is provided with the publication, data, code, or tool."
+  paraphrase_only: No statement on public domain, copyright or permission. Policy index at https://www.census.gov/about/policies.html (not fetched).
+
+- url: https://www.oecd.org/en/about/terms-conditions.html
+  fetched_at: 2026-12-15 (read twice: characters 0 to 100,000, then from 100,000)
+  content_as_of: 2026-12-14 17:01 UTC (stored copy)
+  quotes: []
+  paraphrase_only: Navigation, metadata and topic teasers only on both reads. No terms text received. Nothing relied on.
+
+- url: https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html
+  fetched_at: 2026-12-15 (read twice: characters 0 to 100,000, then from 100,000)
+  content_as_of: 2026-12-14 20:04 UTC (stored copy)
+  quotes:
+    - "The Organisation for Economic Co-operation and Development (OECD) has transitioned to an open-access information model."
+  paraphrase_only: The quote is the page's meta description. The press release body was not received on either read. No licence named.
+
+- url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  fetched_at: 2026-12-15
+  content_as_of: 2026-12-05 15:53 UTC (stored copy)
+  quotes:
+    - "All publicly available ESCB statistics may be reused free of charge on the condition that the source is quoted"
+    - "(e.g. “Source: ECB statistics.”) and that the statistics (including metadata) are not modified."
+    - "The policy of free access and free reuse does not imply a right to obtain confidential data."
+    - "The ESCB subscribes to a policy of free access and free reuse regarding its publicly released statistics,"
+    - "The right of free reuse refers to statistics as made available to the public in standard format,"
+    - "which must be used in accordance with the respective disclaimers issued by the ECB and the NCBs."
+    - "The right of free reuse does not apply to third-party data without a prior permission from the originator."
+    - "irrespective of any subsequent commercial or non-commercial use."
+  paraphrase_only: Nothing on storage, redistribution in words, automated access, text and data mining or AI.
+
+- url: https://www.bis.org/terms_statistics.htm
+  fetched_at: 2026-12-15
+  content_as_of: stored copy, time unknown
+  quotes:
+    - "No other use is permissible."
+    - "the BIS must be cited in your publication or product as the source of the statistics"
+    - "Most of the data sets rely on national statistics as communicated to the BIS by central banks"
+    - "the BIS does not warrant or guarantee the accuracy, completeness or fitness for any contemplated purpose"
+    - "nothing in these statistics shall be construed as containing any investment recommendation or advice."
+    - "APIs are made available on an \"as-is\" basis."
+    - "Users may not to modify, distribute, decompile, disassemble, reverse engineer"
+  paraphrase_only: Use is unrestricted if the BIS is cited on reproduction, translations are labelled unofficial and the use does not mislead; inclusion in commercial products may not trigger an extra charge; terms may change. No extra restriction stated for national-source data. Nothing on bulk download, text and data mining or AI. The BIS may limit or suspend an IP address's access to its interface.
+
+- url: https://www.newyorkfed.org/microeconomics/hhdc/background.html
+  fetched_at: 2026-12-15
+  content_as_of: 2026-10-27 08:02 UTC (stored copy)
+  quotes:
+    - "constructed from a nationally representative random sample of Equifax credit report data."
+  paraphrase_only: Report PDFs are listed back to 2014 Q1 (https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2014q1.pdf); latest https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q2.pdf . Only the 2026 Q1 and Q2 data workbooks are listed (https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/hhd_c_report_2026q2.xlsx). No release lag and no revision statement. No series split by income, ZIP code or credit score; state-level items only.
+
+## Seen in search results only in Wave 2b (not fetched, not relied on for any catalog field)
+
+- https://www.sec.gov/files/financial-statement-data-sets.pdf (documentation of the Financial Statement Data Sets)
+- https://www.bea.gov/about/policies-and-information/linking (BEA linking policy)
+- https://apps.bea.gov/histdata/histChildLevels.html?HMI=7&amp=&oldDiv=National+Accounts (BEA Data Archive, national accounts)
+- https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2021Q3.xlsx (an older New York Fed report workbook; shows that at least one older workbook is still served)
+- https://www.newyorkfed.org/newsevents/news/research/2011/an110815.html (a New York Fed press release on the quarterly report dated August 15, 2011 by its URL)
+- https://www.newyorkfed.org/microeconomics/databank.html (New York Fed data bank)
+- https://www.oecd.org/en/about/oecd-open-by-default-policy.html (OECD Open Access Policy)
+- https://www.treasurydirect.gov/legal-information/developers/web-api-terms (a Treasury web API terms page on another Treasury site; not established to cover Fiscal Data)
+- https://census.gov/about/policies/open-gov/open-data.html (Census open data page)

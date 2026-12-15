@@ -1,32 +1,31 @@
 # STATE: rates_front_end
 
-Updated 2026-12-15 (Wave 1). WebFetch calls used: 25 of 25.
+Updated 2026-12-15 (Wave 2b, amendment pass). WebFetch calls used this wave: 11 of 25. No shell used.
 
 ## Done
-- Four cards, status proposed, not validated by code (no shell):
-  - 01: spec H1 refined. Low-wage wage-growth gap and new delinquency transitions predict 12-month Treasury
-    excess returns (futures proxy). Level 4, aggregate_data_surprise.
-  - 02: falsifier of the Stevenson-type mechanism. Bottom-minus-top income-tercile sentiment gap must predict
-    SPF bill-rate errors beyond its own aggregate. Level 3.
-  - 03: term-premium channel. Excess return split into survey-implied premium and expectation error. Level 3.
-  - 04: reaction-function regime rule. Sign flips when real-time core PCE exceeds 2.5 percent. Level 3.
-    Current regime is the flipped one.
-- SOURCES.md (25 fetches, quotes), NOTES.md (answers to director questions a to e), ASKS_OUT.md (9 questions).
-
-## Main findings
-- No public bottom-quintile real disposable income series has real-time history before 2020. H1's first predictor
-  cannot be tested point-in-time in 2009 to 2015.
-- NY Fed delinquency transitions are not split by income and are real-time only from about 2010.
-- Fed texts give distribution no separate weight; "inclusive" and "shortfalls" language ran August 2020 to August 2025.
-- Futures history is believed paid; all targets are Treasury proxies or SPF errors, labelled.
-- r-star channel judged untestable; no card.
+- Cards 01 to 04 revised in place as version 2 (v1 kept in hypotheses/archive/). Not validated by code.
+- Every registered test now runs on usable data (BLS, Board, New York Fed). Each falsification_rule ends
+  with the exact test to freeze.
+  - 01 (level 4, Treasury pricing only): predictor W = first-decile minus median usual weekly earnings growth
+    (BLS Table 5), sign reversed. Delinquency transitions count only when W confirms them. Atlanta Fed series
+    kept as blocked replication.
+  - 02 (level 3): design U, W against the SEP funds-rate and unemployment errors (12 observations, labelled
+    untestable with power). Design L, Michigan gap against SPF errors, kept but blocked.
+  - 03 (level 3): premium against expectation error using the ACM 1-year term premium; SEP and SPF versions
+    as cross-checks.
+  - 04 (level 3): regime C = 1 if core CPI exceeds 3.0 or the SEP core PCE median for the current year
+    exceeds 2.5. Sign map by source of stress. C = 1 today (SEP median 3.3; core CPI 2.9).
+- Target for all cards: rx12 from the Board fitted curve, H.15 fallback, never FRED.
+- Losing episodes (1994, 2013, 2016 to 2018, 2021 to 2023) each mapped to the rule in cards 01 and 04.
+- SOURCES.md appended (entries 26 to 36); three new questions in ASKS_OUT.md.
 
 ## Open questions
-- Michigan tercile table: start date, release timing, terms.
-- ALFRED vintage coverage; first NY Fed report date; free futures history.
-- Is the sealed holdout entirely inflation-constrained? If yes, H1's registered sign must be regime-conditional.
-- Quotes are WebFetch output, not yet checked against raw text.
+- Is the Board yield-curve file usable (model disclaimer unread)?
+- Start date and revision policy of the quarterly decile series; all core CPI regime dates are recollection.
+- Will fiscal_inflation and housing adopt the same C?
+- 1990 to 1992 (easing with core CPI above 3.0) threatens the C = 1 sign.
+- Holdout is probably mostly C = 1, so it cannot confirm the positive sign.
 
 ## Next step
-Wave 2b amendment: update cards with data_licensing answers (history_start, n_eff), then freeze the regime
-threshold before Gate 1.
+Wave 3 checkers. Before Gate 1: compute C from BLS data, freeze thresholds, and decide whether H1's registered
+sign is regime-conditional.

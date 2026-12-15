@@ -1,16 +1,17 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; terms found and status changed in Wave 2b, 2026-12-15).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: PHIL_RTDSM
 source: Philadelphia Fed Real-Time Data Set for Macroeconomists
 url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists
-license: ''
-tos_url: ''
-redistribution_allowed: ''
+license: Federal Reserve Bank of Philadelphia online terms of use (inside the Privacy Notice page); content may be used for informational, educational and research purposes only; copyright reserved
+tos_url: https://www.philadelphiafed.org/about-us/privacy-notice
+redistribution_allowed: 'no (not granted: the terms allow use for informational, educational and research purposes only and the site footer reserves all rights; see evidence)'
 ai_processing_allowed: ''
 cost: null
 api_key_env: null
-rate_limit: null
+rate_limit: No number stated; the terms prohibit excessive access that could adversely affect the site for others
 frequency: null
 units: null
 seasonal_adj: null
@@ -26,26 +27,58 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  BLOCKED as terms-unclear. No terms-of-use, legal, disclaimer or reprint page for philadelphiafed.org was found: the
-  Real-Time Data Research hub page shows only a Privacy Notice footer link and the line "Copyright 2026. All rights
-  reserved. Federal Reserve Bank of Philadelphia.", and two site-restricted searches returned no general terms page.
-  The hub page describes intended research use but grants no reuse right in the text captured. A terms page may exist
-  that this agent did not find; the human should check the site footer or ask the Bank. The data-set page itself
-  (url above, as given by the hub page) was not fetched, so file formats, start of vintage history, download limits
-  and citation wording are not verified. The hub page says data are updated at the end of each month. This data set
-  covers aggregate macro variables only, not distributional series. No login was seen on the hub page.
-status: BLOCKED-PENDING-HUMAN
+  Wave 2b: the Bank's terms were found under the heading "Online Terms of Use and Privacy Notice" on the Privacy
+  Notice page. Status changed from BLOCKED-PENDING-HUMAN to candidate, with the same conditions as PHIL_SPF:
+  research use only (the lab makes no trades; real trading or a commercial product would fall outside the terms as
+  read); no redistribution, so files stay in data/raw (gitignored) and are never committed; low request volume. The
+  terms say "used", not "copied" or "stored"; reading a download of files offered for download as research use is
+  this agent's inference, and the director may prefer to keep the entry blocked on that ground. The terms may change
+  without notice and are silent on AI processing and citation. The hub page says the data set may be used by
+  macroeconomic researchers to verify results, analyse policy or forecast, which matches the lab's use. The data-set
+  page itself (url above, as given by the hub page) was still not fetched in Wave 2b, so the list of variables, file
+  formats, the first vintage of each variable, the day of the month on which each vintage is taken, and citation
+  wording are not verified; first_snapshot_date and lags stay null. The underlying statistics come from federal
+  agencies; the vintage compilation is the Bank's. This data set covers aggregate macro variables only, not
+  distributional series, and the number of variables was not verified, so it should not be assumed to be large
+  enough for a Ludvigson-Ng type factor panel. If cleared, it is the only native-vintage macro source available to
+  the lab while ALFRED is excluded.
+status: candidate
 evidence:
+- fields: [license, tos_url]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'The content provided on this website may be used for informational, educational, and research purposes only.'
+- fields: [license, tos_url]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'you agree that such use is governed by the following terms, which include our privacy policy.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'We reserve the right to change these terms without notice.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Some of the content on this website may be copyrighted.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Permission to use such copyrighted material must be obtained from the owner.'
+- fields: [rate_limit]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Without limiting the foregoing, you may not engage in excessive access to the website'
+  note: Continues "in a way that could adversely affect the site for others."
+- fields: [rate_limit]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'We reserve the right to restrict such activity in our discretion.'
 - fields: [vintage_mode]
   url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
   quote: 'The real-time data set consists of vintages, or snapshots, of time series of major macroeconomic variables.'
+  note: Wave 1 evidence.
 - fields: [license]
   url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
   quote: 'The data set may be used by macroeconomic researchers to verify empirical results, to analyze policy, or to forecast.'
-  note: Descriptive sentence, not a licence grant.
-- fields: [license, redistribution_allowed]
+  note: Wave 1 evidence. Descriptive sentence, not a licence grant.
+- fields: [redistribution_allowed]
   url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
   quote: 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia.'
+  note: Wave 1 evidence. Footer line.
 - fields: [revision_policy]
   url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
   quote: 'All data are updated at the end of each month.'
+  note: Wave 1 evidence.

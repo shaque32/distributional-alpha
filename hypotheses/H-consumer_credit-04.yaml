@@ -1,154 +1,95 @@
 id: H-consumer_credit-04
-version: 1
-supersedes: null
-author_agent: "consumer_credit (claude-fable-5-2, Wave 1)"
-status: proposed
+version: 2
+supersedes: hypotheses/archive/H-consumer_credit-04.v1.yaml
+author_agent: "consumer_credit (claude-fable-5-2, Wave 2b)"
+status: rejected
 claim_level: 2
 regime_conditions: >-
-  Holds only around pre-announced administrative dates that switch a household obligation or its credit reporting
-  on or off for a defined group of lower-tier borrowers: the federal student-loan payment restart (payments resumed
-  after September 2023), the end of the reporting on-ramp (October 2024, visible in 2025 Q1 data), the return of
-  defaults (2025 Q4 and 2026 Q1), and any future resumption of collections, which were suspended with no timeline
-  as of May 2026. Requires that affected borrowers overlap with the customers of listed subprime lenders.
+  WITHDRAWN in Wave 2b; see the first open risk. Version 1 studied pre-announced federal student-loan cliffs as
+  dated stress shocks to lower-tier borrowers. Dates verified by fiscal_inflation from a GAO source
+  (research/fiscal_inflation/ANSWERS.md): payments paused from March 2020; interest resumed September 2023 and
+  payments October 2023; missed payments not reported to credit bureaus from 2023-10-01 to 2024-09-30. The start
+  of involuntary collections was not verified. Only the October 2023 restart lies in development data. Every
+  later event (end of the reporting on-ramp, first reported delinquencies in 2025 Q1, the return of defaults, any
+  resumption of collections) lies in the sealed holdout, 2024-01-01 onward. The card uses no inflation regime
+  variable.
 sign_flip_conditions: >-
-  (1) If the affected borrowers were already delinquent or already subprime, the cliff re-labels existing stress
-  and adds no new losses for lenders; the effect is zero. (2) If lenders pre-emptively tightened or reserved, the
-  realized flow is a relief relative to expectations and lender returns are positive. (3) A policy reversal
-  (new forbearance, suspended collections, forgiveness) flips the sign to positive for subprime lenders. (4) Wage
-  garnishment or tax-refund offset that starts in tax-refund season removes the seasonal cash that subprime
-  borrowers normally use to cure delinquencies, which would strengthen the negative sign in the first quarter.
+  Not applicable to a withdrawn card; the version 1 conditions stay on record in the archived file. What the
+  cliffs still mean for the other cards, declared in advance: the 2025 Q1 jump in reported student-loan
+  delinquency is a measurement break, with score migration that can move borrowers across credit-score bands,
+  and it falls in the holdout of H-consumer_credit-01 and H-consumer_credit-05. Those cards use card and auto
+  flows and bank charge-off rates, which the break does not enter directly.
 transmission_channel: not_applicable
 mechanism: >-
-  Claim-ladder level 2 (causal mechanism), exploratory only. Scheduled policy cliffs create household stress FLOWS
-  whose timing is known months ahead. A newly reported student-loan delinquency lowers credit scores sharply and
-  cuts access to refinancing; a payment restart or garnishment competes with card and auto payments. The question
-  is whether listed subprime-exposed lenders' excess returns respond at the announcement, at the effective date, or
-  only when the delinquency data are published. Response only at the data release would be evidence of
-  under-reaction to a pre-announced distributional shock. With about four events and overlapping windows this
-  cannot pass a statistical gate; its value is as a pre-registered forward test on the next cliff.
+  Withdrawn. The mechanism (a scheduled payment or reporting shock to a defined lower-score group competes with
+  card and auto payments, and lenders exposed to that group lose more) remains a level 2 conjecture. The NY Fed
+  authors expected limited spillover to other credit markets.
 causal_chain:
-  - "An administrative date is announced (payment restart, end of reporting on-ramp, resumption of collections)."
-  - "On the effective date a defined group of borrowers, mostly lower-score, takes a payment or credit-score shock (FLOW)."
-  - "Some of them fall behind on cards and auto loans held at subprime-exposed lenders over the next one to two quarters."
-  - "Lender equity re-prices at announcement (efficient), or only when the household data and issuer metrics show it (under-reaction)."
+  - "Version 1 chain, kept for the record: an administrative date switches a payment obligation or its credit reporting back on for a mostly lower-score group."
+  - "Some of those borrowers fall behind on cards and auto loans; version 1 asked whether exposed lenders' shares responded at announcement or only at the data release. Not testable in this build."
 why_overlooked: >-
-  The dates are public, so nothing is hidden. What may be mispriced is incidence: which lenders' customers overlap
-  with the affected borrowers. The NY Fed's own authors judged spillover to broader credit markets likely to be
-  limited, and that view may be the consensus; the test is whether it was right for the most exposed lenders.
+  Not applicable. The card is withdrawn because of where its events fall in time and because its target cannot be
+  built, not because the mechanism was tested.
 market_implied_expectation:
-  instrument: >-
-    Returns of subprime-exposed lender equities in the window between announcement and effective date; management
-    commentary on student-loan exposure in earnings materials.
-  source: "Listed equity prices (free source not yet determined); SEC EDGAR earnings exhibits (free)."
+  instrument: "Returns of subprime-exposed lender shares around each event (version 1). No licensed price source exists."
+  source: "Not obtained; see data/MARKET_DATA_GAP.md, H2 row 1"
   obtained: false
 baseline_set:
-  - "Fama-French five factors plus momentum and a bank-industry portfolio, for abnormal returns in each event window"
-  - "Prime-exposed lender basket return over the same window (difference-in-differences control)"
-  - "Lagged issuer monthly net charge-off and delinquency rates and guidance changes"
-  - "Change in 2-year Treasury yield and high-yield ETF excess return over the window (PROXY for licensed spread)"
-  - "Unemployment claims and other macro releases falling inside the window"
+  - "None: no test is registered. The version 1 baseline is in the archived file."
 alternative_forecast: >-
-  Subprime-exposed lenders earn negative factor-adjusted returns relative to prime-exposed lenders in the three
-  months after the effective date of a student-loan cliff, concentrated around the release of the household data
-  that first shows the flow, rather than at announcement.
+  None registered. A clean test exists only for a FUTURE cliff: a new card, written before the effective date
+  from an official notice, with the loss-rate target of H-consumer_credit-01 (lower-tier lenders minus prime
+  lenders, change in net charge-off rate over the following four quarters) and a fixed invalidation signal.
 predictors:
-  - name: "Dated policy-event indicator: announcement date and effective date of each federal student-loan cliff (registered ex ante from official notices)"
-    source: "US Department of Education and Federal Student Aid announcements (not fetched; dates here are taken from NY Fed posts)"
+  - name: "Dated policy-event indicator: effective dates of federal student-loan payment and reporting changes (not used; no test registered)"
+    source: "GAO and Department of Education notices, as verified in research/fiscal_inflation/ANSWERS.md"
     stock_or_flow: flow
     frequency: irregular
     release_lag_days: 0
     vintage_mode: native
     split_unit: aggregate
-  - name: "Student-loan transition into serious delinquency (90+), and share of newly delinquent borrowers by credit-score band"
-    source: "NY Fed Quarterly Report on Household Debt and Credit and Liberty Street Economics posts"
-    stock_or_flow: flow
-    frequency: quarterly
-    release_lag_days: 45
-    vintage_mode: reconstructed
-    split_unit: credit_score
-  - name: "Card and auto past-due shares among defaulted student-loan borrowers (cross-product spillover, validation only)"
-    source: "NY Fed Liberty Street Economics posts"
-    stock_or_flow: stock
-    frequency: irregular
-    release_lag_days: null
-    vintage_mode: none
-    split_unit: other
 target: >-
-  Cumulative factor-adjusted return of a subprime-exposed lender basket minus a prime-exposed lender basket over
-  three windows per event: announcement to effective date, effective date to first data release, and the three
-  months after the first data release.
+  None registered. Version 1 target: factor-adjusted return of a subprime-exposed lender basket minus a
+  prime-exposed basket in three windows around each event, which cannot be built (no licensed single-name
+  prices).
 horizon_months: 3
-n_eff_estimate: 4
+n_eff_estimate: 1
 min_detectable_oos_r2: null
-tradable_instrument: >-
-  Long-short pairs of large-cap listed consumer lenders around dated events. Research target only; any forward
-  test would be a pre-registered paper trade under spec section 8.
-tradable_proxy_tracking_error: >-
-  Unknown. Exposure of each listed lender to student-loan borrowers is not disclosed in a standard way, so the
-  subprime basket is a noisy proxy for exposure to the affected group.
+tradable_instrument: "None. The card is withdrawn."
+tradable_proxy_tracking_error: "Not applicable."
 evidence:
   - type: observed
-    text: "Level 1: the reporting on-ramp ended in October 2024 and delinquencies then reached credit reports, a date known in advance."
+    text: "Level 1: the reporting on-ramp ended in the autumn of 2024 and delinquencies then reached credit reports. This event is inside the holdout."
     citation_url: "https://libertystreeteconomics.newyorkfed.org/2025/05/student-loan-delinquencies-are-back-and-credit-scores-take-a-tumble"
     quote: "That on-ramp expired in October 2024 and delinquencies began appearing on credit reports"
   - type: observed
-    text: "Level 1: the reported student-loan delinquency rate jumped mechanically in 2025 Q1, a measurement break in the flow series."
-    citation_url: "https://libertystreeteconomics.newyorkfed.org/2025/05/student-loan-delinquencies-are-back-and-credit-scores-take-a-tumble"
-    quote: "it surged from below 1 percent to nearly 8 percent"
-  - type: observed
-    text: "Incidence was lower tier by credit score (split unit: credit score)."
+    text: "Level 1: incidence was lower tier by credit score."
     citation_url: "https://libertystreeteconomics.newyorkfed.org/2025/05/student-loan-delinquencies-are-back-and-credit-scores-take-a-tumble"
     quote: "More than half of the newly delinquent borrowers already had subprime credit scores."
   - type: observed
-    text: "Spillover to other credit products was an open question at the time."
-    citation_url: "https://libertystreeteconomics.newyorkfed.org/2025/05/student-loan-delinquencies-are-back-and-credit-scores-take-a-tumble"
-    quote: "It is unclear whether these penalties will spill over into payment difficulties in other credit products"
-  - type: observed
-    text: "Level 1: defaulted borrowers are heavily past due on cards (a stock share among a selected group, not a causal spillover estimate)."
-    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/"
-    quote: "56 percent of those with at least one credit card are past due"
-  - type: observed
-    text: "Against the hypothesis: the NY Fed authors expect limited spillover to broader credit markets."
+    text: "Against the mechanism: the NY Fed authors expect limited spillover to broader credit markets."
     citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/"
     quote: "spillover from the recent wave of defaults and delinquencies to broader credit markets is likely to be limited"
-  - type: observed
-    text: "A further cliff is pending: collections on defaulted federal loans were suspended as of May 2026."
-    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/"
-    quote: "collection efforts for defaulted federal student loan borrowers are currently suspended"
-  - type: observed
-    text: "In 2023, card borrowers who also held student or auto loans were already more likely to fall behind."
-    citation_url: "https://libertystreeteconomics.newyorkfed.org/2023/11/credit-card-delinquencies-continue-to-rise-who-is-missing-payments"
-    quote: "borrowers with auto loans (gold line) or student loans (red line) were more likely to fall behind"
-  - type: speculation
-    text: "That subprime-exposed lender equities under-reacted to any of these cliffs has not been tested in any source read here; the status of collections after May 2026 is unknown to the author."
-    citation_url: null
-    quote: null
 competing_explanations:
-  - "Efficient pricing: the dates were public and lenders discussed them; any return effect occurs at announcement or not at all."
-  - "Re-labelling: affected borrowers were already subprime and already delinquent elsewhere, so no new lender losses arise."
-  - "Confounding: each event overlaps rate moves, tariff and inflation news, and earnings seasons; four events cannot separate them."
-  - "Selection: defaulted student borrowers being past due on cards reflects who they are, not an effect of the default."
-  - "Policy endogeneity: cliffs get delayed or softened when stress is visible, so realized events are the benign ones."
+  - "Not applicable; no test is registered. Version 1 listed efficient pricing at announcement, re-labelling of existing stress, confounding by macro news, selection, and policy endogeneity."
 falsification_rule: >-
-  Exploratory, so no promotion test applies. The mechanism is to be treated as unsupported if, across the dated
-  events, the subprime-minus-prime factor-adjusted return in the three months after the first data release is not
-  negative in at least three of four events, or if the whole effect sits in the announcement window (which would
-  show efficient pricing). For the next cliff (resumption of collections), the forward test must be registered
-  before the effective date with entry rule, window and invalidation signal fixed.
+  No test is registered; the card is withdrawn. For the record, why none can be frozen: (1) development data hold
+  one event (October 2023), and its outcome is reported in filings accepted in 2024, across the holdout
+  boundary; (2) the other events are holdout data, which may be ingested only after Gate 3, once, for a frozen
+  hypothesis, and a one-to-three-event exploratory card should not spend that access; (3) the author model was
+  trained on text from after these events, so even a holdout result would not be blind; (4) the return target
+  has no licensed input.
 data_feasibility:
-  free: true
+  free: false
   licensed: false
-  history_start: "2023-10 (first event); events only"
+  history_start: "2023-10"
   notes: >-
-    Event dates need official Department of Education sources, not fetched here. Household data are free NY Fed
-    aggregates, with the cross-product figures available only in irregular blog posts. Most events fall inside the
-    sealed holdout (2024-01-01 onward), so they cannot be examined before Gate 3; only the October 2023 restart is
-    in development data. The market target needs free daily lender equity prices (unsourced).
+    Event dates and household aggregates are free official data, but the version 1 target needs single-name
+    lender prices (no licensed free source), so free is false for the test as written. Three of the four events
+    are after 2024-01-01 and may not be ingested before Gate 3.
 priority_scores: {}
 open_risks:
-  - "Effective sample: about four events, overlapping and inside one macro regime; not testable by the spec's inference standards. min_detectable_oos_r2 is null because an out-of-sample R-squared is not defined for a four-event study."
-  - "Holdout conflict: three of four events are after 2024-01-01 and the models that wrote this card already know roughly what happened, so even the holdout cannot exclude knowledge contamination. Only a forward-registered test on a future cliff is clean."
-  - "Event dates are taken from NY Fed posts through a summarizing tool; official announcement dates are unverified."
-  - "Split unit is credit score for incidence and none for the cross-product spillover; no income split exists."
-  - "Listed lenders' exposure to student-loan borrowers is not directly observable from public aggregates."
-  - "Framing: this studies whether markets price a pre-announced distributional shock; it is not a claim about any individual borrowers, and uses aggregated public data only."
+  - "REASON FOR WITHDRAWAL: untestable in this build. One event in development data, the rest inside the sealed holdout (2024-01-01 onward), a return target with no licensed price source, and an author model that already knows the period. n_eff_estimate 1 is the single development event; min_detectable_oos_r2 is null because no out-of-sample statistic is defined for it."
+  - "What survives: the cliff dates as pre-declared measurement breaks for H-consumer_credit-01 and H-consumer_credit-05, and a forward test on a future cliff, which needs a new card registered before the effective date."
+  - "The date collections resumed is unverified (a news headline only, per fiscal_inflation)."
+  - "Framing: aggregated public data only; no claim about individual borrowers."

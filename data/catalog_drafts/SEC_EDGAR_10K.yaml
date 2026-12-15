@@ -1,16 +1,17 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; licence fields filled in Wave 2b, 2026-12-15).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: SEC_EDGAR_10K
 source: SEC EDGAR filings (10-K segment data)
 url: https://www.sec.gov/edgar/search/
-license: ''
-tos_url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
-redistribution_allowed: ''
+license: Public information that may be copied or further distributed (SEC "Website Dissemination" policy); citation to the SEC requested; SEC seal and logos excluded
+tos_url: https://www.sec.gov/about/privacy-information
+redistribution_allowed: 'yes (the policy says information on sec.gov may be copied or further distributed; citation requested; see evidence)'
 ai_processing_allowed: ''
 cost: free
 api_key_env: null
-rate_limit: 10 requests per second (SEC fair access policy; declared User-Agent required)
+rate_limit: 10 requests per second in total per user (SEC Internet Security Policy); declared User-Agent required; IP addresses with excessive requests may be blocked until the rate stays below the threshold for 10 minutes
 frequency: null
 units: null
 seasonal_adj: null
@@ -26,20 +27,50 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  Proposed as candidate with two fields still blank, so ingestion will refuse it until they are filled. The EDGAR
-  access page states free access for anyone and the request limit, but the text read does not state the copyright or
-  public-domain status of filings or whether they may be redistributed. Next step: fetch the SEC website policy page
-  (https://www.sec.gov/about/privacy-information appeared in search results; not fetched) and fill license and
-  redistribution_allowed from it. No API key or account is mentioned. Privacy point for the human: the SEC asks
-  automated clients to declare a User-Agent with a company name and a contact email; agents must not put the user's
-  personal details in a request header without explicit instruction, so the human must choose that value before any
-  ingestion. The page does not say what happens when the limit is exceeded beyond that such traffic "will be managed".
-  Filing timestamps make filings point-in-time by nature, but the page read gives only acceptance hours and index
-  update times as a paraphrase, so vintage_mode and lags stay blank. Extracting segment revenue from 10-K filings is
-  an engineering task (XBRL coverage of segment data varies by filer and year; not verified here). The page is silent
-  on AI processing.
+  Wave 2b: license, tos_url and redistribution_allowed are now filled from the SEC policy page
+  (https://www.sec.gov/about/privacy-information), section "Website Dissemination". The key sentence was returned as
+  a fragment; the reader paraphrased its ending as "without the SEC's permission", and that ending must be confirmed
+  against raw text. The same page, section "Internet Security Policy", gives the request limit and the blocking
+  rule, and says the SEC does not allow "unclassified" bots or automated tools to crawl the site, so every request
+  must carry a declared User-Agent as the EDGAR access page asks. Privacy point for the human, unchanged from Wave 1:
+  the SEC asks automated clients to declare a User-Agent with a company name and a contact email; agents must not
+  put the user's personal details in a request header without explicit instruction, so the human must choose that
+  value before any ingestion. ai_processing_allowed stays blank: the page is silent on AI processing, and reading
+  "may be copied or further distributed" as covering it is this agent's inference. Filing timestamps make filings
+  point-in-time by nature, but acceptance hours and index update times were returned only as a paraphrase in Wave 1,
+  so vintage_mode and lags stay blank. The limit applies to all sec.gov content, so it also covers 8-K exhibits,
+  Form 10-D reports and the Financial Statement Data Sets (see SEC_FSDS). Terms specific to EDGAR full-text search
+  were not read. Extracting segment revenue from 10-K filings is an engineering task (XBRL coverage of segment data
+  varies by filer and year; not verified here).
 status: candidate
 evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Information presented on sec.gov is considered public information and may be copied or further distributed'
+  note: Sentence fragment under the heading "Website Dissemination"; the reader paraphrased the rest as "without the SEC's permission".
+- fields: [license]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Please consider appropriate citation to the SEC as the source.'
+- fields: [license]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Please do not use the SEC seal or any of the other logos or artwork from this site.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Current guidelines limit users to a total of no more than 10 requests per second'
+  note: Sentence fragment under the heading "Internet Security Policy".
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'We reserve the right to block IP addresses that submit excessive requests.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Once the rate of requests has dropped below the threshold for 10 minutes, the user may resume accessing content'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'The SEC does not allow "unclassified" bots or automated tools to crawl the site.'
+  note: The quotation marks around unclassified may be typographic on the raw page.
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'the SEC monitors the frequency of requests for SEC.gov content to ensure automated searches do not impact'
 - fields: [cost]
   url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
   quote: 'Anyone can access and download this information for free.'

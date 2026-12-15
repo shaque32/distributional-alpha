@@ -1,0 +1,70 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: SEC_FSDS
+source: SEC Financial Statement Data Sets (quarterly zip files of numeric data from the face financial statements in XBRL filings)
+url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+license: Public information that may be copied or further distributed (SEC "Website Dissemination" policy); citation to the SEC requested
+tos_url: https://www.sec.gov/about/privacy-information
+redistribution_allowed: 'yes (the policy says information on sec.gov may be copied or further distributed; citation requested; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: 10 requests per second in total per user (SEC Internet Security Policy, which covers all sec.gov content); declared User-Agent required
+frequency: quarterly zip files
+units: null
+seasonal_adj: null
+vintage_mode: snapshot
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: firm
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate. The data-set page itself carries no licence text; the licence comes from the site-wide SEC
+  policy page, whose key sentence was returned as a fragment (ending paraphrased as "without the SEC's permission").
+  The data-set page warns that accuracy is not guaranteed and, as paraphrased by the reader, that the data are not a
+  substitute for the filings. The reader gave the coverage as January 2009 to September 2026 (a paraphrase of the
+  page header) and the file pattern https://www.sec.gov/files/dera/data/financial-statement-data-sets/YYYYqN.zip with
+  examples 2026q3.zip and 2009q1.zip; the pattern is the reader's summary and each file URL should be taken from the
+  page at ingestion. The page has no statement on access limits; the site-wide limit applies. Point-in-time use:
+  each quarterly file is a compilation made after the quarter, so it is a snapshot source; whether the files carry
+  filing acceptance dates, and whether old quarterly files are ever regenerated, was not verified (the PDF
+  documentation at https://www.sec.gov/files/financial-statement-data-sets.pdf was seen in search results and not
+  fetched). Use filing dates from EDGAR to date each observation. The face financials do not include segment
+  detail; segment data need the notes data sets or the filings. No account or key was mentioned. Silent on AI
+  processing. cost stays null because no fee statement was captured on these two pages (the EDGAR access page read
+  in Wave 1 states free access for EDGAR data).
+status: candidate
+evidence:
+- fields: [source]
+  url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+  quote: 'provide the numeric information from the face financials of all financial statements.'
+- fields: [frequency, vintage_mode]
+  url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+  quote: 'Data sets will be updated quarterly.'
+- fields: [license]
+  url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+  quote: 'we cannot guarantee the accuracy of the data sets.'
+  note: Disclaimer on the data-set page; not a use restriction.
+- fields: [license, redistribution_allowed]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Information presented on sec.gov is considered public information and may be copied or further distributed'
+  note: Sentence fragment under the heading "Website Dissemination".
+- fields: [license]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Please consider appropriate citation to the SEC as the source.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'Current guidelines limit users to a total of no more than 10 requests per second'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'We reserve the right to block IP addresses that submit excessive requests.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/about/privacy-information
+  quote: 'The SEC does not allow "unclassified" bots or automated tools to crawl the site.'

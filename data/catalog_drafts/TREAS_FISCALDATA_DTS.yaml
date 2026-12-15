@@ -1,0 +1,86 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: TREAS_FISCALDATA_DTS
+source: US Treasury Fiscal Data, Daily Treasury Statement (table "Deposits and Withdrawals of Operating Cash")
+url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+license: Open data offered free and without restriction; may be copied, adapted, redistributed or otherwise used for non-commercial or commercial purposes (Fiscal Data API documentation)
+tos_url: https://fiscaldata.treasury.gov/api-documentation/
+redistribution_allowed: 'yes (the API documentation says the data may be copied, adapted and redistributed for non-commercial or commercial purposes; see evidence)'
+ai_processing_allowed: ''
+cost: free
+api_key_env: null
+rate_limit: No number published; the API returns HTTP 429 when rate limiting applies; default page size is 100 rows
+frequency: daily
+units: millions of US dollars (figures rounded to the nearest million)
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate: these are the clearest terms of any source reviewed. The licence sentence is on the API
+  documentation page and is worded for the site's data in general; the dataset page itself has no licence text. No
+  account or token is needed. A specific rate limit is not published: the documentation lists a 429 response for
+  rate limiting and gives no number, so the ingestor should page politely and back off on 429. The response-code
+  list also includes a 403 "API Key is not valid" entry although the same page says no key is needed; treat it as a
+  generic code. Base URL as shown on the dataset page: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/ .
+  The endpoint path of this table was not shown in the text the reader received (the endpoint table was empty), so
+  it must be taken from the live page at build time and is left out here. Coverage as shown on the dataset page
+  (reader's paraphrase of the header): 10/03/2005 to 12/11/2026, released daily, last updated 12/14/2026 with new
+  data expected 12/15/2026; this suggests publication on the next business day, but no release time is stated, so
+  the lag fields stay null. Structure break: closing-balance fields are null because of structure changes in April
+  2022, and category names in this table may change over time; mapping categories across the break is an
+  engineering task. Vintages: the page has no revision or restatement note, and the "Reports and Files" list of
+  archived daily PDF issues was empty in the text received, so whether dated PDF issues back to 2005 are complete
+  was NOT verified; vintage_mode stays blank. An announcements workbook exists
+  (https://fiscaldata.treasury.gov/static-data/published-reports/dts/DailyTreasuryStatement_Announcements.xlsx) and
+  may record restatements; not opened. Wave 0 recorded treasury.gov as blocked for code in this container; this
+  agent has no shell and could not test whether api.fiscaldata.treasury.gov is reachable. Silent on AI processing.
+status: candidate
+evidence:
+- fields: [license, cost, redistribution_allowed]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'The data is offered free, without restriction,'
+  note: Continues with the next fragment.
+- fields: [license, redistribution_allowed]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'and available to copy, adapt, redistribute, or otherwise use for non-commercial or commercial purposes.'
+- fields: [license]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'The U.S. Department of the Treasury, Bureau of the Fiscal Service is committed to providing open data as part of its mission'
+- fields: [api_key_env]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'Our API is open, meaning that it does not require a user account or registration for a token.'
+- fields: [rate_limit]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: '429Too Many Requests - Request failed due to rate limiting'
+  note: Row of the response-code table as returned by the reader (code and label run together).
+- fields: [rate_limit]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'Page size: 100'
+- fields: [source]
+  url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  quote: 'The Daily Treasury Statement (DTS) dataset contains a series of tables'
+  note: Continues "showing the daily cash and debt operations of the U.S. Treasury."
+- fields: [units]
+  url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  quote: 'All figures are rounded to the nearest million.'
+- fields: [frequency, typical_release_lag_days]
+  url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  quote: '10/03/2005 — 12/11/2026Released DailyLast Updated 12/14/2026New Data Expected 12/15/2026'
+  note: Header text as returned by the reader, with labels run together; the dash and spacing may differ in raw text.
+- fields: [revision_policy]
+  url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  quote: 'due to DTS structure changes which occurred in April 2022.'
+- fields: [url]
+  url: https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash
+  quote: 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/'
+  note: Base URL of the API as shown on the dataset page.

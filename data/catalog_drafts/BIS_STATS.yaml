@@ -1,0 +1,62 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: BIS_STATS
+source: BIS statistics (for example central bank policy rates, household debt service ratios)
+url: https://www.bis.org/terms_statistics.htm
+license: BIS terms and conditions for the use of BIS statistics (use permitted subject to conditions, including citing the BIS as the source; full conditions captured only as a paraphrase)
+tos_url: https://www.bis.org/terms_statistics.htm
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: No number stated; the BIS may limit or suspend an IP address's access to its data interface without notice (reader's paraphrase)
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED until the terms are checked against raw text, because the operative sentences were returned only as a
+  paraphrase and the page contains a closing limit. As paraphrased by the reader: use of the statistics is
+  unrestricted if the BIS is cited when they are reproduced, any translation is labelled unofficial, and the use
+  does not mislead (for example by implying BIS endorsement); in commercial products their inclusion may not lead
+  to an extra charge; and the page then says no other use is permissible. On that reading, research use with
+  citation is allowed and the terms look permissive, so the likely outcome of a raw-text check is candidate. The
+  page was said to add no extra restriction for series that come from national authorities, while noting that most
+  data sets rely on national statistics. Local storage, bulk download, text and data mining and AI processing are
+  not addressed. Separate terms for the BIS data interface forbid modifying or redistributing the interface
+  software itself and allow the BIS to suspend access. The page says nothing in the statistics is investment
+  advice. Only seven short exact quotes were captured; none of them is the permission sentence, so license is
+  described, not quoted, and redistribution_allowed stays blank.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'No other use is permissible.'
+  note: Closing sentence of the conditions of use, as returned by the reader; the conditions before it were paraphrased.
+- fields: [license]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'the BIS must be cited in your publication or product as the source of the statistics'
+- fields: [license]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'Most of the data sets rely on national statistics as communicated to the BIS by central banks'
+- fields: [license]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'the BIS does not warrant or guarantee the accuracy, completeness or fitness for any contemplated purpose'
+- fields: [license]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'nothing in these statistics shall be construed as containing any investment recommendation or advice.'
+- fields: [rate_limit]
+  url: https://www.bis.org/terms_statistics.htm
+  quote: 'Users may not to modify, distribute, decompile, disassemble, reverse engineer'
+  note: Applies to the BIS data interface software, not to the statistics (reader's summary). Wording as returned, including "may not to".

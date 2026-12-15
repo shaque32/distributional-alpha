@@ -1,171 +1,210 @@
 id: H-consumer_credit-01
-version: 1
-supersedes: null
-author_agent: "consumer_credit (claude-fable-5-2, Wave 1)"
+version: 2
+supersedes: hypotheses/archive/H-consumer_credit-01.v1.yaml
+author_agent: "consumer_credit (claude-fable-5-2, Wave 2b)"
 status: proposed
 claim_level: 3
 regime_conditions: >-
-  Should hold, if at all, in ordinary credit regimes where reported delinquency transitions reflect borrowers'
-  ability to pay: roughly 2003 to 2019 and 2022 onward. Requires that no large transfer, forbearance or
-  credit-reporting suspension is distorting reported flows. Strongest expected effect in rate-hiking phases with
-  elevated inflation (2022 to 2023, and the current phase per research/regime/FACTS.yaml, which is itself not yet
-  raw-verified), when lower-tier borrowers' payment burdens rise fastest. The pandemic window 2020 Q2 to 2021 Q4
-  is pre-declared as a separate regime and excluded from the primary estimate.
+  Retargeted in Wave 2b. The version 1 target (factor-adjusted lender equity returns) cannot be built: no free
+  single-name price source with usable terms exists and the French factor files may not be redistributed
+  (data/MARKET_DATA_GAP.md). The card now claims a predictable OUTCOME (level 3), lender loss rates taken from SEC
+  filings, and makes no claim about prices. Two regime variables, both from usable data and fixed before any target
+  value is read. (1) Transfer and forbearance state T: T = 1 for predictor quarters 2020 Q2 to 2021 Q4, a calendar
+  window set from programme dates verified by fiscal_inflation (first stimulus round March 2020; advance child tax
+  credit paid through December 2021). T = 1 quarters are excluded from the primary estimate and reported
+  separately. (2) Inflation state K, the rule of H-fiscal_inflation-02 adopted unchanged so that the registry holds
+  one definition: K = 1 if the latest 12-month core CPI rate published by BLS at the decision date is above 3.0
+  percent, else K = 0. The claim is stated for T = 0 in both K states. Current reading per
+  research/regime/FACTS.yaml (not raw-verified): core CPI 2.9 percent, so K = 0; a core PCE rule would say the
+  opposite, which is why one rule must be frozen for all cards.
 sign_flip_conditions: >-
-  (1) Transfers and forbearance: reported flows fall while fundamentals worsen (2020 to 2021), so a low flow stops
-  meaning low risk and the sign of any flow-to-return relation can invert. (2) Cycle peaks: when stress flows are at
-  their highest, lender equities are already depressed and expected returns are high, so a LEVEL predictor turns
-  from negative to positive; the test therefore uses the surprise in the flow relative to the baseline, not the
-  level. (3) Rate hikes: card lenders reprice floating APRs upward, so net interest margin can rise faster than
-  losses and the equity response to rising flows can be positive for card issuers while negative for fixed-rate
-  auto and instalment lenders. (4) Student-loan reporting cliffs (2025 Q1) create mechanical jumps in reported
-  flows with no change in underlying ability to pay.
+  For a loss-rate target the predicted sign is positive in every T = 0 regime: new delinquency rolls into
+  charge-off on a regulatory clock. No flip by K is predicted; K enters as an intercept and a size interaction
+  only. This removes version 1 flip (3): in a hiking cycle higher card yields offset losses in earnings and equity,
+  but not in the charge-off rate. Pre-declared exceptions. (1) T = 1: transfers cut reported flows and lender
+  deferral programmes delay charge-offs; the window is excluded. (2) Reporting breaks inside the holdout, declared
+  now: the student-loan reporting cliff (2025 Q1) and the change of credit score in the NY Fed report from 2026
+  Q1. (3) A disclosed change in a lender's charge-off policy or a bulk sale of delinquent debt shifts timing;
+  those lender-quarters are dropped by rule. Losing episodes (research/automation_history/EPISODES.md; they are
+  rates losses, read here for the signal). 1994 and 2004 to 2006: outside the sample. 2013: no stress-flow
+  signal, no forecast. 2016 to 2018: the auto flow rose for years through loan supply and mix; the card uses the
+  four-quarter change and holds the lender's own loan growth and delinquency in the baseline, and predicts that
+  the household flow adds nothing there (the supply reading of H-consumer_credit-03). 2021 to 2023: flows rose
+  from an abnormally low base while the Fed tightened; the card predicts higher charge-offs (K = 1, no flip) and
+  must show the same sign in 2009 to 2019 and in 2022 to 2023 separately. Housing: H-housing-02 predicts that
+  rent-driven stress is hawkish for rates when K = 1; for lenders that means no policy relief inside the horizon,
+  so the size may be larger and the sign is unchanged. Mortgage lock-in (H-housing-01) puts the incidence of
+  tightening on card and auto borrowers: again size, not sign.
 transmission_channel: not_applicable
 mechanism: >-
-  Claim-ladder level 3 with an explicit test of level 4. Household delinquency transition flows for the loan types
-  and age groups where lower-income borrowers are concentrated (auto loans, credit cards, borrowers under 40) carry
-  information about future charge-offs at subprime-exposed lenders. The hypothesis is that the surprise in these
-  flows, relative to what issuers' own monthly credit metrics, guidance and loan growth already reveal, predicts
-  the next three months of factor-adjusted returns of subprime-exposed consumer lenders with a NEGATIVE sign
-  (under-reaction). The author's honest prior is that this fails: issuers publish their own flows monthly and
-  weeks earlier, and published evidence shows contemporaneous, not delayed, pricing of delinquency changes.
+  Level 3, with the author's prior that the increment is zero. Transitions into 30+ day delinquency on auto loans
+  and credit cards (NY Fed panel, a quarterly FLOW) should lead lender net charge-off rates by about two quarters,
+  because supervisory policy sets charge-off at 120 days past due for closed-end and 180 days for open-end retail
+  credit. The test is whether the household-panel flow adds to what each lender's own filings already show: its
+  30+ day rate, its charge-off rate, its allowance and its loan growth. If it does, public household flows hold
+  loss information that issuer disclosures lack. If it does not, the delinquency half of spec H2 has no
+  informational basis even before prices are considered, which is a useful negative result. Folded in from the
+  withdrawn H-consumer_credit-02: the flow should matter more for lower-tier lenders than for prime lenders.
 causal_chain:
-  - "Real income squeeze or payment shock raises new 30+ day delinquency transitions among lower-tier borrowers (FLOW)."
-  - "Transitions roll to 90+ days and charge-off over the following two to three quarters at lenders concentrated in those borrowers."
-  - "Lenders raise provisions and cut guidance; if the market had not fully priced the household-level flow, their equity under-performs the factor model after the release."
-  - "If the market already extracts the same information from issuer monthly 8-K metrics, the household flow adds nothing and the incremental out-of-sample R-squared is zero."
+  - "A payment shock or real-income squeeze raises new 30+ day delinquency on auto loans and credit cards (FLOW, NY Fed report, about 45 days after quarter end)."
+  - "Unpaid accounts reach the charge-off point 120 to 180 days after the due date, so lender net charge-off rates rise about two quarters later."
+  - "The rise is larger at lenders whose receivables are concentrated in lower-score borrowers."
+  - "If each lender's own 30+ day rate, already filed for the same quarter, carries the same information, the household flow adds nothing and the increment is zero."
 why_overlooked: >-
-  Probably not overlooked. The NY Fed report is widely covered and arrives about six weeks after quarter end, after
-  issuers' own monthly data. The only angle that may be under-used is the composition of the flow (which loan types
-  and ages) relative to each lender's disclosed borrower mix, which analysts covering single names rarely aggregate.
+  Probably not overlooked. Lenders file their own delinquency figures for a quarter three to six weeks before the
+  NY Fed release for that quarter. The only candidate for neglect is composition: a market-wide flow by loan type
+  and age set against each lender's borrower mix.
 market_implied_expectation:
   instrument: >-
-    Loss expectations embedded in listed consumer-lender equity prices; management net charge-off guidance and
-    allowance ratios; a consumer-sector high-yield spread index (licensed, not available free).
-  source: >-
-    SEC EDGAR 8-K and 10-Q exhibits (free) for guidance and monthly credit metrics; ICE BofA spread indexes via
-    FRED are restricted to three years of history and internal use, so no free spread-implied expectation exists
-    for the development sample.
+    None obtained. The level 4 objects would be consensus net charge-off and provision forecasts (paid) and lender
+    equity returns (no licensed price source). Management loss guidance in 8-K exhibits is public but unstructured
+    and is not used.
+  source: "Paid analyst-estimate databases (not obtained); SEC EDGAR for guidance text"
   obtained: false
 baseline_set:
-  - "Lagged issuer-level monthly net charge-off rate and 30+ day delinquency rate, levels and changes (EDGAR 8-K)"
-  - "Change in management net charge-off guidance and in allowance-to-loans ratio"
-  - "Lender loan growth over prior one and three years"
-  - "Fama-French five factors plus momentum, plus a bank-industry portfolio return (Kenneth French Data Library)"
-  - "Change in 2-year Treasury yield and 10-year minus 2-year slope (H.15)"
-  - "Excess return of a broad high-yield bond ETF over a duration-matched Treasury ETF, as a PROXY for the licensed high-yield spread"
-  - "Lagged aggregate releases: unemployment rate, initial claims, real PCE, Fed aggregate charge-off and delinquency rates, G.19 revolving credit growth, senior loan officer survey standards on consumer loans"
-  - "Lagged target return over one and three months"
-  - "Consensus earnings revisions for the lenders (likely paid; if unavailable, stated as a missing baseline)"
+  - "Lagged target: seasonal random walk of the lender's loss rate (same quarter a year earlier) and its last two quarterly changes"
+  - "Lender's own 30+ day delinquency rate and allowance-to-receivables ratio from the latest 10-Q or 10-K accepted before the decision date"
+  - "Lender's own three-year receivables growth (the predictor of H-consumer_credit-03), so that stress flows must add to the supply-side rival"
+  - "Board aggregate charge-off and delinquency rates on credit cards and other consumer loans, latest published quarter"
+  - "Unemployment rate and 12-month core CPI (BLS), G.19 revolving and nonrevolving credit growth, change in the 2-year Treasury yield (H.15)"
+  - "Intercepts for K and for calendar quarter (the flow is not seasonally adjusted; no full-sample seasonal filter)"
+  - "Means-tested transfer cash flow m of H-fiscal_inflation-01 (Daily Treasury Statement), the cash-dated control for transfers outside the T window"
+  - "Missing and stated: consensus loss forecasts and earnings revisions (paid); credit spreads (no free history)"
 alternative_forecast: >-
-  A positive surprise in lower-tier delinquency transition flows (auto and card 30+ transitions; 90+ transitions
-  for borrowers under 40) predicts a negative three-month factor-adjusted return for the subprime-exposed lender
-  basket, measured from the close of the first trading day after the NY Fed release, incremental to the baseline.
+  For lender i and predictor quarter q: Y(i,q+2) - Y(i,q) = baseline + b*x(q) + c*x(q)*E(i), where Y is the
+  annualised net charge-off rate, x is the four-quarter change in the mean of the auto and credit-card transition
+  rates into 30+ day delinquency, standardised recursively, and E(i) = 1 for lower-tier lenders (classification
+  defined in H-consumer_credit-03). Predicted: b > 0 and c > 0. Pooled ridge with lender fixed effects,
+  walk-forward, errors clustered by quarter. Decision date per lender: the later of the NY Fed release for q and
+  the EDGAR acceptance of the lender's own report for q, plus one business day.
 predictors:
-  - name: "Transition into delinquency (30+) by loan type, auto loans and credit cards, percent of balance, quarterly change and surprise"
+  - name: "x: transition into delinquency (30+) by loan type, auto loans and credit cards, percent of balance, four-quarter change"
     source: "NY Fed Quarterly Report on Household Debt and Credit (Consumer Credit Panel/Equifax)"
     stock_or_flow: flow
     frequency: quarterly
     release_lag_days: 45
     vintage_mode: reconstructed
-    split_unit: aggregate
-  - name: "Transition into serious delinquency (90+) by age group, under 40 versus 40 and over"
+    split_unit: other
+  - name: "Secondary, one extra trial: transition into serious delinquency (90+) for credit cards and for auto loans, under-40 minus 40-and-over, four-quarter change"
     source: "NY Fed Quarterly Report on Household Debt and Credit"
     stock_or_flow: flow
     frequency: quarterly
     release_lag_days: 45
     vintage_mode: reconstructed
     split_unit: other
-  - name: "Issuer monthly net charge-offs (baseline control, also used to form the surprise)"
-    source: "SEC EDGAR, Form 8-K monthly credit statistics exhibits"
+  - name: "K: regime variable, 12-month core CPI inflation above 3.0 percent, as published at the decision date"
+    source: "BLS Consumer Price Index release"
     stock_or_flow: flow
     frequency: monthly
     release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Lender's own 30+ day delinquency rate, allowance and receivables (baseline inputs, as filed)"
+    source: "SEC Financial Statement Data Sets and Financial Statement and Notes data sets (XBRL, 10-Q and 10-K)"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: 40
     vintage_mode: native
     split_unit: firm
 target: >-
-  Three-month return of an equal-weighted basket of listed subprime-exposed US consumer lenders in excess of a
-  stated factor model (Fama-French five factors, momentum, bank-industry portfolio, change in 2-year yield),
-  starting the trading day after each NY Fed release. Secondary: the same basket minus a prime-exposed lender or
-  bank-industry portfolio. Exposure classification must be validated from 10-K credit-score disclosures.
-horizon_months: 3
-n_eff_estimate: 84
-min_detectable_oos_r2: 0.07
+  Primary: change over the next two quarters in the lender's annualised net charge-off rate (write-offs net of
+  recoveries over average receivables), from the SEC Financial Statement and Notes data sets as filed, for the
+  lender universe defined in H-consumer_credit-03. Secondary, one extra trial each: (a) provision for credit
+  losses over average receivables from the face financials, with a pre-declared break at CECL adoption on
+  2020-01-01; (b) the Board's aggregate charge-off rate on credit cards and other consumer loans, which gives a
+  longer sample but a weaker baseline because issuer reports cannot enter it. All are loss outcomes against a
+  mechanical forecast, a PROXY for surprise against consensus: not a return and not a market error. Development
+  targets end with reports accepted by EDGAR on or before 2023-12-31.
+horizon_months: 6
+n_eff_estimate: 24
+min_detectable_oos_r2: 0.26
 tradable_instrument: >-
-  Large-cap listed consumer-lender common stocks (candidate universe from memory, unverified: Capital One,
-  Synchrony, Ally, OneMain, Bread Financial, Credit Acceptance, and delisted predecessors), hedged with a
-  financial-sector ETF. Research target only at this stage.
+  None claimed at level 3. If a licensed price source is approved, the instrument would be large-cap listed
+  consumer-lender shares hedged with a financial-sector fund, as in version 1.
 tradable_proxy_tracking_error: >-
-  Unknown. The equity basket is a proxy for the consumer-sector high-yield spread named in spec H2; equity returns
-  also load on net interest margin, buybacks and regulation, so tracking error to a credit spread is expected to be
-  large and has not been measured. Borrow cost and short-squeeze history not assessed.
+  Not applicable: no return series can be built from usable data, and a loss-rate forecast is not a tradable
+  quantity.
 evidence:
   - type: observed
     text: "The NY Fed report publishes delinquency transition (flow) series by loan type; this is the only regular, timely public delinquency flow found."
     citation_url: "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q3.pdf"
     quote: "Transition into Delinquency (30+) by Loan Type"
   - type: observed
-    text: "The same report splits serious-delinquency transitions by age, not by income. Age is the only regular demographic split of the flow."
+    text: "The same report splits serious-delinquency transitions by age for cards and for auto loans. Age is the only regular demographic split of the flow; there is no income split."
     citation_url: "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q3.pdf"
-    quote: "Quarterly Transition into Serious Delinquency (90+) by Age"
+    quote: "Transition into Serious Delinquency (90+) for Credit Cards by Age"
   - type: observed
-    text: "Level 3, against a lead: after 1999 a bank stock index moved with same-quarter delinquency changes, which is contemporaneous pricing; the paper does not test leads or lags."
-    citation_url: "https://jfi-aof.org/index.php/jfi/article/download/2339/1910/7452"
-    quote: "and negatively related to delinquency changes."
+    text: "Level 2, basis for the two-quarter horizon: supervisory policy fixes the charge-off point for open-end retail credit (and at 120 days for closed-end credit)."
+    citation_url: "https://www.federalreserve.gov/frrs/guidance/uniform-retail-credit-classification-and-account-management-policy.htm"
+    quote: "open-end retail loans that become past due 180 cumulative days"
   - type: observed
-    text: "The same relation is absent before 2000, so it is not stable across periods."
-    citation_url: "https://jfi-aof.org/index.php/jfi/article/download/2339/1910/7452"
-    quote: "But for the pre-2000 period, these statistically significant relationships disappear."
-  - type: observed
-    text: "The market already receives issuer-level charge-off and delinquency data monthly, by segment, ahead of any household release."
+    text: "Against the hypothesis: issuers publish their own charge-off and delinquency data, some monthly, ahead of any household release."
     citation_url: "https://www.sec.gov/Archives/edgar/data/0000927628/000092762816000149/marchcreditmetricsexhibit9.htm"
     quote: "Monthly Charge-off and Delinquency Statistics"
   - type: observed
-    text: "Level 3: analysts' loss forecasts do not use public credit disclosures efficiently, which leaves room for a forecast edge on losses (not shown for returns)."
+    text: "Level 3: public credit disclosures can forecast realised credit losses a year ahead, so loss outcomes are predictable from filings; this supports the baseline more than the household flow."
     citation_url: "https://business.columbia.edu/press-release/cbs-press-releases/new-metric-makes-it-possible-identify-banks-expected-losses-using"
     quote: "a better predictor of one-year-ahead realized credit losses than any other publicly disclosed"
   - type: observed
-    text: "Markets assess bank condition better than slower official assessments, which argues that equity prices lead official credit data."
-    citation_url: "https://www.federalreserve.gov/pubs/feds/1998/199832/199832abs.html"
-    quote: "supervisory assessments are much less accurate overall."
+    text: "Level 3, against a lead in prices: a bank stock index moved with same-quarter delinquency changes after 1999; the paper does not test leads."
+    citation_url: "https://jfi-aof.org/index.php/jfi/article/download/2339/1910/7452"
+    quote: "and negatively related to delinquency changes."
   - type: observed
-    text: "Regime break: a macro model of card delinquency far over-predicted in 2020 because transfers and forbearance cut the link from unemployment to delinquency."
+    text: "Regime break behind the T window: a macro model of card delinquency far over-predicted in 2020."
     citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html"
     quote: "leads the model to far over-predict the level of delinquency rates"
+  - type: observed
+    text: "Data fact. Loss detail in the notes to financial statements is published as structured data from 2009."
+    citation_url: "https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets"
+    quote: "provide the text and detailed numeric information from all financial statements and their notes."
+  - type: observed
+    text: "Data fact. The Board's aggregate charge-off rates arrive about two weeks after the NY Fed report for the same quarter."
+    citation_url: "https://www.federalreserve.gov/releases/ChargeOff/about.htm"
+    quote: "Data for each calendar quarter become available approximately sixty days after the end of the quarter."
   - type: speculation
-    text: "No study was found that tests NY Fed transition flows against consumer-lender excess returns; the under-reaction claim is the author's conjecture and the prior is that it fails."
+    text: "No study was found that tests NY Fed transition flows against lender loss rates beyond issuers' own disclosures. The increment is the author's conjecture and the prior is that it is zero."
     citation_url: null
     quote: null
 competing_explanations:
-  - "Full efficiency: issuer monthly metrics and guidance already contain the household flow; incremental R-squared is zero."
-  - "Reverse timing: lender equity returns lead reported household flows (equity is the leading indicator, the flow the lagging one)."
-  - "Risk premium, not error: rising delinquency flows coincide with a higher required return on lender equity, so any predictability is compensation for recession risk and vanishes after factor adjustment."
-  - "Supply side: lender under-performance is predicted by the lender's own prior loan growth, not by borrower stress flows (see H-consumer_credit-03)."
-  - "A hidden rates or recession bet: the predictor proxies for the yield curve or unemployment claims."
+  - "Full information in filings: the lender's own 30+ day rate already contains the household flow; the increment is zero."
+  - "Mean reversion: after 2021 charge-offs returned from abnormally low levels, which any rising series predicts; the lagged-target terms must absorb this."
+  - "Supply side: later losses follow the lender's own earlier loan growth, and the stress flow is a lagging symptom (H-consumer_credit-03)."
+  - "Timing artefact: the household flow only fills the gap before aggregate bank data appear; this explains a pass on the aggregate target but not on the lender panel."
+  - "Unemployment drives both the flow and the losses, and the aggregate baseline already carries it."
 falsification_rule: >-
-  Reject if, in walk-forward tests on the development sample with the pandemic window excluded by pre-declared
-  rule, the flow surprise does not give out-of-sample R-squared above zero against the nested baseline with
-  Clark-West one-sided p below 0.05, or if the sign differs between 2003 to 2012 and 2013 to 2023 without the
-  ex-ante reasons listed in sign_flip_conditions, or if the result disappears when either credit cycle (2006 to
-  2010, 2022 to 2023) is left out. Also reject if lagged lender returns predict the flow better than the flow
-  predicts returns (Granger-style reverse test), which would show the flow lags.
+  Registered test. Predictor: x, four-quarter change in the NY Fed 30+ day transition rate for auto loans and
+  credit cards. Target: two-quarter change in the lender net charge-off rate (SEC notes data, as filed). Horizon:
+  6 months from the per-lender decision date. Sign: b > 0. Baseline: the baseline_set above. Sample: predictor
+  quarters 2009 Q2 to 2023 Q1 with T = 1 quarters removed. Test: pooled walk-forward out-of-sample R-squared
+  against the nested baseline, Clark-West one-sided, errors clustered by quarter, most conservative of
+  non-overlapping and Hodrick-corrected estimates. Threshold: reject if out-of-sample R-squared is at or below
+  zero or p is 0.05 or more; or if b is not positive in both 2009 to 2019 and 2022 to 2023; or if the result
+  disappears when either period is left out; or if lagged lender loss rates predict x better than x predicts them
+  (reverse test). Coverage rule, applied to tag-presence counts before any value is read: fewer than 12 lenders
+  with at least 32 quarters of the charge-off measure makes the primary test untestable, and only the two
+  secondary targets are run, labelled exploratory. A pass is a predictable outcome, not evidence of mispricing.
 data_feasibility:
   free: true
   licensed: false
-  history_start: "2003 (transition series start is unverified; a separate 1999 to 2003 historical file is listed)"
+  history_start: "2009-Q2"
   notes: >-
-    Predictors are free public aggregates from the NY Fed and SEC EDGAR. No native vintages for the NY Fed series;
-    archived quarterly PDFs may allow reconstruction (unverified). The spec's spread target is NOT free: ICE BofA
-    indexes on FRED carry three years of history and an internal-use restriction. Proposed free PROXY target is the
-    factor-adjusted lender equity basket. Free daily equity prices including DELISTED lenders are not yet sourced;
-    without delisted names the target has survivorship bias. Licence terms for every source are undetermined and
-    belong to data_licensing and the user. Consensus earnings revisions are probably paid.
+    All inputs come from sources in the usable set: NY Fed report (terms allow use with attribution), SEC
+    structured data sets (the SEC site states that its information is public and may be copied; 10 requests per
+    second limit), BLS, Federal Reserve Board. licensed=false means catalog entries are still to be approved. The
+    Board charge-off release is a Board release compiled from Call Reports, not yet in the catalog. Net
+    charge-offs are not on the face of the statements; they sit in the allowance roll-forward in the notes, so
+    the notes data sets are required, and the XBRL tags used by each lender were NOT checked. No native vintages
+    for the NY Fed series; the start of the transition series (about 2003) is unverified. Ruled out: equity
+    returns, credit spreads and consensus forecasts (no free licensed source). Philadelphia Fed, FRED and CFPB
+    series are not used.
 priority_scores: {}
 open_risks:
-  - "Effective sample: n_eff_estimate of 84 is the count of non-overlapping quarters in 2003 to 2023; the data contain only two household credit cycles and one policy-distorted episode, and the predictor is highly persistent, so independent information is far smaller."
-  - "min_detectable_oos_r2 of 0.07 is the author's rough approximation for a single predictor at 80 percent power with 84 observations; it must be recomputed by code and will be higher after persistence adjustment."
-  - "Construct validity: the split is loan type and age of individuals with a credit report, not household income. It must not be reported as a lower-income household result."
-  - "Survivorship: failed and acquired subprime lenders are the informative cases and are missing from most free price sources."
-  - "Release timing: the 45-day lag and exact release dates are unverified; the 8-K lag of 15 days is unverified."
-  - "All quotes came through a summarizing fetch tool and are not yet checked against raw pages."
-  - "Seasonality: transitions are not seasonally adjusted in the source; a seasonal filter fitted on the full sample would leak."
+  - "Effective sample: about 49 usable predictor quarters, 24 non-overlapping two-quarter windows, and at most two loss cycles (the post-2009 decline and the 2022 to 2023 rise). n_eff_estimate 24 counts windows, not cycles."
+  - "min_detectable_oos_r2 0.26 is the rough approximation used by other cards (one predictor, one-sided 5 percent, 80 percent power, n = 24); code must recompute it for the panel."
+  - "XBRL tag coverage for net charge-offs and 30+ day delinquency is unverified and many lenders use custom tags; the coverage rule may void the primary test."
+  - "Whether a report filed in early 2024 for 2023 Q4 belongs to the holdout is the director's call; the card takes the conservative reading (acceptance date)."
+  - "Construct validity: the split is loan type and age of individuals with a credit report, not household income; lower-tier lender is a credit-score classification from 10-K text."
+  - "The lender universe and the lower-tier classification are unvalidated and small (perhaps 10 to 20 lenders, author estimate)."
+  - "release_lag_days 45 (NY Fed) and 40 (10-Q) are single observations or filing deadlines, not measured maxima."
+  - "The author model knows the 2022 to 2026 path of lender losses; only a forward test is clean."
+  - "Quotes came through a summarizing reader and must pass the code citation check."

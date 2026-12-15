@@ -1,16 +1,17 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; terms found and status changed in Wave 2b, 2026-12-15).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: BEA_PCE
 source: BEA personal income and outlays
 url: https://www.bea.gov/data/income-saving/personal-income
-license: ''
-tos_url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-redistribution_allowed: ''
+license: Public domain unless stated otherwise (BEA website FAQ); may be used or reproduced without specific permission; citation requested
+tos_url: https://www.bea.gov/help/faq/147
+redistribution_allowed: 'yes (public domain; may be used or reproduced without specific permission; citation "Source: U.S. Bureau of Economic Analysis" requested; see evidence)'
 ai_processing_allowed: ''
 cost: null
-api_key_env: BEA_API_KEY
-rate_limit: 100 requests per minute, 100 MB per minute, 30 errors per minute; HTTP 429 and a 60-second timeout when exceeded
+api_key_env: null
+rate_limit: null
 frequency: null
 units: null
 seasonal_adj: null
@@ -26,50 +27,63 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  BLOCKED for two reasons, neither of which is evidence of a restrictive licence. (1) Authenticated: the API needs a
-  registered UserID and agents may not register; BEA_API_KEY may be used only if the human already holds one and
-  approves. (2) Licence not verified: the API terms of service as read do not state the copyright or public-domain
-  status of BEA data and do not address copying or redistribution, and no BEA page stating that status was found
-  within the fetch budget (a site search returned only old Survey of Current Business files). license and
-  redistribution_allowed therefore stay blank. Next step for the human or a later wave: fetch BEA's website policy
-  page, and check whether the interactive tables or flat files can be downloaded without a key. The API terms require
-  a notice on services that use the API and forbid implying endorsement. The data page was not fetched, so frequency,
-  release lag and revision policy stay blank. No native vintages are documented in the pages read. The terms are
-  silent on AI processing. Wave 0 noted that this container's network policy blocks bea.gov for code.
-status: BLOCKED-PENDING-HUMAN
+  Wave 2b: status changed from BLOCKED-PENDING-HUMAN to candidate, for access by direct file download only. (1)
+  Licence: two BEA help pages state that information on the BEA website is in the public domain and may be used or
+  reproduced without specific permission, and ask for a citation. The reader returned the statements as fragments
+  and said the answer begins with a qualifier ("unless stated otherwise"); confirm against raw text. (2) Access: the
+  BEA API still needs a registered UserID, and agents may not register, so api_key_env is set to null and the API is
+  out of scope unless the human supplies a key (API terms and limits are in the Wave 1 evidence below). The release
+  page lists files at plain URLs with no login, registration or key mentioned: the full release PDF, a "Historical
+  Comparisons" workbook and a source-data table; the BEA open-data page says data sets can be downloaded as CSV,
+  XLS or ZIP. No page read says in words that no key is needed, and the national flat-file page returned navigation
+  only, so a code test of one file URL is still required. Wave 0 noted that this container's network policy blocks
+  bea.gov for code. (3) Timing: the page showed "Current release: November 25, 2026" and "Next release: December 23,
+  2026"; the page does not state the frequency in words, so frequency and lags stay blank. (4) Vintages: the page
+  says previously published estimates have since been revised and links a "Data Archive"
+  (https://apps.bea.gov/histdatacore/histChildLevels.html?HMI=2), which was not fetched; if it holds each past
+  release it could serve as a native-vintage source, but that is not verified, so vintage_mode stays blank. Silent on
+  AI processing.
+status: candidate
 evidence:
-- fields: [license, tos_url]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'All of the content, documentation, code and related materials made available to you through the API'
-  note: Scope sentence fragment; the reader gave the continuation as "are subject to these terms."
+- fields: [license, redistribution_allowed]
+  url: https://www.bea.gov/help/faq/147
+  quote: 'is in the public domain and may be used or reproduced without specific permission.'
+  note: Answer to the question "Are the information and data presented on the BEA web site copyright-protected?". Fragment; the reader said the sentence opens with an "unless stated otherwise" qualifier.
 - fields: [license]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'You may use the BEA API to develop a service or service to search, display, analyze, retrieve, view and otherwise'
+  url: https://www.bea.gov/help/faq/147
+  quote: 'Are the information and data presented on the BEA web site copyright-protected?'
 - fields: [license]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA.'
-  note: Required notice text.
-- fields: [license]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'You may not modify or falsely represent content accessed through the API and still claim the source is the BEA.'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'your ability to use the API may be temporarily or permanently blocked.'
+  url: https://www.bea.gov/help/faq/145
+  quote: 'the information posted on the BEA web site is in the public domain.'
+  note: Answer to the question "Is permission needed to reproduce information from the BEA web site?".
+- fields: [redistribution_allowed]
+  url: https://www.bea.gov/help/faq/145
+  quote: 'Source: U.S. Bureau of Economic Analysis'
+  note: Citation wording that BEA says it would appreciate (the surrounding sentence was paraphrased by the reader).
+- fields: [url]
+  url: https://www.bea.gov/open-data
+  quote: 'Datasets are available to download in CSV, XLS, and/or ZIP Formats.'
+- fields: [url]
+  url: https://www.bea.gov/open-data
+  quote: 'BEA makes its statistics available to the public in many formats.'
+- fields: [typical_release_lag_days]
+  url: https://www.bea.gov/data/income-saving/personal-income
+  quote: 'Current release: November 25, 2026'
+- fields: [typical_release_lag_days]
+  url: https://www.bea.gov/data/income-saving/personal-income
+  quote: 'Next release: December 23, 2026'
+- fields: [revision_policy, vintage_mode]
+  url: https://www.bea.gov/data/income-saving/personal-income
+  quote: 'Previously published estimates contain historical data and have since been revised.'
 - fields: [api_key_env]
   url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
   quote: 'Before using the API, users must obtain a unique 36-character UserID by registering at'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Number of requests per minute (100), and/or'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Data volume retrieved per minute (100 MB), and/or'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Errors per minute (30)'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'pause retrieval activity for the throttle timeout period (1 minute / 60 seconds) before attempting additional requests.'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'each throttling error response will return an HTTP 429 (too many requests) status code'
+  note: Wave 1 evidence. Applies to the API only, which this entry does not use.
+- fields: [license]
+  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
+  quote: 'This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA.'
+  note: Wave 1 evidence. Notice required of services that use the API; not needed for direct file downloads.
+- fields: [license]
+  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
+  quote: 'You may not modify or falsely represent content accessed through the API and still claim the source is the BEA.'
+  note: Wave 1 evidence (API terms).

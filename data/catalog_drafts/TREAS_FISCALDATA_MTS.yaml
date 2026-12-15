@@ -1,0 +1,56 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: TREAS_FISCALDATA_MTS
+source: US Treasury Fiscal Data, Monthly Treasury Statement tables
+url: https://fiscaldata.treasury.gov/api-documentation/
+license: Open data offered free and without restriction; may be copied, adapted, redistributed or otherwise used for non-commercial or commercial purposes (Fiscal Data API documentation)
+tos_url: https://fiscaldata.treasury.gov/api-documentation/
+redistribution_allowed: 'yes (the API documentation says the data may be copied, adapted and redistributed for non-commercial or commercial purposes; see evidence)'
+ai_processing_allowed: ''
+cost: free
+api_key_env: null
+rate_limit: No number published; the API returns HTTP 429 when rate limiting applies; default page size is 100 rows
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate on the same site-wide terms as TREAS_FISCALDATA_DTS. Everything specific to this dataset is
+  NOT verified: the Monthly Treasury Statement dataset page was not fetched (fetch budget), so its URL, table list,
+  endpoint paths, first month, release day, release lag and revision behaviour are unknown to this agent, and the
+  url field above points to the API documentation, which only names the dataset. Whether the archived monthly PDF
+  issues (the fiscal_inflation agent names fiscal.treasury.gov/files/reports-statements/mts/) are complete back to
+  1998 or earlier, and so usable as native vintages, was not verified either; fiscal.treasury.gov is a different
+  site from fiscaldata.treasury.gov and its terms were not read. No account or token is needed for the API. Wave 0
+  recorded treasury.gov as blocked for code in this container; reachability of api.fiscaldata.treasury.gov was not
+  tested. Silent on AI processing.
+status: candidate
+evidence:
+- fields: [license, cost, redistribution_allowed]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'The data is offered free, without restriction,'
+  note: Continues with the next fragment.
+- fields: [license, redistribution_allowed]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'and available to copy, adapt, redistribute, or otherwise use for non-commercial or commercial purposes.'
+- fields: [api_key_env]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'Our API is open, meaning that it does not require a user account or registration for a token.'
+- fields: [rate_limit]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: '429Too Many Requests - Request failed due to rate limiting'
+  note: Row of the response-code table as returned by the reader (code and label run together).
+- fields: [source]
+  url: https://fiscaldata.treasury.gov/api-documentation/
+  quote: 'For example, the Monthly Treasury Statement (MTS) dataset contains multiple APIs'

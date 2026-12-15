@@ -79,3 +79,15 @@ pilots:
   - {name: "Coding loop: HAC and Clark-West", model: claude-fable-5-2, effort: high, duration_ms: 160723, tokens: 57431, tool_uses: 3, outcome: "20 of 21 tests passed; 1 test judged mis-specified, not weakened"}
   - {name: "Card-writing format test", model: claude-fable-5-2, effort: high, duration_ms: 19104, tokens: 47333, tool_uses: 1, outcome: "parseable YAML; schema drift caught by lab validate"}
   - {name: "Opus effort probe", model: claude-opus-5-5, effort: xhigh, duration_ms: 7046, tokens: 42591, tool_uses: 0, outcome: "completed; reported model ID and an effort value"}
+addendum_2026_12_15_wave2b:
+  context: >-
+    After a worker restart during Wave 2b, this session's working directory became the repository root and the
+    repository's .claude/agents definitions loaded (they appeared as selectable agent types).
+  check_1: >-
+    Now verified for model and tools: a probe launched as subagent type rates_front_end (no per-call override) reported
+    model ID claude-fable-5-2 and exactly the frontmatter tool list (Read, Write, Edit, WebFetch, WebSearch, Glob, Grep)
+    with no Bash. Effort was not stated in its context, so the effort pin remains unconfirmed.
+  check_5: >-
+    Still not verified, now leaning failed: with the session at the repository root, the director's own tool calls
+    produced no hook log, so project hooks did not fire in this environment. Frontmatter tool allowlists do hold, which
+    removes the shell from research and checker roles; diff-based path checks remain the write control.

@@ -1,104 +1,143 @@
 id: H-rates_front_end-02
-version: 1
-supersedes: null
-author_agent: "rates_front_end (claude-fable-5-2, Wave 1)"
+version: 2
+supersedes: hypotheses/archive/H-rates_front_end-02.v1.yaml
+author_agent: "rates_front_end (claude-fable-5-2, Wave 2b)"
 status: proposed
 claim_level: 3
 regime_conditions: >-
-  Falsification card for the Stevenson-type mechanism. The mechanism is written as proposition S: when the bottom
-  of the income distribution is doing worse relative to the top, short rates end below what forecasters expected,
-  because expectations are formed from aggregate (mean) data. S is claimed for periods when the Fed is not
-  inflation-constrained (real-time 12-month core PCE inflation at or below 2.5 percent, threshold to be frozen
-  before Gate 1), and it must hold inside 2009 to 2015, the regime in which the anecdote arose. In the current
-  regime (FACTS.yaml: policy rate raised 2026-12-09, core PCE 3.3 percent) S makes no "realized below expected"
-  prediction.
+  Falsification card for the Stevenson-type mechanism, written as proposition S: when the bottom of the
+  distribution does worse relative to the middle or top, short rates end below what forecasters expected,
+  because expectations are formed from aggregate data. S is claimed only when the Fed is not
+  inflation-constrained (C = 0, defined from BLS core CPI and the Board SEP in H-rates_front_end-04). Two
+  designs, both registered here. Design U (usable now): the expectation is the FOMC's own SEP median and the
+  predictor is the BLS wage gap W of H-rates_front_end-01; this tests whether the Committee, which reads
+  aggregates, is surprised in the direction S says. Design L (long sample, blocked): the version 1 test of the
+  Michigan income-tercile expectations gap against SPF bill-rate errors, kept unchanged and run only if the
+  Wave 2b licensing follow-up clears the University of Michigan and the Philadelphia Fed. Current regime:
+  C = 1 (SEP median core PCE for 2026 read as 3.3 percent), so S makes no "realized below expected"
+  prediction for 2027.
 sign_flip_conditions: >-
-  The coefficient on the bottom-minus-top gap may be zero or of opposite sign when the Fed is inflation-constrained
-  (rule in H-rates_front_end-04), because a sentiment gap opened by rising prices of necessities signals inflation
-  that the Fed tightens against. A second known contaminant: top-tercile sentiment follows equity prices, so the
-  gap can widen in an equity rally with no change at the bottom; lagged equity and house-price returns are
-  therefore partialled out. Any other sign change is an unpredicted flip and falsifies S.
+  (1) C = 1: coefficient zero or of opposite sign, by the rule of H-rates_front_end-04. (2) A gap opened by
+  prices and not by nominal income is not evidence for S: this is why design U uses a nominal wage gap, and
+  why the usable sentiment substitute is an expected-income gap and not a general sentiment gap (the
+  Michigan gap of design L can fall because necessities prices rise; in design L the price squeeze of
+  H-fiscal_inflation-02 is therefore partialled out). (3) Top-group sentiment follows equity prices, so lagged
+  equity returns are partialled out in design L. Losing episodes: in December 2021 the SEP median for
+  end-2022 was 0.9 percent and the range ended at 4-1/4 to 4-1/2 percent (EPISODES.md, episode 5), a positive
+  error shared by the Committee. C was 1 and low-wage pay was outpacing the median, so S claimed no negative
+  error there; under the symmetric reading it pointed the right way. In 2013 C was 0 and the front-end view
+  held. A sign change not covered by (1) to (3) falsifies S.
 transmission_channel: aggregate_data_surprise
 mechanism: >-
-  If S is true, three things must all be observable. I1, distribution-specific content: the bottom-minus-top gap
-  predicts the short-rate expectation error after controlling for the all-household version of the same series
-  and the baseline. I2, sign and regime: a weaker bottom relative to the top predicts a realized rate below the
-  forecast when the Fed is not inflation-constrained, and inside 2009 to 2015 it explains variation in the error
-  beyond a subsample constant (a constant is premium or generic lower-for-longer, which secular stagnation or any
-  slack measure would also give). I3, direction of mediation: the same gap predicts forecast errors in aggregate
-  demand (unemployment above forecast, real consumption growth below forecast). If rates are predicted but demand
-  errors are not, the channel is not the one S describes. Failing any of I1 to I3 falsifies S on public data.
+  If S is true, three things must be observable. I1, distribution-specific content: the bottom-relative gap
+  predicts the short-rate expectation error after controlling for its own aggregate counterpart (median
+  earnings growth in design U, the all-household expectations index in design L). I2, sign and regime: a
+  weaker bottom predicts a realized rate below the expectation when C = 0. I3, direction of mediation: the
+  same gap predicts an unemployment rate above the expectation. If rates are predicted and unemployment is
+  not, the channel is not the one S describes. Failing any of I1 to I3 falsifies S on the data of that design.
 causal_chain:
-  - "Expected-conditions sentiment of the bottom income tercile falls relative to the top tercile (a FLOW of survey responses, not revised)."
-  - "Aggregate sentiment and aggregate releases, which weight high-income spending heavily, do not yet show weakness."
-  - "Professional forecasts of unemployment, real consumption and the 3-month bill rate are too optimistic about demand."
-  - "Unemployment ends above forecast and consumption growth below forecast (I3)."
-  - "The 3-month bill rate four quarters ahead ends below the SPF median forecast (I1, I2)."
+  - "First-decile earnings growth falls behind median growth (W positive), or lower-income households expect weaker income growth than higher-income households."
+  - "Aggregate releases, which weight higher-income spending heavily, do not yet show weakness."
+  - "The SEP median (design U) or the SPF median (design L) is too optimistic about demand."
+  - "The fourth-quarter unemployment rate ends above the projection (I3)."
+  - "The federal funds target midpoint at the next year-end ends below the SEP median (design U); the 3-month bill rate ends below the SPF forecast (design L)."
 why_overlooked: >-
-  Speculation. The income-tercile sentiment tables are public but get little attention next to the headline index,
-  and survey forecasters may weight the aggregate. The opposite is at least as likely: the gap may only restate
-  equity prices and aggregate sentiment, in which case this card produces the valid negative result the spec
-  allows for.
+  Speculation. Decile earnings and income-split expectations get little attention next to headline series.
+  The opposite is at least as likely: the gap restates the aggregate cycle, and this card then returns the
+  valid negative result the spec allows for. In design U a pass would say only that the Committee was
+  surprised; it would say nothing about market pricing.
 market_implied_expectation:
   instrument: >-
-    Not a market price. The expectation tested is the SPF median forecast of the quarterly-average 3-month Treasury
-    bill rate four quarters ahead (TBILL). A market-implied path from fed funds and SOFR futures would be the
-    level 4 object and is believed paid.
-  source: "Federal Reserve Bank of Philadelphia, Survey of Professional Forecasters, https://www.philadelphiafed.org/surveys-and-data/tbill"
+    Not a market price. Design U: FOMC SEP median projection of the federal funds rate at the next year-end.
+    Design L: SPF median forecast of the 3-month Treasury bill rate four quarters ahead. A futures-implied
+    path would be the level 4 object and is paid.
+  source: "Federal Reserve Board, Summary of Economic Projections (projection tables linked from https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm). Blocked: Philadelphia Fed SPF, https://www.philadelphiafed.org/surveys-and-data/tbill"
   obtained: false
 baseline_set:
-  - "Lagged target (previous non-overlapping SPF bill-rate error)."
-  - "The all-household Index of Consumer Expectations (the aggregate counterpart of the predictor)."
-  - "Yield-curve slope and forward-spread factor at the survey deadline date."
-  - "Lagged aggregate releases at real-time vintages: payroll growth, unemployment rate, real PCE growth, core CPI."
-  - "Lagged 12-month equity and house-price returns (to remove the valuation-driven part of top-tercile sentiment)."
-  - "Subsample constants for pre-declared regimes, so that a one-signed error within 2009 to 2015 is not credited to the predictor."
+  - "Lagged target (the previous year's SEP funds-rate error; the previous SPF error in design L)."
+  - "The aggregate counterpart of the predictor: four-quarter growth of median usual weekly earnings (design U); the all-household Index of Consumer Expectations (design L)."
+  - "SEP median funds rate for the next year-end minus the 1-year rate one year ahead implied by Board yield data, so that the gap between the Committee and the Treasury curve is not credited to the predictor."
+  - "Yield-curve slope at the decision date."
+  - "Lagged aggregate releases: change in the unemployment rate, payroll growth, 12-month core CPI (BLS)."
+  - "Design L only: lagged 12-month equity and house-price returns, and subsample constants for pre-declared regimes."
 alternative_forecast: >-
-  One-variable addition to the baseline: G = Index of Consumer Expectations for the bottom income tercile minus
-  the same index for the top tercile, quarterly average of the monthly values available before the SPF deadline in
-  the middle month of the quarter. Forecast: SPF error (realized minus forecast) = baseline + b*G with b positive
-  (a lower G, meaning a weaker bottom, gives a realized rate below forecast). Placebo models, declared in advance:
-  the top-tercile index alone and the aggregate index alone must not do as well as G.
+  Design U: E_ff(Y+1) = baseline + b*W*(1 - C), predicted b < 0, where E_ff is the realized midpoint of the
+  target range on the last business day of year Y+1 minus the SEP median for that date from the last SEP of
+  year Y, and W is the wage gap of H-rates_front_end-01 as published before that SEP. Mediation:
+  E_u(Y+1) = baseline + u*W*(1 - C), predicted u > 0, where E_u is the realized fourth-quarter average
+  unemployment rate minus the SEP projection. Exploratory substitute for W from 2013: J, the gap in expected
+  household income growth between the lowest and highest household-income groups in the New York Fed Survey
+  of Consumer Expectations. Design L (unchanged from version 1): SPF error = baseline + b*G, b > 0, with G
+  the Michigan bottom-minus-top tercile expectations gap and the top-tercile and aggregate indexes as
+  placebos.
 predictors:
-  - name: "Index of Consumer Expectations, bottom income tercile minus top income tercile (University of Michigan Surveys of Consumers, Table 2n)"
-    source: "University of Michigan Surveys of Consumers, https://data.sca.isr.umich.edu/tables.php"
+  - name: "W: first-decile minus median four-quarter growth of usual weekly earnings, sign reversed (same definition as H-rates_front_end-01; registered once)"
+    source: "BLS, Usual Weekly Earnings of Wage and Salary Workers, Table 5, https://www.bls.gov/news.release/wkyeng.t05.htm"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 21
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "J (exploratory, 2013 onward): expected one-year household income growth, lowest minus highest household-income group; series and bracket names to be read from the chart-data file, not verified"
+    source: "Federal Reserve Bank of New York, Survey of Consumer Expectations, https://www.newyorkfed.org/microeconomics/databank.html (frbny-sce-data.xlsx)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: null
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "BLOCKED, design L only: Index of Consumer Expectations, bottom income tercile minus top income tercile (University of Michigan Surveys of Consumers, Table 2n)"
+    source: "University of Michigan Surveys of Consumers, https://data.sca.isr.umich.edu/tables.php (non-commercial licence; excluded unless cleared)"
     stock_or_flow: flow
     frequency: monthly
     release_lag_days: null
     vintage_mode: reconstructed
     split_unit: self_reported_income_tercile
 target: >-
-  Primary: survey expectation error for the short rate, e(t,4) = realized quarterly-average 3-month Treasury bill
-  rate in quarter t+4 minus the SPF median forecast made in quarter t. This is the survey-based error named in spec
-  section 2; it is free of term premium by construction and is NOT a tradable return or a proxy for one.
-  Mediation targets for I3: SPF four-quarter-ahead errors for the unemployment rate and real consumption growth,
-  using first-release actuals from the Philadelphia Fed real-time data set (SPF variable names to be confirmed).
-  Cross-check target, labelled proxy: rx12 as defined in H-rates_front_end-01.
+  Design U, usable: E_ff, the SEP funds-rate error defined above, one observation per year from the January
+  2012 SEP (for end-2012) and each year-end SEP from 2012 to 2022. This is the same definition as the second
+  target of H-fiscal_inflation-01, so the registry counts it once. It is the Committee's expectation error,
+  free of term premium, NOT a tradable return and NOT the market's error. Mediation target: E_u, the SEP
+  unemployment error, from the first SEP (2007 by recollection). SEP errors for GDP and inflation are not
+  used because the realized values are BEA data. Design L, blocked: realized quarterly-average 3-month bill
+  rate in quarter t+4 minus the SPF median forecast made in quarter t, with SPF unemployment errors for
+  mediation. Cross-check, labelled proxy: rx12 of H-rates_front_end-01.
 horizon_months: 12
-n_eff_estimate: null
-min_detectable_oos_r2: null
+n_eff_estimate: 12
+min_detectable_oos_r2: 0.46
 tradable_instrument: >-
-  None for the primary target: a survey forecast error cannot be traded. If S survives, the tradable expression is
-  the one in H-rates_front_end-01 (fed funds, SOFR and 2-year note futures), tested there on the Treasury proxy.
+  None for either target: a projection or survey error cannot be traded. If S survives, the tradable
+  expression is the one in H-rates_front_end-01.
 tradable_proxy_tracking_error: >-
-  Not applicable to the survey error. The link from an SPF error to a futures excess return is itself uncertain:
-  professional forecasters are not the marginal investor and the SPF forecasts a quarterly-average bill rate, not
-  the fed funds path. Any statement about market mispricing needs card 01 or the paid futures data.
+  Not applicable to a projection error. The link from an SEP or SPF error to a futures excess return is
+  itself uncertain: neither the Committee nor professional forecasters are the marginal investor. Any
+  statement about market mispricing needs card 01.
 evidence:
   - type: observed
-    text: "Data fact. The predictor exists as a public table of sentiment, current conditions and expectations within income terciles."
+    text: "Data fact. The SEP funds-rate projection is a year-end target midpoint, which fixes the realized value used in E_ff."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+    quote: "The projections for the federal funds rate are the value of the midpoint of the projected appropriate target range"
+  - type: observed
+    text: "Data fact. The SEP unemployment projection is a fourth-quarter average, which fixes the realized value used in E_u (BLS data, usable)."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+    quote: "Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter"
+  - type: observed
+    text: "Data caveat. The January 2012 projection page prints central tendencies and ranges, not a median, and shows the funds rate as participant counts; the median must be computed from the published distribution for early years."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20120125.htm"
+    quote: "Figure 1. Central tendencies and ranges of economic projections, 2012-14 and over the longer run"
+  - type: observed
+    text: "Data fact. The New York Fed survey reports findings by income, monthly from June 2013; it is the usable substitute for income-split sentiment."
+    citation_url: "https://www.newyorkfed.org/microeconomics/databank.html"
+    quote: "We report survey findings for respondents overall as well as by demographics including age, education, gender, and income."
+  - type: observed
+    text: "Data fact, design L. The blocked predictor exists as a public table within income terciles."
     citation_url: "https://data.sca.isr.umich.edu/tables.php"
     quote: "The Index of Consumer Sentiment, Current, and Expected Within Income Terciles"
   - type: observed
-    text: "Data fact. The SPF 3-month bill forecast starts in 1981, far longer than any income-split income or delinquency series with real-time history."
+    text: "Data fact, design L. The SPF 3-month bill forecast starts in 1981, which is why the blocked design has the power the usable one lacks."
     citation_url: "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-documentation.pdf"
     quote: "First survey to include this variable: 1981:Q3."
   - type: observed
-    text: "Data fact needed for timing: SPF responses are due in the middle month of the quarter, which fixes the decision date for the predictor."
-    citation_url: "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-documentation.pdf"
-    quote: "we have set the deadlines for responses to late in the second to third week of the middle month of each quarter"
-  - type: observed
-    text: "Level 3. Forecasters' perceived policy rule moves over time and that helps explain fed funds forecast errors; this is the main rival to S for any predictable error."
+    text: "Level 3. Forecasters' perceived policy rule moves over time and helps explain funds-rate forecast errors; the main rival to S."
     citation_url: "https://www.nber.org/papers/w30480"
     quote: "It also helps explain forecast errors for the future federal funds rate."
   - type: observed
@@ -106,7 +145,7 @@ evidence:
     citation_url: "https://ideas.repec.org/a/oup/rfinst/v31y2018i9p3265-3306..html"
     quote: "I document large and persistent errors in"
   - type: speculation
-    text: "Unquoted: the fetched summary of Schmeling, Schrimpf and Steffensen (BIS Working Paper 996) says expectation errors, not term premia, drive money-market excess returns and that falling stock returns predict them. If so, equity returns are a strong aggregate rival that G must beat. No verbatim text was captured; URL is in SOURCES.md."
+    text: "From research/automation_history/EPISODES.md, not fetched by this agent: the SEP median for end-2022 was 0.9 percent in December 2021 against a realized range of 4-1/4 to 4-1/2 percent. One observation of this size dominates a 12-point sample."
     citation_url: null
     quote: null
   - type: speculation
@@ -114,36 +153,43 @@ evidence:
     citation_url: null
     quote: null
 competing_explanations:
-  - "G restates equity prices or aggregate sentiment (top-tercile sentiment is valuation-driven)."
-  - "Forecast errors come from a time-varying perceived policy rule or from rare large shocks, unrelated to distribution."
-  - "A one-signed error in 2009 to 2015 reflects a single lift-off misjudgment that any slack variable or a constant captures."
-  - "Survey method changes (interview mode, tercile cut-offs, sample size per tercile) create breaks in G that line up with regimes by chance."
+  - "W or G restates the aggregate cycle or equity prices."
+  - "Projection errors come from a time-varying policy rule or from rare large shocks unrelated to distribution."
+  - "The SEP is a statement of appropriate policy, not an unbiased forecast, so its errors need not behave like forecast errors."
+  - "A one-signed error in 2012 to 2015 reflects one lift-off misjudgment that a constant captures; with 12 points it cannot be separated from W."
+  - "Survey method changes create breaks in G or J that line up with regimes by chance."
 falsification_rule: >-
-  S is rejected if ANY of the following holds on the development sample (start set by the first month of Table 2n,
-  end 2023-Q4): (1) I1 fails: walk-forward out-of-sample R-squared of baseline plus G versus the nested baseline
-  that already contains the all-household index is at or below zero, or the one-sided Clark-West p-value is 0.05
-  or more; (2) I2 fails: b is not positive when not inflation-constrained, or within 2009 to 2015 G does not
-  improve on the subsample-constant model; (3) I3 fails: G does not predict SPF unemployment and consumption
-  errors with the demand-consistent sign; (4) a placebo (top-tercile index alone, or aggregate index alone) attains
-  an out-of-sample R-squared at least as high as G; (5) the result disappears when any one easing cycle is left
-  out. Passing all five does not establish a market error: it only keeps S alive for the level 4 test in card 01.
+  REGISTERED TEST TO FREEZE, design U. Predictor: W*(1 - C). Target: E_ff, with E_u for mediation. Horizon:
+  one year (last SEP of year Y to the end of year Y+1). Sign: b < 0 and u > 0. Baseline: the baseline_set of
+  this card. Sample: 12 annual observations, 2012 to 2023 year-ends. Test: non-overlapping regression with
+  small-sample t inference, and leave-one-year-out. No out-of-sample test is meaningful at this size, so the
+  design is labelled UNTESTABLE WITH POWER under spec section 7 and can never pass the promotion gate. Reading
+  fixed in advance: S is REJECTED on usable data if b is positive at one-sided 5 percent, or if b is negative
+  only because of one year, or if b is negative while u is not positive. S is NOT SUPPORTED (inconclusive) if
+  b is not distinguishable from zero. S stays alive only if b is negative at one-sided 5 percent, survives
+  leave-one-year-out, and u is positive. REGISTERED TEST, design L, unchanged from version 1 and run only if
+  cleared: predictor G; target SPF bill-rate error four quarters ahead; sign b > 0 when C = 0; walk-forward
+  out-of-sample R-squared above zero against the baseline that contains the all-household index, Clark-West
+  one-sided p below 0.05; G must beat the top-tercile and aggregate placebos, predict SPF unemployment errors
+  with the demand-consistent sign, and survive leaving out any one easing cycle. Passing either design keeps
+  S alive for card 01; it does not establish a market error.
 data_feasibility:
   free: true
   licensed: false
-  history_start: null
+  history_start: "2012-01"
   notes: >-
-    Free public aggregates. licensed=false means terms not yet confirmed: the Michigan site links a usage agreement
-    that was not read, and redistribution is likely restricted (question sent to data_licensing). The start month
-    of Table 2n, its public release delay, and whether the tercile values are revised between preliminary and
-    final releases were NOT established in Wave 1; history_start stays null until they are. SPF data start
-    1981-Q3. No paid market input is needed for the primary target.
+    Design U uses only the usable set of data/MARKET_DATA_GAP.md: Board SEP and H.15, BLS, and for J the New
+    York Fed survey. licensed=false means catalog entries are not yet approved. The funds-rate projections
+    start in January 2012; medians are not printed in early tables and are computed from the published
+    distribution (central-tendency midpoint for unemployment). The SEP start for unemployment is recollected
+    as 2007. J starts in June 2013; its series names, income brackets and release timing were not verified.
+    Design L is free but excluded: the Michigan table has a non-commercial, no-derivatives licence and no
+    Philadelphia Fed terms page was found; the Table 2n start month and release timing are still unknown.
 priority_scores: {}
 open_risks:
-  - "n_eff_estimate is null because the start of the income-tercile table is unverified. Upper bound if it reaches back to 1981-Q3: about 42 non-overlapping four-quarter observations to 2023-Q4, covering roughly six easing cycles."
-  - "min_detectable_oos_r2 is null for the same reason. For n = 42 the approximate value is 0.14 (Fisher z, one predictor, one-sided 5 percent, 80 percent power); code must recompute once the sample is known."
-  - "release_lag_days is null: the public timing of the tercile table was not found."
-  - "The split is self-reported income tercile. It must not be called a quintile or a bottom-two-quintile result."
-  - "Sentiment is a survey of expectations, not income or delinquency. A failure here rejects S for sentiment flows; card 01 covers earnings and delinquency flows on a shorter sample."
-  - "Tercile sub-samples are small, so G is noisy month to month; quarterly averaging is pre-declared to limit this."
-  - "The SPF target is the 3-month bill, which carries a safety premium relative to the policy rate."
-  - "The inflation-constrained threshold relative to 2 percent is questionable before 2012, when there was no explicit objective; the regime split before the mid-1990s must be handled as stated in H-rates_front_end-04."
+  - "n_eff_estimate 12 and min_detectable_oos_r2 0.46 are for design U (same Fisher z approximation as card 01; code must recompute). The sample holds one lift-off, one tightening, one pandemic easing and one inflation cycle. For design L the upper bound is about 42 observations and 0.14, unverified."
+  - "Design U tests the Committee's error. Even a clean pass is level 3 and says nothing about market pricing."
+  - "The 2022 error is so large that it decides the sign of any regression that includes it; with C = 1 it is excluded from the claim, which leaves about 10 claimed observations (the C = 1 dates are recollected and must be computed)."
+  - "Split unit is wage decile (W) or self-reported household income bracket (J), not income quintile."
+  - "J is a second predictor on the same target and counts as an extra trial; it is exploratory until its definition is read from the data file."
+  - "The author model knows every SEP error in the sample. Only forward observations from the registration date are clean."

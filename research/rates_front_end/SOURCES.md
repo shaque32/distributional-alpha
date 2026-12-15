@@ -202,3 +202,154 @@ WebFetch calls used: 25 of 25.
 - Start year of the Atlanta Fed Wage Growth Tracker series (recollection: 1997) and of Michigan Table 2n.
 - Patterson, "The Matching Multiplier and the Amplification of Recessions".
 - Core PCE inflation path for 2024 and 2025.
+
+# Wave 2b additions (amendment pass)
+
+All fetches were made with WebFetch on 2026-12-15 (UTC date; no shell, so time of day not recorded). Same caveats
+as above: quotes are the strings WebFetch returned as exact and have NOT been checked against raw page text by
+code. WebFetch calls used in Wave 2b: 11 of 25. Numbering continues from the Wave 1 list.
+
+## Sources fetched in Wave 2b
+
+26. url: https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-14 09:12 UTC)
+    what: FOMC Summary of Economic Projections table, December 2026.
+    quotes:
+    - "Table 1. Economic projections of Federal Reserve Board members and Federal Reserve Bank presidents,"
+    - "Core PCE inflation"
+    - "The projections for the federal funds rate are the value of the midpoint of the projected appropriate target range"
+    - "or the projected appropriate target level for the federal funds rate at the end of the specified calendar year"
+    - "Projections for the unemployment rate are for the average civilian unemployment rate in the fourth quarter"
+    values read (table cells, not sentences; to be re-captured raw): core PCE inflation median 2026 / 2027 / 2028 /
+    2029 = 3.3 / 2.7 / 2.3 / 2.0; unemployment rate 4.1 / 4.2 / 4.2 / 4.2; federal funds rate 4.1 / 4.6 / 4.1 / 3.6
+    (the last agrees with research/regime/FACTS.yaml). Row labels reported: "Change in real GDP",
+    "Unemployment rate", "PCE inflation", "Core PCE inflation", "Federal funds rate".
+
+27. url: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-14 01:48 UTC). Second fetch of Wave 1 source 13.
+    what: Federal Reserve Board nominal yield curve data (Gurkaynak, Sack, Wright).
+    quotes:
+    - "No, this model is a staff research product and not an official statistical release."
+    - "daily estimated nominal yield curve parameters, and smoothed yields on hypothetical Treasury securities"
+    - "Treasury bills and Treasury floating rate notes (FRNs) are not used."
+    - "We generally try to post the updated series once per week."
+    reader note (not a quote): files named feds200628.csv and feds200628_1.html; a "Model disclaimer" link exists
+    and was not read; the page states no separate terms of use. Usually posted on Tuesdays.
+
+28. url: https://www.bls.gov/news.release/wkyeng.t05.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-14 19:26 UTC)
+    what: BLS, Usual Weekly Earnings of Wage and Salary Workers, Table 5, third quarter 2026.
+    quotes:
+    - "Table 5. Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers"
+    - "First decile"
+    - "Second quartile (median)"
+    values read (not used in any card): total, 16 years and over, first decile 634 dollars, median 1,232 dollars.
+    reader note (not a quote): the title continues with the reference quarter and "not seasonally adjusted"; only
+    one quarter is shown per release.
+
+29. url: https://www.bls.gov/news.release/wkyeng.nr0.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-15 00:48 UTC)
+    what: BLS, Usual Weekly Earnings news release, third quarter 2026.
+    quotes:
+    - "For release 10:00 a.m. (ET) Wednesday, October 21, 2026"
+    - "a nationwide sample survey of households"
+    - "Seasonally adjusted estimates back to the first quarter of 2022 will be subject to revision."
+    reader note (not a quote): the technical note is linked, not included; nothing on revisions of unadjusted
+    series or on the start of the quarterly decile series.
+
+30. url: https://www.newyorkfed.org/microeconomics/databank.html
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-10-26 20:25 UTC)
+    what: New York Fed Center for Microeconomic Data, data bank page.
+    quotes:
+    - "Q2 2010 TO DATE"
+    - "Data Underlying Report"
+    - "June 2013 to Date (Monthly)"
+    - "We report survey findings for respondents overall as well as by demographics including age, education, gender, and income."
+    - "By continuing to use our site, you agree to our Terms of Use and Privacy Statement."
+    reader note (not a quote): Survey of Consumer Expectations chart data file is frbny-sce-data.xlsx; no
+    quarter-by-quarter archive list of past household debt reports appears on this page.
+
+31. url: https://www.newyorkfed.org/microeconomics/sce
+    fetched_at: 2026-12-15
+    what: New York Fed Survey of Consumer Expectations landing page.
+    quotes:
+    - "The SCE is a nationally representative, Internet-based survey of a rotating panel of approximately 1,300 household heads."
+    - "We summarize the main survey results in a monthly New York Fed press release."
+    reader note (not a quote): series names and household-income brackets are not on this page; they were NOT
+    verified. Card 02 marks the SCE predictor exploratory for that reason.
+
+32. url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-10-26 21:13 UTC)
+    what: New York Fed, Treasury term premia (Adrian, Crump, Moench).
+    quotes:
+    - "ACM further estimate fitted yields and the expected average short-term rates for the same set of maturities."
+    - "from 1961 to the present"
+    - "Data are available at daily and monthly frequencies, the latter being end-of-month observations."
+    page description, may not be in the body text (do not quote-check as body text):
+    "present Treasury term premia estimates for maturities from one to ten years"
+    reader note (not a quote): the page says nothing on re-estimation or revision of history and names no data file.
+
+33. url: https://www.bls.gov/cpi/questions-and-answers.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-14 15:37 UTC)
+    what: BLS CPI questions and answers.
+    quotes:
+    - "so these series are final when issued."
+    - "are subject to revision for up to 5 years after their original release."
+    - "Future CPI release dates are available on the BLS release calendar."
+    reader note (not a quote): the first quote refers to the unadjusted CPI-U and CPI-W; the second to seasonally
+    adjusted indexes.
+
+34. url: https://www.federalreserve.gov/releases/h15/
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-15 00:37 UTC)
+    what: Federal Reserve Board H.15 Selected Interest Rates, release dated 2026-12-14.
+    quotes:
+    - "The release is posted daily Monday through Friday at 4:15pm."
+    - "interpolated by the U.S. Treasury from the daily yield curve."
+    - "Federal funds (effective)"
+    - "are available on the Board's Data Download Program (DDP)"
+    reader note (not a quote): Treasury bill rows 4-week, 3-month, 6-month, 1-year; constant-maturity rows from
+    1-month to 30-year including 1-year and 2-year. No yields for holdout dates were read or recorded.
+
+35. url: https://www.bls.gov/news.release/empsit.t24.htm
+    fetched_at: 2026-12-15 (stored_copy_at: 2026-12-14 15:45 UTC)
+    what: BLS Employment Situation, Table B-8, November 2026.
+    quotes:
+    - "Table B-8. Average hourly and weekly earnings of production and nonsupervisory employees on private nonfarm payrolls"
+    values read: average hourly earnings, November 2026 preliminary: total private 32.86, retail trade 22.48,
+    leisure and hospitality 21.51 dollars (the two lowest sectors). Used only to define the industry alternative
+    named in card 01 open risks.
+
+36. url: https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20120125.htm
+    fetched_at: 2026-12-15
+    what: FOMC projection materials, January 2012.
+    quotes:
+    - "Figure 1. Central tendencies and ranges of economic projections, 2012-14 and over the longer run"
+    - "Appropriate Timing of Policy Firming"
+    reader note (not a quote): no median column and no core PCE row on this page; the funds rate appears as
+    counts of participants. When medians were first printed was not verified (recollection: 2015).
+
+## Sources relied on through Wave 2 cards (NOT fetched by this agent)
+
+Quotes copied exactly from the evidence fields of H-automation_history-01; that agent's fetch record applies.
+
+- url: https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20221214.pdf
+  quotes:
+  - "budgets were stretched for low-to-moderate-income households"
+  - "No participants anticipated that it would be appropriate to begin reducing the federal funds rate target in 2023."
+- url: https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html
+  quotes:
+  - "substantially underestimated the subsequent tightening"
+
+Episode figures (proxy returns of -3.57, +0.19, -2.33; SEP median 0.9 for end-2022; auto delinquency flow in
+2016 to 2018) are cited from research/automation_history/EPISODES.md as hand arithmetic or as that agent's
+documented quotes. They were not re-fetched and appear in cards only as type speculation or in running text.
+
+## Still not fetched after Wave 2b (recollection only, labelled as such in cards)
+
+- Start date of the quarterly first-decile usual weekly earnings series (recollection: 1979) and whether the
+  unadjusted series are ever revised.
+- 12-month core CPI rates at every date named in cards 01 and 04 (1990 to 1995, 2006, 2021); all regime dates.
+- First SEP with a core PCE projection (recollection: 2007) and first SEP with printed medians (recollection: 2015).
+- Start of fed funds futures trading (recollection: late 1988), used only to motivate the 1990 sample start.
+- Series names and income brackets in the New York Fed Survey of Consumer Expectations data file.
+- The Board yield-curve "Model disclaimer" text.

@@ -1,0 +1,75 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: FRB_GSW_NOMINAL_CURVE
+source: Federal Reserve Board nominal yield curve (Gürkaynak, Sack and Wright fitted zero-coupon curve, FEDS 2006-28)
+url: https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv
+license: Public domain unless otherwise indicated (Federal Reserve Board website disclaimer); nothing on the data page indicates otherwise
+tos_url: https://www.federalreserve.gov/disclaimer.htm
+redistribution_allowed: 'yes (public domain unless otherwise indicated; citation to the Board requested; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: daily observations; file updated about weekly
+units: null
+seasonal_adj: null
+vintage_mode: snapshot
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate. The data page (https://www.federalreserve.gov/data/nominal-yield-curve.htm) is on the
+  Board's own website, carries no copyright notice or separate terms, and links the Board's disclaimer page, whose
+  statement is that information on the Board's website is in the public domain unless otherwise indicated. Nothing
+  on the data page indicates otherwise, so the public-domain statement applies; this is a reading of two pages, not
+  a sentence that names this file. The page calls the series a staff research product and not an official
+  statistical release, and the disclaimer says the Board gives no warranty of accuracy. Download links as shown on
+  the page: CSV at https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv and an HTML table at
+  https://www.federalreserve.gov/data/yield-curve-tables/feds200628_1.html . The following were returned only as
+  the reader's paraphrase and need a raw-text check: daily estimated parameters and smoothed yields from 1961 to the
+  present; updates usually weekly, typically on Tuesday, with data through the previous Friday; a page "Last Update"
+  stamp of November 05, 2019, which looks like the date of the page text and not of the data. Point-in-time warning:
+  the whole curve is a fitted model, re-estimated by the Board, and the file is replaced at each update with no
+  archive of past files on the page, so history may change; use snapshot mode, archive every download, and never
+  treat an old fitted yield as a price that was quoted at the time. A weekly update means up to about a week and a
+  half of lag for the newest days. Returns built from fitted zero-coupon yields are approximations to tradable
+  returns. Units and columns were not captured. The inflation-indexed (TIPS) curve page was not fetched. Wave 0
+  noted that this container's network policy blocks federalreserve.gov for code. Silent on automated access and AI
+  processing.
+status: candidate
+evidence:
+- fields: [license]
+  url: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+  quote: 'staff research product and not an official statistical release.'
+- fields: [source]
+  url: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+  quote: 'Federal Reserve Board - Nominal Yield Curve'
+  note: Page title as returned by the reader.
+- fields: [url]
+  url: https://www.federalreserve.gov/data/nominal-yield-curve.htm
+  quote: 'https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv'
+  note: Target of the link labelled "CSV" on the page, as returned by the reader.
+- fields: [license, redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: "Unless otherwise indicated, information on Board's website is in the public domain and may be copied"
+  note: Wave 1 evidence. Sentence fragment; the remainder was paraphrased by the reader as permission to distribute without asking.
+- fields: [license]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: "information on Board's website is in the public domain"
+  note: Wave 2b second read of the disclaimer page.
+- fields: [redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: 'Please cite to the Board as the source of the information.'
+  note: Wave 1 evidence.
+- fields: [license]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: 'no warranty, express or implied,'
+  note: Wave 2b second read; accuracy disclaimer.
