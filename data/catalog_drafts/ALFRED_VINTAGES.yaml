@@ -1,0 +1,95 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: ALFRED_VINTAGES
+source: St. Louis Fed ALFRED
+url: https://alfred.stlouisfed.org/
+license: FRED Terms of Use (proprietary; use limited to own non-commercial, educational and personal uses; see evidence)
+tos_url: https://fred.stlouisfed.org/legal/
+redistribution_allowed: 'no (not without prior written permission of the Bank; storing, caching and archiving are also listed as prohibited; see evidence)'
+ai_processing_allowed: 'restricted (use in development or training of software, machine learning or large language models is listed as prohibited; inference-only use is not addressed; see evidence)'
+cost: free (no fee stated; API key registration required)
+api_key_env: FRED_API_KEY
+rate_limit: 120 requests per minute (HTTP 429 above that; temporary block possible)
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: native
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED for three reasons taken from the source's own pages. (1) Authenticated: the API needs a registered key, and
+  agents may not create accounts. (2) The legal page lists "Store, cache, or archive" and incorporating content "in any
+  database, compilation, archive, cache, or other medium" among prohibited acts; the lab design (SPEC section 6) stores
+  raw responses and a Parquet table, so the human must read the full terms and decide, or ask the Bank for written
+  permission. The fetched fragments are partial sentences; qualifiers around them were not captured. (3) The legal page
+  lists use "in connection with the development or training of any software program" including large language models
+  as prohibited; whether passing rows to an agent at inference time is covered is not stated. Until resolved, keep
+  FRED and ALFRED rows out of model context. The same terms cover ALFRED ("include but are not limited to FRED, ALFRED,
+  GeoFRED"). Individual series may also carry third-party copyright. vintage_mode native is the Wave 0 skeleton value
+  and was not verified by a quote this wave. This is the lab's only native-vintage source for most distributional
+  inputs other than the Philadelphia Fed data set, which is also blocked; see MARKET_DATA_GAP.md.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license, tos_url]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Everything you see on FRED® belongs either to the Federal Reserve Bank of St. Louis or a third party.'
+- fields: [license]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'you are free to use FRED for your own non-commercial, educational, and personal uses'
+- fields: [license]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Conduct research, and support your own policy positions'
+  note: Listed among permitted uses, per the reader.
+- fields: [license]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'include but are not limited to FRED®, ALFRED®, GeoFRED®,'
+  note: Fragment of the definition of FRED Services; shows the terms cover ALFRED.
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Store, cache, or archive any portion of the FRED® Services or FRED® Content'
+  note: Fragment of a bullet in the list of prohibited acts.
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'incorporate any FRED® Content in any database, compilation, archive, cache, or other medium.'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'without the prior written permission of the Bank, is strictly prohibited.'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Use the FRED® API to engage in the wholesale downloading or accessing of FRED® Services or FRED® Content.'
+  note: Listed as a prohibited API use, per the reader.
+- fields: [ai_processing_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Use the FRED® Services or FRED® Content in connection with the development or training of any software program'
+  note: Fragment of a bullet in the list of prohibited acts.
+- fields: [ai_processing_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'or system or machine learning, including, but not limited to, large language models.'
+- fields: [cost]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'You are free to access and use FRED at no cost, subject to the full terms and conditions of the service.'
+- fields: [api_key_env]
+  url: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+  quote: 'In order to use the FRED® API, you must have register for an API Key.'
+- fields: [license]
+  url: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+  quote: 'Data series available through the FRED® API, may be owned by third parties and subject to copyright restrictions.'
+- fields: [license]
+  url: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+  quote: 'This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.'
+  note: Required notice text for API products.
+- fields: [rate_limit]
+  url: https://fred.stlouisfed.org/docs/api/fred/errors.html
+  quote: 'Up to 120 requests per minute are allowed before being served a 429 error code.'
+- fields: [rate_limit]
+  url: https://fred.stlouisfed.org/docs/api/fred/errors.html
+  quote: 'Not complying with the throttling can result in a temporary block.'

@@ -1,0 +1,51 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: PHIL_RTDSM
+source: Philadelphia Fed Real-Time Data Set for Macroeconomists
+url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/real-time-data-set-for-macroeconomists
+license: ''
+tos_url: ''
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: native
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED as terms-unclear. No terms-of-use, legal, disclaimer or reprint page for philadelphiafed.org was found: the
+  Real-Time Data Research hub page shows only a Privacy Notice footer link and the line "Copyright 2026. All rights
+  reserved. Federal Reserve Bank of Philadelphia.", and two site-restricted searches returned no general terms page.
+  The hub page describes intended research use but grants no reuse right in the text captured. A terms page may exist
+  that this agent did not find; the human should check the site footer or ask the Bank. The data-set page itself
+  (url above, as given by the hub page) was not fetched, so file formats, start of vintage history, download limits
+  and citation wording are not verified. The hub page says data are updated at the end of each month. This data set
+  covers aggregate macro variables only, not distributional series. No login was seen on the hub page.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [vintage_mode]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  quote: 'The real-time data set consists of vintages, or snapshots, of time series of major macroeconomic variables.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  quote: 'The data set may be used by macroeconomic researchers to verify empirical results, to analyze policy, or to forecast.'
+  note: Descriptive sentence, not a licence grant.
+- fields: [license, redistribution_allowed]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  quote: 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia.'
+- fields: [revision_policy]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  quote: 'All data are updated at the end of each month.'

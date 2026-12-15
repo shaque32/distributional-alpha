@@ -1,0 +1,163 @@
+id: H-rates_front_end-03
+version: 1
+supersedes: null
+author_agent: "rates_front_end (claude-fable-5-2, Wave 1)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Channel-separation card. It asks whether any link from bottom-end stress flows to front-end excess returns is a
+  term premium (compensation already in the price) rather than an expectation error, and whether it survives after
+  removing the part explained by aggregate-data surprises. The decomposition is an accounting identity and holds
+  in every regime; the size of the premium component is expected to be largest in stress episodes with strong
+  demand for safe short assets (late 2008, March 2020) and around debt-ceiling dates. Current regime (FACTS.yaml:
+  tightening, core PCE 3.3 percent, 10-year Kim-Wright term premium about 0.9 percent): premia are not near zero,
+  so the question is live, but the card makes no directional forecast for today.
+sign_flip_conditions: >-
+  The sign of the premium response is ambiguous ex ante and is declared two-sided. Countercyclical risk
+  compensation (the reading of Piazzesi and Swanson) says stress raises the front-end premium. Safe-asset demand
+  says stress lowers bill and short-note yields relative to the expected policy path, so the measured premium
+  falls. The first should dominate when the stress is a demand shock that leaves Treasury supply and bank balance
+  sheets unaffected; the second in funding or flight-to-quality episodes. The expectation-error component is
+  one-sided as in card 01 and flips only under the inflation-constrained rule of card 04.
+transmission_channel: term_premium
+mechanism: >-
+  Holding a 1-year Treasury against rolling 3-month bills for a year earns rx = y1(t) minus the realized average
+  bill rate. Using the SPF path for the bill rate, rx = TP(t) + ERR(t), where TP(t) = y1(t) minus the
+  survey-expected average bill rate (known at t, a premium) and ERR(t) = survey-expected minus realized average
+  bill rate (unknown at t, an expectation error). A distributional stress flow can predict rx through either term.
+  Term-premium channel, tested here: stress flows co-move with TP(t) and have no power for ERR(t). Then a positive
+  result in card 01 is priced compensation, level 3, and not a market forecasting error. Second cut, to separate
+  from aggregate-data surprises: ERR(t) is regressed on the stress flow and on the realized surprises in aggregate
+  releases over the holding period; the part of the stress coefficient that survives is not mediated by aggregate
+  data (it would point to the reaction-function channel), and the part that disappears is the aggregate-surprise
+  channel of card 01.
+causal_chain:
+  - "Bottom-end stress flows rise (the predictors of cards 01 and 02)."
+  - "Either investors demand a different compensation for holding 1-year paper against bills (TP moves at t), or forecasters keep the expected bill path too high (ERR positive later)."
+  - "The realized 12-month excess return rx equals TP plus ERR, so the two routes can be told apart with SPF data."
+  - "If only TP responds, predictability of rx is premium; if only ERR responds, it is an expectation error; the split of ERR by realized aggregate surprises then names the sub-channel."
+why_overlooked: >-
+  Not claimed to be overlooked. The decomposition of front-end returns into survey-implied premium and expectation
+  error is established practice; what is new is only applying it to distributional predictors, so that the lab
+  does not label a premium as alpha (spec section 2, market error).
+market_implied_expectation:
+  instrument: >-
+    1-year Treasury yield against the SPF median path of the 3-month bill rate over the next four quarters
+    (survey-implied front-end premium). The futures or OIS implied path would be preferable and is believed paid.
+    Model-based cross-check, final vintage only: Kim-Wright 2-year term premium.
+  source: "Federal Reserve H.15 (1-year and 3-month yields); Philadelphia Fed SPF (TBILL); Federal Reserve Board three-factor term-structure model output for the cross-check"
+  obtained: false
+baseline_set:
+  - "TP(t) itself in the equation for rx, so that the premium already in the price is not credited to the predictor."
+  - "Lagged ERR and lagged rx."
+  - "Yield-curve slope and forward-spread factor."
+  - "Lagged aggregate releases at real-time vintages (payroll growth, unemployment, real PCE growth, core CPI)."
+  - "Lagged 12-month equity return (the fetched summary of BIS Working Paper 996 says falling stock returns predict money-market excess returns)."
+  - "For the mediation cut only: realized aggregate surprises over the holding period, measured as first release minus the SPF forecast for unemployment, real consumption growth and inflation. This is an ex-post decomposition, not a forecast."
+alternative_forecast: >-
+  Three regressions with the same stress flow x (card 01 predictors on their sample; the card 02 gap on its longer
+  sample): (A) TP(t) on x and baseline, two-sided; (B) ERR(t) on x and baseline, predicted sign positive when not
+  inflation-constrained (expected path too high, realized lower); (C) ERR(t) on x, baseline and realized aggregate
+  surprises. Term-premium channel is supported if A is significant and B is not. Expectation-error channel is
+  supported if B is significant; within it, the aggregate-surprise channel if the coefficient on x in C falls to
+  zero, the reaction-function channel if it does not.
+predictors:
+  - name: "Atlanta Fed Wage Growth Tracker, 1st average-wage quartile minus overall, sign reversed"
+    source: "Federal Reserve Bank of Atlanta, https://www.atlantafed.org/chcs/wage-growth-tracker"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 14
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Transition into 30+ day delinquency, credit card and auto loans, four-quarter change"
+    source: "Federal Reserve Bank of New York, Quarterly Report on Household Debt and Credit"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Index of Consumer Expectations, bottom minus top income tercile (Michigan Table 2n)"
+    source: "University of Michigan Surveys of Consumers, https://data.sca.isr.umich.edu/tables.php"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: null
+    vintage_mode: reconstructed
+    split_unit: self_reported_income_tercile
+target: >-
+  Three linked targets at a 12-month horizon, dated at the SPF deadline in the middle month of each quarter.
+  rx = 1-year Treasury yield at t minus the realized average 3-month bill rate over the next four quarters
+  (PROXY for a 12-month fed funds futures or OIS receiver; free data). TP(t) = 1-year yield minus the mean of the
+  SPF median bill-rate forecasts for the next four quarters (survey-implied premium; not tradable). ERR(t) = that
+  SPF mean minus the realized average bill rate (survey expectation error; not tradable). By construction
+  rx = TP + ERR. Unconditional means of each are reported separately from conditional predictability.
+horizon_months: 12
+n_eff_estimate: 13
+min_detectable_oos_r2: 0.43
+tradable_instrument: >-
+  None directly; this card classifies the result of card 01. If the premium route wins, the implied position is a
+  carry trade in fed funds or SOFR futures, which must be judged on carry and drawdown, not as a forecasting edge.
+tradable_proxy_tracking_error: >-
+  Not estimated. The 1-year Treasury against bills differs from a futures or OIS receiver by the bill and note
+  safety premium, which is exactly the kind of premium this card measures, so TP here mixes policy term premium
+  with Treasury-specific convenience yield. Separating them needs OIS or futures history (believed paid). The
+  quarterly-average timing of SPF forecasts versus point-in-time yields adds alignment error of up to one quarter.
+evidence:
+  - type: observed
+    text: "Level 3. The premium reading: fed funds futures excess returns are positive on average and countercyclical."
+    citation_url: "https://www.frbsf.org/research-and-insights/publications/working-papers/2006/09/futures-prices-as-risk-adjusted-forecasts-of-monetary-policy/"
+    quote: "have been positive on average and strongly countercyclical"
+  - type: observed
+    text: "Level 3. The error reading: survey data show large, persistent short-rate expectation errors."
+    citation_url: "https://ideas.repec.org/a/oup/rfinst/v31y2018i9p3265-3306..html"
+    quote: "I document large and persistent errors in"
+  - type: observed
+    text: "Data fact. SPF bill-rate forecasts are quarterly averages in percentage points, which defines the alignment needed for TP and ERR."
+    citation_url: "https://www.philadelphiafed.org/surveys-and-data/tbill"
+    quote: "Percentage points. Not seasonally adjusted. Quarterly average."
+  - type: observed
+    text: "Data fact. The Federal Reserve zero-coupon curve does not use bills, so the 1-year point and the bill rate come from different instruments."
+    citation_url: "https://www.federalreserve.gov/data/nominal-yield-curve.htm"
+    quote: "Treasury bills and Treasury floating rate notes (FRNs) are not used"
+  - type: observed
+    text: "Level 2, adjacent r-star channel: income inequality is argued to lower the neutral rate through saving by high-income households. This is a slow, stock-like force; it is recorded here as context and is not tested by this card."
+    citation_url: "https://straub.scholars.harvard.edu/publications/what-explains-decline-r-rising-income-inequality-versus-demographic-shifts"
+    quote: "The evidence suggests that rising income inequality is the more important factor explaining the decline in r*."
+  - type: speculation
+    text: "Unquoted prior against the term-premium channel: the fetched summary of Schmeling, Schrimpf and Steffensen (BIS Working Paper 996) says expectation errors drive most money-market excess returns and term premia are negligible. No verbatim text captured; URL in SOURCES.md."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "No source was found, and none was searched for within the fetch budget, that links low-income stress flows to the front-end term premium. The theoretical link is weak: stressed low-income households hold few Treasuries. The author's prior is that test A finds nothing."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "SPF forecasters are not the marginal investor, so TP measured against the SPF path contains forecaster-versus-market disagreement, not only premium."
+  - "Treasury convenience yield, bill supply and debt-ceiling effects move TP for reasons unrelated to policy term premium or to households."
+  - "The stress flows proxy the aggregate cycle; any cyclical variable would load on TP or ERR the same way (handled by the aggregate counterparts in the baseline)."
+  - "r-star drift: a slowly falling neutral rate produces one-signed ERR for years; a distributional flow that trends over the same years would correlate with it spuriously."
+falsification_rule: >-
+  The term-premium channel is rejected for these predictors if, on the development sample, the coefficient on x in
+  regression A is not different from zero at the two-sided 5 percent level under the most conservative of Hodrick,
+  Newey-West and non-overlapping estimates, or if it loses significance when any one cycle is left out. Separately,
+  if regression B gives a significant coefficient of the predicted sign and A does not, card 01's result is
+  classified as an expectation error; if neither A nor B is significant, cards 01 and 02 have no front-end content
+  on this sample and that is reported as the result. Regression C is descriptive (it uses realized future data) and
+  cannot promote any claim above level 3.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1981-Q3"
+  notes: >-
+    Targets are free from 1981-Q3 (SPF bill forecast start) using H.15 yields. Predictor histories are shorter:
+    delinquency transitions in real time from about 2010, wage-quartile growth reconstructible from CPS microdata
+    (series start recollected as 1997, unverified), Michigan tercile table start unverified. licensed=false means
+    terms not yet confirmed. The futures or OIS path that would isolate policy term premium from Treasury
+    convenience yield is believed paid; the Kim-Wright series is free but model-based and re-estimated, so it is a
+    final-vintage cross-check on the target side only and never a predictor.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 13 and min_detectable_oos_r2 0.43 are the binding values for the earnings and delinquency flows (2010-Q3 to 2023-Q4, non-overlapping 12-month observations; approximation by Fisher z, to be recomputed by code). For the Michigan gap the sample may be up to about 42 observations if the table reaches 1981."
+  - "With n near 13, failing to reject zero in A or B is weak evidence; the card can classify a card 01 pass but cannot by itself show absence of a premium."
+  - "Three regressions on three predictors are nine specifications; each counts as a trial."
+  - "The r-star channel is not tested: no FLOW measure of top-decile saving with real-time history was found, and at horizons under two years the effective sample is about one or two secular episodes. It is labelled untestable in research/rates_front_end/NOTES.md."
+  - "Existence and exact identifier of the Kim-Wright 2-year premium series were not verified in Wave 1 (FACTS.yaml records only the 10-year series)."

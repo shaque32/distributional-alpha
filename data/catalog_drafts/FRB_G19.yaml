@@ -1,0 +1,42 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: FRB_G19
+source: Federal Reserve G.19 Consumer Credit
+url: https://www.federalreserve.gov/releases/g19/current/
+license: Public domain unless otherwise indicated (Federal Reserve Board website disclaimer)
+tos_url: https://www.federalreserve.gov/disclaimer.htm
+redistribution_allowed: 'yes (public domain unless otherwise indicated; citation to the Board requested; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Licence taken from the Board's site-wide disclaimer (fragment; distribution wording to be confirmed against raw
+  text). The G.19 release page was not fetched this wave, so frequency, units, seasonal adjustment, release lag and
+  revision policy are not verified and stay blank. G.19 is an aggregate stock and flow of consumer credit with no
+  distributional split. The disclaimer is silent on automated access, rate limits and AI processing. No native
+  vintages are documented here; use snapshot or reconstructed mode until verified.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: "Unless otherwise indicated, information on Board's website is in the public domain and may be copied"
+  note: Sentence fragment; the remainder was paraphrased by the reader as permission to distribute without asking.
+- fields: [redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: 'Please cite to the Board as the source of the information.'

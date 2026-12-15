@@ -1,0 +1,65 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: KFRENCH_FF_DAILY
+source: Kenneth R. French Data Library (daily Fama/French factors, momentum factor and industry portfolio returns)
+url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+license: Data library usage guidelines (use permitted if consistent with the guidelines; redistribution not allowed; full guideline text not captured)
+tos_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+redistribution_allowed: 'no'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: daily (files marked [Daily]); monthly files also exist
+units: null
+seasonal_adj: null
+vintage_mode: snapshot
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: Full history of returns is reconstructed each month when the portfolios are updated; historical returns can change
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate for the factor baseline that SPEC section 2 requires for credit and equity targets, and as a
+  portfolio-level proxy target where single-name prices are not available. Restrictions: redistribution is not
+  allowed in any form, including inside distributed software, so files must stay in data/raw (gitignored), must not
+  be committed, and replication clones must download their own copy. The page says use is allowed if consistent with
+  "these guidelines"; the reader saw only the first 100,000 of 120,000 characters, so the guidelines may contain
+  further conditions (citation, copyright notice) that were not captured, and the human should read them before
+  approval. Because history is rebuilt every month, the files are final-vintage only: archive each download as a
+  snapshot and never treat an old return as what was known at the time. For return targets this matters less than
+  for predictors, but it does affect exact replication. The underlying source is CRSP per the page; no CRSP licence
+  statement was seen. The page gives no rate limit, no fee statement and nothing on AI processing, so rows stay out
+  of model context. Industry portfolios are broad groups, not consumer lenders or income-exposure baskets.
+status: candidate
+evidence:
+- fields: [redistribution_allowed, license]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'We do not allow redistribution of the data in any form, including in software that is distributed.'
+- fields: [license]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'You may use the data if your use is consistent with these guidelines.'
+- fields: [vintage_mode, revision_policy]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'We reconstruct the full history of returns each month when we update the portfolios.'
+- fields: [revision_policy]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: '(Historical returns can change, for example, if CRSP revises its database.)'
+- fields: [frequency]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'Fama/French 3 Factors [Daily]'
+- fields: [frequency]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'Fama/French 5 Factors (2x3) [Daily]'
+- fields: [frequency]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: 'Momentum Factor (Mom) [Daily]'
+- fields: [frequency]
+  url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  quote: '5 Industry Portfolios [Daily]'

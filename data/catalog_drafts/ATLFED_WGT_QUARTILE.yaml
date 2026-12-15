@@ -1,0 +1,63 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: ATLFED_WGT_QUARTILE
+source: Atlanta Fed Wage Growth Tracker by wage quartile
+url: https://www.atlantafed.org/chcs/wage-growth-tracker
+license: Federal Reserve Bank of Atlanta Terms of Use (copyrighted; reproduction of Bank-owned content permitted if not for commercial gain and with attribution)
+tos_url: https://www.atlantafed.org/en/terms-of-use
+redistribution_allowed: 'conditional (reproduction permitted only if not for commercial gain or monetary profit and with attribution; derivative works otherwise prohibited; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: other
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED as free-but-restricted with terms unclear for this lab's purpose. The terms permit reproducing Bank-owned
+  content when it is "not for commercial gain or monetary profit" and attributed, and separately prohibit creating
+  derivative works and exploiting the content except as expressly provided. Whether research into trading strategies
+  by an individual, with no real trades, counts as non-commercial, and whether features built from the series count
+  as derivative works, is not stated; the human must decide. The Wage Growth Tracker page itself was not fetched, so
+  frequency, the smoothing applied to the published series, release lag, revision policy and the exact definition of
+  the wage quartiles are not verified. Construct validity note carried from the skeleton: the split is by wage level
+  of employed individuals, not by household income group. The terms are silent on automated access, rate limits and
+  AI processing. No fee or login was seen.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'Materials created by the Bank and its employees, whether they contain a copyright notice or not,'
+- fields: [license]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'are protected from unauthorized use by copyright law.'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'The Bank hereby grants permission to reproduce Bank-owned content (print and digital) offered through our website'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'provided that such reproductions are not for commercial gain or monetary profit'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'and that appropriate attribution to the Federal Reserve Bank of Atlanta is made on all such reproductions.'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'Users may not reproduce, modify, publish, transmit, participate in the transfer or sale of, create derivative works'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'or creating derivative works from the material on this website is expressly prohibited.'
+- fields: [license]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'To utilize materials in which the copyright is owned by a third party, you must contact that third party.'

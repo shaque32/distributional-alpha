@@ -1,0 +1,83 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: BLS_CPI
+source: BLS Consumer Price Index
+url: https://www.bls.gov/cpi/
+license: Public domain (BLS statement; previously copyrighted photographs and illustrations excepted)
+tos_url: https://www.bls.gov/bls/linksite.htm
+redistribution_allowed: 'yes (public domain; BLS asks to be cited as the source; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: BLS_API_KEY
+rate_limit: 'API v1 unregistered: 25 queries daily, 25 series per query, 10 years per query; API v2 registered: 500 queries daily, 50 series per query, 20 years per query; both: 50 requests per 10 seconds'
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate for access without registration only: the unregistered version 1.0 API within its daily
+  limits, or the public text files (the API FAQ page shows a "Text Files" navigation link to
+  https://download.bls.gov/pub/time.series/, which was not fetched and whose own usage rules are not verified). API
+  version 2.0 requires registration; agents may not register, so BLS_API_KEY may be used only if the human already
+  holds one. The API terms of service add conditions: cite the date data were retrieved, do not modify content and
+  still cite BLS as source, and access may be blocked if limits are exceeded or circumvented. The CPI page itself was
+  not fetched, so frequency, units, seasonal adjustment, release lag and revision policy stay blank. BLS provides no
+  native vintages in the documents read; use reconstructed or snapshot mode, or ALFRED if that source is unblocked.
+  The terms are silent on AI processing. No fee statement was captured, so cost stays null. Wave 0 noted that this
+  container's network policy blocks bls.gov for code, which is an ingestion problem separate from licensing.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.bls.gov/bls/linksite.htm
+  quote: 'everything that we publish, both in hard copy and electronically, is in the public domain'
+- fields: [license]
+  url: https://www.bls.gov/bls/linksite.htm
+  quote: 'except for previously copyrighted photographs and illustrations'
+- fields: [redistribution_allowed]
+  url: https://www.bls.gov/bls/linksite.htm
+  quote: 'You are free to use our public domain material without specific permission'
+- fields: [redistribution_allowed]
+  url: https://www.bls.gov/bls/linksite.htm
+  quote: 'we do ask that you cite the Bureau of Labor Statistics as the source.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/api_faqs.htm
+  quote: 'Registered users may request up to 500 queries daily. Unregistered users may request up to 25 queries daily.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/api_faqs.htm
+  quote: 'Registered users may request up to 50 series per query. Unregistered users may request up to 25 series per query.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/api_faqs.htm
+  quote: 'Registered users may request up to 20 years per query. Unregistered users may request up to 10 years per query.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/api_faqs.htm
+  quote: '50 requests per 10 seconds'
+  note: Table value for the request rate limit, both API versions.
+- fields: [api_key_env]
+  url: https://www.bls.gov/developers/api_faqs.htm
+  quote: 'API Version 2.0 requires registration, and it offers greater query limits.'
+- fields: [license]
+  url: https://www.bls.gov/developers/termsOfService.htm
+  quote: 'Data accessed through BLS.gov do not, and should not, include controls over its end use.'
+- fields: [license]
+  url: https://www.bls.gov/developers/termsOfService.htm
+  quote: 'Users may not modify or falsely represent content accessed through BLS.gov and still cite the source as BLS.gov.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/termsOfService.htm
+  quote: 'may be subject to certain limitations on access, calls, or use.'
+- fields: [rate_limit]
+  url: https://www.bls.gov/developers/termsOfService.htm
+  quote: "that user's access to the API may be permanently or temporarily blocked."
+- fields: [license]
+  url: https://www.bls.gov/developers/termsOfService.htm
+  quote: 'Last Modified Date: August 30, 2023'

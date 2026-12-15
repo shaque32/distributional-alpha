@@ -1,0 +1,58 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: NYFED_ACM_TP
+source: New York Fed ACM term premium
+url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+license: New York Fed Terms of Use (non-exclusive licence to use, copy and distribute Content; last updated 6/9/2023)
+tos_url: https://www.newyorkfed.org/privacy/termsofuse.html
+redistribution_allowed: 'yes, conditional (keep copyright notice and source identifiers; pass on the same terms; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: daily and monthly (monthly is end-of-month)
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Licence terms are clear for use, copying and distribution with notices. The data page as read gives no download
+  link, update schedule, release lag or revision statement, so those fields stay blank; the page text captured links
+  only to an interactive view. Unverified concern from this agent, not from the source: the estimates come from a
+  fitted term structure model, and if the model is re-estimated on each update the whole history can change, which
+  would make the published file final-vintage only. Until the source documents otherwise, treat this series as
+  snapshot mode from first ingest and do not use it as a point-in-time feature before that date. Wave 0 could not
+  find the current ACM value. The terms are silent on AI processing and give no numeric rate limit. No fee or login
+  was seen; cost stays null because no fee statement was captured.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'The New York Fed grants you a non-exclusive license, subject to the Terms, to use, copy, and distribute Content'
+  note: Sentence fragment; the reader said the rest covers personal or business purposes.
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'When you copy or distribute any Content, you must include any copyright notice and other source identifiers'
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'If you distribute the Content, you must make the Content available with the same permissions, conditions,'
+- fields: [frequency]
+  url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+  quote: 'Data are available at daily and monthly frequencies, the latter being end-of-month observations.'
+- fields: [frequency]
+  url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+  quote: 'present Treasury term premia estimates for maturities from one to ten years from 1961 to the present.'
+- fields: [revision_policy]
+  url: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
+  quote: 'is based on a five-factor, no-arbitrage term structure model, described in detail in the references below,'
+  note: Shows the series is model output; the page as read states no revision policy.

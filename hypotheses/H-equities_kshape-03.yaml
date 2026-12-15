@@ -1,0 +1,143 @@
+id: H-equities_kshape-03
+version: 1
+supersedes: null
+author_agent: equities_kshape (claude-fable-5-2, Wave 1)
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  Inflation-shock regime only: periods in which prices of necessities (food at home, energy) rise faster than
+  bottom-quartile nominal wages. The regime must be defined ex ante from a registered variable, proposed here
+  as bottom-wage-quartile nominal wage growth minus headline CPI inflation being negative. In development data
+  the main episode is 2021 to 2023. Per research/regime/FACTS.yaml (values not yet raw-verified) the current
+  regime, with headline CPI near 3.7 percent and the policy rate rising, may qualify, but data from 2024 on are
+  in the sealed holdout.
+sign_flip_conditions: >-
+  (1) In a demand-deficient, low-inflation regime there is no trade-down inflow and no necessity price squeeze,
+  so the revenue and margin responses should both follow the plain sign of H-equities_kshape-01 (weaker
+  low-income consumer, weaker revenue). (2) If low-income wage growth outpaces inflation (a tight
+  labour market) the margin sign reverses to positive. (3) Transfers that offset the squeeze
+  remove the effect. (4) Firms with strong pricing power or private-label gains may show higher margins under
+  trade-down.
+transmission_channel: not_applicable
+mechanism: >-
+  FLOW claim. When necessity prices outrun low-income wages, low-income households cut discretionary items and
+  concentrate spending on consumables, while middle-income households trade down to value retailers. For
+  low-income-exposed retailers, nominal revenue therefore holds up or rises (inflation plus new shoppers) while
+  the sales mix shifts toward low-margin consumables and gross margin falls. A test that looks only at revenue
+  surprises would find the wrong sign or nothing in this regime; the predicted footprint is in gross margin.
+  This is offered as a causal mechanism with a testable outcome (level 2). No market error is claimed.
+causal_chain:
+  - "Bottom-wage-quartile nominal wage growth falls below headline inflation (real wage squeeze at the bottom)."
+  - "Low-income households shift spending from discretionary goods to consumables; middle-income households trade down to value retailers."
+  - "Low-income-exposed retailers report revenue at or above a seasonal baseline but a falling gross margin, relative to high-income-exposed retailers."
+  - "Revenue-based relative surprise and margin-based relative surprise therefore have opposite signs in this regime."
+why_overlooked: >-
+  Probably not overlooked by sector analysts, who discuss mix and trade-down every quarter. What may be missing
+  is a pre-registered rule that tells a systematic test which sign to expect in which regime. Without it, a
+  pooled test of spec H3 averages opposite signs across regimes and reports a false null, or reports a sign
+  flip that then counts against the hypothesis under spec section 9.
+market_implied_expectation:
+  instrument: Analyst consensus gross margin and revenue estimates for each basket before each earnings announcement
+  source: I/B/E/S or similar (paid, not obtained). Free proxy, labelled as a proxy - seasonal-random-walk forecasts of revenue growth and gross margin from SEC XBRL data
+  obtained: false
+baseline_set:
+  - "Seasonal random-walk forecast of each firm's gross margin and revenue growth"
+  - "Headline CPI inflation and change in retail gasoline price, without the wage-quartile split"
+  - "Aggregate wage growth (all quartiles) minus CPI"
+  - "Lagged relative gross margin change of the two baskets"
+  - "Sector fixed effects (staples versus discretionary)"
+alternative_forecast: >-
+  Conditional on the registered squeeze indicator being on: relative gross-margin surprise (low-exposure basket
+  minus high-exposure basket) is negative, and relative revenue surprise is zero or positive. Conditional on
+  it being off: both follow the sign of H-equities_kshape-01. Linear model with one interaction term.
+predictors:
+  - name: Bottom-quartile real wage growth (Atlanta Fed Wage Growth Tracker, first wage quartile, minus headline CPI 12-month change)
+    source: Federal Reserve Bank of Atlanta Wage Growth Tracker (built from Current Population Survey microdata); BLS CPI
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: Top-minus-bottom wage quartile nominal wage growth gap
+    source: Federal Reserve Bank of Atlanta Wage Growth Tracker
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: Firm low-income versus high-income revenue exposure score and consumables share of sales
+    source: SEC EDGAR 10-K text and merchandise-category disclosures; BLS Consumer Expenditure Survey shares by income quintile
+    stock_or_flow: stock
+    frequency: annual
+    release_lag_days: null
+    vintage_mode: reconstructed
+    split_unit: firm
+target: >-
+  Relative gross-margin surprise (gross profit over revenue, minus its value four quarters earlier) and relative
+  revenue surprise (year-over-year growth minus seasonal random walk), low-exposure basket minus high-exposure
+  basket, next reported fiscal quarter, from SEC Financial Statement Data Sets as filed. Both are proxies for
+  surprises against consensus. A factor-adjusted relative return target is deferred until a price source is
+  approved and is not part of this card's claim.
+horizon_months: 3
+n_eff_estimate: null
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  None claimed. If the margin effect is confirmed and a later card tests for market error, the instrument would
+  be the same beta-neutral large-cap baskets as H-equities_kshape-01.
+tradable_proxy_tracking_error: Not applicable at claim level 2 (no tradable instrument is proposed).
+evidence:
+  - type: observed
+    text: A low-income-exposed retailer reports that consumables are its largest category, so a shift of customer budgets toward necessities changes its mix rather than only its total sales.
+    citation_url: "https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/dg-20250131x10k.htm"
+    quote: "Consumables is our largest merchandise category"
+  - type: observed
+    text: The same filing says its customers have limited discretionary spending, the margin-relevant part of the basket.
+    citation_url: "https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/dg-20250131x10k.htm"
+    quote: "Many of our customers have fixed or low incomes and limited discretionary spending dollars."
+  - type: observed
+    text: Fed staff note that low-income households likely faced more inflation than a common deflator shows, consistent with a larger real squeeze at the bottom (claim level 1).
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/a-better-way-of-understanding-the-u-s-consumer-decomposing-retail-spending-by-household-income-20241011.html"
+    quote: "Our analysis and inflation adjustment likely undercounts the extent to which low-income households experienced inflation."
+  - type: observed
+    text: Real retail spending by low-income households grew least from 2018 to 2024, on a paid consumer panel with fixed dollar income bands.
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/a-better-way-of-understanding-the-u-s-consumer-decomposing-retail-spending-by-household-income-20241011.html"
+    quote: "As of August 2024, real average spending by low-income households is up 7.9% relative to January 2018,"
+  - type: observed
+    text: The wage predictor is a measure for individuals by wage quartile, not households by income, and must be labelled that way.
+    citation_url: "https://www.atlantafed.org/chcs/wage-growth-tracker"
+    quote: "The Atlanta Fed's Wage Growth Tracker is a measure of the nominal wage growth of individuals."
+  - type: speculation
+    text: The trade-down mechanism (middle-income shoppers moving to value retailers and mix shifting to consumables with lower margins during 2022 to 2023) is the author's reading of widely reported company commentary. No company statement on trade-down or margin mix was fetched this wave.
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: Lower-income households face a higher inflation rate in necessity-driven episodes. Official inflation indexes by income group may exist as BLS research series; not checked this wave.
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Margin declines in 2022 to 2023 came from freight, wages, shrink and markdowns of excess inventory, not from customer mix."
+  - "Gross margin differences reflect sector cost pass-through (food versus apparel), not customer income."
+  - "One episode: any variable that separates 2021 to 2023 from other years will appear to work."
+  - "Wage growth of continuously employed individuals misses job loss and hours cuts, so it mismeasures low-income household income."
+falsification_rule: >-
+  Reject if, in quarters where the registered squeeze indicator is on, the relative gross-margin surprise is not
+  negative under the pre-registered one-sided test, or if the same result appears in placebo quarters where the
+  indicator is off, or if it disappears after controlling for sector fixed effects and aggregate real wage
+  growth. If only one squeeze episode exists in development data, label the claim untestable rather than
+  supported.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2009-01"
+  notes: >-
+    SEC Financial Statement Data Sets from 2009; gross profit is not tagged by every filer and cost-of-sales
+    definitions differ, so coverage will be below that of revenue. Atlanta Fed Wage Growth Tracker is public;
+    its terms of use and start year were not confirmed this wave. No vintages for the wage-quartile series, so
+    the lag is reconstructed. No market data are needed for the level 2 claim.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate is null: it depends on the registered squeeze threshold. The author expects one clear episode (2021 to 2023) and possibly a second (around 2011) in XBRL-era development data, which would make the time-series claim untestable; only the firm cross-section adds power."
+  - "min_detectable_oos_r2 is null for the same reason; compute it once the regime indicator is registered."
+  - "release_lag_days of 45 is an assumption based on the tracker being updated around the second Friday of the month after the Current Population Survey microdata appear."
+  - "The three-month moving average in the tracker overlaps months; use non-overlapping observations."
+  - "Defining the regime after seeing 2021 to 2023 is itself a look at the data; the threshold must be fixed from a variable and rule stated before target data are loaded."
