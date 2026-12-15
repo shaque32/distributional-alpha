@@ -1,0 +1,190 @@
+id: H-fiscal_inflation-01
+version: 1
+supersedes: null
+author_agent: "fiscal_inflation (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Inflationary-demand side of the inequality-inflation link, and its mirror image. The predictor is the real
+  growth of federal cash paid out under means-tested programmes (a dated FLOW from the Daily Treasury Statement).
+  Regime variable, from usable data only: slack S(t) = 1 if the three-month average unemployment rate (BLS,
+  as published on the decision date) is at least 0.5 percentage point above its lowest three-month average of
+  the previous 12 months; else S(t) = 0. The 0.5 threshold is a proposal to be frozen before Gate 1.
+  S = 0 (no new slack): faster growth of transfers to high-MPC households predicts a policy path ABOVE the
+  forward-implied path (negative front-end excess returns); slower growth or cuts predict a path BELOW it
+  (positive excess returns). S = 1: the coefficient is predicted to be zero or of the opposite sign.
+  Current regime per research/regime/FACTS.yaml: Fed hiking, inflation above target, deficit about 1.99
+  trillion. S(t) today was not evaluated (unemployment is not in the facts file), and the predictor's current
+  value was not computed; CBO projects falling resources for the lowest decile from 2025 legislation, which
+  under S = 0 would point to the disinflationary direction of this card.
+sign_flip_conditions: >-
+  (1) S = 1: transfers rise because unemployment rises (automatic stabilisers and relief bills), the Fed is
+  easing, and yields end below forwards, so the association between transfer growth and excess returns is zero
+  or positive. This is reverse causation, stated in advance. (2) Effective lower bound with lift-off far away:
+  transfers raise output but not the policy rate inside 12 months, so the coefficient is zero. (3) Financing:
+  if the transfer is matched by a tax or tariff increase on the same households, net high-MPC income does not
+  rise and no sign is predicted. (4) Supply-constrained economy makes the S = 0 effect larger, not different in
+  sign. A sign under S = 0 that is positive in the development sample fails the card.
+transmission_channel: aggregate_data_surprise
+mechanism: >-
+  Households that receive means-tested transfers spend most of an extra dollar quickly. A rise in that cash flow
+  that is not a response to rising unemployment adds to nominal demand within months, shows up later in the
+  aggregate spending and inflation data the Fed reacts to, and so moves the policy path up relative to what was
+  priced when the cash went out. A fall does the opposite: it is a demand loss concentrated at the bottom that
+  aggregate releases register only later. The Daily Treasury Statement records the cash the next business day,
+  programme by programme, before any spending or income release. The card claims a predictable outcome (level
+  3) on a Treasury proxy; it does not claim a market error, because the market-implied path is not available.
+causal_chain:
+  - "Legislation or eligibility rules change the cash paid under SNAP, WIC, TANF and SSI; the Daily Treasury Statement shows the withdrawal the next business day (FLOW)."
+  - "Recipient households with high marginal propensities to consume change spending within one to three months."
+  - "When unemployment is not rising (S = 0), the demand change is not offset by a weakening economy and reaches aggregate consumption, core inflation and payrolls with a lag of two to four quarters."
+  - "The FOMC responds to the aggregate data; the policy path ends above the priced path after a transfer expansion and below it after a contraction."
+  - "Six-month to two-year Treasury excess returns over the following 12 months are negative after expansions and positive after contractions."
+why_overlooked: >-
+  Speculation, not evidence. The Daily Treasury Statement is widely watched for the cash balance and tax
+  receipts; programme-level withdrawal lines need a mapping across renamed categories, and are noisy day to
+  day. It is equally possible that nothing is overlooked: transfer legislation is public long before the cash
+  moves, so the flow may carry no news beyond the announcement, and the one large episode (2020 to 2021)
+  dominates any estimate.
+market_implied_expectation:
+  instrument: >-
+    Meeting-by-meeting path from fed funds and SOFR futures (paid, not obtained). Free proxy: forwards implied by
+    H.15 Treasury bill yields and the Federal Reserve zero-coupon curve at 6, 12 and 24 months, as in
+    H-rates_front_end-01. Second, non-market expectation: FOMC SEP median federal funds rate for the next year-end.
+  source: "CME historical settlements (paid, not obtained); Federal Reserve H.15, https://www.federalreserve.gov/data/nominal-yield-curve.htm and the SEP for the proxies"
+  obtained: false
+baseline_set:
+  - "Everything in the baseline of H-rates_front_end-01 that can be built from usable data: lagged target, 2-year minus 3-month slope, forward-spread factor, SEP median path minus bill-implied path (from 2012), lagged payroll growth, unemployment rate, core and headline CPI."
+  - "S(t) as a regime intercept."
+  - "The cyclical transfer line as a control: real 12-month growth of 'DOL - Unemployment Benefits' withdrawals."
+  - "Total non-interest, non-debt withdrawals growth and the 12-month federal deficit as a share of receipts (Monthly Treasury Statement), so that the means-tested flow must add to the aggregate fiscal stance."
+  - "A dummy for months in which a transfer law was enacted, so that the cash flow must add to the public announcement."
+alternative_forecast: >-
+  rx12 = baseline + a*S + b1*m + b2*(m*S), where m(t) is the 12-month change in the log of the trailing
+  three-month sum of means-tested withdrawals (SNAP + WIC + TANF + SSI) deflated by the CPI all-items index,
+  standardized recursively. Predicted: b1 < 0, b1 + b2 >= 0. Secondary predictor r(t), the same transform of
+  individual income tax refunds, reported separately because it is not low-income specific. Walk-forward, ridge
+  shrinkage, no parameter chosen on target data before registration.
+predictors:
+  - name: "Means-tested transfer cash flow: trailing three-month sum of Daily Treasury Statement withdrawals for SNAP, WIC, TANF and SSI, deflated by CPI all items, 12-month log change"
+    source: "US Treasury, Bureau of the Fiscal Service, Daily Treasury Statement, table Deposits and Withdrawals of Operating Cash (fiscaldata.treasury.gov API); CPI from BLS"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Individual income tax refunds, trailing three-month sum of Daily Treasury Statement withdrawals, deflated, 12-month log change (secondary; all filers)"
+    source: "US Treasury, Daily Treasury Statement, same table"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Slack indicator S(t): three-month average unemployment rate minus its lowest three-month average of the previous 12 months, at or above 0.5 point"
+    source: "BLS Employment Situation (Current Population Survey)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 7
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  PROXY for fed funds and SOFR futures excess returns, identical to the primary target of H-rates_front_end-01 so
+  that the registry counts one target: rx12 = 2*y2(t) - y1(t+12m) - y1(t) from the Federal Reserve zero-coupon
+  curve (log return on a 2-year zero held one year, minus the 1-year yield). Reported separately: (a) the
+  unconditional mean (premium) and (b) conditional predictability after the baseline, which is the only part
+  that counts. Second target, not a tradable return: realized midpoint of the federal funds target range at the
+  next year-end minus the SEP median projection for that year-end made at the most recent SEP (from 2012).
+  Third, a channel check at level 3: change in 12-month core CPI inflation over the next 12 months.
+  Predicted when S = 0 and transfers accelerate: rx12 negative, SEP error positive, core CPI inflation up.
+horizon_months: 12
+n_eff_estimate: 17
+min_detectable_oos_r2: 0.34
+tradable_instrument: >-
+  For the spec section 8 profile: 30-day fed funds futures, 3-month SOFR futures, 2-year Treasury note futures.
+  Contract specifications, DV01 and margin not verified. The research target is the cash Treasury proxy.
+tradable_proxy_tracking_error: >-
+  Not estimated; it needs the paid futures history. Same known gaps as H-rates_front_end-01: the bill-to-OIS
+  spread, the fitted-curve basis and futures financing. One gap is specific to this card: large transfer
+  programmes are financed with bills, so bill supply moves with the predictor and can move bill yields for
+  reasons unrelated to the policy path. The 2-year zero-coupon target is less exposed than bill targets.
+evidence:
+  - type: observed
+    text: "Level 3 for the 2020 to 2021 episode. Federal Reserve Bank of San Francisco economists estimate that US fiscal support raised inflation materially relative to other countries."
+    citation_url: "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/"
+    quote: "may have contributed to this divergence by raising inflation about 3 percentage points by the end of 2021."
+  - type: observed
+    text: "Level 2. The same letter ties the divergence to household disposable income, which is the transfer channel."
+    citation_url: "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/"
+    quote: "U.S. households experienced significantly higher increases in their disposable income relative to their OECD peers"
+  - type: observed
+    text: "Level 2. The redistribution channel works through differences in marginal propensities to consume, and the authors find it small; a caution on effect size for ordinary months."
+    citation_url: "https://www.nber.org/papers/w24280"
+    quote: "this effect is quantitatively small in the data and in our model"
+  - type: observed
+    text: "Level 2, mirror image relevant today. IMF analysis: protecting transfers to the poorest changes the consumption cost of deficit reduction, so the incidence of a fiscal change matters for demand."
+    citation_url: "https://www.imf.org/-/media/files/publications/fiscal-monitor/2023/april/english/ch2execsum.pdf.md"
+    quote: "Deficit reduction combined with transfers to the poorest yields a smaller drop in total private consumption"
+  - type: observed
+    text: "Current-regime fact (projection, not outcome). CBO projects that 2025 legislation lowers resources at the bottom of the distribution, mainly through transfers. The WebFetch paraphrase places the first figure in the lowest income decile; the decile is not inside the quote."
+    citation_url: "https://www.cbo.gov/system/files/2025-08/61367-Distributional-Effects.pdf"
+    quote: "Those projected decreases are mainly attributable to reductions in in-kind transfers, such as Medicaid and SNAP."
+  - type: observed
+    text: "Data fact. The Daily Treasury Statement is a daily federal publication of cash operations."
+    citation_url: "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash"
+    quote: "contains a series of tables showing the daily cash and debt operations of the U.S. Treasury."
+  - type: observed
+    text: "Data fact. The withdrawals table has a programme-level line for SNAP (and, in the same response, for WIC, TANF, SSI, unemployment benefits and individual tax refunds); read for record date 2026-12-09."
+    citation_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date:eq:2026-12-09&page[size]=300"
+    quote: "USDA - Supp Nutrition Assist Prog (SNAP)"
+  - type: observed
+    text: "Dated programme fact used to define episodes: three rounds of stimulus payments, by month and amount."
+    citation_url: "https://www.pandemicoversight.gov/news/articles/update-three-rounds-stimulus-checks-see-how-many-went-out-and-how-much"
+    quote: "More than 476 million payments totaling $814 billion."
+  - type: observed
+    text: "Dated programme fact: SNAP emergency allotments ended nationally after the February 2023 benefit, a legislated transfer contraction inside the development sample."
+    citation_url: "https://www.ers.usda.gov/amber-waves/2024/june/snap-spending-rose-and-fell-with-pandemic-era-changes-to-benefit-amounts"
+    quote: "the remaining States, Washington, DC, and territories ended them after the February 2023 benefit"
+  - type: speculation
+    text: "That the 2008 tax rebates, paid while unemployment was rising, were followed by yields below forwards, and that the March 2021 payments, paid while unemployment was falling, were followed by yields far above forwards. These recollections shaped the slack rule and were not fetched."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Announcement effect: transfer laws are public before the cash moves, so the flow adds nothing to the enactment dummy."
+  - "One episode: the result is the 2020 to 2022 pandemic sequence and nothing else; any series that spiked in 2020 to 2021 predicts the 2022 hikes."
+  - "Cyclical proxy: means-tested enrolment follows the labour market with a lag, so m(t) is a lagged unemployment variable and the slack rule only partly removes it."
+  - "Price effect in the predictor: SNAP benefits are indexed to food costs, so nominal flow growth partly restates past food inflation; deflating by all-items CPI does not remove this."
+  - "Bill-supply artefact: transfer financing changes bill issuance and bill yields with no change in the expected policy path."
+  - "Time-varying risk premium, as in H-rates_front_end-03."
+falsification_rule: >-
+  Fail if any of the following holds on the development sample (forecast origins 2006-12 to 2022-12, most
+  conservative of non-overlapping and Hodrick-corrected estimates): (1) walk-forward out-of-sample R-squared of
+  baseline plus m and m*S against the nested baseline is at or below zero, or the one-sided Clark-West p-value is
+  0.05 or more; (2) b1 is not negative; (3) b1 + b2 is negative, that is, transfers predict higher rates even
+  when slack is rising; (4) the result disappears when forecast origins from 2020-03 to 2021-12 are removed
+  (this is the leave-one-cycle-out case the card is most likely to fail, and failing it is reported as "one
+  episode, not a relation"); (5) m does not also predict the SEP federal funds error with the matching sign.
+  The spec section 7 promotion gate applies on top.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2005-10"
+  notes: >-
+    All inputs are federal works (Treasury Fiscal Data, BLS, Federal Reserve Board); licensed=false means terms
+    are not yet confirmed by data_licensing, not that a licence must be bought. The Daily Treasury Statement
+    dataset page gives the range 2005-10-03 to 2026-12-09 and daily release. Category names and table layout
+    changed over time (the page lists changes in October 2021, April 2022 and February 2023), so a line-item
+    mapping is required and the booking of the 2020 to 2021 stimulus payments must be read from the statements,
+    not assumed. The split unit is programme eligibility, not household income. Vintage mode is reconstructed
+    (record date plus one business day); archived daily PDF issues exist and could support native vintages
+    (not verified beyond two URLs seen in search results). The market input (futures settlements) is paid and
+    is replaced by the labelled Treasury proxy. Wave 0 recorded treasury.gov as blocked for code in this
+    container; reachability of api.fiscaldata.treasury.gov from code is not confirmed.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 17 counts non-overlapping 12-month observations (origins 2006-12 to 2022-12). They span about three policy cycles and only two large discretionary transfer episodes (2008 to 2010, 2020 to 2021) plus contractions (2013 recollected, 2021 to 2023)."
+  - "min_detectable_oos_r2 0.34 uses the same approximation as H-rates_front_end-01 (Fisher z, one predictor, one-sided 5 percent, 80 percent power, n = 17). An effect that large is implausible outside 2020 to 2022; the card is close to untestable on its own sample and code must recompute the figure."
+  - "The slack rule was written by a model that knows what followed the 2008 and 2021 transfers, so it is not ex ante in the strict sense. Only the sealed holdout and forward periods test it cleanly."
+  - "The holdout (2024 onward) contains legislated transfer reductions under a hiking Fed; it tests the contraction side only."
+  - "SNAP and SSI are indexed; real growth in ordinary years is small, so most variance comes from legislation."
+  - "Daily Treasury Statement line items for means-tested programmes were renamed and regrouped; a mapping error would create artificial jumps. Schema contracts per period are needed."
+  - "SEP errors measure the committee's forecast error, not the market's; they cannot establish mispricing."

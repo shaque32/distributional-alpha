@@ -1,0 +1,176 @@
+id: H-international-02
+version: 1
+supersedes: null
+author_agent: "international (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  CONDITIONING EVIDENCE ONLY, not a US alpha claim. Cross-currency sign test meant to tell two channels apart for
+  the US rates cards. It applies to tightening cycles in currency areas that set their own policy rate
+  (candidates: United States, euro area as ONE observation, United Kingdom, Canada, Australia, New Zealand,
+  Sweden, Norway, Switzerland, Japan; a pegged currency such as Denmark's is not an independent observation).
+  A cycle is a cumulative rise of at least 150 basis points in the policy rate within 18 months, dated from BIS
+  policy-rate data before any outcome is computed. Expected to hold when inflation at the start of the cycle is
+  close enough to target that the central bank can stop once demand weakens. Current US regime per
+  research/regime/FACTS.yaml: tightening, with headline CPI inflation at 3.7 percent and core PCE at 3.3 percent.
+  The card makes no forecast for the US; it only says which international pattern would count for or against
+  the transmission-strength reading.
+sign_flip_conditions: >-
+  The two channels predict different patterns, which is the point of the card. Transmission-strength reading:
+  where mortgages reprice quickly, a given tightening bites sooner, so the policy rate ends BELOW the path
+  expected at the start of the cycle, more so the higher the floating share. Aggregate-surprise reading: path
+  errors follow inflation and activity surprises common to all countries and are unrelated to the floating share.
+  Ex-ante reasons the first sign could flip: (1) in a supply-driven inflation shock all central banks chase the
+  same surprise upward, and path errors are positive everywhere regardless of mortgages (2021 to 2023 is the
+  obvious candidate); (2) if central banks and forecasters already allow for mortgage structure, the expected
+  path in floating-rate countries is lower from the start and no error remains, so the coefficient is zero
+  without the mechanism being false; (3) in floating-rate countries a tightening also raises measured housing
+  costs in consumer prices where mortgage interest is in the index, which can push the path up, not down.
+transmission_channel: transmission_strength
+mechanism: >-
+  If transmission through household cash flow is stronger than forecasters assume, floating-rate economies should
+  show weaker demand than expected for a given amount of tightening, and the realized policy path should fall
+  short of the path expected when the cycle began. If path errors are instead driven by surprises in aggregate
+  data that are common across countries, mortgage structure should explain nothing once the realized inflation
+  surprise is held fixed. The United States is at the fixed end of the range. If the international pattern
+  supports the first reading, the fitting US inference is that household cash-flow transmission is weak there and
+  tightening has to work through other channels and take longer; it is not that the US front end is mispriced.
+causal_chain:
+  - "Several currency areas begin a tightening cycle; each has an expected policy path at that date."
+  - "In areas with a high floating share, household interest payments rise within months; in fixed-rate areas they rise slowly."
+  - "If forecasters underrate this, demand and inflation in floating-rate areas come in below forecast and the central bank stops earlier or cuts sooner than the expected path."
+  - "Path error (realized minus expected policy rate at 12 and 24 months) is then more negative where the floating share is higher, after controlling for the realized inflation surprise."
+  - "If instead the coefficient on the floating share is zero and the inflation surprise explains the errors, the aggregate-surprise channel is the better description."
+why_overlooked: >-
+  Probably not overlooked. Mortgage structure is public and slow-moving, and analysts routinely cite it when
+  comparing central banks. The honest prior is that expected paths already reflect it (sign-flip condition 2) and
+  the test finds nothing. The value of the card is to state in advance what the cross-country pattern would have
+  to look like, and to record that the data cannot reach level 4.
+market_implied_expectation:
+  instrument: >-
+    Wanted: overnight index swap or short-rate futures path at the start of each cycle, per currency. Paid for
+    every currency and not obtained. Free substitutes, each labelled a PROXY and none of them a market price:
+    (a) the central bank's own published policy-rate projection where one exists (US SEP from 2012; my
+    recollection, not fetched, is that Sveriges Riksbank, Norges Bank and the Reserve Bank of New Zealand publish
+    rate paths); (b) the spread between a 2-year government yield and the policy rate from official national
+    sources, which contains a term premium.
+  source: "Not obtained. Proxies: Federal Reserve Board SEP; national central bank publications (terms not checked); BIS policy-rate statistics for the realized path"
+  obtained: false
+baseline_set:
+  - "Realized inflation surprise over the same window: realized 12-month consumer price inflation at 12 and 24 months minus the central bank's own projection at the start of the cycle. This is the aggregate-surprise channel and must be in the regression."
+  - "Level of the policy rate and of inflation relative to target at the start of the cycle."
+  - "Slope of the yield curve at the start (2-year or 10-year government yield minus policy rate) where free official data exist."
+  - "Cycle fixed effects, so that the common global component of each cycle is removed and only cross-country differences count."
+  - "Household debt service ratio at the start of the cycle (BIS), to separate floating share from debt level."
+alternative_forecast: >-
+  PE(i,c,h) = a(c) + b * S(i,c) + g * INFSURP(i,c,h) + controls, for currency area i, cycle c and horizon h of 12
+  and 24 months, where PE is the realized policy rate minus the expected rate from the proxy path and S is the
+  floating share of mortgage lending before the cycle. Transmission-strength reading: b is negative with g
+  included. Aggregate-surprise reading: b is zero and g is positive. Both can hold in part. The result is
+  descriptive; with this sample no out-of-sample forecast is possible.
+predictors:
+  - name: "Floating share of mortgage lending before the cycle, by currency area (three bins if a continuous series is not available: mostly floating, short fixes of 1 to 5 years, long fixes)"
+    source: "ECB Data Portal RAI series for the euro area and EU members; national central banks elsewhere (not yet identified or terms-checked); IMF WEO April 2024 chapter 2 uses such a measure but IMF data terms restrict automated download"
+    stock_or_flow: stock
+    frequency: annual
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: aggregate
+  - name: "Household debt service ratio at the start of the cycle"
+    source: "BIS debt service ratio statistics (household sector published for 17 countries, quarterly from 1999)"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: aggregate
+target: >-
+  PROXY target, not a tradable return. Policy-path error per currency area and tightening cycle: realized policy
+  rate (BIS central bank policy rates) 12 and 24 months after the first hike, minus the rate expected for that
+  date at the first hike, taken from the central bank's own published projection (US: SEP median). This is the
+  cross-country analogue of the SEP expectation error named in the Wave 2 brief. It is the central bank's error,
+  not the market's, so it cannot show mispricing. A market version (overnight index swap or futures excess
+  returns per currency) needs paid data and is outside this build.
+horizon_months: 12
+n_eff_estimate: 5
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  None. Foreign short-rate futures are outside the lab's investor profile for this purpose and their history is
+  paid. The card conditions the reading of US cards; it implies no position.
+tradable_proxy_tracking_error: "Not applicable; the target is a forecast error of official projections, not a tradable return."
+evidence:
+  - type: observed
+    text: "Level 2. Basis for expecting stronger transmission where mortgages float (IMF, 33 economies)."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "A high share of FRMs significantly dampens the transmission of monetary policy to consumption relative to when FRMs are rare"
+  - type: observed
+    text: "Level 1. The recent global tightening gives one common cycle across many currency areas, which is why the effective sample is small."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "Since late 2021, central banks around the world have raised policy interest rates"
+  - type: observed
+    text: "Level 2, micro support from one floating-rate country (Sweden)."
+    citation_url: "https://econpapers.repec.org/RePEc:hhs:rbnkwp:0342"
+    quote: "when households hold debt linked to short-term rates such as adjustable rate mortgages (ARMs)."
+  - type: observed
+    text: "Level 1. Fixity is not constant within a country: in the UK the variable-rate share of new mortgages fell, and pass-through to mortgagors slowed (staff blog, staff views). The floating share must therefore be measured before each cycle, not once."
+    citation_url: "https://bankunderground.co.uk/2019/09/27/bitesize-fixing-ideas-the-slowing-of-interest-rate-pass-through-to-mortgagors/"
+    quote: "the proportion of people taking out variable-rate mortgages has fallen from around a third"
+  - type: observed
+    text: "Data fact. BIS publishes household debt service ratios for 17 countries, the upper bound on the debt-burden side of the panel."
+    citation_url: "https://bis.org/publ/qtrpdf/r_qt1509h.htm"
+    quote: "DSRs for the household and the non-financial corporate sectors separately for 17 countries."
+  - type: observed
+    text: "Data caveat. BIS advises comparing each country's debt service ratio with its own history, not levels across countries."
+    citation_url: "https://bis.org/publ/qtrpdf/r_qt1509h.htm"
+    quote: "compare national DSRs relative to their means"
+  - type: observed
+    text: "Licensing fact. IMF terms restrict automated bulk download, which affects the IMF cross-country mortgage-fixity data."
+    citation_url: "https://www.imf.org/en/about/copyright-and-terms/index.md"
+    quote: "The IMF prohibits bulk download of information by automated technology without explicit permission"
+  - type: speculation
+    text: "Recollection, not fetched, and known to the author before writing the card: in 2022 to 2024 several floating or short-fix economies (Australia, Sweden, Canada) ended with lower peak policy rates or cut earlier than the United States. This is one cycle, it is confounded by different inflation outcomes, and it cannot be treated as a test."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "No published study was found within the fetch budget that relates policy-path forecast errors (market or official) to mortgage fixity across countries. Absence within 25 fetches is not proof of absence."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Common global shocks: energy prices and supply disruptions drive path errors in all countries at once; cross-country differences are noise."
+  - "Central banks that publish rate paths are small open economies whose paths follow the exchange rate and the larger central banks, not domestic mortgages."
+  - "A central bank's projection is a communication tool, not an unbiased forecast; its errors differ by institution for reasons unrelated to households."
+  - "Floating-rate countries have higher household debt, so the floating share picks up debt level (hence the debt service control, which is itself weakly comparable across countries)."
+  - "Consumer price indexes that include mortgage interest rise mechanically with policy rates in some floating-rate countries, distorting the inflation-surprise control."
+falsification_rule: >-
+  Pre-declared reading of the descriptive result. The transmission-strength reading gets no international support
+  if b is not negative in the pooled regression with cycle fixed effects and the inflation-surprise control, or
+  if its sign changes when any one currency area or any one cycle is left out. The aggregate-surprise reading
+  gets no support if g is not positive. If b is negative and survives both leave-one-out checks, the finding is
+  recorded as level 3 conditioning evidence that official forecasters underrate household cash-flow transmission;
+  it still says nothing about market pricing and nothing about the US front end. Because n_eff is about 5, a
+  failure to find b negative is weak evidence against the mechanism and is to be reported as inconclusive, not
+  as a rejection of H-international-01.
+data_feasibility:
+  free: false
+  licensed: false
+  history_start: null
+  notes: >-
+    The market input (overnight index swap or futures paths per currency) is paid and excluded. The proxy version
+    is free in principle but mostly unverified: BIS policy rates and debt service ratios are free with citation
+    (terms fetched); US SEP is usable (Gate 0). National central-bank rate-path histories, national 2-year
+    yields and a mortgage-fixity measure outside the EU were not located or terms-checked this wave. The Bank of
+    England legal page as fetched puts data in its Database under the UK Open Government Licence with some
+    exclusions; whether its yield-curve files count as Database data is not verified. IMF data are restricted
+    (no automated bulk download without permission, commercial reuse by permission, no use for training large
+    language models) and should be treated like FRED: excluded unless the human clears them. OECD terms could not
+    be read. free is set to false because the true market input is paid; the proxy panel is free only if the
+    unverified national sources clear.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 5: at most about 10 currency areas and 2 or 3 tightening cycles since 2004, but cycles are global and highly correlated across areas, and official rate-path projections exist for perhaps 4 central banks. This is untestable with power. The card is a pre-declared descriptive check only."
+  - "min_detectable_oos_r2 is null: no out-of-sample forecast is possible with this sample."
+  - "The target is an official-projection error, not a market error; even a strong result stays below level 4."
+  - "The author model knows the 2021 to 2025 outcomes; the stated signs are not blind. Only cycles after the registration date are clean, and there may be none for years."
+  - "Which central banks publish usable rate-path histories, and from when, is recollection and unverified."
+  - "A continuous, comparable floating-share series across currency areas may not exist from free official sources; a three-bin classification made by hand is a forking path and must be frozen from a published source before outcomes are computed."
+  - "This card overlaps with H-international-01 in mechanism; they should be counted as one family for multiple-testing control."
+  - "All quotes came through a summarizing reader and must pass the code citation check."

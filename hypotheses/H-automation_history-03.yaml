@@ -1,0 +1,158 @@
+id: H-automation_history-03
+version: 1
+supersedes: null
+author_agent: "automation_history (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  Expected-null card for the automation and labour-share theme. This agent's reading, set out in
+  research/automation_history/AUTOMATION.md, is that automation-driven pressure on labour income is a structural trend with a plausible
+  mechanism (claim levels 1 and 2) and NOT a flow signal for markets inside two years. The card registers the one
+  cheap test that could prove that reading wrong: whether the four-quarter change in the nonfarm business labour
+  share adds forecasting power for front-end excess returns. The prediction is that it does not, in any regime
+  from 1976 to 2023. Current regime per research/regime/FACTS.yaml (policy rate raised 2026-12-09, CPI 3.7
+  percent): the card makes no directional forecast.
+sign_flip_conditions: >-
+  The sign of a labour-share effect is ambiguous by construction, which is the reason a null is predicted. The
+  change in the labour share equals unit labour cost growth minus output price growth. A fall driven by weak pay
+  and employment is demand-negative and disinflationary (rates below the path). A fall driven by prices outrunning
+  labour costs coincides with inflation (rates at or above the path). The first should dominate when inflation is
+  low and slack is high, the second in inflation episodes. If the test finds a stable one-signed effect, the
+  ambiguity argument is wrong.
+transmission_channel: aggregate_data_surprise
+mechanism: >-
+  Thesis under test (not endorsed): automation shifts income from labour to capital, labour income is spent at a
+  higher rate than capital income, so a falling labour share lowers demand and inflation, and markets that watch
+  aggregates under-price the resulting easier policy path. Reasons to expect no usable flow: (1) the wage-structure
+  effects of automation are measured over decades; (2) routine-job losses are concentrated in recessions, so any
+  flow arrives with the ordinary cycle that the baseline already contains; (3) Federal Reserve staff found little
+  pass-through from labour costs to prices in the years before 2015; (4) the quarterly labour share is dominated
+  by cyclical swings in productivity and margins and is revised; (5) the two components of its change point in
+  opposite directions for policy. The card therefore predicts that the labour-share change has zero incremental
+  out-of-sample power, and that when its two components enter separately neither supports the restriction that
+  only their difference matters.
+causal_chain:
+  - "Unit labour cost growth falls below output price growth, so the nonfarm business labour share declines over four quarters (a quarterly FLOW from BLS)."
+  - "Thesis step: income moves from high-spending wage earners to low-spending capital owners and aggregate demand weakens."
+  - "Thesis step: later aggregate releases surprise on the weak side and the FOMC eases more, or tightens less, than the forward path."
+  - "Counter-step predicted here: the same decline often reflects prices rising faster than labour costs, which the FOMC tightens against, so the net relation to front-end excess returns is nil."
+why_overlooked: >-
+  Not claimed to be overlooked; the predicted result is that there is nothing to find. The card exists so that the
+  lab's treatment of automation as a stock or regime variable rests on a registered test and not on assertion, and
+  so that a later exploratory finding on labour-share data is counted against a pre-stated null.
+market_implied_expectation:
+  instrument: >-
+    1-year Treasury rate one year ahead implied by H.15 1-year and 2-year constant-maturity yields (free proxy).
+    Fed funds and SOFR futures would be the level 4 input and are paid.
+  source: "Federal Reserve H.15; CME for futures (paid, not obtained)"
+  obtained: false
+baseline_set:
+  - "Lagged target (previous non-overlapping 12-month excess return)."
+  - "Yield-curve slope and coarse forward spreads from H.15 constant-maturity yields."
+  - "Lagged aggregate releases at first-print values: payroll growth, unemployment rate, headline and core CPI inflation."
+  - "Four-quarter growth of nonfarm business labour productivity, so that a cyclical productivity swing is not credited to the labour share."
+alternative_forecast: >-
+  Model A: rx12 = baseline + c*dLS, where dLS is the four-quarter change in the log labour share. Thesis sign: c
+  below zero (a falling share predicts positive excess returns). This card predicts c indistinguishable from zero
+  and an out-of-sample R-squared at or below zero. Model B: rx12 = baseline + c1*dULC + c2*dP with the components
+  entered separately; the thesis requires c1 = -c2 with c1 below zero; this card predicts that restriction is not
+  supported (both coefficients at or below zero, or both indistinguishable from zero).
+predictors:
+  - name: "dLS: four-quarter change in the log labour share, nonfarm business sector, built as unit labour cost growth minus implicit price deflator growth"
+    source: "BLS Productivity and Costs news release, nonfarm business table (https://www.bls.gov/news.release/archives/prod2_08062026.htm for the release layout)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 40
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "dULC and dP: four-quarter growth in unit labour costs and in the implicit price deflator, nonfarm business sector (the two components of dLS)"
+    source: "BLS Productivity and Costs news release, nonfarm business table"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 40
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  PROXY, not a futures return: rx12 = 2*y2(t) - y1(t+12m) - y1(t) from H.15 constant-maturity yields, with the
+  decision date set to the month-end after each first-estimate Productivity and Costs release. Same construction
+  as H-automation_history-01 so that trials are comparable. Unconditional mean reported separately as premium.
+horizon_months: 12
+n_eff_estimate: 47
+min_detectable_oos_r2: 0.13
+tradable_instrument: >-
+  None implied. If the null were rejected the instruments would be those of spec H1 (fed funds, SOFR and 2-year
+  Treasury note futures; specifications not verified).
+tradable_proxy_tracking_error: >-
+  Not estimated and not needed unless the null is rejected. Same gaps as H-automation_history-01: par-yield
+  approximation, bill and short-note safety premium, no futures counterpart before the late 1980s.
+evidence:
+  - type: observed
+    text: "Data fact. BLS publishes the labour share concept in the Productivity and Costs release."
+    citation_url: "https://www.bls.gov/news.release/archives/prod2_08062026.htm"
+    quote: "The labor share, which is the percentage of output that accrues to workers in the form of compensation"
+  - type: observed
+    text: "Data fact bearing on vintages. The measures are revised, so first-print values must be taken from archived releases."
+    citation_url: "https://www.bls.gov/news.release/archives/prod2_08062026.htm"
+    quote: "Productivity and cost measures are revised on a regular schedule as more complete data become available."
+  - type: observed
+    text: "Data fact bearing on release lag."
+    citation_url: "https://www.bls.gov/news.release/archives/prod2_08062026.htm"
+    quote: "The first estimate is published within 40 days of the close of the reference quarter"
+  - type: observed
+    text: "Level 3, against the thesis. Federal Reserve staff found weak pass-through from labour costs to prices in the years before 2015."
+    citation_url: "https://www.federalreserve.gov/econres/feds/the-passthrough-of-labor-costs-to-price-inflation.htm"
+    quote: "We find little evidence that changes in labor costs have had a material effect on price inflation in recent years"
+  - type: observed
+    text: "Level 2. Automation-related job losses are episodic and coincide with recessions, so their flow is not separable from the cycle."
+    citation_url: "https://www.nber.org/papers/w18334"
+    quote: "First, essentially all employment loss in routine occupations occurs in economic downturns."
+  - type: observed
+    text: "Level 2, current AI wave. The adjustment reported so far is in employment of young workers in exposed occupations, not in pay, and comes from private payroll data that this lab cannot use; the page does not mention low-wage workers."
+    citation_url: "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"
+    quote: "Adjustment is occurring through employment rather than base compensation."
+  - type: observed
+    text: "Level 1, episode fact for the ambiguity argument. In 2022 real earnings fell because prices outran pay, while short rates ended far above forwards (research/automation_history/EPISODES.md, episode 5)."
+    citation_url: "https://www.bls.gov/news.release/archives/realer_07132022.htm"
+    quote: "Real average hourly earnings decreased 3.6 percent, seasonally adjusted, from June 2021 to June 2022."
+  - type: speculation
+    text: "Paraphrase only (the fetch returned no verbatim text): Acemoglu and Restrepo, NBER Working Paper 28920, attribute 50 to 70 percent of changes in the US wage structure over four decades to automation-related task displacement. A four-decade decomposition is level 1 and 2 evidence, not a flow."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Recollection, not fetched: the nonfarm business labour share has trended down since about 2000 and rises in recessions when productivity falls. Not verified; no labour-share values were read in this wave, including none from the holdout period."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "A null could reflect measurement noise and revisions in quarterly productivity data, not the absence of an economic effect."
+  - "A rejection of the null could be cyclical: the labour share rises in downturns as productivity falls, so dLS proxies for the cycle already in the baseline."
+  - "The labour share is an aggregate and says nothing about lower-wage workers specifically; automation may hit middle-wage routine jobs or, in the AI wave, young workers in exposed occupations."
+  - "Any effect of automation on rates may run through the neutral rate over decades (r-star channel), which a 12-month test cannot see."
+falsification_rule: >-
+  This card's prediction (no flow signal) is falsified, and the labour share should then get a proper flow card, if
+  on development data (1976 to 2023, quarterly decision dates, most conservative of non-overlapping and
+  Hodrick-corrected estimates) Model A has walk-forward out-of-sample R-squared above zero against the nested
+  baseline with one-sided Clark-West p below 0.05, the sign of c is the same in all four subperiods (1976 to 1990,
+  1991 to 2007, 2008 to 2015, 2016 to 2023), and the result survives leaving out any one policy cycle. Short of
+  that, the labour share stays a level 1 conditioning variable and is not used as a predictor. An insignificant
+  estimate is reported with its confidence interval, since failing to reject is not proof of no effect.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1976-06"
+  notes: >-
+    Inputs are BLS Productivity and Costs releases and Federal Reserve H.15, both usable under the Gate 0 data
+    decisions; catalog approval pending. The release layout was read from the 2026-08-06 archived release for
+    structure only: the labour share appears in the text, not as a table column, so it is built from the unit
+    labour cost and price columns. BLS keeps archived releases, which give first-print values with true release
+    dates; the depth of that archive was not verified (recollection: mid-1990s). Before that, final-vintage data
+    with the lag rule of spec section 6, which is a serious weakness for a heavily revised series. Data exist from
+    1947; history_start is set by the recollected start of the 2-year constant-maturity yield. Market input
+    (futures) is paid; proxy as stated.
+priority_scores: {}
+open_risks:
+  - "This is a test of a null. With a minimum detectable out-of-sample R-squared near 0.13, effects smaller than that cannot be ruled out; the card can show that a large flow effect is absent, not that no effect exists."
+  - "n_eff_estimate 47 counts non-overlapping years; about eight policy cycles."
+  - "Revisions: quarterly unit labour costs are revised substantially, so results on final-vintage data before the archive begins are not point-in-time."
+  - "dLS is a four-quarter change of a persistent ratio; Stambaugh correction and IVX inference apply."
+  - "The card says nothing about automation directly: no usable real-time series isolates automation from other causes of labour-share change."
+  - "Low priority is appropriate; it should not take one of the three confirmatory slots."

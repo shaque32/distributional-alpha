@@ -1,0 +1,184 @@
+id: H-automation_history-01
+version: 1
+supersedes: null
+author_agent: "automation_history (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Long-sample companion to H-rates_front_end-04, written from the losing episodes in
+  research/automation_history/EPISODES.md. It applies to every regime from 1976 to 2023 on purpose: the claim is
+  that the sign of the link from lower-paid-worker income stress to front-end excess returns is set by the SOURCE of
+  the stress, which is observable at the decision date, and not by the period. Stress that comes from weak nominal
+  earnings (2009 to 2013 type) predicts short rates ending BELOW the forward path. Stress that comes from prices
+  outrunning earnings (2021 to 2022 type) predicts short rates ending AT OR ABOVE it. Current regime per
+  research/regime/FACTS.yaml (policy rate raised 2026-12-09, CPI 3.7 percent): the price side dominates, so this
+  card does not predict "realized below implied" today.
+sign_flip_conditions: >-
+  The flip is the hypothesis and is assigned in advance by a real-time variable: the sign of P(t), the price-side
+  component defined under predictors. P greater than zero: coefficient on real-earnings stress predicted zero or
+  negative. P at or below zero: predicted positive. Reasons the rule itself could fail: (1) pre-emptive tightening
+  with neither component elevated (1994: futures under-priced the tightening although wages and prices were quiet,
+  by recollection of the wage and price data), which this rule does not predict; (2) a supply-driven price shock
+  that the Fed looks through, so P is high and rates still end below the path; (3) fiscal transfers that offset
+  nominal weakness. A sign change not assigned by P counts as an unpredicted flip under spec section 3.
+transmission_channel: reaction_function
+mechanism: >-
+  The Fed's reaction function has aggregate inflation and aggregate employment as arguments and gives the bottom of
+  the distribution no separate weight. Real earnings of lower-paid workers can fall for two reasons with opposite
+  meaning for policy. If nominal earnings growth weakens, demand and inflation pressure fall and policy ends easier
+  than priced. If prices accelerate past earnings, the same fall in real earnings coincides with the inflation the
+  Fed tightens against. A trader who reads "real incomes at the bottom are falling" as one signal will be right in
+  the first case and wrong in the second. The card splits real-earnings stress into the two parts, using only
+  Bureau of Labor Statistics releases, and tests the split over about eight policy cycles instead of the single
+  inflation episode available since 2010. Only the conditional coefficients count; the unconditional mean excess
+  return is premium.
+causal_chain:
+  - "Real average hourly earnings of production and nonsupervisory employees fall relative to their own recent trend (a monthly FLOW published by BLS)."
+  - "The fall is split at the decision date into a nominal part N (nominal earnings growth below trend) and a price part P (CPI-W inflation above trend)."
+  - "N high with P low: weaker demand shows up later in aggregate data, and the FOMC eases more or tightens less than the forward path."
+  - "P high: the FOMC responds to inflation and does not ease on household strain; the path ends at or above the forwards."
+  - "12-month excess returns of the 2-year over the 1-year Treasury are positive after N-type stress and zero or negative after P-type stress."
+why_overlooked: >-
+  Speculation. Probably not overlooked by professional rates desks, which watch wages and prices separately. What
+  may be new is the framing as a guard against one specific error: carrying a distress-means-lower-rates view from a
+  demand-deficient regime into an inflation regime. The Hoisington letter quoted in the evidence shows a
+  professional manager making that inference at the start of 2022. It is at least as likely that N adds nothing
+  beyond payrolls, unemployment and CPI, in which case this card returns the valid negative result.
+market_implied_expectation:
+  instrument: >-
+    1-year Treasury rate one year ahead implied by the 1-year and 2-year constant-maturity yields (free proxy).
+    The level 4 object would be the fed funds futures path, which is paid and starts only in the late 1980s (start
+    date by recollection).
+  source: "Federal Reserve H.15 constant-maturity yields (same data as the Treasury daily par yield curve); CME for futures (paid, not obtained)"
+  obtained: false
+baseline_set:
+  - "Lagged target (previous non-overlapping 12-month excess return)."
+  - "Yield-curve slope (2-year minus 3-month) and coarse forward spreads from H.15 constant-maturity yields (Cochrane-Piazzesi type, estimated recursively)."
+  - "Lagged aggregate releases at first-print values: payroll growth, unemployment rate, 12-month headline and core CPI inflation."
+  - "A regime intercept for P greater than zero, so that different average premia in inflation periods are not credited to the predictors."
+  - "FOMC SEP median path minus the bill-implied path, from 2012 only. SPF and Blue Chip are excluded by the Gate 0 data decisions; this gap is stated, not filled."
+  - "The stress composite and regime rule of H-rates_front_end-04 on their common sample (2010 onward), as a horse race."
+alternative_forecast: >-
+  Model A (increment): rx12 = baseline + bN*N, predicted bN greater than zero. P is already spanned by the CPI terms
+  in the baseline, so only N is an addition. Model B (sign rule): rx12 = baseline without CPI terms + bLow*R*1[P at or
+  below 0] + bHigh*R*1[P above 0], where R = N + P is total real-earnings stress; predicted bLow greater than zero
+  and bHigh at or below zero. Walk-forward estimation with ridge shrinkage, pre-declared subperiods 1976 to 1990,
+  1991 to 2007, 2008 to 2015, 2016 to 2023. No parameter is chosen on target data before registration.
+predictors:
+  - name: "N: minus the 12-month percent change in nominal average hourly earnings of production and nonsupervisory employees, measured as a deviation from its trailing 60-month mean"
+    source: "BLS Current Employment Statistics, published in the Employment Situation and Real Earnings releases (https://www.bls.gov/bls/news-release/realer.htm)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "P: 12-month percent change in CPI-W, measured as a deviation from its trailing 60-month mean"
+    source: "BLS Consumer Price Index for Urban Wage Earners and Clerical Workers"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  PROXY, not a futures return. Primary: rx12 = 2*y2(t) - y1(t+12m) - y1(t) from H.15 constant-maturity 1-year and
+  2-year yields, month-end decision dates. Constant-maturity yields are par yields, so this approximates the
+  holding-period return of a 2-year Treasury over the 1-year rate, net of carry and roll-down. Secondary:
+  rx6 = 2*y1(t) - y6m(t+6m) - y6m(t). Reported separately: (a) unconditional mean by subperiod (premium) and
+  (b) conditional coefficients after the baseline, which are the only claim. The survey-error target of spec
+  section 2 cannot be built from usable data (SPF excluded) except against the SEP from 2012, which is the
+  Committee's view and not the market's.
+horizon_months: 12
+n_eff_estimate: 47
+min_detectable_oos_r2: 0.13
+tradable_instrument: >-
+  For the spec section 8 profile: CME 30-day fed funds futures, 3-month SOFR futures, 2-year Treasury note futures.
+  Specifications, DV01 and margin not verified. The research target is cash Treasury yields. The card's practical
+  output is a filter: it says when a receiver position motivated by household distress has no predicted edge.
+tradable_proxy_tracking_error: >-
+  Not estimated; needs paid futures history. Known gaps: par yields against zero-coupon yields; the bill and
+  short-note safety premium against overnight-index rates; before 1988 no fed funds futures existed, so most of the
+  sample has no tradable counterpart at all. A result here must be described as a Treasury proxy result.
+evidence:
+  - type: observed
+    text: "Level 1, episode fact. In mid-2022 real hourly earnings were falling for all employees."
+    citation_url: "https://www.bls.gov/news.release/archives/realer_07132022.htm"
+    quote: "Real average hourly earnings decreased 3.6 percent, seasonally adjusted, from June 2021 to June 2022."
+  - type: observed
+    text: "Data fact and episode fact. The lower-paid-worker series (production and nonsupervisory employees, deflated by CPI-W) is published monthly and BLS keeps the first-print release online; it showed the same real squeeze."
+    citation_url: "https://www.bls.gov/news.release/archives/realer_07132022.htm"
+    quote: "From June 2021 to June 2022, real average hourly earnings decreased 3.1 percent, seasonally adjusted."
+  - type: observed
+    text: "Level 1. The FOMC recorded strain on lower-income budgets while tightening."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20221214.pdf"
+    quote: "budgets were stretched for low-to-moderate-income households"
+  - type: observed
+    text: "Level 1. With that strain recorded, no easing was contemplated for the following year."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20221214.pdf"
+    quote: "No participants anticipated that it would be appropriate to begin reducing the federal funds rate target in 2023."
+  - type: observed
+    text: "Episode fact, start of 2022: 1-year 0.40 and 2-year 0.78 percent, an implied 1-year rate one year ahead near 1.16 (hand arithmetic)."
+    citation_url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv"
+    quote: "01/03/2022,0.05,0.06,0.08,,0.22,0.40,0.78,1.04,1.37,1.55,1.63,2.05,2.01"
+  - type: observed
+    text: "Episode fact, end of 2022: 1-year 4.73 percent, so the proxy rx12 from 2022-01-03 is about -3.57 percentage points (hand arithmetic, to be recomputed by code)."
+    citation_url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv"
+    quote: "12/30/2022,4.12,4.41,4.42,4.69,4.76,4.73,4.41,4.22,3.99,3.96,3.88,4.14,3.97"
+  - type: observed
+    text: "Level 1, contrasting episode. In 2013 the stress was slack and weak nominal pay, with the first policy increase expected years away."
+    citation_url: "https://www.federalreserve.gov/publications/annual-report/2013-monetary-policy-report-of-July-2013.htm"
+    quote: "Increases in hourly compensation continue to be restrained by the weak condition of the labor market."
+  - type: observed
+    text: "Practitioner evidence. A long-Treasury manager reasoned at the start of 2022 from squeezed household budgets to lower inflation and yields; the fund it sub-advises then returned about -34 percent in 2022 per its SEC summary prospectus (see research/automation_history/EPISODES.md)."
+    citation_url: "https://ggc-mauldin-images.s3.amazonaws.com/uploads/pdf/20220125_OMS_Q1-Hoisington.pdf"
+    quote: "The faster inflation shredded the budgets of about 75% of our households."
+  - type: observed
+    text: "Level 1. In 1994 the tightening exceeded what futures implied; this card's rule does not claim to predict that episode."
+    citation_url: "https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html"
+    quote: "substantially underestimated the subsequent tightening"
+  - type: speculation
+    text: "Recollection, not fetched: nominal average hourly earnings growth for production and nonsupervisory employees slowed sharply in 2009 to 2012 and was strong in 2021 to 2022; the series starts in 1964; the 2-year constant-maturity yield starts in June 1976. All three must be confirmed from BLS and H.15."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Gary Stevenson's account is an unverified single-practitioner anecdote; it is not used as evidence or for calibration here."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "N is just aggregate wage information. Before 2006 (recollection) no monthly all-employee earnings series exists, so a lower-paid-worker effect cannot be separated from wages in general on most of the sample."
+  - "Time-varying risk premium: front-end excess returns are countercyclical and N is a cycle proxy (see H-rates_front_end-03)."
+  - "The sign rule restates that the Fed fights inflation, which is priced; then Model B shows a pattern in premia across inflation regimes and nothing about expectation errors."
+  - "One episode drives the high-P result: 1978 to 1981 and 2021 to 2022 dominate months with P far above zero."
+  - "Composition bias: average hourly earnings rise when low-paid jobs are lost, so N understates stress in recessions."
+falsification_rule: >-
+  On development data (1976-06 to 2023-12; non-overlapping and Hodrick-corrected overlapping estimates, most
+  conservative reported), the card fails if any of these holds: (1) Model A's walk-forward out-of-sample R-squared
+  against the nested baseline is at or below zero or the one-sided Clark-West p-value is 0.05 or more; (2) bHigh is
+  positive and larger than bLow, so price-driven stress predicts MORE positive excess returns; (3) the signs of bLow
+  and bHigh are not stable across the four pre-declared subperiods; (4) the result disappears when any one policy
+  cycle is left out, in particular 1978 to 1982 or 2021 to 2023. If (2) holds, the unconditional Stevenson sign
+  survives an inflation regime and this card is evidence against the regime rule of H-rates_front_end-04. The spec
+  section 7 promotion gate applies on top; passing it on the proxy still leaves the claim at level 3.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1976-06"
+  notes: >-
+    All inputs come from sources the Gate 0 decisions list as usable: BLS (earnings, CPI-W, payrolls, unemployment)
+    and Federal Reserve H.15. licensed=false means the catalog entries are not yet approved, not that a licence is
+    needed. No Atlanta Fed, Michigan, BEA, FRED or Philadelphia Fed input is used. Vintages: BLS keeps archived
+    first-print news releases (one was read for June 2022); how far back the archive goes was not verified
+    (recollection: mid-1990s), so earlier data are final-vintage with the lag rule of spec section 6. Average
+    hourly earnings are revised little; CPI-W is not revised (not seasonally adjusted). The market-implied input
+    (futures) is paid; the proxy is stated in target. history_start is a recollection of the 2-year constant-
+    maturity start date.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 47 counts non-overlapping years; the sample holds about eight tightening cycles and only two large positive-P episodes. Judged by episodes, Model B is weakly identified."
+  - "min_detectable_oos_r2 0.13 uses the same approximation as the Wave 1 rates cards (Fisher z, one predictor, one-sided 5 percent, 80 percent power, n = 47); code must recompute it."
+  - "N and P are 12-month changes against 60-month means: persistent. Stambaugh correction and IVX inference are required."
+  - "Split unit is job class (production and nonsupervisory), about four-fifths of private employees by recollection. It is a lower-paid-worker proxy and must not be called a household-income-group result."
+  - "Known counter-examples, by recollection and before any test: in mid-2008 and in 2011 headline inflation was high (P probably above zero) and short rates then ended far below forwards, because a financial or external demand shock dominated. Model B assigns those months the wrong sign. They fall under sign-flip reason (2) and will weaken bHigh; the card should be judged with them included."
+  - "The 60-month trend window and the zero threshold on P are forking paths; freeze one definition and count every alternative as a trial."
+  - "The policy framework changed several times in the sample (pre-1979, Volcker, implicit and explicit inflation targets), so a single reaction function is a strong assumption."
+  - "The author model knows the 2021 to 2023 outcome and the episodes that motivated the split, so the rule is not blind; only forward testing from a registered date is clean."
+  - "Overlap with H-rates_front_end-04: the two cards should be registered as one family so trials are not double-counted."

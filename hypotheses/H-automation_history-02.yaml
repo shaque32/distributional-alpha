@@ -1,0 +1,150 @@
+id: H-automation_history-02
+version: 1
+supersedes: null
+author_agent: "automation_history (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Maturity-gradient card, written from the 2013 taper episode in research/automation_history/EPISODES.md. It makes
+  no directional call. It states what must be true ACROSS maturities if a household-stress flow predicts returns
+  through the policy path (the Stevenson-type channel) rather than through the term premium: the predicted yield
+  response must be largest at the 1- to 2-year point and shrink with maturity. It should hold whenever the policy
+  rate is the active instrument. At the effective lower bound with forward guidance the gradient is expected to
+  peak further out (2 to 3 years) because the very front is pinned; that case is declared here in advance. Current
+  regime per research/regime/FACTS.yaml: policy rate active (raised 2026-12-09), 10-year term premium estimate
+  about 0.9 percent, so both channels are live.
+sign_flip_conditions: >-
+  The gradient is a shape, not a sign. It reverses (response larger at 5 to 10 years than at 1 to 2 years) when the
+  predictor works through duration risk appetite, inflation risk premium or balance-sheet policy rather than the
+  expected policy path: 2013 is the reference case, where the front-end proxy position gained and the 5-year lost.
+  A reversed gradient is therefore not a failure of the data but a reclassification: the predictor is a
+  term-premium or duration signal, and any H1 result that uses it is premium, not expectation error.
+transmission_channel: term_premium
+mechanism: >-
+  A view that the policy rate will end below the priced path is a view about the first one to two years of the
+  curve. Longer yields add the path further out and a term premium, which can move against the position for reasons
+  unrelated to households. In May to September 2013 the Fed's own report attributed part of the rise in longer
+  yields to a pullback from duration risk; the 2-year proxy position still earned a positive 12-month excess return
+  while the 5-year lost about two percentage points (hand arithmetic from Treasury yields). If a distributional
+  stress flow carries information about policy errors, its forecasting power should be concentrated where policy
+  expectations dominate pricing. If instead its coefficients grow in proportion to duration or faster, it is
+  forecasting the level of the whole curve, which is what a generic duration or recession factor does. Spec section
+  8 warns that several distributional trades may be one hidden duration bet; this card is the test for that.
+causal_chain:
+  - "A household-stress flow rises (N from H-automation_history-01; the same test can be run on the Wave 1 stress predictors on their shorter samples)."
+  - "Policy-path channel: expected and realised short rates over the next one to two years fall relative to forwards; yields beyond five years move less."
+  - "Term-premium channel: required compensation for duration changes; yields at five to ten years move as much as or more than the 1-year rate one year ahead."
+  - "The two channels imply different patterns of 12-month excess-return coefficients across the 2-, 3-, 5- and 10-year maturities once each is divided by remaining maturity."
+why_overlooked: >-
+  Not claimed to be overlooked. Comparing return predictability across maturities is standard in the bond
+  literature. It is included because spec H1 fixes the target at 0 to 2 years without stating what result at longer
+  maturities would undermine a front-end finding, and because the best-documented practitioner loss found in this
+  wave (a long-Treasury fund acting on a household-weakness view) was a duration loss.
+market_implied_expectation:
+  instrument: >-
+    Forward rates implied by H.15 constant-maturity yields at 1, 2, 3, 5, 7 and 10 years (free proxy). The level 4
+    objects would be the fed funds and SOFR futures path at the front and a term premium estimate (ACM, New York
+    Fed) further out.
+  source: "Federal Reserve H.15; New York Fed ACM term premium for the cross-check (candidate source per data/MARKET_DATA_GAP.md)"
+  obtained: false
+baseline_set:
+  - "For each maturity: lagged target, yield-curve slope and coarse forward spreads from H.15 (Cochrane-Piazzesi type, recursive)."
+  - "Lagged aggregate releases at first-print values: payroll growth, unemployment rate, headline and core CPI inflation."
+  - "The 10-year ACM term premium level at the decision date, if its revision behaviour is cleared, so that the premium already in the price is not credited to the predictor."
+  - "Lagged 12-month excess return of the 10-year maturity, as a generic duration factor."
+alternative_forecast: >-
+  For m in 2, 3, 5, 10 years: rx12(m) = baseline(m) + b(m)*x, where x is the stress flow N of
+  H-automation_history-01 (registered once, same definition). Define g(m) = b(m)/(m-1), the implied response of
+  the (m-1)-year yield one year ahead. Prediction under the policy-path channel: g(2) is positive and
+  g(2) > g(3) > g(5) > g(10) at or above zero; the incremental out-of-sample R-squared of x is highest at m = 2.
+  At the effective lower bound (target range at 0 to 1/4 percent, known in real time) the declared alternative is
+  that g peaks at m = 3. Prediction under the term-premium channel: g(5) and g(10) at least as large as g(2).
+predictors:
+  - name: "N: minus the 12-month percent change in nominal average hourly earnings of production and nonsupervisory employees, deviation from trailing 60-month mean (same definition as H-automation_history-01)"
+    source: "BLS Current Employment Statistics, Employment Situation and Real Earnings releases"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: other
+target: >-
+  PROXY holding-period excess returns from H.15 constant-maturity yields, month-end decision dates:
+  rx12(m) = m*y_m(t) - (m-1)*y_(m-1)(t+12m) - y_1(t) for m = 2, 3, 5, 10, with the 4-year and 9-year yields
+  interpolated linearly between adjacent constant-maturity points. Par yields stand in for zero-coupon yields, so
+  each return is an approximation, worse at long maturities. The object tested is the profile g(m), not any single
+  return. Unconditional means by maturity are premium and are reported separately.
+horizon_months: 12
+n_eff_estimate: 47
+min_detectable_oos_r2: 0.13
+tradable_instrument: >-
+  Fed funds and SOFR futures at the front; 2-, 5- and 10-year Treasury note futures further out (specifications,
+  DV01 and margin not verified). The card implies no position. Its use is to decide whether a front-end result is
+  reported as an expectation error or as duration exposure, and to support keeping H1 inside 0 to 2 years.
+tradable_proxy_tracking_error: >-
+  Not estimated. Par-yield approximation error grows with maturity and with the size of yield changes; the
+  interpolated 4- and 9-year points add error; note futures track the cheapest-to-deliver issue and embed
+  financing. Results describe constant-maturity Treasury proxies only.
+evidence:
+  - type: observed
+    text: "Episode fact, 2013-05-02 (before the tantrum): 1-year 0.11, 2-year 0.20, 3-year 0.30, 5-year 0.65, 10-year 1.66 percent."
+    citation_url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_yield_curve&field_tdr_date_value=2013&page&_format=csv"
+    quote: "05/02/2013,0.02,0.05,0.08,0.11,0.20,0.30,0.65,1.07,1.66,2.44,2.82"
+  - type: observed
+    text: "Episode fact, 2013-09-05 (peak): 2-year 0.52, 5-year 1.85, 10-year 2.98. Rises of about 0.32, 1.20 and 1.32 percentage points (hand arithmetic): the move grew with maturity."
+    citation_url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2013/all?type=daily_treasury_yield_curve&field_tdr_date_value=2013&page&_format=csv"
+    quote: "09/05/2013,0.03,0.02,0.06,0.16,0.52,0.97,1.85,2.45,2.98,3.64,3.88"
+  - type: observed
+    text: "Episode fact, one year later: 1-year 0.10, 3-year 0.89, 5-year 1.67. Hand arithmetic gives proxy rx12 of about +0.19 for the 2-year position and about -1.98 for the 5-year position from 2013-05-02 (to be recomputed by code)."
+    citation_url: "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2014/all?type=daily_treasury_yield_curve&field_tdr_date_value=2014&page&_format=csv"
+    quote: "05/02/2014,0.01,0.02,0.05,0.10,0.42,0.89,1.67,2.20,2.60,3.12,3.37"
+  - type: observed
+    text: "Level 2. The Federal Reserve attributed part of the 2013 rise in longer yields to duration risk, not to the expected policy path alone."
+    citation_url: "https://www.federalreserve.gov/publications/annual-report/2013-monetary-policy-report-of-July-2013.htm"
+    quote: "The rise in longer-term yields appears to have been amplified by a pullback from duration risk"
+  - type: observed
+    text: "Level 1. During the 2013 episode the first policy increase was still expected years away, so the front-end view was not what failed."
+    citation_url: "https://www.federalreserve.gov/publications/annual-report/2013-monetary-policy-report-of-July-2013.htm"
+    quote: "most expecting the first increase to occur in 2015 or 2016"
+  - type: observed
+    text: "Level 1. In 1994 the long end also moved far more than the first-day reaction suggested, another case where loss depended on maturity and holding period."
+    citation_url: "https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html"
+    quote: "about 200 basis points over the next nine months"
+  - type: observed
+    text: "Practitioner evidence. A fund that expresses a low-inflation, weak-household view through long Treasuries states that its duration can reach 25 years; its 2022 loss (about -34 percent per the same filing) was mainly a duration loss."
+    citation_url: "https://www.sec.gov/Archives/edgar/data/806633/000119312523020294/d352640d497k.htm"
+    quote: "vary from less than a year to a maximum of 25 years"
+  - type: speculation
+    text: "Not established in this wave: that distributional stress flows have ANY predictive power at any maturity. If b(m) is zero everywhere the gradient is undefined and this card is moot."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Mechanical volatility scaling: longer maturities have noisier returns, so out-of-sample R-squared falls with maturity even if the yield response is flat. The test therefore uses g(m) and not R-squared alone."
+  - "At the lower bound the 1-year rate cannot fall, which flattens g at the front for reasons unrelated to the channel; hence the declared lower-bound alternative."
+  - "Expectations hypothesis with persistent shocks: a policy-path shock that is expected to last lowers 5-year yields nearly as much as 2-year yields, so a flat gradient does not prove a term-premium channel."
+  - "The stress flow is a cycle proxy and the gradient only reproduces the known pattern that cycle variables forecast bond returns at all maturities."
+falsification_rule: >-
+  On development data (1976-06 to 2023-12, most conservative of non-overlapping and Hodrick-corrected estimates):
+  the policy-path interpretation of any stress-flow result is rejected if g(5) or g(10) is at least as large as
+  g(2) with the difference not distinguishable from zero in the predicted direction (one-sided p of 0.05 or more
+  for g(2) minus g(5) greater than zero), or if the incremental out-of-sample R-squared is higher at m = 5 or 10
+  than at m = 2. In that case every front-end result that uses the same predictor is reported as duration or
+  premium exposure (level 3), never as a market forecasting error. The card itself is void if b(2) is not
+  distinguishable from zero.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1976-06"
+  notes: >-
+    Inputs: Federal Reserve H.15 constant-maturity yields and BLS earnings, both listed as usable in the Gate 0
+    data decisions; catalog approval pending (licensed=false means not yet approved). The ACM term premium is a
+    candidate source whose revision behaviour is undocumented; if it is not cleared the baseline omits it and says
+    so. history_start is the recollected start of the 2-year constant-maturity series; 3-, 5- and 10-year series
+    are longer (recollection). No paid market data is needed for the proxy; futures and OIS would be needed for a
+    tradable version and are paid.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 47 counts non-overlapping years. The four maturities are highly correlated, so the gradient adds little independent information; cross-maturity tests must use a joint covariance (seemingly unrelated regressions or a bootstrap over time blocks)."
+  - "min_detectable_oos_r2 0.13 is for a single maturity with the Wave 1 approximation; no power calculation exists yet for the difference g(2) minus g(5), which is likely to be poorly powered."
+  - "The motivating case is one episode (2013), known to the author model. The 2013 numbers are hand arithmetic from par yields."
+  - "The lower-bound alternative (peak at m = 3) is a second declared shape and counts as an extra trial."
+  - "Par-yield proxy returns at 5 and 10 years can differ materially from zero-coupon returns; the Federal Reserve fitted zero-coupon curve would be better but its terms were not recorded by data_licensing."

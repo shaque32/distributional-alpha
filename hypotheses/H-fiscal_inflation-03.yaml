@@ -1,0 +1,179 @@
+id: H-fiscal_inflation-03
+version: 1
+supersedes: null
+author_agent: "fiscal_inflation (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Fiscal side of the link at the long end: does the INCIDENCE of a deficit, not only its size, predict inflation
+  compensation and long-end Treasury returns? The claim is stated for periods when the Federal Reserve is not
+  a net buyer of Treasuries and the policy rate is away from the lower bound, so that additional debt is
+  absorbed by private, price-sensitive holders. In that regime: a widening primary deficit that comes WITH
+  faster means-tested transfer cash flow (spent by high-MPC households) predicts rising breakevens and negative
+  10-year excess returns; a widening deficit WITHOUT it (tax reductions or spending that accrue to high-saving
+  households) predicts no such effect, because the same households' saving absorbs the debt.
+  Current regime per research/regime/FACTS.yaml: deficit about 1.99 trillion, Fed hiking, 5- and 10-year
+  breakevens 2.07 and 2.08, term premium estimate about 0.9. CBO's distributional analysis of 2025 legislation
+  puts the gains at the top and the losses at the bottom, which is the "without" case; the card's reading of
+  today is therefore a large deficit with little breakeven effect. That reading was formed after seeing the
+  breakeven level and is not a test.
+sign_flip_conditions: >-
+  (1) Slack regime (S = 1 as defined in H-fiscal_inflation-01): deficits widen because the economy weakens,
+  the Fed eases and long yields fall, so deficit growth is associated with POSITIVE long-end excess returns.
+  (2) Central bank purchases: when the Fed is a net buyer, added supply is not absorbed by private holders and
+  no term-premium effect is predicted. (3) Long-run debt overhang: in the indebted-demand view higher public
+  debt LOWERS the natural rate over time, the opposite of the supply view; this card tests the 12-month
+  horizon only and states the secular sign as unknown. (4) Loss of credibility (fiscal dominance): breakevens
+  and real yields rise together whatever the incidence; the incidence prediction then fails by being too weak,
+  not by flipping. (5) Flight to quality compresses breakevens through TIPS illiquidity regardless of fiscal
+  news; months with S = 1 are excluded from the breakeven test for that reason.
+transmission_channel: term_premium
+mechanism: >-
+  Two published views give opposite signs for public debt and real rates. In the supply view, more debt held by
+  private investors raises term premia and neutral rates. In the indebted-demand view, debt service flows from
+  spenders to savers and depresses demand and rates, and the saving of high-income households is what finances
+  the borrowing in the first place. The two views can both hold if incidence matters: borrowing that funds
+  transfers to households who spend it adds to demand and to inflation compensation; borrowing that funds
+  income for households who save it is largely matched by their demand for assets. Treasury cash data allow the
+  split to be measured month by month: the change in the primary deficit from the Monthly Treasury Statement,
+  and the part of it that is means-tested transfer cash from the Daily Treasury Statement. The card predicts
+  that only the transfer-driven part forecasts breakevens and long-end excess returns.
+causal_chain:
+  - "The 12-month primary deficit (Monthly Treasury Statement) changes; the Daily Treasury Statement shows how much of the change is means-tested transfer cash (both FLOWS)."
+  - "Transfer-driven borrowing raises nominal spending; borrowing that accrues to high-saving households raises their asset demand by a similar amount."
+  - "With the Fed not buying, transfer-driven deficits raise expected inflation and the compensation private holders require; the other kind does not."
+  - "Ten-year breakeven inflation rises and 10-year Treasury excess returns over the next 12 months are negative after transfer-driven deficit increases, and show no response after the other kind."
+why_overlooked: >-
+  Speculation. Deficit size and auction supply are closely watched; the split of deficit changes by who
+  receives the cash is not a published statistic and has to be built from daily cash lines. Against that:
+  legislation is public and its incidence is analysed by CBO at enactment, so the information may be fully
+  priced at announcement, and the sample has very few independent episodes.
+market_implied_expectation:
+  instrument: >-
+    Breakeven inflation computed as H.15 nominal constant-maturity yield minus the inflation-indexed
+    constant-maturity yield at 5 and 10 years; forward nominal and real yields from the same data. These are
+    market prices but include inflation risk and liquidity premia. No survey of inflation expectations from a
+    usable source was identified in this wave.
+  source: "Federal Reserve H.15 (free; values for 2026-12-14 are recorded in research/regime/FACTS.yaml from a different carrier and are to be recomputed from H.15)"
+  obtained: false
+baseline_set:
+  - "Lagged target; 10-year minus 1-year slope; forward-spread factor; lagged 12-month change in the breakeven."
+  - "Lagged 12-month headline and core CPI inflation and the 12-month change in the CPI energy index (breakevens follow energy prices)."
+  - "Total 12-month deficit as a share of 12-month receipts (Monthly Treasury Statement): the incidence split must add to deficit size."
+  - "Slack indicator S(t) and its interaction with deficit size."
+  - "A term premium estimate (ACM, New York Fed) if cleared by data_licensing; otherwise omitted and stated."
+  - "Net change in Federal Reserve Treasury holdings (H.4.1) as the regime control, if cleared; otherwise a dated list of purchase programmes."
+alternative_forecast: >-
+  Target = baseline + c1*d_T + c2*d_O, estimated on months with S = 0 and the Fed not a net buyer, where d_T is
+  the 12-month change in trailing-12-month means-tested transfer withdrawals (as in H-fiscal_inflation-01, plus
+  individual refunds in a robustness run) and d_O is the 12-month change in the rest of the trailing-12-month
+  primary deficit, both divided by trailing-12-month receipts. Predicted for the breakeven change: c1 > 0 and
+  c1 > c2, with c2 not different from zero; for the 10-year excess return: c1 < 0, c2 not different from zero.
+predictors:
+  - name: "d_T: 12-month change in trailing-12-month means-tested transfer withdrawals, as a share of trailing-12-month receipts"
+    source: "US Treasury Daily Treasury Statement, Deposits and Withdrawals of Operating Cash; receipts from the Monthly Treasury Statement"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 14
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "d_O: 12-month change in the rest of the trailing-12-month primary deficit (deficit less net interest less means-tested transfers), as a share of trailing-12-month receipts"
+    source: "US Treasury Monthly Treasury Statement (fiscaldata.treasury.gov; monthly PDF issues as vintages)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 14
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  (1) Approximate 12-month excess return on a 10-year zero-coupon Treasury over the 1-year yield,
+  rx10 = 10*y10(t) - 9*y9(t+12m) - y1(t), Federal Reserve zero-coupon curve; a tradable-return PROXY for
+  Treasury futures. (2) Breakeven return proxy: 10*b10(t) - 9*b9(t+12m) - realized 12-month CPI inflation, where
+  b is zero-coupon inflation compensation; if only H.15 constant-maturity points are usable, the 12-month change
+  in the 10-year and 5-year breakeven is used instead and labelled a yield change, not a return. Reported
+  separately: (a) unconditional means (premia), (b) conditional predictability after the baseline (the only
+  part that counts).
+horizon_months: 12
+n_eff_estimate: 17
+min_detectable_oos_r2: 0.34
+tradable_instrument: >-
+  10-year Treasury note futures for the nominal leg. For breakevens a retail profile has only ETF pairs
+  (inflation-indexed against nominal Treasury funds of similar duration); no licensed free price history for
+  those was identified (see data/MARKET_DATA_GAP.md), so the breakeven leg is research only for now.
+tradable_proxy_tracking_error: >-
+  Not estimated. Constant-maturity and fitted yields are not traded prices; inflation-indexed securities carry a
+  liquidity premium that widened sharply in 2008 and March 2020 and an indexation lag; an ETF pair would add
+  duration mismatch. A breakeven result on H.15 arithmetic must not be described as an ETF or swap result.
+evidence:
+  - type: observed
+    text: "Level 2, supply view. Rachel and Summers: per the fetched summary the subject of this clause is government debt and social insurance, which raise neutral real rates other things equal."
+    citation_url: "https://www.nber.org/papers/w26198"
+    quote: "have all ceteris paribus operated to raise neutral real rates."
+  - type: observed
+    text: "Level 2, opposite sign. Mian, Straub and Sufi: debt of households and governments lowers the natural rate."
+    citation_url: "https://www.nber.org/papers/w26940"
+    quote: "large debt burdens by households and governments lower aggregate demand, and thus natural interest rates"
+  - type: observed
+    text: "Level 2. The same paper links the saving behaviour behind this to income inequality."
+    citation_url: "https://www.nber.org/papers/w26940"
+    quote: "recent trends in income inequality and financial liberalization lead to indebted household demand"
+  - type: observed
+    text: "Level 2. BIS: the inflationary effect of fiscal expansion depends on the fiscal regime (per the fetched summary, when debt is allowed to rise without a clear expectation of stabilisation)."
+    citation_url: "https://www.bis.org/publ/arpdf/ar2026e2.htm"
+    quote: "fiscal expansions are found to be significantly more inflationary"
+  - type: observed
+    text: "Level 1. BIS: with central banks shrinking balance sheets, more sovereign debt is absorbed by private investors, the regime condition of this card."
+    citation_url: "https://www.bis.org/publ/arpdf/ar2026e2.htm"
+    quote: "This increased the amount of sovereign debt that had to be absorbed by private investors."
+  - type: observed
+    text: "Level 2. Fiscal-dominance mechanism: persistent inflation when fiscal shocks are not backed by future surpluses and the central bank accommodates."
+    citation_url: "https://www.nber.org/papers/w30727"
+    quote: "unfunded fiscal shocks sustain the recovery, but also cause a persistent increase in inflation"
+  - type: observed
+    text: "Current-regime fact (projection). CBO: gains from 2025 legislation are concentrated in the highest decile, the 'without transfers' case."
+    citation_url: "https://www.cbo.gov/system/files/2025-08/61367-Distributional-Effects.pdf"
+    quote: "by about $13,600 annually for households in the highest decile"
+  - type: observed
+    text: "Data fact. The Monthly Treasury Statement is the monthly federal record of receipts and outlays."
+    citation_url: "https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/outlays"
+    quote: "provides information on the flow of money into and out of the U.S. Department of the Treasury."
+  - type: speculation
+    text: "That incidence reconciles the two published signs (transfer-financed borrowing is spent, top-end-financed borrowing is saved and absorbs the issuance) is this card's own conjecture; no fetched source states it."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Size only: deficits matter through supply, and incidence adds nothing once the total is included."
+  - "Energy: breakevens track oil prices at 12 months, and transfer episodes coincide with energy swings (2008, 2020 to 2022)."
+  - "One episode: transfer-driven deficits and rising breakevens coincide only in 2020 to 2021, when liquidity normalisation alone raised breakevens from depressed levels."
+  - "Central bank purchases, not incidence, explain why some deficit increases did not move yields."
+  - "Foreign and regulatory demand for Treasuries dominates household saving in absorbing issuance."
+falsification_rule: >-
+  Fail if any of the following holds on the development sample (forecast origins 2006-12 to 2022-12, S = 0
+  months, most conservative of non-overlapping and Hodrick-corrected estimates): (1) adding d_T and d_O to the
+  baseline gives out-of-sample R-squared at or below zero or Clark-West p of 0.05 or more for both targets;
+  (2) c1 does not have the predicted sign; (3) c1 is not larger in magnitude than c2 (then incidence adds
+  nothing and the result, if any, is a deficit-size result outside the central question); (4) the result
+  disappears when origins from 2020-03 to 2021-12 are removed; (5) the breakeven result disappears when the
+  12-month change in the CPI energy index is in the baseline. The spec section 7 promotion gate applies on top.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2005-10"
+  notes: >-
+    Treasury Fiscal Data, BLS and Federal Reserve Board inputs only; licensed=false means terms not yet
+    confirmed by data_licensing. The binding start date is the Daily Treasury Statement (2005-10-03 per the
+    dataset page). The Monthly Treasury Statement summary runs from 1980-10-31 per its dataset page; the
+    programme table (Table 5) in the API starts 2015-03-31, and earlier programme detail would have to come
+    from the archived monthly PDF issues (URL pattern seen in search results only). The start date of the H.15
+    inflation-indexed constant-maturity yields and the existence of a usable Federal Reserve zero-coupon
+    inflation-compensation file were not verified in this wave. Net interest for the primary deficit is taken
+    from the Monthly Treasury Statement; the table that carries it was not verified. No licensed free price
+    history for a tradable breakeven instrument was identified.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 17 counts non-overlapping 12-month observations for origins 2006-12 to 2022-12 before the S = 0 and no-purchase filters, which remove the 2008 to 2014 and 2020 to 2021 purchase periods. After filtering the count may be below 10; the card is then untestable and must be labelled so."
+  - "min_detectable_oos_r2 0.34 is the approximation of H-rates_front_end-01 for n = 17 and is optimistic for the same reason. Code must recompute it on the filtered sample."
+  - "Two predictors that are both built from deficit data are collinear in crises; the test c1 against c2 has little power."
+  - "The reading of the current regime (large deficit, breakevens near 2.1) was made with the outcome in view and has no evidential weight."
+  - "Breakevens embed a time-varying liquidity premium; a breakeven change is not a change in expected inflation."
+  - "Trailing-12-month sums make both predictors very persistent: Stambaugh correction and IVX inference are required."
+  - "This card overlaps H-fiscal_inflation-01 in its transfer measure; a result in both would be one finding, not two."

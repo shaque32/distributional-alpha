@@ -1,0 +1,154 @@
+id: H-fiscal_inflation-04
+version: 1
+supersedes: null
+author_agent: "fiscal_inflation (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  Tariff channel, written as a mechanism card and a control, not as an alpha candidate: there are two usable
+  episodes (2018 to 2019 and 2025 to 2026), and the second lies in the sealed holdout. A tariff increase is a
+  price-level shock to core goods AND a fiscal tightening (customs receipts rise). The card states a two-phase
+  sign. Phase 1 (months 0 to about 9 after customs cash accelerates): core goods prices rise; with inflation
+  above target the policy path is at or above the priced path. Phase 2 (after pass-through is complete, with no
+  further tariff increases): the 12-month rate of core goods inflation falls back, the real-income loss remains,
+  and the policy path ends at or below the priced path. Current regime per research/regime/FACTS.yaml: Fed
+  hiking, CPI 3.7 headline and 2.9 core. Federal Reserve Board staff judged pass-through of the 2025 tariffs
+  "effectively complete" in data through February 2026, which places December 2026 in phase 2 unless tariffs
+  rose again during 2026. Whether they did was not checked; the customs cash line would show it.
+sign_flip_conditions: >-
+  (1) Repeated increases: each new round restarts phase 1, so a rising customs flow keeps the inflationary sign.
+  (2) Rebate of tariff revenue to households: a deficit-financed or tariff-financed transfer cancels the
+  real-income loss and turns phase 2 inflationary; it would be visible in the transfer lines of
+  H-fiscal_inflation-01. (3) Second-round effects: if expectations are unanchored, the level shock becomes
+  persistent inflation and phase 2 does not arrive. (4) Exchange-rate offset or foreign exporters absorbing the
+  tariff: no phase 1 and therefore no phase 2. (5) Tariff reductions or refunds (for example after a court
+  ruling) reverse both phases. With two episodes none of these can be estimated; they are stated so that a
+  later reading is not fitted after the fact.
+transmission_channel: aggregate_data_surprise
+mechanism: >-
+  Customs duties are paid in cash when goods enter, so the daily customs deposit line of the Daily Treasury
+  Statement dates the effective tariff burden without relying on announced rates. Importers and retailers pass
+  the cost into core goods prices over several months. For households this is a tax that is not indexed into
+  incomes, so real purchasing power falls; official estimates treat the price effect as temporary. The policy
+  consequence therefore changes sign over time: first an inflation overshoot the Fed may or may not look
+  through, then lower inflation momentum with weaker real demand. That tariffs fall more heavily on
+  lower-income households is NOT established by any source fetched for this card and is recorded as
+  speculation; without it the card is a fiscal-incidence control rather than a distributional hypothesis.
+causal_chain:
+  - "Tariff rates rise; customs deposits in the Daily Treasury Statement accelerate within weeks (FLOW)."
+  - "Core goods prices (CPI commodities less food and energy commodities) rise over roughly the next three to nine months."
+  - "Household purchasing power falls by about the amount of the price-level change; customs receipts lower the deficit."
+  - "Once pass-through is complete the 12-month core goods inflation rate declines, and demand is weaker than without the tariff."
+  - "The policy path is at or above the priced path in phase 1 and at or below it in phase 2."
+why_overlooked: >-
+  Speculation, and weak. Tariffs in 2025 were the most discussed macro topic of the year, and Federal Reserve
+  staff publish pass-through estimates in near real time. Nothing here is likely to be overlooked. The card
+  exists because the spec names tariffs as an inflationary channel, because the customs cash line is a clean
+  dated control for the other cards, and because the phase 2 statement is a dated forward prediction that can
+  be checked without any estimation.
+market_implied_expectation:
+  instrument: >-
+    Fed funds and SOFR futures path (paid, not obtained); proxy forwards from H.15 bill yields and the Federal
+    Reserve zero-coupon curve. For the price leg there is no market-implied core goods path; the comparison is
+    the published staff expectation quoted below, which is not a market price.
+  source: "CME (paid, not obtained); Federal Reserve H.15 for the proxy; Federal Reserve FEDS Notes of 2026-04-08 for the staff expectation"
+  obtained: false
+baseline_set:
+  - "For the price leg: lagged 12-month core goods CPI inflation, lagged 12-month core CPI inflation, and the 12-month change in the CPI energy index."
+  - "For the rates leg: the baseline of H-rates_front_end-01 built from usable data, plus the regime indicators of H-fiscal_inflation-01 and -02."
+alternative_forecast: >-
+  Price leg: 6-month-ahead change in 12-month core goods CPI inflation = baseline + h*z, where z(t) is the
+  12-month log change in the trailing three-month sum of customs deposits; predicted h > 0 at 6 months and
+  h < 0 at 18 months (the level effect leaves the 12-month rate). Rates leg: no coefficient is estimated; the
+  customs flow enters the other cards as a control. Forward statement for the current episode, to be scored
+  and not fitted: if z(t) is at or below zero when first computed for late 2026, then 12-month core goods CPI
+  inflation for November 2027 is lower than for November 2026.
+predictors:
+  - name: "Customs cash flow z(t): trailing three-month sum of Daily Treasury Statement deposits 'DHS - Customs Duties, Taxes, and Fees', 12-month log change"
+    source: "US Treasury Daily Treasury Statement, Deposits and Withdrawals of Operating Cash; monthly customs duties in the Monthly Treasury Statement as a cross-check"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  Primary (level 3 at most, not a market error): change over 6 and 18 months in the 12-month inflation rate of
+  CPI commodities less food and energy commodities (BLS). Secondary, descriptive only: the proxy front-end
+  excess return rx12 of H-rates_front_end-01 in the two phases of each episode. No tradable return is claimed
+  as predictable by this card.
+horizon_months: 18
+n_eff_estimate: 2
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  None claimed. If the rates leg were ever tested: 30-day fed funds futures, 3-month SOFR futures, 2-year
+  Treasury note futures (specifications not verified).
+tradable_proxy_tracking_error: >-
+  Not applicable to the price leg (a CPI component is not tradable by the spec section 8 profile). For the
+  descriptive rates leg, the gaps listed in H-rates_front_end-01 apply.
+evidence:
+  - type: observed
+    text: "Level 3 for prices. Federal Reserve Board staff estimate of the 2025 tariff effect on core goods prices (PCE basis, not CPI)."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-ii-20260408.html"
+    quote: "tariffs implemented through November of 2025 have raised core goods PCE prices by 3.1 percent through February 2026"
+  - type: observed
+    text: "Level 3. Timing of pass-through, which sets the phase 1 window."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-ii-20260408.html"
+    quote: "with only half of total estimated pass-through occurring three months after a tariff change"
+  - type: observed
+    text: "Level 3. Staff judgement that pass-through was complete by early 2026 and the stated expectation for phase 2."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-ii-20260408.html"
+    quote: "core goods inflation would be expected to return soon to pre-pandemic levels"
+  - type: observed
+    text: "Level 3. The two episodes differ in speed and strength, a warning against pooling them."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-ii-20260408.html"
+    quote: "2025's tariffs are passing through to consumer prices less strongly and more slowly than the 2018-19 tariffs"
+  - type: observed
+    text: "Level 2. CBO: the inflation effect is temporary."
+    citation_url: "https://www.cbo.gov/system/files/2025-06/61389-Tariff-Effects.pdf"
+    quote: "After 2026, the tariffs will not have additional significant effects on prices."
+  - type: observed
+    text: "Level 2. CBO: size of the inflation effect in its projection."
+    citation_url: "https://www.cbo.gov/system/files/2025-06/61389-Tariff-Effects.pdf"
+    quote: "by roughly 0.4 percentage points over 2025 and 2026 relative to the agency’s January 2025 economic forecast."
+  - type: observed
+    text: "Level 2. CBO: tariffs are a fiscal tightening, the opposite of a deficit-financed transfer."
+    citation_url: "https://www.cbo.gov/system/files/2025-06/61389-Tariff-Effects.pdf"
+    quote: "total deficits over the 2025–2035 period would be $3.0 trillion lower than projected in CBO’s January 2025 baseline."
+  - type: observed
+    text: "Data fact. The Daily Treasury Statement has a daily customs deposit line; read for record date 2026-12-09."
+    citation_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date:eq:2026-12-09&page[size]=300"
+    quote: "DHS - Customs Duties, Taxes, and Fees"
+  - type: speculation
+    text: "That the tariff burden is a larger share of income for lower-income households. Recollection of non-fetched analyses; the CBO distributional letter fetched for this wave excludes tariffs. A Federal Reserve working paper on 2025 tariffs and household spending was seen in search results and not read."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Core goods inflation mean-reverts on its own, so the phase 2 decline needs no tariff explanation."
+  - "Exchange rates, shipping costs and inventory cycles moved core goods prices in both episodes."
+  - "Customs deposits change with import volumes and payment timing, not only with tariff rates."
+  - "With two episodes, any two-phase story fits."
+falsification_rule: >-
+  Price leg, development sample (2006 to 2023, containing the 2018 to 2019 episode only): fail if h is not
+  positive at 6 months, or if the customs flow adds nothing out of sample to the lagged-inflation baseline
+  (out-of-sample R-squared at or below zero). Forward statement: fail if z(t) for late 2026 is at or below zero
+  and 12-month core goods CPI inflation for November 2027 is not lower than for November 2026. The card can
+  never pass the spec section 7 promotion gate with two episodes and must not be reported as alpha under any
+  outcome.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2005-10"
+  notes: >-
+    Treasury Fiscal Data and BLS only; licensed=false means terms not yet confirmed by data_licensing. The
+    customs deposit line was read for 2026-12-09; its name in earlier years and its continuity back to 2005
+    were not verified. Monthly customs duties in the Monthly Treasury Statement give a longer cross-check
+    (summary data from 1980-10-31 per the dataset page). The 2025 to 2026 episode is inside the sealed holdout
+    and may not be ingested before Gate 3; before then only the 2018 to 2019 episode is available, which is
+    one episode. The staff estimates cited are on a PCE basis; BEA data are excluded, so the card uses the CPI
+    core goods index and the two may differ.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 2 is the number of tariff episodes with daily customs data; min_detectable_oos_r2 is null because no power calculation is meaningful with two episodes. The rates leg is untestable."
+  - "The distributional content rests on an unverified recollection about incidence. If incidence by income is not confirmed from an official source, the card should be kept only as a control variable."
+  - "The forward statement uses holdout-period data and is a single observation; it is a check on the published staff expectation, not evidence of predictability."
+  - "The author knows the 2018 to 2019 and 2025 outcomes."

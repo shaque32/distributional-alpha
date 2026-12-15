@@ -1,0 +1,177 @@
+id: H-international-03
+version: 1
+supersedes: null
+author_agent: "international (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  CONDITIONING EVIDENCE ONLY, not a US alpha claim and not a market claim. Two-sided test of whether the
+  distribution of household resources changes the STRENGTH of monetary transmission, using the same design as
+  H-international-01: euro-area countries face one policy shock and one front end, and differ in the share of
+  households with little liquid wealth and in wealth concentration. Applies in the pre-declared ECB cycles of
+  H-international-01 (policy rate moving at least 100 basis points within 12 months). The distributional
+  variables here are STOCKS and are used only as conditioning variables, as spec section 2 requires; nothing in
+  this card predicts a market error. Current US regime per research/regime/FACTS.yaml is a tightening, so the US
+  question this card conditions is whether tightening bites more or less when resources are more unequal.
+sign_flip_conditions: >-
+  The sign is contested in the published literature and both signs are declared in advance. Amplification:
+  countries with more liquidity-constrained households show a LARGER output response to the same shock, because
+  constrained households spend the income changes that policy causes (indirect income channel). Dampening: the
+  BIS argues that beyond some point inequality WEAKENS transmission, because constrained households cannot
+  borrow more when rates fall and wealthy households' spending is insensitive to rates. Ex-ante conditions:
+  amplification should dominate when policy moves labour income and employment (ordinary cycles, tightening);
+  dampening should dominate when the question is whether rate cuts can induce new borrowing (easing after a debt
+  build-up) and when spending is concentrated among asset-rich households. Mapped to spec section 1:
+  amplification makes policy more potent as the bottom weakens (fewer hikes needed, the disinflationary sign of
+  H1); dampening makes policy less potent as spending concentrates at the top (higher for longer, the
+  inflationary sign). The card does not choose; it says which cross-country pattern supports which.
+transmission_channel: transmission_strength
+mechanism: >-
+  A policy move changes household spending directly (interest cash flows, substitution) and indirectly (jobs and
+  wages). Households with little liquid wealth spend most of any income change, so a larger share of them raises
+  the indirect effect. The same households cannot respond to rates by borrowing or saving differently, so a
+  larger share of them lowers the direct effect, and a wealth distribution concentrated at the top puts more
+  spending in the hands of households that do not respond to rates. Which effect wins is an empirical question
+  with a different answer in different settings. For the US cards this decides how to read a rising share of
+  stressed, low-buffer households in a tightening: as a sign that policy is working faster than aggregates show
+  (amplification), or as irrelevant to a demand that is carried by high-wealth households (dampening).
+causal_chain:
+  - "The ECB changes its policy rate; all euro-area countries face the same shock and the same front-end path."
+  - "Countries differ in the share of households with little liquid wealth (a slow-moving stock measure) and in the wealth share of the top of the distribution."
+  - "Amplification predicts larger consumption and output responses where the low-liquidity share is higher; dampening predicts smaller responses where wealth is more concentrated at the top."
+  - "The observed cross-country slope, with mortgage structure and debt held fixed, says which effect dominated in that cycle."
+  - "Conditioning step for US cards: the sign found fixes, before any US test, whether bottom-end stress should be read as raising or lowering the potency of a given policy path."
+why_overlooked: >-
+  Not claimed to be overlooked; both views are in official publications. What is easy to miss is that they point
+  in opposite directions for the policy path, so citing "inequality affects transmission" without a sign supports
+  any story. The card forces the sign to be stated.
+market_implied_expectation:
+  instrument: >-
+    None. Level 2 card about real outcomes with a common front end. No market-implied expectation is used or
+    claimed.
+  source: "Not applicable"
+  obtained: false
+baseline_set:
+  - "Not the spec market baseline, because the target is not a market error. Cross-sectional controls instead."
+  - "The floating share and household debt of H-international-01, so that distribution must add to mortgage structure."
+  - "Pre-cycle unemployment rate and real GDP growth."
+  - "Cycle fixed effects."
+  - "Lagged house-price and equity-price changes, because wealth shares move with valuations (spec section 2 rule for stocks)."
+alternative_forecast: >-
+  Per cycle c and country i: T2(i,c) = a(c) + b1 * L(i) + b2 * W(i,c) + controls of the baseline, where T2 is the
+  consumption response defined in H-international-01, L is the share of liquidity-constrained households and W
+  is the net wealth share of the top 10 percent. In a tightening, amplification predicts b1 negative
+  (consumption falls more where L is high); dampening predicts b2 positive (consumption falls less where W is
+  high). A second outcome, real GDP relative to the area aggregate, is reported the same way.
+predictors:
+  - name: "Share of liquidity-constrained (low liquid wealth) households by country, from published aggregates of the Household Finance and Consumption Survey; no household-level data are used"
+    source: "ECB Household Finance and Consumption Survey statistical tables and published estimates (for example Almgren, Gallegos, Kramer and Lima 2022)"
+    stock_or_flow: stock
+    frequency: irregular
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: household
+  - name: "Net wealth share of the top 10 percent and of the bottom 50 percent of households, by country"
+    source: "ECB Distributional Wealth Accounts (experimental), ECB Data Portal dataset DWA"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: 150
+    vintage_mode: none
+    split_unit: household
+target: >-
+  Same real outcomes as H-international-01, per pre-declared ECB cycle and country, over 8 quarters from the
+  first policy move: cumulative real household consumption growth minus the euro-area aggregate (T2), and
+  cumulative real GDP growth minus the aggregate. Neither is a price, a return or an expectation error. This card
+  cannot produce an excess-return result and must not be reported as one.
+horizon_months: 24
+n_eff_estimate: 8
+min_detectable_oos_r2: null
+tradable_instrument: "None. Conditioning evidence that fixes the sign with which US cards may read distributional stress as affecting policy potency."
+tradable_proxy_tracking_error: "Not applicable; there is no tradable instrument or proxy."
+evidence:
+  - type: observed
+    text: "Level 2, amplification. Euro-area countries, common ECB shocks identified from swap-rate changes around announcements: output responds more where more households are liquidity constrained."
+    citation_url: "https://econpapers.repec.org/RePEc:aea:aejmac:v:14:y:2022:i:4:p:309-40"
+    quote: "is larger in countries that have a larger fraction of households that are liquidity constrained"
+  - type: observed
+    text: "Level 2, amplification, model-based. With survey wealth data for fifteen European countries, the aggregate consumption response to income shocks is larger where more households have little wealth."
+    citation_url: "https://ideas.repec.org/p/ecb/ecbwps/20141648.html"
+    quote: "in economies with large wealth inequality, where a larger proportion of households has little wealth"
+  - type: observed
+    text: "Level 2. Range of the aggregate response in the same paper, which shows how much the distribution can matter."
+    citation_url: "https://ideas.repec.org/p/ecb/ecbwps/20141648.html"
+    quote: "the aggregate consumption response ranges between 0.1 and 0.4"
+  - type: observed
+    text: "Level 2, dampening. The BIS states the opposite sign for high inequality."
+    citation_url: "https://www.bis.org/publ/arpdf/ar2021e2.htm"
+    quote: "Beyond a certain point, inequality across households may weaken the transmission of monetary policy."
+  - type: observed
+    text: "Level 2. The BIS also states the premise both views share."
+    citation_url: "https://www.bis.org/publ/arpdf/ar2021e2.htm"
+    quote: "households at the bottom of the income distribution have higher marginal propensity to consume"
+  - type: observed
+    text: "Level 2. Euro-area household survey and labour-force data: the indirect labour-income channel and housing wealth drive the consumption response, and these channels differ by country."
+    citation_url: "https://www.nber.org/papers/w26630"
+    quote: "We find that the indirect labor income channel and the housing wealth effect are strong drivers"
+  - type: observed
+    text: "Level 2. UK and US evidence that the indirect income effect outweighs the direct cash-flow effect, which favours amplification through constrained households."
+    citation_url: "https://www.bankofengland.co.uk/working-paper/2016/monetary-policy-when-households-have-debt-new-evidence-on-the-transmission-mechanism"
+    quote: "the general equilibrium effect of monetary policy on income is quantitatively more important"
+  - type: observed
+    text: "Level 1. The BIS view on causality in the other direction: inequality trends are structural, not made by monetary policy, so the distribution can be treated as a slow conditioning variable."
+    citation_url: "https://www.bis.org/publ/arpdf/ar2021e2.htm"
+    quote: "is largely due to structural factors, well outside the reach of monetary policy"
+  - type: observed
+    text: "Data fact. The ECB wealth-distribution series are quarterly, experimental and published with a five-month lag."
+    citation_url: "https://www.ecb.europa.eu//press/pr/date/2024/html/ecb.pr240108~ae6f7ef287.en.html"
+    quote: "The data will be compiled every quarter and published five months after the end of each period."
+  - type: observed
+    text: "Data fact. The series start in 2009 and are built by linking the household survey to sector accounts, so they are modelled stocks, like the US DFA."
+    citation_url: "https://www.ecb.europa.eu//press/pr/date/2024/html/ecb.pr240108~ae6f7ef287.en.html"
+    quote: "DWA results are available from 2009 and combine the aggregated quarterly sector accounts (QSA)"
+  - type: speculation
+    text: "The mapping from the cross-country sign to the US policy path (amplification implies fewer hikes needed as the bottom weakens; dampening implies higher for longer as spending concentrates at the top) is the author's reasoning. No source states it in this form."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Whether the country-level share of liquidity-constrained households is published in official ECB tables, or only inside research papers that used household-level files, was not checked. Household-level survey files need an application and are individual-level data, which the lab's governance excludes."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "The share of low-liquidity households is high in countries with high homeownership and illiquid housing wealth, so it is partly mortgage and housing structure (H-international-01), not inequality."
+  - "Countries with many constrained households also have more cyclical labour markets and weaker automatic stabilisers; the output response reflects those."
+  - "The published amplification result uses shocks up to the mid 2010s, dominated by the crisis period, and may not hold in the 2022 to 2023 tightening."
+  - "Wealth shares move with house and equity prices; a slope on the top wealth share may be a valuation effect."
+  - "With about 20 countries and predictors that barely change over time, any country trait correlated with north versus south would fit as well."
+falsification_rule: >-
+  Stated before any outcome data are loaded. Amplification gets no cross-country support if b1 is not negative in
+  both the 2005 to 2008 and the 2022 to 2023 tightenings, or if its sign depends on one country. Dampening gets
+  no support if b2 is not positive under the same two conditions. If neither is supported, the record is "no
+  cross-country evidence that inequality conditions transmission strength", and US cards may not cite
+  international evidence for either sign. If both are supported they are reported together and no net sign is
+  claimed. If the result exists only without the mortgage-structure controls of H-international-01, it is
+  attributed to that card. In no outcome does this card support a claim above level 2.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2009-Q1"
+  notes: >-
+    Free official statistics; no market data needed. licensed=false means terms were read only through the
+    summarizing reader and are not confirmed by data_licensing. The ECB reuse policy as fetched allows free reuse
+    of publicly available ESCB statistics with the source quoted and the data unmodified. The wealth-distribution
+    series start in 2009, are labelled experimental ("comply with many, but not all, of the quality requirements
+    of official ECB statistics"), are revised with the sector accounts, and are benchmarked to survey waves, so
+    they are final-vintage stocks. history_start refers to those series; the 2005 to 2008 tightening can then
+    use only the survey-based liquidity measure, taken from a later survey wave, which is a look-ahead in the
+    conditioning variable and must be stated. Which countries the wealth series cover was not verified.
+    Consumption and GDP by country need a national-accounts source whose terms were not verified. Household-level
+    survey files are excluded.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 8 is a judgment: about 20 countries, near time-invariant predictors, strong regional clustering, and at most 2 tightenings with data, of which only 2022 to 2023 is new relative to the published studies."
+  - "min_detectable_oos_r2 is null: this is a cross-section of country outcomes, not a time-series forecast."
+  - "Two predictors and two outcomes with two signs allowed is a flexible design; almost any pattern supports something. The falsification rule limits this, but the card is weak evidence by construction."
+  - "The liquidity-constrained share may be available only from research papers, measured once; then it is a fixed country trait and cannot be separated from other fixed traits."
+  - "Shares in mechanism and test design with H-international-01; the two must be counted as one family of trials."
+  - "The author model knows the broad 2022 to 2025 outcomes."
+  - "All quotes came through a summarizing reader and must pass the code citation check."

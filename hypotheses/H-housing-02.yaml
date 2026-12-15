@@ -1,0 +1,200 @@
+id: H-housing-02
+version: 1
+supersedes: null
+author_agent: "housing (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Shelter-pipeline card with the sign OPPOSITE to the Stevenson trade. Rent is the largest bottom-weighted item
+  in the CPI (the first income quintile's budget share for rent of primary residence is more than 10.9 points
+  above the fifth quintile's), so rental-market tightness is both a forecast of the price squeeze on low-income
+  renters and a forecast of measured shelter inflation, which moves with a long lag behind new-lease rents.
+  Predicted: when the Fed is inflation-constrained (C = 1 as defined in H-rates_front_end-04, or the SEP-based
+  substitute proposed below), a positive rental pipeline predicts a policy path AT OR ABOVE the implied path,
+  so non-positive front-end excess returns. When C = 0 the Fed has room to look through lagging shelter
+  inflation and the coefficient is predicted to be zero. Current regime per FACTS.yaml: C = 1 on the core PCE
+  rule (core PCE 3.3 percent, policy rate raised 2026-12-09). Core CPI is recorded at 2.9 percent, below core
+  PCE, so a CPI-based regime rule could read differently today; the definitions are not interchangeable. The
+  Q2 2026 rental vacancy rate was reported as not statistically different from a year earlier, so the pipeline
+  signal is near neutral on the latest release read; the card then predicts no shelter-driven surprise in
+  either direction over the next 12 months (asking-rent growth was not computed, and Q3 2026 was not read).
+sign_flip_conditions: >-
+  (1) C = 0 with a heavy rent burden: rent growth above low-wage wage growth removes non-shelter spending by
+  high-MPC renters, which is disinflationary outside shelter; the coefficient can then turn positive (the
+  Stevenson sign). Both signs are therefore tested, with the regime assigned in advance. (2) The Fed looks
+  through the lag: the Chair said in November 2022 that new-lease rents are the timelier indicator, so if the
+  Committee and the market both price the pipeline, the outcome leg holds (shelter CPI is predictable) and the
+  rates leg is zero. That is the expected result and would be reported as no market error. (3) Supply response:
+  a surge of completions can break the vacancy-to-rent relation within the horizon. (4) Measurement breaks: the
+  Q4 2025 vacancy estimates rest on two months of data, and vacancy inventory controls were revised in 2026.
+transmission_channel: aggregate_data_surprise
+mechanism: >-
+  Official rent and owners' equivalent rent indexes follow all leases, which turn over slowly, so they trail
+  the rents on new leases; BLS and Cleveland Fed researchers find new-tenant rent inflation carries information
+  about future all-tenant rent inflation. Rent measurement determines about a third of the CPI. A tight rental
+  market (falling vacancy, asking rents rising faster than the CPI rent index) therefore predicts higher shelter
+  and core inflation several quarters ahead. If front-end pricing extrapolates recent core inflation or relies
+  on a faster pass-through than occurs, later CPI releases surprise in the direction of the pipeline and, when
+  inflation is above objective, the policy path ends above what was priced. The distributional content is the
+  incidence: the same pipeline is a forward measure of the price squeeze on low-income renters, which is the
+  price part of bottom-end real income in H-rates_front_end-04. So bottom-end stress that comes from rent is a
+  signal for tighter, not easier, policy.
+causal_chain:
+  - "Rental vacancy falls and asking rents on vacant units rise faster than the CPI rent index (flows, quarterly)."
+  - "New-lease rents pass into all-tenant rents as leases turn over; CPI rent and owners' equivalent rent inflation rise over the following four or more quarters."
+  - "Low-income renters' real incomes fall (rent is a far larger budget share at the bottom) while measured core inflation rises."
+  - "If C = 1 the Fed responds to measured inflation; the policy path ends at or above the implied path."
+  - "Front-end excess returns over the next 12 months are zero or negative after a positive pipeline, and symmetric after a negative one."
+why_overlooked: >-
+  Speculation, and probably not overlooked. The lag of official shelter inflation behind market rents has been
+  public Fed doctrine since at least 2022 and private rent indexes are watched closely. What may be less
+  standard is (a) using only free federal series with a long real-time history (Census vacancy and asking
+  rent), and (b) reading the rental pipeline as the part of bottom-end stress whose rate sign is hawkish.
+  After 2022 the timing of shelter disinflation was, by recollection and not verified here, repeatedly later
+  than forecast, which is the kind of error the rates leg would need.
+market_implied_expectation:
+  instrument: >-
+    Fed funds and SOFR futures path over 12 months, and CPI fixings or inflation swaps for the inflation leg
+    (all paid or over the counter; not obtained). Proxy: forwards implied by H.15 bill yields and the Federal
+    Reserve zero-coupon curve; H.15 nominal minus inflation-indexed yields for breakevens.
+  source: "CME and dealer quotes (paid, not obtained); Federal Reserve H.15 and https://www.federalreserve.gov/data/nominal-yield-curve.htm for the proxy"
+  obtained: false
+baseline_set:
+  - "Everything in the baseline of H-rates_front_end-01."
+  - "Lagged CPI shelter, rent and owners' equivalent rent inflation at 3-month annualized and 12-month rates, and lagged core CPI, so the pipeline must add to the persistence of shelter inflation itself."
+  - "The regime variable C as an intercept."
+  - "FOMC SEP median path minus the bill-implied path (from 2012)."
+  - "Lagged house-price return (FHFA purchase-only index, used with a three-month lag), since owners' equivalent rent may follow house prices."
+alternative_forecast: >-
+  Outcome leg (level 3): change in 12-month CPI shelter inflation over the next four quarters = autoregressive
+  baseline + h*v, h > 0, where v is the equal-weight sum of the two standardized pipeline predictors
+  (standardized recursively). Rates leg: rx12 = baseline + a*C + g1*v + g2*(v*C), predicted g1 = 0 and
+  g2 < 0. Under sign-flip condition (1) the alternative is g1 > 0 when the rent-to-wage squeeze is positive
+  and C = 0; it is registered as the competing sign, not as a second chance.
+predictors:
+  - name: "Rental vacancy rate, national, four-quarter change with sign reversed (tightening is positive)"
+    source: "Census Bureau Housing Vacancies and Homeownership (CPS/HVS), historical Table 1, https://www.census.gov/housing/hvs/data/histtabs.html"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 28
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Asking-rent gap: four-quarter growth of median asking rent for vacant-for-rent units minus 12-month growth of CPI rent of primary residence"
+    source: "Census HVS historical Table 11A/B; BLS Consumer Price Index (rent of primary residence, not seasonally adjusted)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 28
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Regime variable C: inflation-constrained state. As registered in H-rates_front_end-04 it needs real-time core PCE (BEA and ALFRED, both excluded at present); proposed substitute from usable data: FOMC SEP median projection of core PCE inflation for the current year above 2.5 percent (the Committee's own real-time estimate)"
+    source: "Federal Reserve Board, Summary of Economic Projections"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 0
+    vintage_mode: native
+    split_unit: aggregate
+  - name: "Validation only, not a live predictor: BLS New Tenant Rent index (R-CPI-NTR), 2005 Q1 onward, archived quarterly vintages 2023 Q3 to 2025 Q3; publication paused April 2026"
+    source: "BLS research series, https://www.bls.gov/cpi/research-series/r-cpi-ntr.htm"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 100
+    vintage_mode: snapshot
+    split_unit: aggregate
+target: >-
+  Outcome leg: change over the next four quarters in 12-month CPI shelter inflation (BLS, not seasonally
+  adjusted), a predictable-outcome target and not a market error. Rates leg: the same PROXY as
+  H-rates_front_end-01, rx12 = 2*y2(t) - y1(t+12m) - y1(t) from the Federal Reserve zero-coupon curve (proxy
+  for a 12-month fed funds or SOFR futures excess return). Unconditional means by regime are premium; only g2
+  (and g1 under the competing sign) is the claim. A survey-error target (SEP core PCE projection against the
+  outcome) would need BEA data and is not registered while BEA is excluded.
+horizon_months: 12
+n_eff_estimate: 3
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  Fed funds, SOFR and 2-year Treasury note futures (payer side after a positive pipeline when C = 1). Listed
+  homebuilder, REIT and mortgage-lender equities are NOT a target of this card: no free single-name price
+  source with usable terms exists (data/MARKET_DATA_GAP.md).
+tradable_proxy_tracking_error: >-
+  Not estimated (needs paid futures history). Same gap sources as H-rates_front_end-01.
+evidence:
+  - type: observed
+    text: "Level 1. Weight of rent measurement in the CPI (BLS and Cleveland Fed authors, 2023)."
+    citation_url: "https://www.clevelandfed.org/publications/working-paper/2023/wp-2238r-disentangling-rent-index-differences"
+    quote: "Rent measurement determines 32 percent of the CPI."
+  - type: observed
+    text: "Level 3 (predictable outcome). New-tenant rents carry information about future all-tenant rents."
+    citation_url: "https://www.clevelandfed.org/publications/working-paper/2023/wp-2238r-disentangling-rent-index-differences"
+    quote: "New-tenant rent inflation provides information about future all-tenant rent inflation."
+  - type: observed
+    text: "Level 2 and reaction function. The Fed Chair described the lag and named new-lease rents as the indicator the Committee watches, which is why the rates leg may be fully priced."
+    citation_url: "https://www.federalreserve.gov/newsevents/speech/powell20221130a.htm"
+    quote: "The market rate on new leases is a timelier indicator of where overall housing inflation will go over the next year or so."
+  - type: observed
+    text: "Level 2. Source of the lag, same speech."
+    citation_url: "https://www.federalreserve.gov/newsevents/speech/powell20221130a.htm"
+    quote: "because of the slow rate at which the stock of rental leases turns over."
+  - type: observed
+    text: "Level 1 (incidence). Rent of primary residence is a much larger budget share for the lowest income quintile than for the highest (BLS Monthly Labor Review, 2024; chart values 14.8 against 3.8 percent in 2021 per the fetch summary)."
+    citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm"
+    quote: "the first-quintile budget share is more than 10.9 percentage points greater than the fifth-quintile budget share."
+  - type: observed
+    text: "Level 1. Lowest-quintile households faced higher average inflation than highest-quintile households over 2006 to 2023."
+    citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm"
+    quote: "The inflation gap between the two quintiles was 0.28 percentage point per year."
+  - type: observed
+    text: "Data. The BLS new-tenant rent index cannot be a live predictor: it is a prototype, revised without limit, and paused."
+    citation_url: "https://www.bls.gov/cpi/research-series/r-cpi-ntr.htm"
+    quote: "BLS paused publication of the R-CPI-NTR and R-CPI-ATR data in April 2026."
+  - type: observed
+    text: "Data. Census quarterly rental vacancy rates run from 1956 and median asking rents from 1988."
+    citation_url: "https://www.census.gov/housing/hvs/data/histtabs.html"
+    quote: "Table 1. Quarterly Rental Vacancy Rates: 1956 to Present"
+  - type: observed
+    text: "Data and current reading. The Q2 2026 vacancy release came out 28 days after the quarter ended and showed no significant change in rental vacancy from a year earlier."
+    citation_url: "https://www.census.gov/housing/hvs/files/qtr226/Q226press.pdf"
+    quote: "The rental vacancy rate was not statistically different from the rate in the second quarter 2025"
+  - type: speculation
+    text: "That rental vacancy and the Census asking-rent series lead CPI shelter inflation is this card's hypothesis; no source fetched in this wave tests those two series. The Census asking rent is a median for vacant units, not a constant-quality index, and may be too noisy."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Recollection, not fetched: during 2012 to 2019 shelter inflation ran above 3 percent while policy stayed easy (the look-through case, C = 0), and during 2023 to 2024 shelter disinflation arrived later than private rent indexes suggested."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Shelter inflation is highly persistent; the pipeline adds nothing once lagged shelter inflation is in the baseline."
+  - "The market and the Fed already price the pipeline from private new-lease indexes, so the outcome is predictable but excess returns are not."
+  - "Rental tightness proxies for the business cycle (labour-market tightness), which the baseline's aggregate releases already capture."
+  - "Any rates result is one episode (2021 to 2023), when many inflation predictors would have worked."
+  - "Vacancy moves with housing supply and household formation shocks unrelated to demand, so its link to rents is unstable."
+falsification_rule: >-
+  Outcome leg: rejected if v does not improve walk-forward forecasts of the four-quarter change in CPI shelter
+  inflation over the autoregressive baseline (out-of-sample R-squared not above zero, or Clark-West one-sided p
+  above 0.05), or if the result disappears when any one rent cycle is left out. Rates leg: rejected if g2 is
+  positive on development data, or if g2 is negative only because of 2021 to 2023 (leave-one-cycle-out). If
+  the outcome leg passes and the rates leg shows g2 not different from zero, the card is reported as a
+  predictable outcome that is priced: a valid negative result for market error.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1988-01"
+  notes: >-
+    All predictors are federal statistical releases (Census, BLS); licensed=false means the terms and catalog
+    entries are still to be recorded by data_licensing. Vacancy rate from 1956, asking rent from 1988. Vacancy
+    press-release files for many past quarters are still at dated addresses, so report vintages with true
+    release dates can probably be rebuilt; completeness of that archive was not checked. Known breaks: Q4 2025
+    estimates use November and December only (lapse in federal funding); inventory series were re-based on
+    vintage 2025 controls in Q2 2026 (effect on the vacancy rate not checked). The BLS new-tenant rent index is
+    paused and enters only as a cross-check on 2005 to 2025. The regime variable as registered by
+    rates_front_end needs BEA data, which are excluded; the SEP-based substitute is a proposal, exists only
+    from the start of the SEP (2012 for the usable form, by recollection; not checked), and limits the rates
+    leg to 2012 onward although the outcome leg can start in 1988. The market-implied path and inflation
+    fixings are paid; the rates target is the Treasury proxy.
+priority_scores: {}
+open_risks:
+  - "Rates leg: with the regime defined from 2012, the inflation-constrained state is one episode (2021 onward), roughly three non-overlapping 12-month observations in development data; hence n_eff_estimate 3 and min_detectable_oos_r2 null. The outcome leg has about 35 non-overlapping years and about five rent cycles (counted from memory of the rent cycle, not from data)."
+  - "The two pipeline predictors are persistent; Stambaugh-corrected coefficients and IVX inference are needed (spec section 7)."
+  - "The SEP-based regime substitute is a new definition; using it alongside the core PCE rule of H-rates_front_end-04 doubles the trial count unless the director freezes one. FACTS.yaml does not record the December 2026 SEP core PCE projection, so today's value of the substitute is unverified. A CPI-based rule would disagree with the PCE rule today (core CPI 2.9 against core PCE 3.3 percent)."
+  - "CPI methodology for rent and owners' equivalent rent changed over time (recollection, not checked), which may alter the lag structure across the sample."
+  - "The author model knows the 2021 to 2026 shelter inflation path; only a forward test from a registered date is clean."
+  - "release_lag_days 28 is one observed release (2026-07-28 for Q2 2026); 0 for the SEP means it is public on the decision day; 100 for the paused BLS index is inferred from its stated one-quarter lag."

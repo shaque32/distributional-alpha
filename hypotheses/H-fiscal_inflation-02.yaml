@@ -1,0 +1,183 @@
+id: H-fiscal_inflation-02
+version: 1
+supersedes: null
+author_agent: "fiscal_inflation (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Disinflationary side of the inequality-inflation link, tested with a price-based real-income FLOW that has
+  history over many cycles. The predictor is the necessities price squeeze: how much faster prices rise for the
+  lowest income quintile's basket than for the highest quintile's. Regime variable, from usable data:
+  K(t) = 1 (inflation-constrained) if the latest published 12-month core CPI inflation rate exceeds 3.0
+  percent; else K(t) = 0. This is a CPI stand-in for the core PCE rule of H-rates_front_end-04 (BEA data are
+  excluded from the build); the threshold is a proposal to be frozen before Gate 1 and reconciled with that
+  card. K = 0: a squeeze is a real-income loss for high-MPC households, later demand is weaker, and the policy
+  path ends BELOW the implied path (positive front-end excess returns). K = 1: the squeeze also raises the
+  inflation the Fed is fighting, and the predicted coefficient is zero or negative.
+  Current regime per research/regime/FACTS.yaml: headline CPI 3.7 against core 2.9, so a squeeze is present;
+  core CPI 2.9 gives K = 0 while core PCE 3.3 gives the constrained regime under H-rates_front_end-04. The two
+  rules disagree today, so this card does not state a sign for December 2026 until one rule is frozen.
+sign_flip_conditions: >-
+  (1) K = 1, stated above: the reaction function dominates. (2) Second-round effects: where wages are indexed or
+  expectations are unanchored (the 1970s inside the long sample), a squeeze precedes higher core inflation, so
+  the sign is negative even at moderate core inflation; the K rule is meant to capture this and fails if it does
+  not. (3) Fiscal offset: if the squeeze triggers transfers to the squeezed households, the demand loss does not
+  occur; the transfer flow of H-fiscal_inflation-01 is the pre-declared control. (4) The squeeze reverses on its
+  own (energy prices fall), giving a real-income gain before the horizon ends; this biases the coefficient
+  toward zero, not to the other sign. A positive coefficient under K = 1 or a negative one under K = 0 in the
+  development sample is an unpredicted flip and fails the card.
+transmission_channel: aggregate_data_surprise
+mechanism: >-
+  Lower-income households spend a larger share of their budget on food at home, energy and rent. When those
+  prices rise faster than the rest, real income at the bottom falls with no change in nominal income, and
+  spending on other goods and services is cut with a lag. If forecasts and front-end pricing treat a
+  headline-over-core gap mainly as an inflation signal, the later demand weakness arrives as negative surprises
+  in the aggregate data the Fed reacts to. The same squeeze in an inflation-constrained regime does the
+  opposite to the policy path. The card asks two separate things: whether the squeeze predicts front-end excess
+  returns with the regime-dependent sign, and whether weighting by income-quintile budget shares adds anything
+  to the ordinary headline-minus-core gap. The second is the distributional claim; the first alone is not.
+causal_chain:
+  - "Prices of food at home, energy and rent rise faster than other prices; inflation for the lowest quintile's basket exceeds inflation for the highest quintile's (FLOW, from published CPI item indexes and quintile budget shares)."
+  - "Real income of high-MPC households falls; their discretionary spending weakens over the next two to four quarters."
+  - "Aggregate real spending and core inflation later come in below forecasts when K = 0; when K = 1 the pass-through to core and to expectations dominates."
+  - "The FOMC path ends below the priced path when K = 0 and at or above it when K = 1."
+  - "Twelve-month front-end Treasury excess returns are positive after a squeeze when K = 0 and zero or negative when K = 1."
+why_overlooked: >-
+  Speculation. Markets watch headline minus core closely, so the unweighted squeeze is very unlikely to be
+  overlooked. The only candidate for neglect is the distributional weighting, which changes the variable
+  mainly through rent, and the official income-group price indexes are research series published once a year.
+  The most likely outcome is that the weighted measure adds nothing to headline minus core; that negative
+  result would settle the question for this channel.
+market_implied_expectation:
+  instrument: >-
+    Fed funds and SOFR futures path (paid, not obtained). Free proxy: forwards implied by H.15 bill yields and the
+    Federal Reserve zero-coupon curve. Second, non-market expectation: FOMC SEP median federal funds rate
+    (from 2012).
+  source: "CME (paid, not obtained); Federal Reserve H.15 and https://www.federalreserve.gov/data/nominal-yield-curve.htm for the proxy"
+  obtained: false
+baseline_set:
+  - "Lagged target, 2-year minus 3-month slope, forward-spread factor (as in H-rates_front_end-01)."
+  - "Headline minus core 12-month CPI inflation (the price-squeeze term p of H-rates_front_end-04). The weighted squeeze must add to this."
+  - "Lagged 12-month core CPI inflation, 12-month change in the CPI energy index, payroll growth, unemployment rate."
+  - "K(t) as a regime intercept."
+  - "SEP median path minus the bill-implied path, in the post-2012 subsample only."
+alternative_forecast: >-
+  rx12 = baseline + a*K + g1*q + g2*(q*K), where q(t) = sum over CPI item groups k of (w_k,Q1 - w_k,Q5) *
+  pi_k(t): w are relative-importance shares of the lowest and highest equivalized-income quintiles from the BLS
+  R-CPI-I relative-importance file, lagged at least two years, and pi_k is the published 12-month change of the
+  CPI-U index for group k. Predicted: g1 > 0, g1 + g2 <= 0. Reported in two steps: first q replaced by the
+  unweighted headline-minus-core gap (mechanism test, long sample), then q added on top of that gap
+  (distributional increment). Walk-forward, ridge shrinkage.
+predictors:
+  - name: "Quintile-weighted necessities price squeeze q(t): CPI item-group 12-month inflation weighted by the difference between lowest- and highest-quintile budget shares"
+    source: "BLS CPI-U item indexes (not seasonally adjusted) and BLS R-CPI-I relative importance by equivalized income quintile, https://www.bls.gov/cpi/research-series/r-cpi-i.htm"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: income_quintile
+  - name: "Validation series, not a real-time predictor: R-CPI-I lowest-quintile minus highest-quintile 12-month inflation"
+    source: "BLS R-CPI-I research series (annual release in March for the prior year)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 450
+    vintage_mode: snapshot
+    split_unit: income_quintile
+  - name: "Regime indicator K(t): 12-month core CPI inflation above 3.0 percent"
+    source: "BLS CPI release"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  PROXY for fed funds and SOFR futures excess returns, identical to H-rates_front_end-01 so the registry counts
+  one target: rx12 = 2*y2(t) - y1(t+12m) - y1(t) from the Federal Reserve zero-coupon curve. Reported
+  separately: (a) unconditional mean (premium), (b) conditional predictability after the baseline (the only
+  part that counts). Channel check at level 3: change in 12-month core CPI inflation over the next 12 months
+  (predicted down after a squeeze when K = 0). Post-2012 only: realized year-end federal funds target midpoint
+  minus the SEP median projection.
+horizon_months: 12
+n_eff_estimate: 61
+min_detectable_oos_r2: 0.1
+tradable_instrument: >-
+  30-day fed funds futures, 3-month SOFR futures, 2-year Treasury note futures (specifications not verified).
+  The research target is the cash Treasury proxy.
+tradable_proxy_tracking_error: >-
+  Not estimated; needs paid futures history. Known gaps as in H-rates_front_end-01. Before the 1980s there were
+  no interest-rate futures at all, so most of the long sample speaks to Treasury returns only.
+evidence:
+  - type: observed
+    text: "Data fact. BLS publishes research price indexes by income quintile; households are grouped by equivalized income."
+    citation_url: "https://www.bls.gov/cpi/research-series/r-cpi-i.htm"
+    quote: "Quintile (five) cohorts are based on equivalized income"
+  - type: observed
+    text: "Data fact. The quintile indexes start in December 2005."
+    citation_url: "https://www.bls.gov/cpi/research-series/r-cpi-i.htm"
+    quote: "Monthly indexes are available from December 2005 for the R-CPI-I and R-C-CPI-I."
+  - type: observed
+    text: "Data fact that rules the official series out as a real-time predictor: it is released once a year."
+    citation_url: "https://www.bls.gov/cpi/research-series/r-cpi-i.htm"
+    quote: "BLS plans for an annual release in March using data from the prior year."
+  - type: observed
+    text: "Data caveat stated by BLS."
+    citation_url: "https://www.bls.gov/cpi/research-series/r-cpi-i.htm"
+    quote: "These research series also may have larger measurement error than the official published indexes."
+  - type: observed
+    text: "Level 2. The demand effect of redistribution away from high-MPC households exists in a calibrated model."
+    citation_url: "https://www.nber.org/papers/w24280"
+    quote: "higher inequality reduces output because marginal propensities to consume are negatively correlated with incomes"
+  - type: observed
+    text: "Level 2, contradicting evidence on size from the same paper."
+    citation_url: "https://www.nber.org/papers/w24280"
+    quote: "this effect is quantitatively small in the data and in our model"
+  - type: observed
+    text: "Level 2. An official estimate that a price-level shock (tariffs) works by cutting purchasing power, the same real-income channel as a necessities squeeze."
+    citation_url: "https://www.cbo.gov/system/files/2025-06/61389-Tariff-Effects.pdf"
+    quote: "reducing the purchasing power of households and businesses."
+  - type: speculation
+    text: "That lower-income households faced higher measured inflation than higher-income households over 2006 to 2023 (recalled from BLS and Minneapolis Fed write-ups of the R-CPI-I; those pages were not fetched)."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "That energy price increases at low core inflation (2007 to 2008, 2011) were followed by front-end yields below forwards, and in the 1970s by yields above them. Recollection, not fetched; it shaped the regime rule."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Nothing distributional: q is headline minus core with different weights and adds no information; the mechanism is the ordinary oil-price effect on consumption."
+  - "Mean reversion in energy prices: a squeeze predicts lower headline inflation mechanically, and yields follow headline."
+  - "Time-varying risk premium correlated with commodity cycles."
+  - "The regime threshold is tuned: with one free threshold and a handful of squeeze episodes, some threshold will always sort the signs."
+  - "Rent measurement: CPI rent lags market rents by many months, so the weighted squeeze is partly a lagged housing-cycle variable."
+falsification_rule: >-
+  Fail if any of the following holds on the development sample (forecast origins through 2022-12; most
+  conservative of non-overlapping and Hodrick-corrected estimates). Mechanism test, long sample: (1) with the
+  unweighted gap, out-of-sample R-squared against the baseline without the gap and its regime interaction is at
+  or below zero or Clark-West p is 0.05 or more; (2) g1 is not positive or g1 + g2 is positive; (3) the result
+  disappears when any one policy cycle is left out. Distributional increment: (4) adding q to a model that
+  already contains the unweighted gap gives out-of-sample R-squared at or below zero or Clark-West p of 0.05 or
+  more. If (1) to (3) pass and (4) fails, the result is reported as "price squeeze matters, distribution adds
+  nothing", which does not support the central question. The spec section 7 promotion gate applies on top.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1962-01"
+  notes: >-
+    All inputs are BLS and Federal Reserve Board releases; licensed=false means terms not yet confirmed by
+    data_licensing. history_start 1962-01 is the recollected start of the long Treasury yield series and of the
+    main CPI item groups and is NOT verified; the fitted zero-coupon curve page was not fetched in this wave.
+    The quintile relative-importance file runs from December 2005 to December 2024 (WebFetch paraphrase of the
+    BLS page). For origins before about 2008 the weights are therefore later-dated: the weighted test is
+    honest only from about 2008 (roughly 15 non-overlapping years), and the long sample supports the
+    unweighted mechanism test alone. Not-seasonally-adjusted CPI indexes are not revised, so reconstructed
+    vintages with the release calendar are adequate; CPI release delays (for example during appropriations
+    lapses) must be taken from the BLS calendar, not assumed. The market input is paid and replaced by the
+    labelled Treasury proxy.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 61 counts non-overlapping years 1962 to 2022 for the unweighted mechanism test, about nine tightening cycles but only about six distinct squeeze episodes. For the distributional increment with honest weights the count is about 15 and the minimum detectable out-of-sample R-squared is about 0.38, which is close to untestable."
+  - "min_detectable_oos_r2 0.10 uses the approximation of H-rates_front_end-01 (Fisher z, one predictor, one-sided 5 percent, 80 percent power, n = 61). Code must recompute it."
+  - "The predictor is a 12-month change and persistent; Stambaugh correction and IVX inference are required."
+  - "The K threshold (3.0 on core CPI) and the core PCE threshold of H-rates_front_end-04 (2.5) classify December 2026 differently. One rule must be frozen for all cards before any target data is loaded."
+  - "The author knows the history of the 1970s, 2008 and 2021 to 2023, so the regime rule is not ex ante in the strict sense."
+  - "The split unit is equivalized income quintile for budget shares only; the price changes are national averages, so the measure ignores differences in prices paid within an item group."
