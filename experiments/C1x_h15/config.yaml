@@ -1,0 +1,42 @@
+# Exploratory variant of C1 (card exploratory_only: "H.15 par-yield variant"). Not confirmatory; never reported as
+# alpha; counts as a trial. Target and curve features from H.15 constant-maturity par yields used as approximations
+# of zero-coupon yields; CP factor from f1, f2, f3 and the average 3-to-5-year forward (no 4-year CMT); no r1q, so
+# Hodrick 1B and IVX are not computed. Every other setting as experiments/C1/config.yaml.
+experiment_id: C1x_h15
+hypothesis_id: H-rates_front_end-01
+frozen_card: hypotheses/frozen/H-rates_front_end-01.yaml
+confirmatory: false
+seed: 20261215
+store: data/store/store.parquet
+inputs:
+  - hypotheses/frozen/H-rates_front_end-01.yaml
+  - data/MANIFEST.csv
+  - data/store/store.parquet
+  - governance/holdout.lock
+  - governance/policy_cycles.yaml
+sources: [FRB_H15, BLS_CPI, BLS_CPS_WEEKLY_EARNINGS_DECILES, BLS_CES_PAYROLLS, BLS_CPS_UNEMPLOYMENT]
+decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
+target: {name: rx12, source: h15, horizon_months: 12, horizon_periods: 4}
+features:
+  W: {winsor_sd: 3.0, min_history_quarters: 8}
+  C: {threshold_pct: 3.0}
+  cp: {fwd: [f1, f2, f3, f5], aux: [rx2, rx3]}
+regime_column: C
+predictors: [W_1mC]
+baseline: [lag_rx12, slope_2y_3m, cp, payroll_g12, ur, cpi_g12, core_g12, med_wage_g4, C]
+sign_terms:
+  W_1mC: {columns: [W_1mC], direction: positive, test: significance}
+persistence_variable: W
+subperiod_term: W_1mC
+walk_forward: {embargo_days: 7, cw_lags: 6, first_origin: {n_min_nonoverlapping: 10, regime_value: 0}}
+inference: {alpha: 0.05, nw_lags: 6, nonoverlap_month: 1, ar1_threshold: 0.9, ivx_horizon_periods: 4,
+            ivx_always: false, t_promotion: 3.0}
+subperiods:
+  - {name: "1990_2007", start: "1990-01-01", end: "2007-12-31"}
+  - {name: "2008_2015", start: "2008-01-01", end: "2015-12-31"}
+  - {name: "2016_2022", start: "2016-01-01", end: "2022-12-31"}
+loco: {drop: window}
+mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: W, active_mask_from_regime: true}
+holm: {pvalue: iut_max}
+preconditions: {checks: [decile_history_and_revisions], on_unverified: record}
+threshold: {kind: C1}

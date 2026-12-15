@@ -1,1 +1,1 @@
-"""Implemented by the builder in Wave 4 for approved cards only."""
+"""Ex-ante regime definitions (builder, Wave 4): src/regimes/core_cpi.py."""

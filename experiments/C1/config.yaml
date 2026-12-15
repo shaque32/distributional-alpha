@@ -1,0 +1,83 @@
+# Confirmatory test C1: hypotheses/frozen/H-rates_front_end-01.yaml (builder, Wave 4).
+# Every number written here is a setting copied from the frozen card or a labelled design choice; results come only
+# from `python -m src.run experiments/C1/config.yaml` (run directory under experiments/C1/runs/).
+experiment_id: C1
+hypothesis_id: H-rates_front_end-01
+frozen_card: hypotheses/frozen/H-rates_front_end-01.yaml
+confirmatory: true
+seed: 20261215
+store: data/store/store.parquet
+inputs:
+  - hypotheses/frozen/H-rates_front_end-01.yaml
+  - hypotheses/registry.csv
+  - data/MANIFEST.csv
+  - data/store/store.parquet
+  - governance/holdout.lock
+  - governance/policy_cycles.yaml
+sources: [FRB_GSW_NOMINAL_CURVE, BLS_CPI, BLS_CPS_WEEKLY_EARNINGS_DECILES, BLS_CES_PAYROLLS, BLS_CPS_UNEMPLOYMENT]
+
+decision:
+  months: [1, 4, 7, 10]          # card: last business day of January, April, July, October
+  time_et: "16:00"               # decision_ts; every input must be available at or before it
+  sample_start: null             # null: card's "all decision dates" = first date at which every feature exists
+
+target:
+  name: rx12                     # 2 y2(t) - y1(t+12m) - y1(t), GSW zero-coupon, end of day; holdout rule applied
+  source: gsw
+  horizon_months: 12
+  horizon_periods: 4             # quarters; r1q is the one-period return for Hodrick 1B and IVX
+
+features:
+  W: {winsor_sd: 3.0, min_history_quarters: 8}   # card: recursive standardization, winsorized at 3 SD
+  C: {threshold_pct: 3.0}                         # card: C = 1 if 12-month NSA core CPI-U change > 3.0 percent
+  cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}   # card: CP factor from 1- to 5-year forwards, recursive
+
+regime_column: C
+predictors: [W_1mC]                                # W(t) (1 - C(t))
+baseline: [lag_rx12, slope_2y_3m, cp, payroll_g12, ur, cpi_g12, core_g12, med_wage_g4, C]
+sign_terms:
+  W_1mC: {columns: [W_1mC], direction: positive, test: significance}
+persistence_variable: W                            # card: Stambaugh and IVX if the AR(1) of W exceeds 0.9
+subperiod_term: W_1mC
+
+walk_forward:
+  embargo_days: 7       # design choice: a training origin's target ends at the decision date 12 months later; with
+                        # business-day dates, origin + 12 calendar months can fall up to 3 days before it, so 7 days
+                        # makes the origin four quarters back always excluded (strict rule of src.asof.assert_embargo)
+  cw_lags: 6            # card: Newey-West lag at least 6 quarters
+  first_origin: {n_min_nonoverlapping: 10, regime_value: 0}   # card: ten non-overlapping C = 0 origins
+
+inference:
+  alpha: 0.05
+  nw_lags: 6
+  nonoverlap_month: 1   # card: non-overlapping January regression
+  ar1_threshold: 0.9
+  ivx_horizon_periods: 4
+  ivx_always: false
+  t_promotion: 3.0
+
+subperiods:             # card: point estimate of b > 0 on the C = 0 dates of each subperiod that has data
+  - {name: "1990_2007", start: "1990-01-01", end: "2007-12-31"}
+  - {name: "2008_2015", start: "2008-01-01", end: "2015-12-31"}
+  - {name: "2016_2022", start: "2016-01-01", end: "2022-12-31"}
+
+loco:
+  drop: window          # design choice: delete origins whose target window touches the cycle (stricter than origin)
+
+mde:
+  power: 0.8
+  alpha: 0.05
+  n_sims: 2000
+  innov_corr: 0.0       # design choice: not estimated (estimating it needs target data)
+  predictor_base: W
+  active_mask_from_regime: true    # the predictor is W (1 - C)
+
+holm:
+  pvalue: iut_max       # family p = max(Clark-West p, sign-test p): the p-value of the intersection-union test
+
+preconditions:
+  checks: [decile_history_and_revisions]
+  on_unverified: record # record and label confirmatory_status precondition_unverified; "refuse" stops the run
+
+threshold:
+  kind: C1
