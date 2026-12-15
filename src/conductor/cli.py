@@ -160,6 +160,29 @@ def cmd_archive(args) -> int:
     return 0
 
 
+def cmd_rank(args) -> int:
+    """Rank cards by mean priority score (code, not the scorer); cards whose citation review is not 'pass' rank last."""
+    rows = list(csv.DictReader(open(ROOT / "hypotheses/scores.csv")))
+    out = []
+    for r in rows:
+        vals = [int(r[k]) for k in ("plausibility", "novelty", "data_access", "feasibility")]
+        rev = ROOT / f"reviews/{r['card_id']}.citations.md"
+        verdict = "missing"
+        if rev.exists():
+            m = re.search(r"citations:\s*(pass|weak|fail)", rev.read_text())
+            verdict = m.group(1) if m else "unparsed"
+        out.append((verdict == "pass", sum(vals) / 4, vals[3], r["card_id"], verdict))
+    out.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+    with open(ROOT / "hypotheses/ranking.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["rank", "card_id", "mean_score", "feasibility", "citations", "selected_for_adversaries"])
+        for i, (ok, mean, feas, cid, v) in enumerate(out, 1):
+            w.writerow([i, cid, f"{mean:.2f}", feas, v, i <= args.top])
+    for i, (ok, mean, feas, cid, v) in enumerate(out, 1):
+        print(f"{i:>2} {cid:<26} mean={mean:.2f} feas={feas} citations={v}{'  <- top' if i <= args.top else ''}")
+    return 0
+
+
 # ---------- launch briefs ----------
 def _agent_def(role: str) -> tuple[dict, str]:
     text = (ROOT / f".claude/agents/{role}.md").read_text()
@@ -360,6 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sp.add_parser("index"); s.set_defaults(fn=cmd_index)
     s = sp.add_parser("gate"); s.add_argument("target"); s.add_argument("--local-only", action="store_true"); s.set_defaults(fn=cmd_gate)
     s = sp.add_parser("wave-start"); s.add_argument("wave"); s.add_argument("--allow-local-approval", action="store_true"); s.set_defaults(fn=cmd_wave_start)
+    s = sp.add_parser("rank"); s.add_argument("--top", type=int, default=8); s.set_defaults(fn=cmd_rank)
     s = sp.add_parser("archive"); s.add_argument("--domain"); s.set_defaults(fn=cmd_archive)
     s = sp.add_parser("wave-done"); s.add_argument("wave"); s.set_defaults(fn=cmd_wave_done)
     s = sp.add_parser("brief"); s.add_argument("role"); s.add_argument("--template"); s.set_defaults(fn=cmd_brief)
