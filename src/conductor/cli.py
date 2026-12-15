@@ -26,7 +26,7 @@ def _schema():
 
 
 def card_paths() -> list[Path]:
-    return sorted((ROOT / "hypotheses").glob("H-*.yaml"))
+    return sorted((ROOT / "hypotheses").glob("H-*.yaml"))  # archive/ is not globbed
 
 
 def validate_card(path: Path, check_citations: bool = False) -> list[str]:
@@ -139,6 +139,24 @@ def cmd_wave_done(args) -> int:
     state["wave_status"][w] = "done"
     save_state(state)
     print(f"wave {w} marked done")
+    return 0
+
+
+def cmd_archive(args) -> int:
+    """Archive the current version of a domain's cards before an amendment pass."""
+    import shutil
+    arch = ROOT / "hypotheses/archive"
+    arch.mkdir(exist_ok=True)
+    n = 0
+    for p in card_paths():
+        if args.domain and not p.stem.startswith(f"H-{args.domain}-"):
+            continue
+        c = yaml.safe_load(p.read_text())
+        dest = arch / f"{p.stem}.v{c['version']}.yaml"
+        if not dest.exists():
+            shutil.copy2(p, dest)
+            n += 1
+    print(f"archived {n} card version(s)")
     return 0
 
 
@@ -342,6 +360,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sp.add_parser("index"); s.set_defaults(fn=cmd_index)
     s = sp.add_parser("gate"); s.add_argument("target"); s.add_argument("--local-only", action="store_true"); s.set_defaults(fn=cmd_gate)
     s = sp.add_parser("wave-start"); s.add_argument("wave"); s.add_argument("--allow-local-approval", action="store_true"); s.set_defaults(fn=cmd_wave_start)
+    s = sp.add_parser("archive"); s.add_argument("--domain"); s.set_defaults(fn=cmd_archive)
     s = sp.add_parser("wave-done"); s.add_argument("wave"); s.set_defaults(fn=cmd_wave_done)
     s = sp.add_parser("brief"); s.add_argument("role"); s.add_argument("--template"); s.set_defaults(fn=cmd_brief)
     s = sp.add_parser("check-paths"); s.add_argument("--base", default="origin/main"); s.add_argument("--role"); s.set_defaults(fn=cmd_check_paths)
