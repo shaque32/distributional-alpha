@@ -114,7 +114,7 @@ def cmd_wave_start(args) -> int:
         print(f"refusing: wave(s) {running} still running; checkpoint them first")
         return 1
     r = check_approval(waves[w]["requires"], remote=True)
-    if not r.passed or (r.strength != "strong-remote" and not args.allow_local_approval):
+    if not r.passed or (r.strength == "weak-local" and not args.allow_local_approval):
         print(f"refusing to start wave {w}: {waves[w]['requires']} not passed with a remote-verified user commit")
         for reason in r.reasons:
             print(f"  - {reason}")

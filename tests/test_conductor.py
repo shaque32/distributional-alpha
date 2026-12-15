@@ -29,7 +29,14 @@ def ev(tool, role=None, **ti):
 
 
 def test_hook_blocks_protected_write_even_for_director():
-    assert decide(ev("Write", file_path=str(ROOT / "approvals/gate_0.yaml")))[0] == "block"
+    assert decide(ev("Write", file_path=str(ROOT / "governance/state.json")))[0] == "block"
+
+
+def test_hook_approvals_only_director_in_auto_mode():
+    mode = yaml.safe_load((ROOT / "governance/approval_mode.yaml").read_text())["mode"]
+    expected = "allow" if mode == "director_auto" else "block"
+    assert decide(ev("Write", file_path=str(ROOT / "approvals/gate_0.yaml")))[0] == expected
+    assert decide(ev("Write", "rates_front_end", file_path="approvals/gate_0.yaml"))[0] == "block"
 
 
 def test_hook_role_allowlist():

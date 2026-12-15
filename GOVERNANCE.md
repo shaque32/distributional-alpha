@@ -2,6 +2,18 @@
 
 Proportionate controls for an individual researcher (spec §11). This file is protected: only Arsh changes it.
 
+## Approval mode change (2026-12-15)
+On 2026-12-15 Arsh directed that the build run without a human in the loop: "you as the overseer make ur own
+approvals i dont want human in the loop in the building of this". From that date `governance/approval_mode.yaml`
+is `director_auto`. The director (Claude) approves each gate with a decision record in approvals/ that cites
+checker outputs and run directories, and the conductor re-runs the code checks listed for that gate in
+governance/waves.yaml before any wave starts. What does not change: pre-registration before target data, the
+sealed holdout (no ingestion before Gate 3), trial counting, leakage and known-answer tests, independent
+checkers on a different model from authors, shadow and final replication, and every hard limit below. The
+weaker point, stated plainly: no person reviews the gates, so the checks guard against error but a director
+mistake in judgment is not caught by a human. The table below describes the original human design; in
+director_auto mode "Arsh is approving" reads "the director approves, with evidence, and code re-checks".
+
 ## Who decides
 Arsh is the only person who can pass a gate. A gate passes when Arsh commits `approvals/<file>.yaml` with
 `decision: approved` from their own GitHub account. The conductor checks the commit's author login and GitHub's

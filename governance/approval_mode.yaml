@@ -1,0 +1,12 @@
+# Approval mode. Changed 2026-12-15 at Arsh's direction (project thread message, 07:51 UTC):
+# "continue building ... dont wait for approvals ... you as the overseer make ur own approvals
+#  i dont want human in the loop in the building of this".
+mode: director_auto            # human | director_auto
+authorized_by: Arsh (GitHub account shaque32)
+authorized_on: 2026-12-15
+# In director_auto mode a gate passes when ALL of these hold:
+#  1. approvals/<file>.yaml exists, is committed, and has decision: approved and approver: director;
+#  2. it names approved_sha (an ancestor of HEAD, with no protected-path drift after it);
+#  3. it carries a non-empty evidence list citing checker outputs or run directories; and
+#  4. every code check listed for that approval in governance/waves.yaml passes when the conductor re-runs it.
+# Hard limits in GOVERNANCE.md are unchanged by this mode.

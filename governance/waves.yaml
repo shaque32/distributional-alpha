@@ -1,12 +1,94 @@
-# Which approval file must exist (user-authored commit) before each wave may start.
-# Numbered gates follow spec section 4.4. Checkpoint approvals between waves follow the
-# checkpoint rule ("never start the next wave without the matching approval commit").
+# Which approval must exist before each wave may start, and which code checks it must pass.
 waves:
-  "1":  {requires: approvals/gate_0.yaml,        agents: [rates_front_end, consumer_credit, equities_kshape, data_licensing]}
-  "2":  {requires: approvals/checkpoint_1.yaml,  agents: [housing, international, fiscal_inflation, automation_history]}
-  "2b": {requires: approvals/checkpoint_2.yaml,  agents: [rates_front_end, consumer_credit, equities_kshape, data_licensing]}
-  "3":  {requires: approvals/checkpoint_2b.yaml, agents: [citation_verifier, priority_scorer, card_adversary_fable, card_adversary_opus]}
-  "4":  {requires: approvals/gate_1.yaml,        agents: [builder, code_auditor, shadow_replicator, results_adversary_fable, results_adversary_opus]}
-  "5":  {requires: approvals/gate_2.yaml,        agents: [builder, risk_analyst, results_adversary_fable, results_adversary_opus]}
-  "6":  {requires: approvals/gate_3.yaml,        agents: [final_replicator, report_writer, report_factcheck]}
-  "final_report_release": {requires: approvals/gate_4.yaml, agents: []}
+  '1':
+    requires: approvals/gate_0.yaml
+    agents:
+    - rates_front_end
+    - consumer_credit
+    - equities_kshape
+    - data_licensing
+    checks:
+    - tests_pass
+    - checkpoint_exists:0
+  '2':
+    requires: approvals/checkpoint_1.yaml
+    agents:
+    - housing
+    - international
+    - fiscal_inflation
+    - automation_history
+    checks:
+    - tests_pass
+    - cards_valid
+    - checkpoint_exists:1
+  2b:
+    requires: approvals/checkpoint_2.yaml
+    agents:
+    - rates_front_end
+    - consumer_credit
+    - equities_kshape
+    - data_licensing
+    checks:
+    - tests_pass
+    - cards_valid
+    - checkpoint_exists:2
+  '3':
+    requires: approvals/checkpoint_2b.yaml
+    agents:
+    - citation_verifier
+    - priority_scorer
+    - card_adversary_fable
+    - card_adversary_opus
+    checks:
+    - tests_pass
+    - cards_valid
+    - checkpoint_exists:2b
+  '4':
+    requires: approvals/gate_1.yaml
+    agents:
+    - builder
+    - code_auditor
+    - shadow_replicator
+    - results_adversary_fable
+    - results_adversary_opus
+    checks:
+    - tests_pass
+    - cards_valid
+    - checkpoint_exists:3
+    - citation_reviews_exist
+    - adversary_reviews_exist
+    - registry_nonempty
+    - registry_max_3_confirmatory
+  '5':
+    requires: approvals/gate_2.yaml
+    agents:
+    - builder
+    - risk_analyst
+    - results_adversary_fable
+    - results_adversary_opus
+    checks:
+    - tests_pass
+    - checkpoint_exists:4
+    - holdout_lock_exists
+    - audits_exist
+    - results_reviews_exist
+  '6':
+    requires: approvals/gate_3.yaml
+    agents:
+    - final_replicator
+    - report_writer
+    - report_factcheck
+    checks:
+    - tests_pass
+    - checkpoint_exists:5
+    - holdout_lock_exists
+    - risk_memos_exist
+    - results_reviews_exist
+  final_report_release:
+    requires: approvals/gate_4.yaml
+    agents: []
+    checks:
+    - tests_pass
+    - checkpoint_exists:6
+    - replication_reports_exist
+    - report_lint_clean

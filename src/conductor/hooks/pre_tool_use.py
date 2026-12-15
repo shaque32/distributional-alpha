@@ -58,6 +58,10 @@ def decide(event: dict) -> tuple[str, str]:
         rel = _rel(ti.get("file_path") or ti.get("notebook_path") or "")
         if rel.startswith("OUTSIDE_REPO:") and role != "director":
             return "block", f"{role} may not write outside the repository ({rel})"
+        if rel.startswith("approvals/") and role == "director":
+            mode = yaml.safe_load((ROOT / "governance/approval_mode.yaml").read_text()).get("mode")
+            if mode == "director_auto":
+                return "allow", "director decision record (director_auto mode)"
         if is_protected(rel):
             return "block", f"{rel} is a protected path; only a human commit may change it"
         if spec is None:
