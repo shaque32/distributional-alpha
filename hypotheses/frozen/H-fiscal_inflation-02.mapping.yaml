@@ -1,0 +1,38 @@
+# Frozen C2 CE-to-CPI mapping. Any alternative mapping is a counted trial.
+mapping_version: frozen-1 (director, 2026-12-15, before any target data load)
+quintiles:
+  low: Q1
+  high: Q5
+total_item: TOTAL
+groups:
+  food_at_home:
+    ce_items:
+    - FOOD_HOME
+    cpi: CPI_U_NSA_FOOD_HOME
+  household_energy:
+    ce_items:
+    - NATURAL_GAS
+    - ELECTRICITY
+    - FUEL_OIL_OTHER
+    cpi: CPI_U_NSA_HH_ENERGY
+  motor_fuel:
+    ce_items:
+    - GASOLINE
+    cpi: CPI_U_NSA_MOTOR_FUEL
+  rent_of_primary_residence:
+    ce_items:
+    - RENTED_DWELLINGS
+    cpi: CPI_U_NSA_RENT_PRIMARY
+residual:
+  cpi: CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY
+unweighted_gap:
+  components:
+  - CPI_U_NSA_FOOD_HOME
+  - CPI_U_NSA_ENERGY
+  - CPI_U_NSA_RENT_PRIMARY
+  minus: CPI_U_NSA_CORE
+energy_baseline: CPI_U_NSA_ENERGY
+construct_notes: Split unit is the CE consumer unit by quintile of income before taxes
+  (household), not the wage decile of C1. Renters' rent only (CE rented dwellings);
+  owners' implicit rent is in the residual. CE quintile tables before the income-imputation
+  change cover complete income reporters; the ingestor records which series it resolved.

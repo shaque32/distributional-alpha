@@ -11,8 +11,8 @@ Conventions used throughout this module
 Public functions
 ----------------
 newey_west_cov, clark_west, oos_r2, long_horizon_sum, hodrick_1b, hodrick_1b_cov, hodrick_1b_se, nonoverlap_ols,
-stambaugh_bias_correction, ivx_wald, holm, holm_reject, most_conservative, WalkForwardDesign, simulate_power,
-min_detectable_oos_r2_by_simulation.
+stambaugh_bias_correction, ivx_wald, holm, holm_reject, most_conservative, normal_equivalent_t, WalkForwardDesign,
+simulate_power, min_detectable_oos_r2_by_simulation, cw_null_t, size_adjusted_cw_p.
 """
 from __future__ import annotations
 
@@ -27,7 +27,9 @@ from scipy import stats
 __all__ = [
     "newey_west_cov", "clark_west", "oos_r2", "long_horizon_sum", "hodrick_1b", "hodrick_1b_cov", "hodrick_1b_se",
     "nonoverlap_ols", "stambaugh_bias_correction", "ivx_wald", "holm", "holm_reject", "most_conservative",
-    "WalkForwardDesign", "simulate_power", "min_detectable_oos_r2_by_simulation",
+    "normal_equivalent_t",
+    "WalkForwardDesign", "simulate_power", "min_detectable_oos_r2_by_simulation", "cw_null_t", "size_adjusted_cw_p",
+    "MDE_LABELS",
     "IVX_C_Z", "IVX_BETA",
 ]
 
@@ -99,23 +101,56 @@ def oos_r2(y, f_model, f_bench) -> float:
     return float(1.0 - np.sum((y - f1) ** 2) / den)
 
 
-def clark_west(y, f_restricted, f_unrestricted, lags: int) -> dict:
+def _hac_lrv_of_mean(dm: np.ndarray, lags: int, positions=None) -> float:
+    """Bartlett long-run variance sum S of a demeaned series, so that Var(mean) = S / P^2.
+
+    positions (optional, strictly increasing integers): the time position of each observation in origin periods.
+    Autocovariance terms then pair observations by their distance in time: a missing period contributes zero
+    instead of making its neighbours adjacent. Without positions the observations are taken as consecutive.
+    """
+    if positions is None:
+        z = dm
+    else:
+        pos = np.asarray(positions, dtype=int).reshape(-1)
+        if pos.shape[0] != dm.shape[0]:
+            raise ValueError("positions must have one entry per observation")
+        if np.any(np.diff(pos) <= 0):
+            raise ValueError("positions must be strictly increasing")
+        z = np.zeros(int(pos[-1] - pos[0]) + 1)
+        z[pos - pos[0]] = dm
+    S = float(z @ z)
+    for lag, w in zip(range(1, lags + 1), _bartlett_weights(lags)):
+        if lag >= z.shape[0]:
+            break
+        S += 2.0 * w * float(z[lag:] @ z[:-lag])
+    return S
+
+
+def clark_west(y, f_restricted, f_unrestricted, lags: int, positions=None) -> dict:
     """Clark-West (2007) MSPE-adjusted test of equal predictive accuracy for nested models.
 
     adj_t = (y_t - f0_t)^2 - [(y_t - f1_t)^2 - (f0_t - f1_t)^2]. The statistic is the mean of adj_t; its t-statistic
     uses the Newey-West variance of the mean (Bartlett, `lags`, no small-sample correction). The p-value is one-sided
     (H1: the unrestricted model has smaller population MSPE), from the standard normal.
+    positions: optional time positions of the forecasts in origin periods (see _hac_lrv_of_mean); with consecutive
+    positions the result is identical to positions=None.
     """
     y, f0, f1 = _as_1d(y), _as_1d(f_restricted), _as_1d(f_unrestricted)
     if not (y.shape == f0.shape == f1.shape):
         raise ValueError("y and the two forecasts must have the same length")
     if not (np.all(np.isfinite(y)) and np.all(np.isfinite(f0)) and np.all(np.isfinite(f1))):
         raise ValueError("clark_west needs finite inputs; drop unrealized targets first")
+    lags = int(lags)
+    if lags < 0:
+        raise ValueError("lags must be >= 0")
     e0, e1 = y - f0, y - f1
     adj = e0 ** 2 - (e1 ** 2 - (f0 - f1) ** 2)
     P = adj.shape[0]
     mean = float(adj.mean())
-    var = float(newey_west_cov(np.ones((P, 1)), adj - mean, lags)[0, 0])
+    if positions is None:
+        var = float(newey_west_cov(np.ones((P, 1)), adj - mean, lags)[0, 0])
+    else:
+        var = _hac_lrv_of_mean(adj - mean, lags, positions) / P ** 2
     if var > 0:
         t = mean / math.sqrt(var)
         p = float(stats.norm.sf(t))
@@ -123,7 +158,8 @@ def clark_west(y, f_restricted, f_unrestricted, lags: int) -> dict:
         t, p = float("nan"), float("nan")
     return {"stat": mean, "t_stat": float(t), "p_value": p, "se": math.sqrt(var) if var > 0 else float("nan"),
             "n": int(P), "lags": int(lags), "mspe_restricted": float(np.mean(e0 ** 2)),
-            "mspe_unrestricted": float(np.mean(e1 ** 2))}
+            "mspe_unrestricted": float(np.mean(e1 ** 2)),
+            "hac_pairs": "consecutive" if positions is None else "by time position"}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -155,6 +191,12 @@ def hodrick_1b(X, r1, horizon: int, null_resid: str = "demean") -> dict:
 
     null_resid: "demean" (default; u = r1 - mean(r1), the null of a constant expected one-period outcome, as in
     Hodrick 1992) or "ols" (u = residual of the one-period regression of r1 on X).
+    Scope: with baseline controls in X, "demean" is the joint null that nothing in X predicts; if the controls do
+    predict, the score is not a martingale difference and the 1B standard error of the incremental predictor is not
+    valid (neither option repairs the multi-period term the controls add). src/run.py therefore never decides on
+    Hodrick 1B alone: the registered sign test uses the largest p across Newey-West, Hodrick 1B and the
+    non-overlapping regression (most_conservative), and records the null_resid option used.
+    The target must be an exact sum of one-period outcomes at the origin frequency.
     """
     X = _as_2d(X)
     r1 = _as_1d(r1)
@@ -205,24 +247,33 @@ def hodrick_1b_se(X, r1, horizon: int, null_resid: str = "demean") -> np.ndarray
 # ---------------------------------------------------------------------------------------------------------------
 # Non-overlapping regression (one origin per year)
 # ---------------------------------------------------------------------------------------------------------------
-def nonoverlap_ols(y, X, dates, month: int | None = None, cov_type: str = "classic") -> dict:
-    """OLS on one origin per calendar year (the origin in `month`), so that 12-month targets do not overlap.
+def nonoverlap_ols(y, X, dates, month: int, cov_type: str = "classic", *, horizon_months: int = 12,
+                  target_end=None) -> dict:
+    """OLS on one origin per calendar year (the first origin in the registered `month`), so that targets of up to
+    12 months do not overlap.
 
-    Rows with a non-finite target or regressor are dropped first. If `month` is None, the month of the first usable
-    origin is used. If a year has several origins in that month, the first is kept. cov_type: "classic"
-    (s^2 (X'X)^-1 with s^2 = SSR/(n-k)) or "hc0". p-values use Student t with n-k degrees of freedom.
+    Rows with a non-finite target or regressor are dropped first. `month` is required (it must be registered, not
+    chosen after seeing the data). Non-overlap is checked, not assumed: each selected origin must be on or after the
+    target end of the previous one, with target ends from src.models.walkforward.target_end_dates(dates,
+    horizon_months, target_end) (explicit ends, or the calendar-safe default). An overlap raises ValueError.
+    cov_type: "classic" (s^2 (X'X)^-1 with s^2 = SSR/(n-k)) or "hc0". p-values use Student t with n-k degrees of
+    freedom.
     """
+    from src.models.walkforward import target_end_dates
+
     y = _as_1d(y)
     X = _as_2d(X)
     idx = pd.DatetimeIndex(dates)
     if not (y.shape[0] == X.shape[0] == len(idx)):
         raise ValueError("y, X and dates must have the same length")
+    month = int(month)
+    if not 1 <= month <= 12:
+        raise ValueError("month must be 1..12")
+    ends_all = target_end_dates(idx, horizon_months, target_end)
     ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
     pos = np.flatnonzero(ok)
     if pos.size == 0:
         raise ValueError("no usable rows")
-    if month is None:
-        month = int(idx[pos[0]].month)
     sel, years = [], set()
     for i in pos:
         d = idx[i]
@@ -230,6 +281,10 @@ def nonoverlap_ols(y, X, dates, month: int | None = None, cov_type: str = "class
             sel.append(i)
             years.add(d.year)
     sel = np.asarray(sel, dtype=int)
+    for a, b in zip(sel[:-1], sel[1:]):
+        if idx[b] < ends_all[a]:
+            raise ValueError(f"non-overlapping regression: the target of {idx[a].date()} ends {ends_all[a].date()}, "
+                             f"after the next selected origin {idx[b].date()} (horizon {horizon_months} months)")
     n, k = sel.size, X.shape[1]
     if n <= k:
         raise ValueError("too few non-overlapping origins for the number of regressors")
@@ -248,22 +303,41 @@ def nonoverlap_ols(y, X, dates, month: int | None = None, cov_type: str = "class
         t = beta / se
     return {"beta": beta, "se": se, "cov": cov, "t_stat": t, "n": int(n), "dof": int(dof), "month": int(month),
             "rows": sel, "dates": idx[sel], "p_two_sided": 2 * stats.t.sf(np.abs(t), dof),
-            "p_one_sided_positive": stats.t.sf(t, dof), "cov_type": cov_type}
+            "p_one_sided_positive": stats.t.sf(t, dof), "cov_type": cov_type, "horizon_months": int(horizon_months)}
 
 
-def most_conservative(results: Mapping[str, float]) -> tuple[str, float]:
-    """Given {method name: t-statistic for the hypothesized sign}, return the (name, t) with the smallest t.
+def most_conservative(pvalues: Mapping[str, float]) -> tuple[str, float]:
+    """Given {method name: one-sided p-value in the registered direction}, return (name, p) with the LARGEST p.
 
-    The most conservative inference for a one-sided sign test is the one with the smallest t-statistic in the
-    direction of the registered sign (pass t for b > 0, or -t for b < 0). Non-finite values count as least favourable.
+    Each p must come from its own method's reference distribution (Student t for the non-overlapping regression,
+    normal for Newey-West and Hodrick 1B, the conservative directional chi-square p for IVX: p_sign_positive or
+    p_sign_negative), because t-statistics with different reference distributions are not comparable: with few
+    non-overlapping origins a larger t can still carry the larger p. A missing or non-finite p (a registered method
+    that could not be computed) counts as 1, the least favourable value.
     """
-    if not results:
+    if not pvalues:
         raise ValueError("no results")
-    def key(item):
-        v = item[1]
-        return -np.inf if not np.isfinite(v) else v
-    name, t = min(results.items(), key=key)
-    return name, float(t)
+    clean = {}
+    for k, v in pvalues.items():
+        v = float("nan") if v is None else float(v)
+        if np.isfinite(v) and not (0.0 <= v <= 1.0):
+            raise ValueError(f"p-value for {k} is outside [0, 1]: {v}")
+        clean[k] = v if np.isfinite(v) else 1.0
+    name = max(clean, key=lambda k: clean[k])
+    return name, float(clean[name])
+
+
+def normal_equivalent_t(p: float) -> float:
+    """The standard-normal statistic with one-sided p-value p (z = Phi^-1(1 - p)).
+
+    For the largest p across methods this is never above any method's own t in the registered direction (a
+    Student-t p is at least the normal p of the same t), so "normal-equivalent t of the most conservative p > 3" is
+    a conservative reading of the spec's t-statistic gate across methods with different reference distributions.
+    """
+    p = float(p)
+    if not np.isfinite(p):
+        return float("nan")
+    return float(stats.norm.isf(min(max(p, 0.0), 1.0)))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -342,15 +416,15 @@ def ivx_wald(y, x, horizon: int = 1, c_z: float = IVX_C_Z, beta: float = IVX_BET
       4. A = (Y~' Z) / (X~' Z), Y~ and X~ the demeaned aggregated series, Z the (not demeaned) instrument.
       5. M = ZK'ZK sigma_ee - n_K mean(ZK)^2 (sigma_ee - Omega_eu^2 / Omega_uu), ZK[t] = sum_{i<K} z[t+i].
          Q = M / (Z' X~)^2. Wald = A^2 / Q ~ chi2(1) under H0.
-    Returns beta (A), wald, p_value (chi2, two-sided), t_stat = A / sqrt(Q), p_one_sided_positive (normal tail of
-    t) and the conservative directional p-values p_sign_positive / p_sign_negative (= the two-sided Wald p-value
-    when A has that sign, else 1).
+    Returns beta (A), wald, p_value (chi2, two-sided), t_stat = A / sqrt(Q) and the conservative directional
+    p-values p_sign_positive / p_sign_negative (= the two-sided Wald p-value when A has that sign, else 1). If Q is
+    not positive the test is not valid: wald, p_value and t_stat are NaN and both directional p-values are 1.
 
-    Use the conservative directional p-values for registered sign tests. Under strong endogeneity near a unit root
-    the finite-sample distribution of t is shifted in the direction of the endogeneity bias (with a smaller spread,
-    so the two-sided Wald test keeps its size), which makes the normal one-sided p-value too liberal in one
-    direction. The Monte Carlo in tests/test_engine_inference.py checks both the Wald size and the conservative
-    directional size.
+    Registered sign tests use only the conservative directional p-values. No normal one-sided p-value of t is
+    returned: under strong endogeneity near a unit root the finite-sample distribution of t is shifted in the
+    direction of the endogeneity bias (with a smaller spread, so the two-sided Wald test keeps its size), which makes
+    a normal one-sided p-value too liberal in one direction. The Monte Carlo in tests/test_engine_inference.py checks
+    both the Wald size and the conservative directional size.
     """
     y = _as_1d(y)
     x = _as_1d(x)
@@ -393,12 +467,19 @@ def ivx_wald(y, x, horizon: int = 1, c_z: float = IVX_C_Z, beta: float = IVX_BET
     zbar = ZK.mean()
     M = float(ZK @ ZK) * sig_ee - nK * zbar ** 2 * fm
     Q = M / zx ** 2
-    wald = A ** 2 / Q
-    t = A / math.sqrt(Q) if Q > 0 else float("nan")
-    p_wald = float(stats.chi2.sf(wald, 1))
-    return {"beta": A, "wald": float(wald), "p_value": p_wald, "t_stat": float(t),
-            "p_one_sided_positive": float(stats.norm.sf(t)),
-            "p_sign_positive": p_wald if A > 0 else 1.0, "p_sign_negative": p_wald if A < 0 else 1.0,
+    if Q > 0 and np.isfinite(Q):
+        wald = A ** 2 / Q
+        t = A / math.sqrt(Q)
+        p_wald = float(stats.chi2.sf(wald, 1))
+        p_pos = p_wald if A > 0 else 1.0
+        p_neg = p_wald if A < 0 else 1.0
+        status = "ok"
+    else:
+        wald = t = p_wald = float("nan")
+        p_pos = p_neg = 1.0
+        status = "not valid: Q <= 0"
+    return {"beta": A, "wald": float(wald), "p_value": p_wald, "t_stat": float(t), "status": status,
+            "p_sign_positive": p_pos, "p_sign_negative": p_neg,
             "n": int(nK), "horizon": K, "c_z": float(c_z),
             "beta_z": float(beta), "rz": float(rz), "bandwidth": m,
             "corr_eu": float(sig_eu / math.sqrt(sig_ee * sig_uu))}
@@ -430,9 +511,22 @@ def holm_reject(pvalues: Sequence[float], alpha: float = 0.05) -> np.ndarray:
     return holm(pvalues) <= alpha
 
 
+
+
 # ---------------------------------------------------------------------------------------------------------------
-# Minimum detectable OOS R-squared by simulation of the walk-forward design
+# Minimum detectable effect of the walk-forward test, by simulation of the walk-forward design
 # ---------------------------------------------------------------------------------------------------------------
+MDE_LABELS = {
+    "mde_population_r2": "population R-squared of the predictor term, b^2 Var(x m) / (b^2 Var(x m) + 1), at the "
+                         "minimum detectable effect; NOT an out-of-sample R-squared",
+    "mde_incremental_population_r2": "population R-squared of the predictor term beyond the baseline regressors, "
+                                     "(1 - baseline_r2) b^2 Var(x m) / (b^2 Var(x m) + 1), at the minimum "
+                                     "detectable effect",
+    "median_oos_r2_at_mde": "median simulated walk-forward OOS R-squared against the nested baseline at the minimum "
+                            "detectable effect: the minimum detectable out-of-sample R-squared of spec section 7",
+}
+
+
 @dataclass(frozen=True)
 class WalkForwardDesign:
     """The walk-forward design to simulate, in origin periods.
@@ -443,13 +537,26 @@ class WalkForwardDesign:
     predictor_ar1: AR(1) coefficient of the predictor at the origin frequency.
     n_baseline: baseline regressors besides the constant (true coefficients zero; they add estimation noise).
     baseline_ar1: AR(1) coefficient of each baseline regressor.
+    baseline_r2: population R-squared of the predictor term on the baseline regressors (0 = independent). It is
+        put on the first baseline regressor, whose correlation with the predictor term is sqrt(baseline_r2); a
+        baseline correlated with the predictor absorbs part of its effect and lowers power.
+    n_extra_predictors: further predictor terms in the unrestricted model with zero true coefficients (a card with
+        several predictor terms tests them jointly; each adds estimation noise to the unrestricted forecast).
     embargo: extra periods between the realization of a training target and the test origin. Training for origin t
-        uses origins s with s + horizon + embargo < t (the strict rule of src.asof.assert_embargo).
+        uses origins s with s + horizon + embargo < t (the strict rule of src.asof.assert_embargo). Ignored when
+        train_sizes is given.
+    train_sizes: optional, one entry per scored test origin: the length of the prefix of the origin grid that the
+        test origin may train on, taken from the real dates by src.models.walkforward.design_from_dates, i.e. the
+        walk-forward's own calendar embargo rule.
+    included: optional 0/1 per origin of the grid; excluded origins (for example a deleted policy cycle) are
+        neither trained on nor scored, but keep their place in time, so a gap is not treated as adjacent periods
+        (in the training windows, the overlap of targets and the Clark-West HAC). Scored test origins are the
+        included origins from first_test on.
     cw_lags: Newey-West lags for Clark-West; default ceil(1.5 * horizon) (spec section 7).
     innov_corr: correlation between the predictor innovation and the contemporaneous one-period target shock.
     active_mask: optional 0/1 sequence of length n_origins; the predictor is x * mask (for interaction designs such
         as W(1 - C)). The population effect is then measured over all origins.
-    require_positive_oos_r2: detection requires OOS R-squared > 0 as well as Clark-West p < alpha.
+    require_positive_oos_r2: detection requires OOS R-squared > 0 as well as a Clark-West rejection.
     """
     n_origins: int
     first_test: int
@@ -462,9 +569,27 @@ class WalkForwardDesign:
     innov_corr: float = 0.0
     active_mask: tuple | None = field(default=None)
     require_positive_oos_r2: bool = True
+    train_sizes: tuple | None = field(default=None)
+    baseline_r2: float = 0.0
+    n_extra_predictors: int = 0
+    included: tuple | None = field(default=None)
 
     def resolved_cw_lags(self) -> int:
         return int(self.cw_lags) if self.cw_lags is not None else int(math.ceil(1.5 * self.horizon))
+
+    def inclusion(self) -> np.ndarray:
+        return np.ones(self.n_origins, dtype=bool) if self.included is None else np.asarray(self.included, bool)
+
+    def test_positions(self) -> np.ndarray:
+        """Grid positions of the scored test origins."""
+        pos = np.arange(self.first_test, self.n_origins)
+        return pos[self.inclusion()[self.first_test:]]
+
+    def last_train(self) -> np.ndarray:
+        """Grid index of the last origin of the training prefix of each scored test origin."""
+        if self.train_sizes is not None:
+            return np.asarray(self.train_sizes, dtype=int) - 1
+        return self.test_positions() - self.horizon - 1 - self.embargo
 
     def validate(self) -> None:
         if self.horizon < 1:
@@ -475,9 +600,34 @@ class WalkForwardDesign:
             raise ValueError("innov_corr must be in (-1, 1)")
         if not (0 < self.first_test < self.n_origins):
             raise ValueError("first_test must be inside the sample")
-        k_u = self.n_baseline + 2
-        if self.first_test - self.horizon - self.embargo < k_u + 1:
-            raise ValueError("the first forecast origin has too few embargoed training origins for the model")
+        if not (0.0 <= self.baseline_r2 < 1.0):
+            raise ValueError("baseline_r2 must be in [0, 1)")
+        if self.baseline_r2 > 0 and self.n_baseline < 1:
+            raise ValueError("baseline_r2 > 0 needs at least one baseline regressor")
+        if self.n_extra_predictors < 0:
+            raise ValueError("n_extra_predictors must be >= 0")
+        k_u = self.n_baseline + 2 + self.n_extra_predictors
+        if self.included is not None:
+            if len(self.included) != self.n_origins:
+                raise ValueError("included must have length n_origins")
+            if not self.inclusion()[self.first_test]:
+                raise ValueError("the first test origin must be included")
+        test = self.test_positions()
+        if self.train_sizes is None:
+            if self.included is not None:
+                raise ValueError("a design with excluded origins needs train_sizes")
+            if self.first_test - self.horizon - self.embargo < k_u + 1:
+                raise ValueError("the first forecast origin has too few embargoed training origins for the model")
+        else:
+            ts = np.asarray(self.train_sizes)
+            if ts.shape != test.shape or not np.all(ts == np.round(ts)):
+                raise ValueError("train_sizes needs one integer per scored test origin")
+            if np.any(np.diff(ts) < 0):
+                raise ValueError("train_sizes must be non-decreasing (expanding window)")
+            if np.any(ts > test - self.horizon):
+                raise ValueError("train_sizes admits a training target that is not realized before its test origin")
+            if int(self.inclusion()[: int(ts[0])].sum()) < k_u + 1:
+                raise ValueError("the first forecast origin has too few embargoed training origins for the model")
         if self.active_mask is not None and len(self.active_mask) != self.n_origins:
             raise ValueError("active_mask must have length n_origins")
 
@@ -489,6 +639,10 @@ def _coerce_design(design) -> WalkForwardDesign:
         d = dict(design)
         if d.get("active_mask") is not None:
             d["active_mask"] = tuple(float(v) for v in d["active_mask"])
+        if d.get("train_sizes") is not None:
+            d["train_sizes"] = tuple(int(v) for v in d["train_sizes"])
+        if d.get("included") is not None:
+            d["included"] = tuple(int(bool(v)) for v in d["included"])
         d = WalkForwardDesign(**d)
     d.validate()
     return d
@@ -505,14 +659,24 @@ def _r2_to_beta(r2: float, scale: float) -> float:
     return math.sqrt(r2 / ((1.0 - r2) * scale)) if r2 > 0 else 0.0
 
 
-def _simulate_batch(d: WalkForwardDesign, rng: np.random.Generator, S: int):
+def _ar1_panel(rng: np.random.Generator, S: int, N: int, k: int, rho: float) -> np.ndarray:
+    vb = rng.standard_normal((S, N, k))
+    B = np.empty_like(vb)
+    B[:, 0] = vb[:, 0] / math.sqrt(1 - rho ** 2)
+    for t in range(1, N):
+        B[:, t] = rho * B[:, t - 1] + vb[:, t]
+    return B
+
+
+def _simulate_batch(d: WalkForwardDesign, rng: np.random.Generator, S: int, raw: bool = False):
     """Simulate S replications; return the pieces that make forecasts linear in the effect b.
 
     Target at origin t: y_t = b * xm_t + e_t, e_t = sum_{j=1..h} eps_{t+j}, Var(e_t) = 1.
     Returns arrays over the test origins (S, P): xm, e, and forecast loadings (a_u, c_u, a_r, c_r) such that
-    f_unrestricted = b a_u + c_u and f_restricted = b a_r + c_r.
+    f_unrestricted = b a_u + c_u and f_restricted = b a_r + c_r. raw=True also returns the full simulated panel
+    (xm, e, Xr, Xu over all origins) so tests can run the real walk-forward on the same draws.
     """
-    N, h, F = d.n_origins, d.horizon, d.first_test
+    N, h = d.n_origins, d.horizon
     L = N + h + 1
     rho = d.predictor_ar1
     v = rng.standard_normal((S, L))
@@ -531,22 +695,28 @@ def _simulate_batch(d: WalkForwardDesign, rng: np.random.Generator, S: int):
     cols = [np.ones((S, N))]
     if d.n_baseline:
         rb = d.baseline_ar1
-        vb = rng.standard_normal((S, N, d.n_baseline))
-        B = np.empty_like(vb)
-        B[:, 0] = vb[:, 0] / math.sqrt(1 - rb ** 2)
-        for t in range(1, N):
-            B[:, t] = rb * B[:, t - 1] + vb[:, t]
+        B = _ar1_panel(rng, S, N, d.n_baseline, rb)
+        if d.baseline_r2 > 0:
+            c = math.sqrt(d.baseline_r2)
+            sb = 1.0 / math.sqrt(1 - rb ** 2)
+            B[:, :, 0] = c * sb * xm / math.sqrt(_effect_scale(d)) + math.sqrt(1 - c ** 2) * B[:, :, 0]
         cols += [B[:, :, j] for j in range(d.n_baseline)]
     Xr = np.stack(cols, axis=2)                              # (S, N, k_r)
-    Xu = np.concatenate([Xr, xm[:, :, None]], axis=2)        # (S, N, k_u)
-    test = np.arange(F, N)
-    last_train = test - h - 1 - d.embargo                    # last usable training origin for each test origin
+    extra = []
+    if d.n_extra_predictors:
+        E = _ar1_panel(rng, S, N, d.n_extra_predictors, d.baseline_ar1)
+        extra = [E[:, :, j][:, :, None] for j in range(d.n_extra_predictors)]
+    Xu = np.concatenate([Xr] + extra + [xm[:, :, None]], axis=2)   # (S, N, k_u)
+    test = d.test_positions()
+    last_train = d.last_train()                              # last grid origin of each test origin's training prefix
+    inc = d.inclusion().astype(float)[None, :, None]         # excluded origins carry no weight in training
 
     def loadings(Xm):
         k = Xm.shape[2]
-        A = np.cumsum(Xm[:, :, :, None] * Xm[:, :, None, :], axis=1)[:, last_train]      # (S, P, k, k)
-        rhs = np.stack([np.cumsum(Xm * xm[:, :, None], axis=1)[:, last_train],
-                        np.cumsum(Xm * e[:, :, None], axis=1)[:, last_train]], axis=3)    # (S, P, k, 2)
+        Xw = Xm * inc
+        A = np.cumsum(Xw[:, :, :, None] * Xw[:, :, None, :], axis=1)[:, last_train]      # (S, P, k, k)
+        rhs = np.stack([np.cumsum(Xw * xm[:, :, None], axis=1)[:, last_train],
+                        np.cumsum(Xw * e[:, :, None], axis=1)[:, last_train]], axis=3)    # (S, P, k, 2)
         G = np.linalg.solve(A + 1e-12 * np.eye(k), rhs)
         Xt = Xm[:, test]                                                                  # (S, P, k)
         a = np.einsum("spk,spk->sp", Xt, G[..., 0])
@@ -555,10 +725,15 @@ def _simulate_batch(d: WalkForwardDesign, rng: np.random.Generator, S: int):
 
     a_u, c_u = loadings(Xu)
     a_r, c_r = loadings(Xr)
-    return xm[:, test], e[:, test], a_u, c_u, a_r, c_r
+    pieces = (xm[:, test], e[:, test], a_u, c_u, a_r, c_r)
+    if raw:
+        return pieces, {"xm": xm, "e": e, "Xr": Xr, "Xu": Xu}
+    return pieces
 
 
-def _detect(b: float, pieces, lags: int, alpha: float, require_pos: bool):
+def _cw_t(b: float, pieces, lags: int, positions=None):
+    """Clark-West t-statistic and OOS R-squared of every replication (same formulas as clark_west and oos_r2; with
+    positions, the HAC pairs forecasts by grid distance and gaps contribute zero, as in clark_west)."""
     xm, e, a_u, c_u, a_r, c_r = pieces
     y = b * xm + e
     f1 = b * a_u + c_u
@@ -568,17 +743,30 @@ def _detect(b: float, pieces, lags: int, alpha: float, require_pos: bool):
     P = adj.shape[1]
     mean = adj.mean(axis=1)
     dm = adj - mean[:, None]
+    if positions is not None and np.any(np.diff(positions) != 1):
+        pos = np.asarray(positions, dtype=int)
+        z = np.zeros((dm.shape[0], int(pos[-1] - pos[0]) + 1))
+        z[:, pos - pos[0]] = dm
+        dm = z
     lrv = np.sum(dm * dm, axis=1)
     for lag, w in zip(range(1, lags + 1), _bartlett_weights(lags)):
-        if lag >= P:
+        if lag >= dm.shape[1]:
             break
         lrv += 2 * w * np.sum(dm[:, lag:] * dm[:, :-lag], axis=1)
     var = lrv / P ** 2
     with np.errstate(divide="ignore", invalid="ignore"):
-        t = mean / np.sqrt(var)
-    p = stats.norm.sf(t)
+        t = np.where(var > 0, mean / np.sqrt(var), np.nan)
     r2 = 1.0 - np.sum(e1 ** 2, axis=1) / np.sum(e0 ** 2, axis=1)
-    det = p < alpha
+    return t, r2
+
+
+def _detect(b: float, pieces, lags: int, alpha: float, require_pos: bool, crit: float | None = None,
+            positions=None):
+    """Detection = Clark-West t > crit (default: the one-sided normal critical value at alpha, i.e. p < alpha) and,
+    if required, OOS R-squared > 0. Returns (detected, oos_r2)."""
+    t, r2 = _cw_t(b, pieces, lags, positions)
+    c = float(stats.norm.isf(alpha)) if crit is None else float(crit)
+    det = np.isfinite(t) & (np.nan_to_num(t, nan=-np.inf) > c)
     if require_pos:
         det &= r2 > 0
     return det, r2
@@ -589,6 +777,7 @@ class _PowerSim:
 
     def __init__(self, d: WalkForwardDesign, n_sims: int, seed: int, batch: int = 250):
         self.d = d
+        self.n_sims = int(n_sims)
         rng = np.random.default_rng(seed)
         self.batches = []
         left = int(n_sims)
@@ -598,80 +787,163 @@ class _PowerSim:
             left -= s
         self.lags = d.resolved_cw_lags()
         self.scale = _effect_scale(d)
+        self.positions = d.test_positions()
 
-    def run(self, r2: float, alpha: float):
+    def stats(self, r2: float):
         b = _r2_to_beta(r2, self.scale)
-        dets, r2s = [], []
-        for pieces in self.batches:
-            det, oos = _detect(b, pieces, self.lags, alpha, self.d.require_positive_oos_r2)
-            dets.append(det)
-            r2s.append(oos)
-        det = np.concatenate(dets)
-        oos = np.concatenate(r2s)
-        return float(det.mean()), oos
+        ts, r2s = zip(*(_cw_t(b, pieces, self.lags, self.positions) for pieces in self.batches))
+        return np.concatenate(ts), np.concatenate(r2s)
+
+    def detected(self, t: np.ndarray, oos: np.ndarray, crit: float) -> np.ndarray:
+        det = np.isfinite(t) & (np.nan_to_num(t, nan=-np.inf) > crit)
+        if self.d.require_positive_oos_r2:
+            det &= oos > 0
+        return det
+
+    def critical_value(self, alpha: float, size_adjust: bool) -> dict:
+        """Nominal one-sided normal critical value, raised to the simulated null quantile when the simulated size of
+        the detection rule exceeds alpha (size adjustment never lowers it below the nominal value)."""
+        nominal = float(stats.norm.isf(alpha))
+        t0, oos0 = self.stats(0.0)
+        size_nominal = float(self.detected(t0, oos0, nominal).mean())
+        crit = nominal
+        if size_adjust and size_nominal > alpha:
+            eligible = t0[np.isfinite(t0) & ((oos0 > 0) if self.d.require_positive_oos_r2 else True)]
+            k = int(math.floor(alpha * self.n_sims))
+            vals = np.sort(eligible)[::-1]
+            if vals.size > k:
+                crit = max(nominal, float(vals[k]))
+        size_used = float(self.detected(t0, oos0, crit).mean())
+        return {"nominal": nominal, "used": crit, "size_nominal": size_nominal, "size_used": size_used,
+                "size_adjusted": bool(crit > nominal)}
+
+    def run(self, r2: float, crit: float):
+        t, oos = self.stats(r2)
+        return float(self.detected(t, oos, crit).mean()), oos
 
 
 def simulate_power(design, effects_r2: Sequence[float], alpha: float = 0.05, n_sims: int = 1000,
-                   seed: int = 0) -> pd.DataFrame:
-    """Detection rate of the walk-forward test (Clark-West p < alpha, and OOS R-squared > 0 if required) for each
-    population effect, expressed as the population R-squared of the predictor term: b^2 Var(x m) / (b^2 Var(x m) + 1).
-    """
+                   seed: int = 0, size_adjust: bool = True) -> pd.DataFrame:
+    """Detection rate of the walk-forward test (Clark-West rejection at one-sided alpha, and OOS R-squared > 0 if
+    required) for each population effect, expressed as the population R-squared of the predictor term:
+    b^2 Var(x m) / (b^2 Var(x m) + 1). With size_adjust the critical value is raised if the simulated size exceeds
+    alpha (see _PowerSim.critical_value)."""
     d = _coerce_design(design)
     sim = _PowerSim(d, n_sims, seed)
+    cv = sim.critical_value(alpha, size_adjust)
     rows = []
     for r2 in effects_r2:
-        pw, oos = sim.run(float(r2), alpha)
+        pw, oos = sim.run(float(r2), cv["used"])
         rows.append({"population_r2": float(r2), "beta": _r2_to_beta(float(r2), sim.scale), "power": pw,
-                     "median_oos_r2": float(np.median(oos)), "mean_oos_r2": float(np.mean(oos))})
+                     "median_oos_r2": float(np.median(oos)), "mean_oos_r2": float(np.mean(oos)),
+                     "critical_value": cv["used"]})
     return pd.DataFrame(rows)
 
 
 def min_detectable_oos_r2_by_simulation(design, power: float = 0.8, alpha: float = 0.05, n_sims: int = 1000, *,
-                                        seed: int = 0, r2_max: float = 0.6, tol: float = 1e-3) -> dict:
+                                        seed: int = 0, r2_max: float = 0.6, tol: float = 1e-3,
+                                        size_adjust: bool = True, mc_confidence: float = 0.95) -> dict:
     """Smallest population effect detected with probability >= `power` by the walk-forward test of `design`.
 
     The design (WalkForwardDesign or a dict of its fields) is simulated as specified: n_origins, first forecast
-    origin, overlapping h-period targets (sums of h one-period shocks), AR(1) predictor persistence, embargoed
-    expanding-window OLS for the nested baseline and baseline + predictor models, Clark-West with Newey-West lags.
-    Detection = one-sided Clark-West p < alpha (and OOS R-squared > 0 when design.require_positive_oos_r2).
+    origin, training windows (train_sizes from the real dates, or the horizon + embargo rule), overlapping h-period
+    targets (sums of h one-period shocks), AR(1) predictor persistence, baseline regressors (optionally correlated
+    with the predictor, baseline_r2), extra zero-effect predictor terms, expanding-window OLS for the nested baseline
+    and baseline + predictor models, Clark-West with Newey-West lags.
 
-    The effect is the population R-squared of the predictor term (see simulate_power). Common random numbers are
-    used across effect sizes; the power curve is scanned on a grid up to r2_max and refined by bisection to `tol`.
-    Returns mde_population_r2 (None if not reached by r2_max: the design cannot detect any effect up to r2_max,
-    i.e. untestable at this power), mde_beta, power_at_mde, the median and mean simulated OOS R-squared at the MDE,
-    the size (detection rate at zero effect), and the scanned grid.
+    Conservative choices (each can only raise the reported MDE):
+    - alpha is the level the hypothesis must meet; with a Holm family of m hypotheses pass alpha / m (Holm's first
+      step, the strictest threshold a single hypothesis can face). The caller records the family size.
+    - size adjustment: if the simulated size of the detection rule exceeds alpha, the critical value is raised to the
+      simulated (1 - alpha) null quantile (size-adjusted power); it is never lowered below the nominal value.
+    - Monte Carlo error: the MDE is the smallest effect whose simulated power reaches
+      power + z(mc_confidence) * sqrt(power (1 - power) / n_sims), so that the true power at the reported MDE is
+      at least `power` with Monte Carlo confidence mc_confidence (this removes the downward bias of taking the first
+      crossing of a noisy power curve). mc_confidence = 0.5 gives the plain first crossing.
+
+    The effect is labelled in MDE_LABELS: mde_population_r2 is a population R-squared of the predictor term, not an
+    OOS R-squared; median_oos_r2_at_mde is the minimum detectable OOS R-squared. Common random numbers are used
+    across effect sizes; the power curve is scanned on a grid up to r2_max and refined by bisection to `tol`.
+    Returns mde_population_r2 (None if not reached by r2_max: untestable at this power), the incremental population
+    R-squared, mde_beta, power_at_mde with its Monte Carlo standard error, median and mean simulated OOS R-squared at
+    the MDE, the nominal and used critical values and sizes, the scanned grid, labels and limitations.
     """
     d = _coerce_design(design)
-    if not (0 < power < 1) or not (0 < alpha < 1):
-        raise ValueError("power and alpha must be in (0, 1)")
+    if not (0 < power < 1) or not (0 < alpha < 1) or not (0.5 <= mc_confidence < 1):
+        raise ValueError("power and alpha must be in (0, 1) and mc_confidence in [0.5, 1)")
     sim = _PowerSim(d, n_sims, seed)
-    size, _ = sim.run(0.0, alpha)
+    cv = sim.critical_value(alpha, size_adjust)
+    crit = cv["used"]
+    z = float(stats.norm.ppf(mc_confidence))
+    target = min(power + z * math.sqrt(power * (1 - power) / n_sims), 1.0 - 1.0 / n_sims)
     grid = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
     grid = [g for g in grid if g < r2_max] + [r2_max]
-    scanned = [(0.0, size)]
+    scanned = [(0.0, cv["size_used"])]
     lo, hi = 0.0, None
     for g in grid:
-        pw, _ = sim.run(g, alpha)
+        pw, _ = sim.run(g, crit)
         scanned.append((g, pw))
-        if pw >= power:
+        if pw >= target:
             hi = g
             break
         lo = g
-    out = {"design": asdict(d), "power_target": power, "alpha": alpha, "n_sims": int(n_sims), "seed": int(seed),
-           "size": size, "cw_lags": sim.lags, "grid": scanned}
+    out = {"design": asdict(d), "power_target": power, "power_target_mc_adjusted": target,
+           "mc_confidence": mc_confidence, "alpha": alpha, "n_sims": int(n_sims), "seed": int(seed),
+           "size": cv["size_used"], "size_nominal_critical_value": cv["size_nominal"],
+           "critical_value_nominal": cv["nominal"], "critical_value_used": crit, "size_adjusted": cv["size_adjusted"],
+           "cw_lags": sim.lags, "grid": scanned, "labels": dict(MDE_LABELS),
+           "detection_rule": "one-sided Clark-West t above critical_value_used"
+                             + (" and OOS R-squared > 0" if d.require_positive_oos_r2 else ""),
+           "limitations": ["Gaussian homoskedastic shocks", "innov_corr fixed at the design value",
+                           ("detection covers the Clark-West and OOS R-squared clauses only; the card's other clauses "
+                            "can only lower power, so the MDE is a lower bound for the full threshold")]}
     if hi is None:
-        out.update({"mde_population_r2": None, "mde_beta": None, "power_at_mde": None, "median_oos_r2_at_mde": None,
+        out.update({"mde_population_r2": None, "mde_incremental_population_r2": None, "mde_beta": None,
+                    "power_at_mde": None, "power_mc_se_at_mde": None, "median_oos_r2_at_mde": None,
                     "mean_oos_r2_at_mde": None, "detectable": False})
         return out
     while hi - lo > tol:
         mid = 0.5 * (lo + hi)
-        pw, _ = sim.run(mid, alpha)
-        if pw >= power:
+        pw, _ = sim.run(mid, crit)
+        if pw >= target:
             hi = mid
         else:
             lo = mid
-    pw, oos = sim.run(hi, alpha)
-    out.update({"mde_population_r2": float(hi), "mde_beta": _r2_to_beta(hi, sim.scale), "power_at_mde": pw,
+    pw, oos = sim.run(hi, crit)
+    out.update({"mde_population_r2": float(hi), "mde_incremental_population_r2": float(hi * (1.0 - d.baseline_r2)),
+                "mde_beta": _r2_to_beta(hi, sim.scale), "power_at_mde": pw,
+                "power_mc_se_at_mde": math.sqrt(pw * (1 - pw) / n_sims),
                 "median_oos_r2_at_mde": float(np.median(oos)), "mean_oos_r2_at_mde": float(np.mean(oos)),
                 "detectable": True})
     return out
+
+
+def cw_null_t(design, n_sims: int = 1000, seed: int = 0) -> np.ndarray:
+    """Clark-West t-statistics of the walk-forward design simulated under the null (zero predictor effect). For equal
+    (design, n_sims, seed) the draws are those of min_detectable_oos_r2_by_simulation."""
+    d = _coerce_design(design)
+    t0, _ = _PowerSim(d, n_sims, seed).stats(0.0)
+    return t0
+
+
+def size_adjusted_cw_p(t_obs: float, null_t, alpha: float = 0.05) -> dict:
+    """Clark-West p-value that cannot be anti-conservative for the simulated design.
+
+    p_normal is the registered one-sided normal p. p_simulated_null = (1 + #{null t >= t_obs}) / (1 + n) is the
+    p-value against the design's simulated null distribution (cw_null_t). With few scored forecasts relative to the
+    Newey-West lags, overlapping targets and persistent regressors, the Bartlett variance is biased down and the
+    normal test over-rejects; p_conservative = max(p_normal, p_simulated_null) removes that distortion as far as the
+    simulated design represents the data, and is never below the registered p. simulated_size is the rejection rate
+    of the normal test at alpha under the simulated null.
+    """
+    t0 = np.asarray(null_t, dtype=float)
+    t0 = t0[np.isfinite(t0)]
+    t_obs = float(t_obs)
+    if t0.size == 0 or not np.isfinite(t_obs):
+        return {"p_normal": float(stats.norm.sf(t_obs)) if np.isfinite(t_obs) else float("nan"),
+                "p_simulated_null": float("nan"), "p_conservative": float("nan"), "n_sims": int(t0.size),
+                "simulated_size": float("nan"), "alpha": alpha}
+    p_norm = float(stats.norm.sf(t_obs))
+    p_sim = float((1 + np.sum(t0 >= t_obs)) / (1 + t0.size))
+    return {"p_normal": p_norm, "p_simulated_null": p_sim, "p_conservative": max(p_norm, p_sim),
+            "n_sims": int(t0.size), "simulated_size": float(np.mean(t0 > stats.norm.isf(alpha))), "alpha": alpha}

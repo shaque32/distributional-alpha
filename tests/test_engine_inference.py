@@ -125,10 +125,71 @@ def test_nonoverlap_ols_one_origin_per_year_matches_statsmodels():
     np.testing.assert_allclose(res["p_two_sided"], ref.pvalues, atol=1e-10)
 
 
-def test_most_conservative_picks_smallest_t():
-    name, t = inf.most_conservative({"hodrick": 2.1, "newey_west": 2.6, "nonoverlap": 1.7})
-    assert name == "nonoverlap" and t == 1.7
-    assert inf.most_conservative({"a": 3.0, "b": float("nan")})[0] == "b"
+def test_most_conservative_picks_largest_p_across_reference_distributions():
+    """Blocking finding 1: t-statistics with different reference distributions are not comparable. A Hodrick 1B t
+    referred to the normal and a larger non-overlapping t referred to Student t with 8 degrees of freedom: the old
+    smallest-t rule chose Hodrick and called the sign significant at 5 percent although the non-overlapping test does
+    not reject (the p-values are computed below, not typed). The rule must return the largest p."""
+    from scipy import stats
+    t = {"hodrick_1b": 1.70, "newey_west": 2.40, "nonoverlap_january": 1.80}
+    p = {"hodrick_1b": stats.norm.sf(1.70), "newey_west": stats.norm.sf(2.40),
+         "nonoverlap_january": stats.t.sf(1.80, 8)}
+    assert min(t, key=t.get) == "hodrick_1b" and p["hodrick_1b"] < 0.05     # what the smallest-t rule would report
+    name, pmax = inf.most_conservative(p)
+    assert name == "nonoverlap_january" and pmax == pytest.approx(stats.t.sf(1.80, 8))
+    assert pmax == max(p.values()) and pmax > 0.05
+    assert inf.normal_equivalent_t(pmax) < min(t.values())                   # never above any method's own t
+
+
+def test_most_conservative_missing_method_counts_as_one_and_ivx_enters_by_p():
+    name, p = inf.most_conservative({"newey_west": 0.001, "hodrick_1b": float("nan"), "nonoverlap_january": 0.01})
+    assert name == "hodrick_1b" and p == 1.0
+    assert inf.most_conservative({"newey_west": 0.001, "ivx": None})[1] == 1.0
+    assert inf.most_conservative({"newey_west": 0.001, "ivx": 0.2}) == ("ivx", 0.2)
+    with pytest.raises(ValueError):
+        inf.most_conservative({"a": 2.1})                                     # a t-statistic is not a p-value
+
+
+def test_normal_equivalent_t_is_at_most_every_method_t():
+    from scipy import stats
+    for t, dof in [(3.2, 8), (3.05, 30), (4.0, 12)]:
+        p = max(stats.t.sf(t, dof), stats.norm.sf(t - 0.1))
+        assert inf.normal_equivalent_t(p) <= min(t, t - 0.1) + 1e-12
+    assert inf.normal_equivalent_t(stats.norm.sf(3.0)) == pytest.approx(3.0)
+
+
+def test_nonoverlap_ols_requires_a_registered_month_and_checks_overlap():
+    dates = pd.date_range("1960-01-31", periods=80, freq="3ME")
+    rng = np.random.default_rng(55)
+    y = rng.standard_normal(80)
+    X = np.column_stack([np.ones(80), rng.standard_normal(80)])
+    with pytest.raises(TypeError):
+        inf.nonoverlap_ols(y, X, dates)                                       # month must be registered
+    inf.nonoverlap_ols(y, X, dates, month=1, horizon_months=12)
+    with pytest.raises(ValueError, match="overlap"):
+        inf.nonoverlap_ols(y, X, dates, month=1, horizon_months=18)          # 18-month targets overlap year to year
+    # explicit target ends: an end beyond the next selected origin is refused
+    ends = pd.Series(dates + pd.DateOffset(months=13), index=dates)
+    with pytest.raises(ValueError, match="overlap"):
+        inf.nonoverlap_ols(y, X, dates, month=1, target_end=ends)
+
+
+def test_clark_west_positions_consecutive_equal_default_and_gaps_contribute_zero():
+    rng = np.random.default_rng(56)
+    P = 120
+    y = rng.standard_normal(P)
+    f0 = rng.standard_normal(P) * 0.3
+    f1 = f0 + rng.standard_normal(P) * 0.2
+    a = inf.clark_west(y, f0, f1, 6)
+    b = inf.clark_west(y, f0, f1, 6, positions=np.arange(P) + 7)
+    assert a["t_stat"] == pytest.approx(b["t_stat"], rel=1e-12)
+    pos = np.concatenate([np.arange(60), np.arange(60) + 70])               # a ten-period gap
+    g = inf.clark_west(y, f0, f1, 6, positions=pos)
+    adj = (y - f0) ** 2 - ((y - f1) ** 2 - (f0 - f1) ** 2)
+    z = np.zeros(130)
+    z[pos] = adj - adj.mean()
+    S = z @ z + sum(2 * (1 - l / 7) * (z[l:] @ z[:-l]) for l in range(1, 7))
+    assert g["t_stat"] == pytest.approx(adj.mean() / np.sqrt(S / P ** 2), rel=1e-12)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -201,6 +262,14 @@ def test_ivx_power_against_a_fixed_alternative():
     assert pos > 0.7 and pos > pos_weak > 0.1
 
 
+def test_ivx_exposes_no_liberal_one_sided_p():
+    rng = np.random.default_rng(24)
+    _, x, y1 = _predictive(200, 0.98, -0.9, 0.0, 1, rng)
+    r = inf.ivx_wald(y1[:201], x[:201])
+    assert "p_one_sided_positive" not in r
+    assert {r["p_sign_positive"], r["p_sign_negative"]} == {r["p_value"], 1.0}
+
+
 def test_ivx_documented_parameters():
     rng = np.random.default_rng(23)
     _, x, y1 = _predictive(200, 0.9, 0.0, 0.0, 1, rng)
@@ -237,7 +306,7 @@ def test_mde_decreases_with_sample_size():
     mdes = []
     for n in (60, 120, 240):
         d = dict(n_origins=n, first_test=n // 3, horizon=4, predictor_ar1=0.9, n_baseline=2)
-        res = inf.min_detectable_oos_r2_by_simulation(d, power=0.8, alpha=0.05, n_sims=400, seed=31)
+        res = inf.min_detectable_oos_r2_by_simulation(d, power=0.8, alpha=0.05, n_sims=400, seed=31, r2_max=0.9)
         assert res["detectable"]
         assert res["power_at_mde"] >= 0.8
         mdes.append(res["mde_population_r2"])
@@ -284,7 +353,97 @@ def test_mde_simulation_reproduces_the_walk_forward_engine():
     for s in range(S):
         e_s = np.array([eps[s, t + 1: t + h + 1].sum() for t in range(N)])
         df = pd.DataFrame({"y": b * x[s, :N] + e_s, "b1": B[s, :, 0], "x": x[s, :N]}, index=dates)
-        res = walk_forward(df, "y", ["b1"], ["x"], 12, lambda tr, t: t >= dates[d.first_test], cw_lags=6)
+        res = walk_forward(df, "y", ["b1"], ["x"], 12, lambda tr, t: t >= dates[d.first_test], cw_lags=6,
+                           embargo_days=0)
         np.testing.assert_allclose(res.predictions["f_unrestricted"].to_numpy(), b * a_u[s] + c_u[s], atol=1e-8)
         np.testing.assert_allclose(res.predictions["f_restricted"].to_numpy(), b * a_r[s] + c_r[s], atol=1e-8)
         np.testing.assert_allclose(res.predictions["y"].to_numpy(), b * xm[s] + e[s], atol=1e-12)
+
+
+@pytest.mark.parametrize("variant", ["embargo_mask_corr", "month_end_calendar", "excluded_cycle"])
+def test_mde_simulation_matches_walk_forward_and_clark_west_on_richer_designs(variant):
+    """Finding 6: equivalence beyond the plain design. The simulated forecasts, Clark-West t and OOS R-squared must
+    equal those of src.models.walkforward + clark_west + oos_r2 on the same draws, with an embargo, an active mask, a
+    Stambaugh-type innovation correlation, a baseline correlated with the predictor, an extra zero-effect predictor,
+    training windows taken from a month-end calendar by design_from_dates, and a deleted block of origins (gap)."""
+    from src.models.walkforward import design_from_dates, walk_forward
+    N, h, first = 72, 3, 30
+    rng = np.random.default_rng(60)
+    mask = tuple(float(v) for v in (rng.random(N) < 0.7))
+    gone = np.zeros(N, dtype=bool)
+    if variant == "embargo_mask_corr":
+        dates = pd.date_range("1950-01-01", periods=N, freq="MS")          # date + 3 months == date three origins on
+        emb_days, kw = 40, {"embargo": 1}                                   # 40 days: one more origin excluded
+    else:
+        dates = pd.date_range("1950-01-31", periods=N, freq="ME")          # month ends: the calendar roll matters
+        emb_days = 0
+        if variant == "excluded_cycle":
+            gone[44:53] = True                                              # a deleted cycle after the first origin
+        des = design_from_dates(pd.DataFrame(index=dates), pd.Series(True, index=dates), h,
+                                lambda tr, t: t >= dates[first], embargo_days=emb_days,
+                                exclude=pd.Series(gone, index=dates))
+        assert des["first_test"] == first
+        kw = {"train_sizes": des["train_sizes"], "included": des["included"]}
+    d = inf.WalkForwardDesign(n_origins=N, first_test=first, horizon=h, predictor_ar1=0.6, n_baseline=2,
+                              baseline_ar1=0.5, baseline_r2=0.4, n_extra_predictors=1, innov_corr=-0.5,
+                              active_mask=mask, cw_lags=5, **kw)
+    d.validate()
+    S, b = 3, 0.3
+    pieces, raw = inf._simulate_batch(d, np.random.default_rng(61), S, raw=True)
+    pos = d.test_positions()
+    t_sim, r2_sim = inf._cw_t(b, pieces, d.resolved_cw_lags(), pos)
+    det_sim, _ = inf._detect(b, pieces, d.resolved_cw_lags(), 0.05, True, positions=pos)
+    xm, e, a_u, c_u, a_r, c_r = pieces
+    for s in range(S):
+        df = pd.DataFrame({"y": b * raw["xm"][s] + raw["e"][s], "b1": raw["Xr"][s, :, 1], "b2": raw["Xr"][s, :, 2],
+                           "z": raw["Xu"][s, :, 3], "x": raw["xm"][s]}, index=dates)
+        assert np.corrcoef(df["b1"], df["x"])[0, 1] > 0.2                  # the baseline is correlated
+        res = walk_forward(df.loc[~gone], "y", ["b1", "b2"], ["z", "x"], h, lambda tr, t: t >= dates[first],
+                           embargo_days=emb_days, cw_lags=d.resolved_cw_lags())
+        assert res.first_origin == dates[first]
+        np.testing.assert_allclose(res.predictions["f_unrestricted"].to_numpy(), b * a_u[s] + c_u[s], atol=1e-8)
+        np.testing.assert_allclose(res.predictions["f_restricted"].to_numpy(), b * a_r[s] + c_r[s], atol=1e-8)
+        np.testing.assert_allclose(res.predictions["y"].to_numpy(), b * xm[s] + e[s], atol=1e-12)
+        assert t_sim[s] == pytest.approx(res.clark_west["t_stat"], rel=1e-7)
+        assert r2_sim[s] == pytest.approx(res.oos_r2, rel=1e-7)
+        assert det_sim[s] == bool(res.clark_west["p_value"] < 0.05 and res.oos_r2 > 0)
+
+
+def test_train_sizes_that_leak_are_refused():
+    d = dict(n_origins=40, first_test=20, horizon=4, train_sizes=tuple(range(17, 37)))     # size t - 3 > t - h
+    with pytest.raises(ValueError, match="not realized"):
+        inf.min_detectable_oos_r2_by_simulation(d, n_sims=10)
+
+
+def test_mde_size_adjustment_when_clark_west_over_rejects():
+    """Finding 5(d): with few scored forecasts and many lags the normal Clark-West test over-rejects; the MDE must use
+    the simulated null quantile, never the nominal value alone."""
+    d = dict(n_origins=40, first_test=20, horizon=4, cw_lags=6, require_positive_oos_r2=False)
+    res = inf.min_detectable_oos_r2_by_simulation(d, n_sims=1000, seed=62)
+    assert res["size_nominal_critical_value"] > 0.05                       # the design over-rejects
+    assert res["size_adjusted"] and res["critical_value_used"] > res["critical_value_nominal"]
+    assert res["size"] <= 0.05
+    plain = inf.min_detectable_oos_r2_by_simulation(d, n_sims=1000, seed=62, size_adjust=False, mc_confidence=0.5)
+    assert plain["mde_population_r2"] < res["mde_population_r2"]
+
+
+def test_mde_conservative_choices_raise_the_mde_and_are_labelled():
+    base = dict(n_origins=140, first_test=50, horizon=4, predictor_ar1=0.8, n_baseline=2, baseline_ar1=0.5)
+    r0 = inf.min_detectable_oos_r2_by_simulation(base, n_sims=600, seed=63)
+    rc = inf.min_detectable_oos_r2_by_simulation({**base, "baseline_r2": 0.5}, n_sims=600, seed=63)
+    rh = inf.min_detectable_oos_r2_by_simulation(base, alpha=0.025, n_sims=600, seed=63)
+    assert rc["mde_population_r2"] > r0["mde_population_r2"]               # finding 5(b)
+    assert rh["mde_population_r2"] >= r0["mde_population_r2"]              # finding 5(c): Holm level
+    for r in (r0, rc, rh):                                                 # finding 5(f): MC-adjusted target
+        assert r["power_at_mde"] >= r["power_target_mc_adjusted"] > r["power_target"]
+        assert r["power_mc_se_at_mde"] > 0
+        assert "NOT an out-of-sample" in r["labels"]["mde_population_r2"]   # finding 5(g)
+    assert rc["mde_incremental_population_r2"] == pytest.approx(0.5 * rc["mde_population_r2"])
+
+
+def test_size_adjusted_cw_p_is_never_below_the_normal_p():
+    null = np.random.default_rng(64).standard_normal(999) * 1.5             # an over-dispersed null
+    for t in (0.5, 1.7, 2.5, 4.0):
+        r = inf.size_adjusted_cw_p(t, null)
+        assert r["p_conservative"] == max(r["p_normal"], r["p_simulated_null"]) >= r["p_normal"]
+    assert inf.size_adjusted_cw_p(2.0, null)["simulated_size"] > 0.05

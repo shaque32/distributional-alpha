@@ -66,6 +66,39 @@ def test_run_outputs_and_ordering(c1_run):
     assert len(m["loco"]["rows"]) == 9
 
 
+def test_run_uses_conservative_inference_and_explicit_embargo(c1_run):
+    """Wave 4 audit fixes, end to end: the most conservative inference is the largest p across the registered methods
+    (each from its own reference distribution), the promotion t is its normal equivalent, the Clark-West clauses use
+    p = max(normal p, simulated-null p), the MDE is simulated at the Holm first-step level for the walk-forward's own
+    training windows, and every training target ends (decision calendar) at least embargo_days before its test
+    origin."""
+    from scipy import stats
+    out, m, _ = c1_run
+    for term in m["coefficients"]["terms"].values():
+        mc = term["most_conservative"]
+        assert set(mc["p_by_method"]) >= {"newey_west", "hodrick_1b", "nonoverlap_january"}
+        ps = [1.0 if p is None or not np.isfinite(p) else p for p in mc["p_by_method"].values()]
+        assert mc["p_one_sided"] == max(ps)
+        assert mc["t_normal_equivalent"] == pytest.approx(stats.norm.isf(mc["p_one_sided"]))
+        for v in term["methods"].values():
+            assert mc["t_normal_equivalent"] <= v["t_registered_direction"] + 1e-9
+    assert m["threshold"]["clauses"]["t_above_promotion"]["value"] == pytest.approx(
+        m["coefficients"]["terms"]["W_1mC"]["most_conservative"]["t_normal_equivalent"])
+    cw = m["walk_forward"]["clark_west_size_check"]
+    assert cw["status"] == "ok" and cw["p_conservative"] >= cw["p_normal"]
+    assert m["threshold"]["clauses"]["clark_west"]["value"] == cw["p_conservative"]
+    for r in m["loco"]["rows"]:
+        if r["status"] == "ok":
+            assert r["cw_p"] >= r["cw_p_normal"] and r["cw_p_simulated_null"] is not None
+    mde = m["mde"]
+    assert mde["alpha"] == pytest.approx(mde["alpha_config"] / mde["holm_family_size"])
+    assert len(mde["design"]["train_sizes"]) == m["walk_forward"]["n_test"]
+    pred = pd.read_parquet(out / "predictions.parquet")
+    emb = m["design"]["embargo_days"]
+    assert (pred["train_target_end"] + pd.Timedelta(days=emb) < pred.index).all()
+    assert m["walk_forward"]["settings"]["target_end_source"] == "explicit"
+
+
 def test_null_effect_is_not_promoted(tmp_path):
     root, world, tr = build_world(tmp_path / "null", effect_b=0.0, seed=21)
     m = R.run_experiment(_cfg("C1", n_sims=50), tmp_path / "run", root, store=C.read_store(root))
