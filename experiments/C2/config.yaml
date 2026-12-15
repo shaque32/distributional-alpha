@@ -86,13 +86,11 @@ preconditions:
 interpretations:
   c_rule_rounding:
     setting: features.C.rounding
-    value: none
+    value: one_decimal
     reading: >-
-      K (= C of C1) uses the 12-month percent change computed from the published NSA core index levels, unrounded;
-      BLS publishes it rounded to one decimal, so a computed change above the threshold that rounds down to it gives
-      K = 1 here and K = 0 under the published figure. metrics.json interpretations.facts counts the decision dates the
-      two readings classify differently. The alternative (one_decimal) is implemented; choosing it is a director
-      decision to be made before target data are loaded.
+      C uses the BLS published 12-month NSA core CPI-U change, rounded to one decimal half up, as the frozen card
+      says ("latest published"). Director decision 7 in research/decisions/wave4.md, before any target data load.
+      metrics.json counts decision dates the unrounded reading would classify differently (sensitivity only).
   hodrick_series:
     reading: >-
       Hodrick (1992) 1B is computed on r1q, a constructed quarterly return whose four-quarter sum is a smoothed average
