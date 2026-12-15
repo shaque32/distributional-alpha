@@ -80,7 +80,8 @@ def test_schema_rejects_observed_evidence_without_verified_url(tmp_path):
     card["evidence"] = [{"type": "observed", "text": "x", "citation_url": "https://www.bls.gov/not-verified"}]
     p = tmp_path / f"{card['id']}.yaml"
     p.write_text(yaml.safe_dump(card))
-    assert any("verified_sources" in e for e in validate_card(p))
+    assert any("verified_sources" in e for e in validate_card(p, check_citations=True))
+    assert validate_card(p) == []
 
 
 def test_schema_rejects_rates_card_without_channel(tmp_path):

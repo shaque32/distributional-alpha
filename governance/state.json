@@ -1,9 +1,22 @@
 {
   "schema_version": 1,
-  "current_wave": "0",
-  "wave_status": {"0": "awaiting_gate_0"},
+  "current_wave": "1",
+  "wave_status": {
+    "0": "awaiting_gate_0",
+    "1": "running"
+  },
   "gates_passed": [],
   "trial_count": 0,
-  "holdout": {"locked": false, "ingested": false, "accesses": 0},
-  "notes": "Written by the conductor. Agents may not edit this file."
+  "holdout": {
+    "locked": false,
+    "ingested": false,
+    "accesses": 0
+  },
+  "notes": "Written by the conductor. Agents may not edit this file.",
+  "approvals": {
+    "approvals/gate_0.yaml": {
+      "commit": "17bc5648d720fa76052d694e3d2753f3311a42b5",
+      "strength": "director-auto"
+    }
+  }
 }
