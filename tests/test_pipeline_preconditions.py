@@ -99,13 +99,13 @@ def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_b
     cfg = _cfg("C1")
     feats = pd.DataFrame({"core_g12": [3.04, 3.06, 2.9, 3.0, np.nan]})
     rec = R.interpretation_record(cfg, feats)
-    assert rec["facts"]["c_rule_rounding_applied"] == "none"
+    assert rec["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
     assert rec["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] == 1
     assert rec["facts"]["c_rule_dates_with_core_change"] == 4
     assert rec["facts"]["code_constants"]["hodrick_1b_dependent_variable"] == "r1q"
-    assert rec["declared"]["c_rule_rounding"]["value"] == "none"
+    assert rec["declared"]["c_rule_rounding"]["value"] == "one_decimal"
     wrong = _cfg("C1")
-    wrong["features"]["C"]["rounding"] = "one_decimal"          # setting no longer matches the recorded reading
+    wrong["features"]["C"]["rounding"] = "none"                 # setting no longer matches the recorded reading
     with pytest.raises(ValueError):
         R.interpretation_record(wrong, feats)
     bad = _cfg("C1")

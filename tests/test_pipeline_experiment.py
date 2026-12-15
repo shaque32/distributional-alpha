@@ -109,7 +109,7 @@ def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
     assert json.loads((out / "preconditions.json").read_text())["card"][1]["card_index"] == 1
     it = m["interpretations"]
     assert set(R.REQUIRED_INTERPRETATIONS) <= set(it["declared"])
-    assert it["facts"]["c_rule_rounding_applied"] == "none"
+    assert it["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
     assert isinstance(it["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"], int)
     hod = m["coefficients"]["hodrick_1b"]
     assert hod["dependent_variable"] == "r1q" and hod["null_resid"] == "demean"
