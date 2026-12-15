@@ -17,3 +17,7 @@ ts,wave,role,model,source,agent_ref,input_tokens,output_tokens,total_tokens,dura
 2026-12-15T08:47:05Z,2b,equities_kshape,claude-fable-5-2,subagent_tool,a09594773d853484e,,,295333,918.307,,cost not reported by platform
 2026-12-15T08:47:05Z,2b,data_licensing,claude-fable-5-2,subagent_tool,a7a42c68afaec0fbf,,,201166,835.059,,cost not reported by platform
 2026-12-15T08:47:05Z,2b,probe_rates_front_end_type,claude-fable-5-2,subagent_tool,ab597c383da608800,,,8214,4.303,,platform probe
+2026-12-15T08:52:24Z,3,citation_verifier_a,claude-opus-5-5,subagent_tool,ae86696dcb53bd786,,,116296,198.982,,effort medium; cost not reported
+2026-12-15T08:52:24Z,3,citation_verifier_b,claude-opus-5-5,subagent_tool,a14dc9da3e32bf43d,,,114958,190.081,,effort medium; cost not reported
+2026-12-15T08:52:24Z,3,citation_verifier_c,claude-opus-5-5,subagent_tool,a79a54733d86989e9,,,110346,203.277,,effort medium; cost not reported
+2026-12-15T08:52:24Z,3,citation_verifier_d,claude-opus-5-5,subagent_tool,aac0e7193f1da82c3,,,110814,180.148,,effort medium; cost not reported
