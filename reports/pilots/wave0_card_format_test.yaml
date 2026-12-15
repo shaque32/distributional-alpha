@@ -1,0 +1,60 @@
+id: "H-test-01"
+author_agent: "pilot"
+status: "proposed"
+claim_level: 1
+regime_conditions: "FORMAT TEST: placeholder regime in which the fictional widget index is above its fictional median."
+sign_flip_conditions: "FORMAT TEST: placeholder condition under which the fictional relationship reverses sign."
+transmission_channel: not_applicable
+mechanism: "FORMAT TEST: fictional placeholder mechanism linking an imaginary predictor to an imaginary target."
+causal_chain:
+  - "FORMAT TEST: placeholder step one, imaginary predictor moves."
+  - "FORMAT TEST: placeholder step two, imaginary intermediate variable responds."
+  - "FORMAT TEST: placeholder step three, imaginary target moves."
+why_overlooked: "FORMAT TEST: placeholder reason, no real claim is being made."
+market_implied_expectation:
+  instrument: "FORMAT TEST: placeholder instrument"
+  source: "FORMAT TEST: placeholder source"
+  obtained: false
+baseline_set:
+  - "FORMAT TEST: placeholder baseline A (random walk)"
+  - "FORMAT TEST: placeholder baseline B (historical mean)"
+alternative_forecast: "FORMAT TEST: placeholder alternative forecast, not a real prediction."
+predictors:
+  - name: "FORMAT TEST: placeholder predictor one"
+    source: "FORMAT TEST: placeholder source one"
+    stock_or_flow: stock
+    frequency: "FORMAT TEST: monthly"
+    release_lag_days: 30
+    vintage_mode: none
+  - name: "FORMAT TEST: placeholder predictor two"
+    source: "FORMAT TEST: placeholder source two"
+    stock_or_flow: flow
+    frequency: "FORMAT TEST: weekly"
+    release_lag_days: 7
+    vintage_mode: snapshot
+target: "FORMAT TEST: placeholder target variable"
+horizon_months: 12
+n_eff_estimate: 25.0
+min_detectable_oos_r2: 0.05
+tradable_instrument: "FORMAT TEST: placeholder tradable instrument"
+tradable_proxy_tracking_error: "FORMAT TEST: placeholder tracking error description, not measured."
+evidence:
+  - type: speculation
+    text: "FORMAT TEST: placeholder speculative statement one, not a real finding."
+    citation_url: null
+  - type: speculation
+    text: "FORMAT TEST: placeholder speculative statement two, not a real finding."
+    citation_url: null
+competing_explanations:
+  - "FORMAT TEST: placeholder competing explanation A"
+  - "FORMAT TEST: placeholder competing explanation B"
+falsification_rule: "FORMAT TEST: placeholder rule, reject if imaginary out-of-sample R2 is not above zero."
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "FORMAT TEST: 1990-01"
+  notes: "FORMAT TEST: placeholder feasibility notes, no data was checked."
+priority_scores: {}
+open_risks:
+  - "FORMAT TEST: placeholder risk one"
+  - "FORMAT TEST: placeholder risk two"

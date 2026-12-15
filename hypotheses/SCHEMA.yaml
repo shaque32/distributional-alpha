@@ -1,0 +1,100 @@
+# Hypothesis card schema (spec section 5). JSON Schema draft 2020-12, written in YAML.
+# Validated by `lab validate cards`. Changing this file requires a human commit (Gate 0 approves v1).
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "hypotheses/SCHEMA.yaml#v1"
+title: Hypothesis card
+type: object
+additionalProperties: false
+required: [id, version, author_agent, status, claim_level, regime_conditions, sign_flip_conditions,
+  transmission_channel, mechanism, causal_chain, why_overlooked, market_implied_expectation,
+  baseline_set, alternative_forecast, predictors, target, horizon_months, n_eff_estimate,
+  min_detectable_oos_r2, tradable_instrument, tradable_proxy_tracking_error, evidence,
+  competing_explanations, falsification_rule, data_feasibility, priority_scores, open_risks]
+$defs:
+  text: {type: string, minLength: 1}
+  nullable_number: {type: [number, "null"]}
+properties:
+  id: {type: string, pattern: "^H-[a-z_]+-[0-9]{2}$"}
+  version: {type: integer, minimum: 1, description: "A change to a card is a new version; old versions are kept."}
+  supersedes: {type: [string, "null"], description: "Path of the previous version, if any."}
+  author_agent: {$ref: "#/$defs/text"}
+  status: {enum: [proposed, challenged, shortlisted, registered, testing, rejected, validated]}
+  claim_level:
+    type: integer
+    minimum: 1
+    maximum: 6
+    description: "1 structural trend, 2 causal mechanism, 3 predictable outcome, 4 market forecasting error, 5 executable strategy, 6 profitable after costs, carry, and risk."
+  regime_conditions: {$ref: "#/$defs/text"}
+  sign_flip_conditions: {$ref: "#/$defs/text"}
+  transmission_channel:
+    enum: [aggregate_data_surprise, reaction_function, r_star, transmission_strength, term_premium, not_applicable]
+    description: "Rates cards must not use not_applicable (checked by the conductor)."
+  mechanism: {$ref: "#/$defs/text"}
+  causal_chain: {type: array, minItems: 2, items: {$ref: "#/$defs/text"}}
+  why_overlooked: {$ref: "#/$defs/text"}
+  market_implied_expectation:
+    type: object
+    additionalProperties: false
+    required: [instrument, source, obtained]
+    properties:
+      instrument: {$ref: "#/$defs/text"}
+      source: {$ref: "#/$defs/text"}
+      obtained: {type: boolean}
+  baseline_set: {type: array, minItems: 1, items: {$ref: "#/$defs/text"}}
+  alternative_forecast: {$ref: "#/$defs/text"}
+  predictors:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [name, source, stock_or_flow, frequency, release_lag_days, vintage_mode, split_unit]
+      properties:
+        name: {$ref: "#/$defs/text"}
+        source: {$ref: "#/$defs/text"}
+        stock_or_flow: {enum: [stock, flow]}
+        frequency: {enum: [daily, weekly, monthly, quarterly, annual, triennial, irregular]}
+        release_lag_days: {type: [integer, "null"], minimum: 0}
+        vintage_mode: {enum: [native, snapshot, reconstructed, none]}
+        split_unit: {enum: [household, zip, credit_score, self_reported_income_tercile, income_quintile, firm, aggregate, other]}
+  target: {$ref: "#/$defs/text"}
+  horizon_months: {type: integer, minimum: 1, maximum: 60}
+  n_eff_estimate: {$ref: "#/$defs/nullable_number"}
+  min_detectable_oos_r2: {$ref: "#/$defs/nullable_number"}
+  tradable_instrument: {$ref: "#/$defs/text"}
+  tradable_proxy_tracking_error: {$ref: "#/$defs/text"}
+  evidence:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required: [type, text, citation_url]
+      properties:
+        type: {enum: [observed, speculation]}
+        text: {$ref: "#/$defs/text"}
+        citation_url: {type: [string, "null"]}
+        quote: {type: [string, "null"], description: "Verbatim supporting quote; checked by code against the fetch cache."}
+      if: {properties: {type: {const: observed}}}
+      then: {properties: {citation_url: {type: string, pattern: "^https://"}}}
+  competing_explanations: {type: array, minItems: 1, items: {$ref: "#/$defs/text"}}
+  falsification_rule: {$ref: "#/$defs/text"}
+  data_feasibility:
+    type: object
+    additionalProperties: false
+    required: [free, licensed, history_start, notes]
+    properties:
+      free: {type: boolean}
+      licensed: {type: boolean}
+      history_start: {type: [string, "null"]}
+      notes: {type: string}
+  priority_scores:
+    type: object
+    description: "Written only by the priority scorer. Ordinal 0 to 10; never feeds trading viability."
+    additionalProperties: false
+    properties:
+      plausibility: {type: integer, minimum: 0, maximum: 10}
+      novelty: {type: integer, minimum: 0, maximum: 10}
+      data_access: {type: integer, minimum: 0, maximum: 10}
+      feasibility: {type: integer, minimum: 0, maximum: 10}
+  open_risks: {type: array, items: {$ref: "#/$defs/text"}}

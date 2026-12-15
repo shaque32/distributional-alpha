@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/approvals/**)",
+      "Write(/approvals/**)",
+      "MultiEdit(/approvals/**)",
+      "NotebookEdit(/approvals/**)",
+      "Edit(/governance/**)",
+      "Write(/governance/**)",
+      "MultiEdit(/governance/**)",
+      "NotebookEdit(/governance/**)",
+      "Edit(/templates/**)",
+      "Write(/templates/**)",
+      "MultiEdit(/templates/**)",
+      "NotebookEdit(/templates/**)",
+      "Edit(/src/conductor/**)",
+      "Write(/src/conductor/**)",
+      "MultiEdit(/src/conductor/**)",
+      "NotebookEdit(/src/conductor/**)",
+      "Edit(/src/gates/**)",
+      "Write(/src/gates/**)",
+      "MultiEdit(/src/gates/**)",
+      "NotebookEdit(/src/gates/**)",
+      "Edit(/.github/**)",
+      "Write(/.github/**)",
+      "MultiEdit(/.github/**)",
+      "NotebookEdit(/.github/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/tests/test_known_answer.py)",
+      "Edit(/tests/test_leakage.py)",
+      "Edit(/.env)",
+      "Write(/.claude/settings.json)",
+      "Write(/.claude/agents/**)",
+      "Write(/tests/test_known_answer.py)",
+      "Write(/tests/test_leakage.py)",
+      "Write(/.env)",
+      "MultiEdit(/.claude/settings.json)",
+      "MultiEdit(/.claude/agents/**)",
+      "MultiEdit(/tests/test_known_answer.py)",
+      "MultiEdit(/tests/test_leakage.py)",
+      "MultiEdit(/.env)",
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ],
+    "defaultMode": "default"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/src/conductor/hooks/run_hook.sh pre_tool_use",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/src/conductor/hooks/run_hook.sh post_tool_use",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/src/conductor/hooks/run_hook.sh post_tool_use",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

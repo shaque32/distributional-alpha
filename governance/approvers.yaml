@@ -1,0 +1,11 @@
+# Who may pass a gate. Only a human edits this file (protected path).
+# A gate passes only if the latest commit touching approvals/<file> is authored by an approver.
+# Remote check (preferred, strong): GitHub API commit author.login and verified signature.
+# Local check (fallback, weak: git author fields can be forged locally): author email.
+approvers:
+  - github_login: arshNY
+    github_user_id: 7251261
+    emails:
+      # GitHub's private commit email for this account follows the documented pattern
+      # <id>+<login>@users.noreply.github.com. Add your public commit email here if you use one.
+      - 7251261+arshNY@users.noreply.github.com
