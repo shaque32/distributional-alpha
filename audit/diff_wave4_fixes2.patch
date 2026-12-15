@@ -1,0 +1,2423 @@
+diff --git a/experiments/C1/config.yaml b/experiments/C1/config.yaml
+index 68c3b1a..a589cf6 100644
+--- a/experiments/C1/config.yaml
++++ b/experiments/C1/config.yaml
+@@ -29,7 +29,8 @@ target:
+ 
+ features:
+   W: {winsor_sd: 3.0, min_history_quarters: 8}   # card: recursive standardization, winsorized at 3 SD
+-  C: {threshold_pct: 3.0}                         # card: C = 1 if 12-month NSA core CPI-U change > 3.0 percent
++  C: {threshold_pct: 3.0, rounding: one_decimal}         # card: C = 1 if 12-month NSA core CPI-U change > 3.0 percent;
++                                                  # rounding: see interpretations.c_rule_rounding
+   cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}   # card: CP factor from 1- to 5-year forwards, recursive
+ 
+ regime_column: C
+@@ -76,8 +77,77 @@ holm:
+   pvalue: iut_max       # family p = max(Clark-West p, sign-test p): the p-value of the intersection-union test
+ 
+ preconditions:
+-  checks: [decile_history_and_revisions]
+-  on_unverified: record # record and label confirmatory_status precondition_unverified; "refuse" stops the run
++  checks: [decile_history_and_revisions]   # the MDE check (mde_recorded_before_targets) always runs after the design
++  # Confirmatory: refuse is enforced in code whatever this says. A card precondition that failed, is unverified or is
++  # not mapped below stops the run before any target value; no pass or fail is reported and no trial is counted
++  # (the stop is recorded under experiments/C1/precondition_checks/).
++  on_unverified: refuse
++  card_map:   # card precondition (index in hypotheses/frozen/H-rates_front_end-01.yaml, sha256 prefix of its text)
++    - {card_index: 0, text_sha256: 0be4c03a99eaabd6, checks: [decile_history_start, decile_not_revised_or_first_prints]}
++    - {card_index: 1, text_sha256: 2f24ead6fd0f64d0, checks: [mde_recorded_before_targets]}
++
++# Readings of the frozen card that no recorded director decision covers (audit/wave4_pipeline.md finding 7 and
++# related findings 8, 9, 17 and 5), recorded before any data load. Where a `setting` is named, src.run refuses the run
++# if the config's value differs from `value`; src.run copies this block into metrics.json (interpretations.declared)
++# with facts computed from features only (interpretations.facts). Changing a reading after target data are loaded is a
++# new trial.
++interpretations:
++  c_rule_rounding:
++    setting: features.C.rounding
++    value: one_decimal
++    reading: >-
++      C uses the BLS published 12-month NSA core CPI-U change, rounded to one decimal half up, as the frozen card
++      says ("latest published"). Director decision 7 in research/decisions/wave4.md, before any target data load.
++      metrics.json counts decision dates the unrounded reading would classify differently (sensitivity only).
++  hodrick_series:
++    reading: >-
++      Hodrick (1992) 1B is computed on r1q, a constructed quarterly return (src/features/curve.py r1q_from_params):
++      the four pieces of one rx12 trade sum to rx12, so the four-quarter sum of r1q is a smoothed average of
++      neighbouring rx12 trades, not rx12 itself. Null residual "demean" (the joint null that nothing predicts). The
++      Hodrick coefficient and p are therefore for that dependent variable; the sign test takes the largest p across
++      methods, so Hodrick alone cannot create a pass.
++  subperiod_specification:
++    reading: >-
++      Subperiod sign: OLS of rx12 on the baseline (without C) plus W_1mC on the C = 0 decision dates of the
++      subperiod; when the subperiod has too few C = 0 dates for the baseline (no more than the number of baseline
++      terms plus three), W_1mC alone; with fewer than three dates the subperiod has no data. The specification used is
++      recorded per subperiod (subperiods[].spec).
++  w_standardization:
++    reading: >-
++      W is the z-score of W_raw with the expanding mean and standard deviation (ddof 1) of every W_raw known at the
++      decision date, the current quarter included; clipped at the winsor_sd setting; missing until min_history_quarters
++      quarters of W_raw exist. If the newest published quarter has no year-earlier value, the newest quarter that has
++      one is used.
++  stambaugh_ivx:
++    reading: >-
++      Stambaugh bias correction: rx12 on the term column alone (no baseline controls); it enters the sign clause as a
++      sign condition (corrected coefficient in the registered direction) only when the AR(1) of W exceeds the
++      ar1_threshold setting. IVX: single-predictor Wald test on the quarterly series r1q, horizon ivx_horizon_periods;
++      its directional p joins the largest-p rule under the same condition (or always if ivx_always).
++  target_and_lag_tolerance:
++    reading: >-
++      rx12 uses the curve row on the decision date or, if none, the latest row up to five calendar days earlier (same
++      at the target end); lag_rx12 needs a curve row within ten days of twelve months before the newest available
++      curve row.
++  undated_period_availability:
++    reading: >-
++      Periods without a documented release date (mostly the early sample of the BLS archives) are available at period
++      end plus the lag (catalog, else the largest lag observed in the release calendar, else the labelled assumption)
++      plus one period. This is later than "by historical release dates" would give, so W and C use a staler period
++      in the early sample; it cannot create look-ahead.
++  curve_baseline_lag:
++    reading: >-
++      The assumed GSW publication lag (sources.yaml, director decision 1 placeholder) makes the curve baseline terms
++      (slope_2y_3m, forwards, lag_rx12) stale at each decision date by that lag plus one day, while the target is
++      entered at the decision date's close. Safe against look-ahead; it weakens the nested baseline, which makes the
++      incremental test easier, not harder. Before 2006 the Board curve did not exist in real time; its availability
++      there is a convention.
++  revised_baseline_series:
++    reading: >-
++      Payrolls and the unemployment rate enter at their latest revision with first-release availability (director
++      decision 4). Each run lists them in metrics.json limitations and flags them per series
++      (availability.<series>.revised_values_at_latest_vintage). That this makes C1 harder to pass is an assumption,
++      not a result.
+ 
+ threshold:
+   kind: C1
+diff --git a/experiments/C1x_h15/config.yaml b/experiments/C1x_h15/config.yaml
+index e78a39b..a5220f8 100644
+--- a/experiments/C1x_h15/config.yaml
++++ b/experiments/C1x_h15/config.yaml
+@@ -38,5 +38,10 @@ subperiods:
+ loco: {drop: window}
+ mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: W, active_mask_from_regime: true}
+ holm: {pvalue: iut_max}
+-preconditions: {checks: [decile_history_and_revisions], on_unverified: record}
++preconditions:          # exploratory: card preconditions are recorded (pass, fail or unverified), not enforced
++  checks: [decile_history_and_revisions]
++  on_unverified: record
++  card_map:
++    - {card_index: 0, text_sha256: 0be4c03a99eaabd6, checks: [decile_history_start, decile_not_revised_or_first_prints]}
++    - {card_index: 1, text_sha256: 2f24ead6fd0f64d0, checks: [mde_recorded_before_targets]}
+ threshold: {kind: C1}
+diff --git a/experiments/C2/config.yaml b/experiments/C2/config.yaml
+index f957584..391684b 100644
+--- a/experiments/C2/config.yaml
++++ b/experiments/C2/config.yaml
+@@ -48,7 +48,7 @@ decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
+ target: {name: rx12, source: gsw, horizon_months: 12, horizon_periods: 4}
+ features:
+   W: {winsor_sd: 3.0, min_history_quarters: 8}
+-  C: {threshold_pct: 3.0}                 # card: K(t) = C(t) of C1
++  C: {threshold_pct: 3.0, rounding: one_decimal} # card: K(t) = C(t) of C1; rounding: see interpretations.c_rule_rounding
+   cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}
+ regime_column: K
+ predictors: [q_CE, q_x_K]
+@@ -71,7 +71,60 @@ loco: {drop: window}
+ mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: q_CE, active_mask_from_regime: false}
+ holm: {pvalue: iut_max}
+ preconditions:
+-  checks: [ce_documented_origins, decile_history_and_revisions]
++  checks: [ce_documented_origins, decile_history_and_revisions]   # the decile checks are recorded, not card terms
+   ce_min_nonoverlapping: 10               # card: ten non-overlapping origins with documented CE publication dates
+-  on_unverified: record
++  # Confirmatory: refuse is enforced in code whatever this says. A card precondition that is unverified or not mapped
++  # stops the run before any target value (status precondition_not_met); a failed CE check downgrades the test to
++  # exploratory as the card says (status downgraded_exploratory). Neither reports pass or fail or counts a trial.
++  on_unverified: refuse
++  card_map:   # card precondition (index in hypotheses/frozen/H-fiscal_inflation-02.yaml, sha256 prefix of its text)
++    - {card_index: 0, text_sha256: 377e1f230807555c, checks: [ce_documented_origins], on_fail: downgrade}
++
++# Readings of the frozen card that no recorded director decision covers (audit/wave4_pipeline.md finding 7 and
++# related findings), recorded before any data load; see experiments/C1/config.yaml for the shared ones. src.run copies
++# this block into metrics.json and refuses the run if a named setting differs from its value.
++interpretations:
++  c_rule_rounding:
++    setting: features.C.rounding
++    value: one_decimal
++    reading: >-
++      C uses the BLS published 12-month NSA core CPI-U change, rounded to one decimal half up, as the frozen card
++      says ("latest published"). Director decision 7 in research/decisions/wave4.md, before any target data load.
++      metrics.json counts decision dates the unrounded reading would classify differently (sensitivity only).
++  hodrick_series:
++    reading: >-
++      Hodrick (1992) 1B is computed on r1q, a constructed quarterly return whose four-quarter sum is a smoothed average
++      of neighbouring rx12 trades, not rx12; null residual "demean". Its coefficient and p are for that dependent
++      variable; the sign test takes the largest p across methods.
++  subperiod_specification:
++    reading: >-
++      Subperiod signs are informational for C2 (not a card clause): OLS of rx12 on the baseline (without K) plus
++      q_CE on the K = 0 dates, term only when too few dates; the specification used is recorded per subperiod.
++  w_standardization:
++    reading: >-
++      W is not a C2 predictor. med_wage_g4 (baseline) is the 4-quarter log change of the median from the newest
++      published quarter that has a year-earlier value.
++  stambaugh_ivx:
++    reading: >-
++      Card "IVX for signs": the q_CE sign uses IVX on q_CE (1 - K) (sign_terms.q_CE.ivx_column), single-predictor on
++      the quarterly series r1q, and its directional p always joins the largest-p rule (ivx_always). Stambaugh: rx12 on
++      the same column alone, no controls, a sign condition only when the AR(1) of q_CE exceeds ar1_threshold. The
++      second sign condition (q + qK <= 0) is a point-estimate condition (director decision 3) and uses no IVX.
++  target_and_lag_tolerance:
++    reading: >-
++      As C1: curve row on the decision date or up to five calendar days earlier; lag_rx12 within ten days.
++  undated_period_availability:
++    reading: >-
++      Periods without a documented release date are available at period end plus the lag plus one period. CE years
++      without a documented release date enter q_CE through that rule; the card precondition counts documented
++      origins only, the test then uses every year (audit finding 8).
++  curve_baseline_lag:
++    reading: >-
++      As C1: the assumed GSW lag makes the curve baseline stale by that lag plus one day; safe against look-ahead,
++      weakens the baseline.
++  revised_baseline_series:
++    reading: >-
++      Payrolls and the unemployment rate enter at their latest revision with first-release availability (director
++      decision 4), listed in metrics.json limitations and flagged per series. That this makes C2 harder to pass is an
++      assumption, not a result.
+ threshold: {kind: C2}
+diff --git a/experiments/C2x_residual_core/config.yaml b/experiments/C2x_residual_core/config.yaml
+index 5e78616..8a0fa31 100644
+--- a/experiments/C2x_residual_core/config.yaml
++++ b/experiments/C2x_residual_core/config.yaml
+@@ -161,6 +161,8 @@ preconditions:
+   - ce_documented_origins
+   - decile_history_and_revisions
+   ce_min_nonoverlapping: 10
+-  on_unverified: record
++  on_unverified: record     # exploratory: card preconditions are recorded, not enforced
++  card_map:
++  - {card_index: 0, text_sha256: 377e1f230807555c, checks: [ce_documented_origins], on_fail: downgrade}
+ threshold:
+   kind: C2
+diff --git a/src/features/design.py b/src/features/design.py
+index fe53154..0dc43c6 100644
+--- a/src/features/design.py
++++ b/src/features/design.py
+@@ -2,7 +2,8 @@
+ 
+ build_features(): one row per decision date, every column built through src.asof.as_of at decision_ts
+ (curve.features_at, labor.w_at, labor.labor_at, prices.cpi_at, prices.q_ce_at, prices.gap_at); then the regime
+-C (src/regimes/core_cpi.py) and the predictor terms (W_1mC = W (1 - C); q_CE, q_x_K = q_CE K; gap_x_K = gap K).
++C (src/regimes/core_cpi.py; core_g12 rounded per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE,
++q_x_K = q_CE K; gap_x_K = gap K).
+ 
+ build_targets(): rx12, rx2..rx5 and r1q from the latest curve vintage (src/features/curve.py), NaN for any window that
+ reaches the holdout start.
+@@ -52,7 +53,10 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
+         rows.append(rec)
+     df = pd.DataFrame(rows).set_index("date")
+     thr = float(fc.get("C", {}).get("threshold_pct", 3.0))
+-    df["C"] = regime_c(df["core_g12"], thr)
++    core = df["core_g12"].astype(float)
++    if c_rounding(cfg) == "one_decimal":     # the published one-decimal figure (half up)
++        core = np.floor(core * 10.0 + 0.5) / 10.0
++    df["C"] = regime_c(core, thr)
+     df["W_1mC"] = df["W"] * (1.0 - df["C"])
+     if mapping is not None:
+         df["K"] = df["C"]
+@@ -62,6 +66,19 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
+     return df
+ 
+ 
++C_ROUNDING = ("none", "one_decimal")
++
++
++def c_rounding(cfg: dict) -> str:
++    """Reading of "latest published 12-month change" in the C (and K) rule: "none" = the change computed from NSA
++    index levels, unrounded (default; the Wave 4 builder's reading); "one_decimal" = rounded half up to one decimal,
++    as BLS publishes it. Recorded in metrics.json interpretations; anything else refuses."""
++    v = str((cfg.get("features", {}).get("C", {}) or {}).get("rounding", "none"))
++    if v not in C_ROUNDING:
++        raise ValueError(f"features.C.rounding must be one of {C_ROUNDING}, got {v!r}")
++    return v
++
++
+ def build_targets(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, holdout_start: pd.Timestamp) -> pd.DataFrame:
+     src = cfg.get("target", {}).get("source", "gsw")
+     if src == "gsw":
+diff --git a/src/ingestion/bls_cps_earnings.py b/src/ingestion/bls_cps_earnings.py
+index 1c79415..631714a 100644
+--- a/src/ingestion/bls_cps_earnings.py
++++ b/src/ingestion/bls_cps_earnings.py
+@@ -95,7 +95,12 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
+         if rf is None:
+             return pd.DataFrame(columns=["period", "release_date"])
+         cal = RC.parse_archive_index(self.raw.read(rf).decode("utf-8", errors="replace"), code, self.freq)
+-        return cal[pd.to_datetime(cal["release_date"]) < C.holdout_start(self.root)]
++        if cal.empty:
++            return cal
++        rd = pd.to_datetime(cal["release_date"], errors="coerce")
++        if rd.isna().any():                       # fails closed (parse_archive_index already refuses bad dates)
++            raise C.HoldoutFilterError(f"{self.catalog_id}: release calendar row without a parseable date")
++        return cal[rd < C.holdout_start(self.root)]
+ 
+     def fetch_extra(self, resolved, end) -> list[C.RawFile]:
+         cfg = self.s.get("first_print_check") or {}
+diff --git a/src/ingestion/bls_labstat.py b/src/ingestion/bls_labstat.py
+index 5c6fca6..a48180b 100644
+--- a/src/ingestion/bls_labstat.py
++++ b/src/ingestion/bls_labstat.py
+@@ -13,7 +13,15 @@ Steps, each stored raw with sha256 in the MANIFEST:
+ 4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py) gives the documented release
+    date of each period; undated periods use the lag rules in common.Availability.
+ 5. Store: build_vintages() over all stored value versions (snapshot vintages: a value that changes between
+-   snapshots becomes a new vintage at the later ingest time).
++   snapshots becomes a new vintage at the later ingest time; an observation first seen in a later snapshot although an
++   earlier snapshot covered its period cannot have been available before that earlier fetch, see
++   common.build_vintages).
++
++Date filters fail closed (audit wave4_pipeline findings 1 and 11): in flat-file mode the first line must be the header
++and every data line must carry a recognised year and period code (common.period_end_of_code; a period that touches
++the holdout is dropped); API responses are refused, before storage, if a data point has an unrecognised year or period
++or (while the holdout is sealed) a period touching the holdout. Every raw file's MANIFEST note records the HTTP
++Last-Modified, Date and ETag the server sent (director decision 1); release dates themselves come from the archive.
+ """
+ from __future__ import annotations
+ 
+@@ -32,6 +40,7 @@ from src.ingestion import common as C
+ from src.ingestion import release_calendar as RC
+ 
+ PERIOD_FREQ = {"M": "M", "Q": "Q", "A": "A"}
++OPEN_COVERAGE = pd.Timestamp("2262-01-01")    # flat file stored whole (holdout open): every period covered
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------------------
+@@ -174,11 +183,41 @@ def parse_api_response(content: bytes) -> pd.DataFrame:
+     recs = []
+     for s in (js.get("Results") or {}).get("series", []):
+         for d in s.get("data", []):
++            try:
++                C.period_end_of_code(d.get("year"), d.get("period"))
++            except ValueError as exc:
++                raise C.HoldoutFilterError(f"BLS API series {s.get('seriesID')}: {exc}; nothing stored") from None
+             recs.append({"bls_id": s.get("seriesID"), "year": int(d["year"]), "period": d["period"],
+                          "value": d.get("value")})
+     return pd.DataFrame(recs, columns=["bls_id", "year", "period", "value"])
+ 
+ 
++def check_api_holdout(content: bytes, cut: pd.Timestamp | None) -> pd.DataFrame:
++    """parse_api_response, then refuse (HoldoutFilterError) any data point whose period touches the cut."""
++    df = parse_api_response(content)
++    if cut is not None and len(df):
++        ends = [C.period_end_of_code(y, p) for y, p in zip(df["year"], df["period"])]
++        if max(ends) >= pd.Timestamp(cut):
++            raise C.HoldoutFilterError(f"BLS API response holds periods on or after {pd.Timestamp(cut).date()}; "
++                                       "not stored")
++    return df
++
++
++def flatfile_line_dates(what: str):
++    """Line classifier of the flat-file holdout cut: header first (series_id, year, period, value), then one
++    (year, period) per data line, dated by the end of its period."""
++    def is_header(ln: str) -> bool:
++        cols = [c.strip().lower() for c in ln.split("\t")]
++        return cols[:3] == ["series_id", "year", "period"] and "value" in cols
++
++    def parse(ln: str) -> pd.Timestamp:
++        parts = ln.split("\t")
++        if len(parts) < 4:
++            raise ValueError(f"{len(parts)} tab-separated fields")
++        return C.period_end_of_code(parts[1], parts[2])
++    return C.dated_lines_after_header(is_header, parse, what, sep="\t", header_first=True)
++
++
+ def parse_flat_data(content: bytes, wanted: set[str]) -> pd.DataFrame:
+     df = read_labstat_table(content)
+     df = df[df["series_id"].isin(wanted)]
+@@ -239,14 +278,17 @@ class LabstatIngestor:
+             return rec
+         if self.fetcher is None:
+             raise C.FetchError(f"{self.catalog_id}: {logical} not stored and no fetcher given (offline)")
+-        content = self.fetcher.request(url, data=data, headers=headers)
++        resp = self.fetcher.request_full(url, data=data, headers=headers)
++        fetched_at = self.now or C.utcnow()
++        content = resp.body
+         if validate is not None:
+             validate(content)          # a refused response (for example the API daily limit) is never stored
+         extra = {}
+         if transform is not None:
+             content, extra = transform(content)
++        pub = C.publication_info(resp.headers, fetched_at)
+         rf, _ = self.raw.save(source=self.catalog_id, logical=logical, filename=filename, content=content, url=url,
+-                              ingestor=self.name, notes={**(notes or {}), **extra}, fetched_at=self.now)
++                              ingestor=self.name, notes={**(notes or {}), **extra, **pub}, fetched_at=fetched_at)
+         return rf
+ 
+     def _base(self) -> str:
+@@ -277,17 +319,18 @@ class LabstatIngestor:
+             names = [f for f in files if rx.search(f)]
+             if len(names) != 1:
+                 raise C.ResolutionError(f"{self.catalog_id}: data file regex matched {names}")
+-            def line_date(ln: str):
+-                parts = ln.split("\t")
+-                if len(parts) < 3 or not parts[1].strip().isdigit():
+-                    return None
+-                return pd.Timestamp(int(parts[1].strip()), 1, 1)
++            fn = names[0]
++            classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
++            sealed = not C.holdout_open()
+ 
+             def transform(content):
+-                return C.holdout_cut_lines(content, line_date, hs)
+-            if C.holdout_open():
+-                transform = None
+-            fn = names[0]
++                # fails closed: header first, every data line dated; while sealed the file (which runs to the
++                # present) must lose at least one holdout line
++                stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
++                                                   require_drop=sealed, what=f"{self.catalog_id}:{fn}")
++                if not sealed:
++                    note["holdout_cut"] = None
++                return stored, note
+             return [self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform)]
+         key = os.environ.get(self.s["bls"].get("api_key_env", "BLS_API_KEY"), "").strip()
+         ver = "v2" if key else "v1"
+@@ -306,9 +349,10 @@ class LabstatIngestor:
+                 y1 = min(y0 + int(lim["years"]) - 1, end_year)
+                 body = {"seriesid": chunk, "startyear": str(y0), "endyear": str(y1)}
+                 payload = dict(body, registrationkey=key) if key else body
++                cut_api = None if C.holdout_open() else hs
+                 rf = self._get(f"api_{ver}_{tag}_{y0}_{y1}", "response.json", url, notes={"query": body},
+                                data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"},
+-                               validate=parse_api_response)
++                               validate=lambda b, c=cut_api: check_api_holdout(b, c))
+                 out.append(rf)
+         return out
+ 
+@@ -377,7 +421,7 @@ class LabstatIngestor:
+                 groups[-1].append(rf)
+             else:
+                 groups.append([rf])
+-        versions = []
++        versions, snaps = [], []
+         for g in groups:
+             # within a snapshot, the latest file per logical name wins
+             last = {}
+@@ -393,8 +437,45 @@ class LabstatIngestor:
+             obs, _ = C.drop_holdout_rows(obs, "obs_date", self.root)
+             sha = C.sha256_bytes("".join(sorted(rf.sha256 for rf in last.values())).encode())
+             versions.append((g[-1].fetched_at, sha, obs))
++            snaps.append(self._coverage(list(last.values()), resolved))
++        self._snapshots = snaps
+         return versions
+ 
++    def _coverage(self, files: list[C.RawFile], resolved: dict[str, str]) -> dict | None:
++        """Obs-date range in which a snapshot is complete for every resolved series (first-seen floor, decision 1):
++        API mode, the common year range of the queries that hold all resolved IDs; flat-file mode, before the cut."""
++        observed_from = min(rf.fetched_at for rf in files)
++        hs = C.holdout_start(self.root)
++        api = [rf for rf in files if rf.logical.startswith("api_")]
++        if api:
++            ids = set(resolved.values())
++            years: dict[str, set] = {}
++            for rf in api:
++                q = (rf.notes or {}).get("query") or {}
++                try:
++                    ys = set(range(int(q["startyear"]), int(q["endyear"]) + 1))
++                except (KeyError, TypeError, ValueError):
++                    return None
++                for sid in q.get("seriesid") or []:
++                    years.setdefault(sid, set()).update(ys)
++            if not ids or any(i not in years for i in ids):
++                return None
++            common = set.intersection(*(years[i] for i in ids))
++            if not common:
++                return None
++            y0, y1 = min(common), max(common)
++            if set(range(y0, y1 + 1)) != common:
++                return None
++            until = min(pd.Timestamp(y1 + 1, 1, 1), hs) if not C.holdout_open() else pd.Timestamp(y1 + 1, 1, 1)
++            return {"observed_from": observed_from, "published_at": None,
++                    "covered_from": pd.Timestamp(y0, 1, 1), "covered_until": until}
++        notes = [rf.notes or {} for rf in files]
++        if not notes or not all("holdout_cut" in n and "complete_response" in n for n in notes):
++            return None            # files stored before the fail-closed filter: no coverage claimed
++        cuts = [pd.Timestamp(n["holdout_cut"]) if n["holdout_cut"] else OPEN_COVERAGE for n in notes]
++        return {"observed_from": observed_from, "published_at": None, "covered_from": None,
++                "covered_until": min(cuts)}
++
+     def extra_versions(self, resolved, entry) -> list[tuple[pd.Timestamp, str, pd.DataFrame]]:
+         """Hook for documented first prints (see bls_cps_earnings)."""
+         return []
+@@ -402,9 +483,12 @@ class LabstatIngestor:
+     def build_rows(self, entry: dict) -> pd.DataFrame:
+         resolved, info = self.resolve()
+         avail = self.availability(entry)
+-        versions = self.extra_versions(resolved, entry) + self.value_versions(resolved)
++        extra = self.extra_versions(resolved, entry)
++        values = self.value_versions(resolved)
++        versions = extra + values
++        snaps = [None] * len(extra) + list(getattr(self, "_snapshots", [None] * len(values)))
+         mode = "snapshot+reconstructed"
+-        rows = C.build_vintages(versions, avail, self.catalog_id, mode)
++        rows = C.build_vintages(versions, avail, self.catalog_id, mode, snapshots=snaps)
+         self.report["availability"] = avail.report
+         self.report["rows"] = int(len(rows))
+         self.report["rules"] = rows["available_at_rule"].value_counts().to_dict() if len(rows) else {}
+diff --git a/src/ingestion/common.py b/src/ingestion/common.py
+index e23317c..fbef2f3 100644
+--- a/src/ingestion/common.py
++++ b/src/ingestion/common.py
+@@ -13,7 +13,15 @@
+ - Bitemporal store: build_vintages() turns successive parsed versions into rows keyed as src.asof requires; write_source()
+   replaces one source's rows in data/store/store.parquet atomically after validate_store().
+ - Holdout: observations dated on or after governance/holdout.lock holdout_start are dropped before anything is stored,
+-  unless governance/state.json shows the holdout ingested (Gate 3).
++  unless governance/state.json shows the holdout ingested (Gate 3). Every date filter fails closed: a data line or
++  observation whose date cannot be parsed stops ingestion with HoldoutFilterError before anything is written
++  (holdout_cut_lines, dated_lines_after_header, drop_holdout_rows, period_end_of_code).
++- Publication timestamps (director decision 1, Wave 4): Fetcher.request_full() keeps the response headers;
++  publication_info() records HTTP Last-Modified, Date and ETag and any release date printed on the page in the
++  MANIFEST notes (published_at_utc = the latest plausible one). They are used for available_at only where they are
++  later than the lag rule: an observed publication lag (Availability.observed_lag_days, only from a stored response
++  that is complete to the present, so never from holdout lines) and the first-seen floor of build_vintages (an
++  observation absent from an earlier complete snapshot cannot have been available before that snapshot).
+ 
+ Timestamps: obs_date, period_end, realtime_start and available_at are US/Eastern wall-clock times (tz-naive), the
+ convention of src/features/calendar.decision_ts; ingested_at is UTC (tz-naive). An observed_revision row takes its
+@@ -78,6 +86,12 @@ class FetchError(IngestionError):
+     pass
+ 
+ 
++class HoldoutFilterError(guard.IngestionRefused):
++    """A date filter could not verify its result (a data line or observation whose date cannot be parsed, no
++    recognised data line, or a cut that removed nothing where the response must extend into the holdout). Raised
++    before anything is written: the filter fails closed."""
++
++
+ # ---------------------------------------------------------------------------------------------------------------
+ # settings, catalog, holdout
+ # ---------------------------------------------------------------------------------------------------------------
+@@ -143,10 +157,19 @@ def begin(series_id: str, end_date: dt.date | None = None, catalog_path: Path |
+ 
+ 
+ def drop_holdout_rows(df: pd.DataFrame, date_col: str = "obs_date", root: Path = ROOT) -> tuple[pd.DataFrame, int]:
+-    """Drop observations dated on or after holdout_start unless the holdout is open. Returns (frame, n_dropped)."""
+-    if df.empty or holdout_open():
++    """Drop observations dated on or after holdout_start unless the holdout is open. Returns (frame, n_dropped).
++
++    Fails closed: a missing or unparseable date raises HoldoutFilterError (also while the holdout is open, so a
++    malformed date never reaches the store)."""
++    if df.empty:
++        return df, 0
++    dates = pd.to_datetime(df[date_col], errors="coerce")
++    bad = dates.isna()
++    if bad.any():
++        raise HoldoutFilterError(f"{int(bad.sum())} observation(s) without a parseable {date_col}; nothing stored")
++    if holdout_open():
+         return df, 0
+-    keep = pd.to_datetime(df[date_col]) < holdout_start(root)
++    keep = dates < holdout_start(root)
+     return df.loc[keep].copy(), int((~keep).sum())
+ 
+ 
+@@ -164,6 +187,107 @@ def sha256_bytes(b: bytes) -> str:
+ Transport = Callable[[urllib.request.Request, float], "tuple[int, dict, bytes]"]
+ 
+ 
++@dataclass(frozen=True)
++class Response:
++    body: bytes
++    headers: dict
++    status: int
++    url: str
++
++
++_MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
++           "november", "december")
++_PAGE_RELEASE_LINE = re.compile(r"(?i)\b(last\s+updated?|updated|release\s+date|released|date\s+of\s+release)\b")
++_PAGE_DATE_PATTERNS = (
++    (re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b"), lambda m: (int(m[1]), int(m[2]), int(m[3]))),
++    (re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b"), lambda m: (int(m[3]), int(m[1]), int(m[2]))),
++    (re.compile(r"(?i)\b(" + "|".join(_MONTHS) + r")\s+(\d{1,2}),?\s+(\d{4})\b"),
++     lambda m: (int(m[3]), _MONTHS.index(m[1].lower()) + 1, int(m[2]))),
++)
++
++
++def _http_date(v) -> pd.Timestamp | None:
++    """RFC 7231 HTTP date -> naive UTC timestamp, or None if absent or unparseable."""
++    if not v:
++        return None
++    import email.utils
++    try:
++        t = email.utils.parsedate_to_datetime(str(v))
++    except (TypeError, ValueError, IndexError):
++        return None
++    if t is None:
++        return None
++    ts = pd.Timestamp(t)
++    return ts.tz_convert("UTC").tz_localize(None) if ts.tzinfo is not None else ts
++
++
++def page_release_dates(lines: Iterable[str], max_lines: int = 200) -> list[dict]:
++    """Release or update dates printed on a page (lines naming a release or an update and holding one explicit date).
++    Only metadata lines are read (callers pass preamble lines, never data lines)."""
++    out = []
++    for i, ln in enumerate(lines):
++        if i >= max_lines:
++            break
++        if not _PAGE_RELEASE_LINE.search(ln):
++            continue
++        for rx, ymd in _PAGE_DATE_PATTERNS:
++            m = rx.search(ln)
++            if m:
++                try:
++                    d = pd.Timestamp(dt.date(*ymd(m)))
++                except ValueError:
++                    continue
++                out.append({"text": ln.strip()[:200], "date": d})
++                break
++    return out
++
++
++def publication_info(headers: dict | None, fetched_at: pd.Timestamp, page_dates: list[dict] | None = None) -> dict:
++    """Observed publication timestamps for the MANIFEST notes (director decision 1).
++
++    Records HTTP Last-Modified, Date and ETag as sent, Last-Modified in UTC, and release dates printed on the page.
++    published_at_utc is the latest plausible publication timestamp (not after fetched_at + 1 day, not before 1990):
++    the later of Last-Modified and a page release date (a page date counts from the end of that day). Later is the
++    conservative choice for both of its uses (observed lag; first-seen floor). Implausible values are recorded and
++    not used."""
++    h = {str(k).lower(): v for k, v in (headers or {}).items()}
++    fetched_at = pd.Timestamp(fetched_at)
++    note: dict = {}
++    for k in ("last-modified", "date", "etag"):
++        if h.get(k):
++            note[f"http_{k.replace('-', '_')}"] = str(h[k])[:200]
++    cands, implausible = [], []
++    lm = _http_date(h.get("last-modified"))
++    if lm is not None:
++        note["http_last_modified_utc"] = lm.isoformat()
++        cands.append((lm, "http_last_modified"))
++    for p in page_dates or []:
++        d = pd.Timestamp(p["date"]).normalize() + pd.Timedelta(days=1) - pd.Timedelta(microseconds=1)
++        note.setdefault("page_release_dates", []).append({"text": p["text"], "date": str(pd.Timestamp(p["date"]).date())})
++        cands.append((d, "page_release_date"))
++    ok = []
++    for t, basis in cands:
++        if t > fetched_at + pd.Timedelta(days=1) or t < pd.Timestamp("1990-01-01"):
++            implausible.append({"basis": basis, "value": t.isoformat()})
++        else:
++            ok.append((t, basis))
++    if implausible:
++        note["publication_timestamps_implausible"] = implausible
++    if ok:
++        t, basis = max(ok, key=lambda x: x[0])
++        note["published_at_utc"] = t.isoformat()
++        note["published_at_basis"] = basis
++    else:
++        note["published_at_utc"] = None
++        note["published_at_basis"] = "not shown by the source"
++    return note
++
++
++def published_at(rf: "RawFile") -> pd.Timestamp | None:
++    v = (rf.notes or {}).get("published_at_utc")
++    return pd.Timestamp(v) if v else None
++
++
+ def urllib_transport(req: urllib.request.Request, timeout: float) -> tuple[int, dict, bytes]:
+     try:
+         with urllib.request.urlopen(req, timeout=timeout) as r:
+@@ -213,6 +337,10 @@ class Fetcher:
+         self._last[host] = self.clock()
+ 
+     def request(self, url: str, data: bytes | None = None, headers: dict | None = None) -> bytes:
++        return self.request_full(url, data=data, headers=headers).body
++
++    def request_full(self, url: str, data: bytes | None = None, headers: dict | None = None) -> "Response":
++        """As request(), returning the body with the response headers (publication timestamps, decision 1)."""
+         host = urllib.parse.urlparse(url).hostname or ""
+         hdrs = {"User-Agent": self.user_agent(), "Accept-Encoding": "identity"}
+         hdrs.update(headers or {})
+@@ -225,7 +353,7 @@ class Fetcher:
+                 status, rh, body = None, {}, str(exc).encode()
+             self.log.append({"url": url, "status": status, "attempt": attempt})
+             if status is not None and 200 <= status < 300:
+-                return body
++                return Response(body=body, headers=dict(rh or {}), status=int(status), url=url)
+             if status in (401, 403, 404, 410):
+                 hint = " (BLS asks automated clients for a contact in the User-Agent; set LAB_CONTACT)" \
+                     if status == 403 else ""
+@@ -404,6 +532,8 @@ class Availability:
+     assumed_max_lag_days: float | None = None
+     assumed_basis: str | None = None
+     release_time: str = "10:00"
++    observed_lag_days: float | None = None       # publication lag observed in a complete response (decision 1)
++    observed_basis: str | None = None
+     report: dict = field(default_factory=dict)
+ 
+     def max_observed_lag_days(self) -> float | None:
+@@ -424,6 +554,11 @@ class Availability:
+             lag, rule = float(self.assumed_max_lag_days), "lag:assumed_max_release_lag_days"
+         else:
+             lag, rule = None, None
++        rule_lag = lag
++        olag = self.observed_lag_days
++        if olag is not None and np.isfinite(float(olag)) and (lag is None or float(olag) > lag):
++            # decision 1: an observed publication lag later than the rule's lag replaces it (later is conservative)
++            lag, rule = float(olag), "lag:observed_publication_lag"
+         rel = self.release_dates if self.release_dates is not None else pd.Series(dtype="datetime64[ns]")
+         rel_map = {pd.Timestamp(k): pd.Timestamp(v) for k, v in rel.items()}
+         avail, rules = [], []
+@@ -441,8 +576,10 @@ class Availability:
+                     f"no release date, catalog max_release_lag_days, observed lag or labelled assumption for "
+                     f"obs {pd.Timestamp(d).date()}; refusing to guess availability")
+         self.report = {"rule_for_undated_periods": rule, "lag_days_for_undated_periods": lag,
++                       "lag_days_before_observed_publication": rule_lag,
+                        "max_observed_release_lag_days": obs_lag, "catalog_max_release_lag_days": cat,
+-                       "assumed_max_release_lag_days": self.assumed_max_lag_days, "assumed_basis": self.assumed_basis}
++                       "assumed_max_release_lag_days": self.assumed_max_lag_days, "assumed_basis": self.assumed_basis,
++                       "observed_publication_lag_days": olag, "observed_publication_basis": self.observed_basis}
+         idx = obs.index
+         return pd.Series(avail, index=idx, dtype="datetime64[ns]"), pd.Series(rules, index=idx, dtype=object)
+ 
+@@ -450,8 +587,12 @@ class Availability:
+ # ---------------------------------------------------------------------------------------------------------------
+ # bitemporal store
+ # ---------------------------------------------------------------------------------------------------------------
++FIRST_SEEN_RULE = "observed_publication:first_seen_after_snapshot"
++
++
+ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], availability: Availability,
+-                   source: str, vintage_mode: str, rtol: float = 1e-9) -> pd.DataFrame:
++                   source: str, vintage_mode: str, rtol: float = 1e-9,
++                   snapshots: list[dict | None] | None = None) -> pd.DataFrame:
+     """Turn successive parsed versions into bitemporal rows.
+ 
+     versions: [(ingested_at, raw_sha256, obs)] in ingest order; obs has OBS_COLUMNS and optionally `available_at`
+@@ -459,11 +600,24 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
+     the explicit column, else availability.resolve() (reconstructed). A later version with a different value adds a
+     row with available_at = realtime_start = that version's ingested_at (rule "observed_revision") and closes the
+     previous row's realtime_end. Unchanged values add nothing, so re-ingesting identical data is idempotent.
++
++    snapshots (optional, aligned with versions; decision 1): None, or {"observed_from": earliest fetch time of the
++    version, "published_at": its observed publication timestamp or None, "covered_from"/"covered_until": the obs_date
++    range [from, until) in which the version is complete}. An observation first seen in version k although an earlier
++    complete version j covered its date was not published at j's fetch time; if the reconstructed available_at is not
++    after that time it is provably too early, and available_at becomes version k's publication timestamp (if later
++    than j's fetch) else its ingest time (rule FIRST_SEEN_RULE). Explicit (documented) availability is never changed.
+     """
+     current: dict[tuple, dict] = {}
+     rows: list[dict] = []
+-    for ingested_at, sha, obs in versions:
++    snaps = list(snapshots) if snapshots is not None else [None] * len(versions)
++    if len(snaps) != len(versions):
++        raise ValueError("snapshots must align with versions")
++    seen: list[dict] = []      # earlier complete snapshots: observed_from, covered_from, covered_until
++    for (ingested_at, sha, obs), snap in zip(versions, snaps):
+         if obs.empty:
++            if snap is not None and snap.get("covered_until") is not None:
++                seen.append(snap)
+             continue
+         obs = obs.copy()
+         obs["obs_date"] = pd.to_datetime(obs["obs_date"])
+@@ -480,10 +634,21 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
+             a, r = availability.resolve(need)
+             obs.loc[need.index, "available_at"] = a
+             obs.loc[need.index, "available_at_rule"] = r
++        obs["_explicit"] = explicit.to_numpy()
++        pub_k = (snap or {}).get("published_at")
+         for rec in obs.to_dict("records"):
+             k = (rec["series_id"], rec["obs_date"])
+             v = float(rec["value"])
+             prev = current.get(k)
++            if prev is None and seen and not rec["_explicit"]:
++                absent = [pd.Timestamp(s["observed_from"]) for s in seen
++                          if (s.get("covered_from") is None or rec["obs_date"] >= pd.Timestamp(s["covered_from"]))
++                          and rec["obs_date"] < pd.Timestamp(s["covered_until"])]
++                if absent and pd.Timestamp(rec["available_at"]) <= max(absent):
++                    a_max = max(absent)
++                    p = pd.Timestamp(pub_k) if pub_k is not None else None
++                    t = p if (p is not None and a_max < p <= pd.Timestamp(ingested_at)) else pd.Timestamp(ingested_at)
++                    rec["available_at"], rec["available_at_rule"] = t, FIRST_SEEN_RULE
+             if prev is None:
+                 row = {"series_id": rec["series_id"], "obs_date": rec["obs_date"],
+                        "realtime_start": pd.Timestamp(rec["available_at"]), "realtime_end": OPEN_END,
+@@ -503,6 +668,8 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
+                             "raw_sha256": sha, "source_series_id": rec.get("source_series_id")})
+                 rows.append(row)
+                 current[k] = row
++        if snap is not None and snap.get("covered_until") is not None:
++            seen.append(snap)
+     out = pd.DataFrame(rows, columns=STORE_COLUMNS)
+     for c in ("obs_date", "realtime_start", "realtime_end", "ingested_at", "available_at", "period_end"):
+         out[c] = pd.to_datetime(out[c])
+@@ -549,25 +716,133 @@ def write_source(rows: pd.DataFrame, source: str, root: Path = ROOT, path: Path
+ # ---------------------------------------------------------------------------------------------------------------
+ # text helpers
+ # ---------------------------------------------------------------------------------------------------------------
+-def holdout_cut_lines(content: bytes, date_of_line: Callable[[str], pd.Timestamp | None],
+-                      cut: pd.Timestamp) -> tuple[bytes, dict]:
+-    """Drop lines whose date (per date_of_line; None = not a data line) is on or after `cut`. Returns the kept bytes
+-    and a note with the full-response sha256, the number of dropped lines and whether the result is a byte prefix."""
+-    text = content.decode("utf-8-sig", errors="replace") if content[:3] == b"\xef\xbb\xbf" else content.decode(
++LineDates = Callable[[list[str]], "list[pd.Timestamp | None]"]
++_DATA_LIKE_FIRST = re.compile(r'^\s*"?\s*\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}')
++_NUMERIC_FIELD = re.compile(r'^\s*"?\s*[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?\s*"?\s*$')
++
++
++def _decode(content: bytes) -> str:
++    return content.decode("utf-8-sig", errors="replace") if content[:3] == b"\xef\xbb\xbf" else content.decode(
+         "utf-8", errors="replace")
+-    lines = text.splitlines(keepends=True)
+-    kept, dropped = [], 0
+-    for ln in lines:
+-        d = date_of_line(ln)
+-        if d is not None and d >= cut:
++
++
++def _looks_like_data(line: str, sep: str) -> bool:
++    """A metadata line must not look like an observation: no leading date token, and not three or more fields of
++    which at least two are numeric."""
++    if _DATA_LIKE_FIRST.match(line):
++        return True
++    fields = line.split(sep)
++    return len(fields) >= 3 and sum(bool(_NUMERIC_FIELD.match(f)) for f in fields) >= 2
++
++
++def _first_field(line: str, sep: str) -> str:
++    return line.split(sep, 1)[0].strip().strip('"').strip()
++
++
++def iso_date_field(sep: str = ","):
++    """Strict YYYY-MM-DD date in the first field (optionally quoted); anything else raises ValueError."""
++    def parse(line: str) -> pd.Timestamp:
++        tok = _first_field(line, sep)
++        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", tok):
++            raise ValueError(f"first field {tok[:40]!r} is not YYYY-MM-DD")
++        return pd.Timestamp(dt.date.fromisoformat(tok))
++    return parse
++
++
++_PERIOD_CODE = re.compile(r"(M(0[1-9]|1[0-3])|Q0[1-5]|S0[1-3]|A01)")
++
++
++def period_end_of_code(year: str, period: str) -> pd.Timestamp:
++    """Last day of the period a LABSTAT (year, period) pair covers; annual codes (M13, Q05, S03, A01) cover the year.
++    Used by line filters so that any period touching the holdout is dropped. Raises ValueError if unrecognised."""
++    y, p = str(year).strip(), str(period).strip().upper()
++    if not re.fullmatch(r"\d{4}", y) or not _PERIOD_CODE.fullmatch(p):
++        raise ValueError(f"year/period {y[:10]!r}/{p[:10]!r} not recognised")
++    yr = int(y)
++    if p in ("M13", "Q05", "S03", "A01", "S02"):
++        return pd.Timestamp(yr, 12, 31)
++    if p == "S01":
++        return pd.Timestamp(yr, 6, 30)
++    if p.startswith("M"):
++        return pd.Timestamp(yr, int(p[1:]), 1) + pd.offsets.MonthEnd(0)
++    return pd.Timestamp(yr, 3 * int(p[2]), 1) + pd.offsets.MonthEnd(0)
++
++
++def dated_lines_after_header(is_header: Callable[[str], bool], parse_date: Callable[[str], pd.Timestamp],
++                             what: str, sep: str = ",", header_first: bool = False) -> LineDates:
++    """Line classifier for holdout_cut_lines. Lines before the header row are metadata and must not look like data;
++    the header is not dated; after it every non-blank line is a data line whose date parse_date must recognise,
++    otherwise HoldoutFilterError (nothing is stored). header_first: the first non-blank line must be the header."""
++    def classify(lines: list[str]) -> list:
++        out, seen = [], False
++        for i, ln in enumerate(lines):
++            if not seen:
++                if is_header(ln):
++                    seen = True
++                elif ln.strip() and (header_first or _looks_like_data(ln, sep)):
++                    raise HoldoutFilterError(f"{what}: line {i + 1} comes before the header row and "
++                                             f"{'is not the header' if header_first else 'looks like data'}; "
++                                             "nothing stored")
++                out.append(None)
++                continue
++            if not ln.strip():
++                out.append(None)
++                continue
++            try:
++                out.append(pd.Timestamp(parse_date(ln)))
++            except (ValueError, TypeError, IndexError, OverflowError) as exc:
++                raise HoldoutFilterError(f"{what}: line {i + 1}: date not recognised ({exc}); holdout filter "
++                                         "cannot be verified, nothing stored") from None
++        if not seen:
++            raise HoldoutFilterError(f"{what}: no header row found; nothing stored")
++        return out
++    return classify
++
++
++def holdout_cut_lines(content: bytes, line_dates: LineDates, cut: pd.Timestamp, *, require_drop: bool = False,
++                      what: str = "response") -> tuple[bytes, dict]:
++    """Drop data lines dated on or after `cut`, failing closed. Returns the bytes to store and a MANIFEST note.
++
++    line_dates(lines) returns one entry per line: None for metadata (preamble, header, blank) or the line's date; it
++    raises HoldoutFilterError for a data line whose date it cannot parse. The cut then refuses (HoldoutFilterError,
++    before anything is written) if no data line was recognised, if require_drop is set and nothing was dropped (a
++    response that must extend into the holdout but showed no holdout line means its dates were not read), or if the
++    bytes to be stored, re-read with line_dates, are not exactly the kept data lines, all before the cut. The note
++    records the full-response sha256 and byte count, lines dropped and kept, and the last kept date; nothing about
++    the dropped lines beyond their count."""
++    cut = pd.Timestamp(cut)
++    lines = _decode(content).splitlines(keepends=True)
++    dates = line_dates([ln.rstrip("\r\n") for ln in lines])
++    if len(dates) != len(lines):
++        raise HoldoutFilterError(f"{what}: line classifier returned {len(dates)} dates for {len(lines)} lines")
++    kept, dropped, n_data, last_kept = [], 0, 0, None
++    for ln, d in zip(lines, dates):
++        if d is None:
++            kept.append(ln)
++            continue
++        n_data += 1
++        if d >= cut:
+             dropped += 1
+             continue
+         kept.append(ln)
+-    out = "".join(kept).encode("utf-8")
++        last_kept = d if last_kept is None or d > last_kept else last_kept
++    if n_data == 0:
++        raise HoldoutFilterError(f"{what}: no dated data line recognised; nothing stored")
++    if require_drop and dropped == 0:
++        raise HoldoutFilterError(f"{what}: no line dated on or after {cut.date()} although the response must extend "
++                                 "past it; the date layout was not read as expected, nothing stored")
++    stored = content if dropped == 0 else "".join(kept).encode("utf-8")
++    check = [d for d in line_dates([ln.rstrip("\r\n") for ln in _decode(stored).splitlines(keepends=True)])
++             if d is not None]
++    if len(check) != n_data - dropped or any(d >= cut for d in check):
++        raise HoldoutFilterError(f"{what}: re-reading the filtered bytes does not give the kept lines before "
++                                 f"{cut.date()}; nothing stored")
+     note = {"full_response_sha256": sha256_bytes(content), "full_response_bytes": len(content),
+-            "holdout_lines_dropped": dropped, "stored_is_byte_prefix": content.startswith(out) if dropped else True,
+-            "holdout_cut": str(cut.date())}
+-    return (content if dropped == 0 else out), note
++            "holdout_lines_dropped": dropped, "data_lines_kept": n_data - dropped,
++            "last_kept_date": str(last_kept.date()) if last_kept is not None else None,
++            "stored_is_byte_prefix": content.startswith(stored) if dropped else True,
++            "holdout_cut": str(cut.date()), "complete_response": dropped == 0}
++    return stored, note
+ 
+ 
+ def strip_tags(s: str) -> str:
+diff --git a/src/ingestion/frb_gsw.py b/src/ingestion/frb_gsw.py
+index adebc9c..a31a7e7 100644
+--- a/src/ingestion/frb_gsw.py
++++ b/src/ingestion/frb_gsw.py
+@@ -11,11 +11,25 @@ Vintages: the Board re-fits and replaces the file without an archive (catalog kn
+ from our first ingest; history before it is reconstructed with available_at = obs date + max release lag + one day
+ (catalog value if set, else the labelled assumption in sources.yaml). Values that change between our snapshots become
+ new vintages at the later ingest time.
++
++Holdout cut (audit wave4_pipeline finding 1): the cut fails closed. Lines before the "Date" header are metadata and
++must not look like data; after it every non-blank line must start with a YYYY-MM-DD date, otherwise nothing is stored
++(common.HoldoutFilterError). While the holdout is sealed at least one line must be dropped (the live file runs to the
++present, so a cut that drops nothing means the dates were not read), and the stored bytes are re-read to confirm that
++every kept date is before the cut. parse_csv() refuses any data row without a YYYY-MM-DD date.
++
++Publication timestamps (director decision 1): the MANIFEST note of each stored file records HTTP Last-Modified, Date
++and ETag and any release or update date printed in the preamble (common.publication_info). They change available_at
++only where later than the lag rule: (a) an observed publication lag = published_at - newest date in the file, taken
++only from a stored file that is the complete response (no line dropped), so never from holdout lines and never while
++the holdout is sealed; (b) the first-seen floor of common.build_vintages across snapshots (coverage: every date
++before the cut).
+ """
+ from __future__ import annotations
+ 
+ import datetime as dt
+ import io
++import math
+ import re
+ from dataclasses import dataclass, field
+ from pathlib import Path
+@@ -25,28 +39,52 @@ import pandas as pd
+ from src.ingestion import common as C
+ 
+ CATALOG_ID = "FRB_GSW_NOMINAL_CURVE"
+-_DATE_LINE = re.compile(r'^\s*"?(\d{4}-\d{2}-\d{2})"?\s*,')
++_HEADER = re.compile(r'^\s*"?Date"?\s*,')
++
++
++def _is_header(line: str) -> bool:
++    return bool(_HEADER.match(line))
++
+ 
++# Line classifier of the holdout cut: metadata before the "Date" header, then one YYYY-MM-DD date per data line.
++line_dates = C.dated_lines_after_header(_is_header, C.iso_date_field(","), CATALOG_ID, sep=",")
+ 
+-def _line_date(line: str):
+-    m = _DATE_LINE.match(line)
+-    return pd.Timestamp(m.group(1)) if m else None
++
++def preamble(content: bytes) -> list[str]:
++    lines = C._decode(content).splitlines()
++    hdr = next((i for i, ln in enumerate(lines) if _is_header(ln)), len(lines))
++    return lines[:hdr]
+ 
+ 
+ def parse_csv(content: bytes, columns: list[str], catalog_hash: str | None = None) -> tuple[pd.DataFrame, str]:
++    """Data rows after the "Date" header; every data row must carry a YYYY-MM-DD date (HoldoutFilterError
++    otherwise: a row whose date cannot be read is never silently dropped)."""
+     text = content.decode("utf-8-sig", errors="replace")
+     lines = text.splitlines()
+-    hdr = next((i for i, ln in enumerate(lines) if re.match(r'^\s*"?Date"?\s*,', ln)), None)
++    hdr = next((i for i, ln in enumerate(lines) if _is_header(ln)), None)
+     if hdr is None:
+         raise C.SchemaDriftError(f"{CATALOG_ID}: no header row starting with 'Date'")
+     df = pd.read_csv(io.StringIO("\n".join(lines[hdr:])), na_values=["NA", "NaN", "", "ND", "-999.99"])
+     df.columns = [str(c).strip() for c in df.columns]
+     h = C.SchemaContract(CATALOG_ID, tuple(["Date"] + list(columns))).check(df.columns, catalog_hash)
+-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+-    df = df.dropna(subset=["Date"])
++    raw = df["Date"].astype(str).str.strip().str.strip('"')
++    dates = pd.to_datetime(raw, format="%Y-%m-%d", errors="coerce")
++    bad = dates.isna() | ~raw.str.fullmatch(r"\d{4}-\d{2}-\d{2}")
++    if bad.any():
++        raise C.HoldoutFilterError(f"{CATALOG_ID}: {int(bad.sum())} data row(s) without a YYYY-MM-DD date")
++    df["Date"] = dates
+     return df, h
+ 
+ 
++def observed_lag_days(rf: C.RawFile, df: pd.DataFrame) -> float | None:
++    """Publication lag observed in one stored file: published_at - newest date, in whole days rounded up. Only for a
++    file that is the complete response (nothing dropped by the holdout cut); None otherwise."""
++    pub = C.published_at(rf)
++    if pub is None or not rf.notes.get("complete_response", False) or df.empty:
++        return None
++    return float(math.ceil((pub - pd.Timestamp(df["Date"].max())) / pd.Timedelta(days=1)))
++
++
+ @dataclass
+ class GswIngestor:
+     root: Path = C.ROOT
+@@ -75,18 +113,25 @@ class GswIngestor:
+         if self.fetcher is None:
+             raise C.FetchError(f"{self.catalog_id}: offline and nothing stored")
+         url = self.s.get("url") or entry["url"]
+-        content = self.fetcher.request(url)
++        resp = self.fetcher.request_full(url)
++        fetched_at = self.now or C.utcnow()
++        content = resp.body
+         cut = pd.Timestamp(end) + pd.Timedelta(days=1)       # keep lines dated up to end_date
+-        if not C.holdout_open():
++        sealed = not C.holdout_open()
++        if sealed:
+             cut = min(cut, C.holdout_start(self.root))
+-        stored, note = C.holdout_cut_lines(content, _line_date, cut)
+-        parse_csv(stored, self.columns(), entry.get("schema_hash"))   # schema contract before storing
++        # fail closed: every data line dated, at least one holdout line dropped while sealed, stored bytes re-read
++        stored, note = C.holdout_cut_lines(content, line_dates, cut, require_drop=sealed, what=self.catalog_id)
++        df, _ = parse_csv(stored, self.columns(), entry.get("schema_hash"))   # schema contract before storing
++        if len(df) and df["Date"].max() >= cut:
++            raise C.HoldoutFilterError(f"{self.catalog_id}: parsed dates reach the cut {cut.date()}; nothing stored")
++        note.update(C.publication_info(resp.headers, fetched_at, C.page_release_dates(preamble(stored))))
+         rf, _ = self.raw.save(source=self.catalog_id, logical="feds200628", filename="feds200628.csv",
+-                              content=stored, url=url, ingestor=self.name, notes=note, fetched_at=self.now)
++                              content=stored, url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
+         return [rf]
+ 
+     def build_rows(self, entry: dict) -> pd.DataFrame:
+-        versions = []
++        versions, snaps, lags, pubs = [], [], [], []
+         for rf in self.raw.versions(self.catalog_id, "feds200628"):
+             df, h = parse_csv(self.raw.read(rf), self.columns(), entry.get("schema_hash"))
+             self.report["schema_hash"] = h
+@@ -97,14 +142,33 @@ class GswIngestor:
+                                 "source_series_id": "feds200628:" + long["col"]})
+             obs, n = C.drop_holdout_rows(obs, "obs_date", self.root)
+             versions.append((rf.fetched_at, rf.sha256, obs))
++            cut = rf.notes.get("holdout_cut")
++            snaps.append({"observed_from": rf.fetched_at, "published_at": C.published_at(rf), "covered_from": None,
++                          "covered_until": pd.Timestamp(cut) if cut else None})
++            lag = observed_lag_days(rf, df)
++            if lag is not None:
++                lags.append(lag)
++            pubs.append({"raw": rf.path, "published_at_utc": rf.notes.get("published_at_utc"),
++                         "basis": rf.notes.get("published_at_basis"),
++                         "complete_response": bool(rf.notes.get("complete_response", False)),
++                         "observed_lag_days": lag})
+         if not versions:
+             raise C.FetchError(f"{self.catalog_id}: no stored file")
++        olag = max(lags) if lags else None
+         avail = C.Availability(frequency="D", release_dates=None,
+                                catalog_max_lag_days=entry.get("max_release_lag_days"),
+                                assumed_max_lag_days=self.s.get("assumed_max_release_lag_days"),
+                                assumed_basis=self.s.get("assumed_basis"),
+-                               release_time=self.s.get("release_time_et", "00:00"))
+-        rows = C.build_vintages(versions, avail, self.catalog_id, "snapshot+reconstructed")
++                               release_time=self.s.get("release_time_et", "00:00"),
++                               observed_lag_days=olag,
++                               observed_basis=("max over complete stored responses of published_at - newest date"
++                                               if olag is not None else None))
++        rows = C.build_vintages(versions, avail, self.catalog_id, "snapshot+reconstructed", snapshots=snaps)
++        self.report["publication"] = {
++            "files": pubs, "observed_lag_days": olag,
++            "status": ("observed lag used where later than the lag rule" if olag is not None else
++                       "no observed lag: every stored file was cut at the holdout (its newest lines are holdout "
++                       "lines and are not read) or the source showed no publication timestamp")}
+         self.report.update({"availability": avail.report, "rows": int(len(rows)),
+                             "rules": rows["available_at_rule"].value_counts().to_dict(),
+                             "first_obs": str(rows["obs_date"].min().date()) if len(rows) else None,
+diff --git a/src/ingestion/frb_h15.py b/src/ingestion/frb_h15.py
+index da92f0c..2eead56 100644
+--- a/src/ingestion/frb_h15.py
++++ b/src/ingestion/frb_h15.py
+@@ -6,12 +6,22 @@ followed by a "Time Period" header row and one row per date; "ND"/"NC" mark miss
+ in sources.yaml (FRB_H15.package_url) with {from} and {to} placeholders (MM/DD/YYYY), so the request itself ends before
+ the holdout and the response is stored unmodified. Columns are resolved by their Series Description (patterns in
+ sources.yaml); exactly one column must match each pattern.
++
++Date filter (fails closed, audit wave4_pipeline finding 1): every data row after "Time Period" must carry a
++YYYY-MM-DD (daily) or YYYY-MM (monthly) date; a row whose date cannot be parsed stops ingestion before anything is
++stored (common.HoldoutFilterError), so the holdout check on the parsed dates covers every row of the stored bytes.
++The response must also end on or before the requested {to} date.
++
++Publication timestamps (director decision 1): HTTP Last-Modified, Date and ETag are recorded in the MANIFEST note. An
++observed publication lag (published_at - newest date) is used only where the response is complete to the present
++(requested {to} on or after the fetch date, which cannot happen while the holdout is sealed).
+ """
+ from __future__ import annotations
+ 
+ import csv
+ import datetime as dt
+ import io
++import math
+ import re
+ from dataclasses import dataclass, field
+ from pathlib import Path
+@@ -23,6 +33,24 @@ from src.ingestion import common as C
+ CATALOG_ID = "FRB_H15"
+ 
+ 
++def _ddp_dates(col: pd.Series) -> pd.Series:
++    """Strict DDP dates: YYYY-MM-DD, or YYYY-MM (first of month). Any other value raises HoldoutFilterError."""
++    raw = col.astype(str).str.strip()
++    day = raw.str.fullmatch(r"\d{4}-\d{2}-\d{2}")
++    mon = raw.str.fullmatch(r"\d{4}-\d{2}")
++    out = pd.Series(pd.NaT, index=col.index, dtype="datetime64[ns]")
++    if day.any():
++        out[day] = pd.to_datetime(raw[day], format="%Y-%m-%d", errors="coerce")
++    if mon.any():
++        out[mon] = pd.to_datetime(raw[mon], format="%Y-%m", errors="coerce")
++    bad = out.isna()
++    if bad.any():
++        first = raw[bad].iloc[0][:40]
++        raise C.HoldoutFilterError(f"{CATALOG_ID}: {int(bad.sum())} data row(s) with an unrecognised date "
++                                   f"(first: {first!r}); nothing stored")
++    return out
++
++
+ def parse_ddp_csv(content: bytes) -> tuple[pd.DataFrame, dict[str, str], dict[str, str]]:
+     """Return (data with a Date column and one column per series identifier, id -> description, id -> unit)."""
+     rows = list(csv.reader(io.StringIO(content.decode("utf-8-sig", errors="replace"))))
+@@ -33,11 +61,12 @@ def parse_ddp_csv(content: bytes) -> tuple[pd.DataFrame, dict[str, str], dict[st
+     ids = [c.strip() for c in rows[hdr_i][1:]]
+     desc = dict(zip(ids, [c.strip() for c in lab["series description"][1:]]))
+     unit = dict(zip(ids, [c.strip() for c in lab.get("unit", [""] * (len(ids) + 1))[1:]]))
+-    data = pd.DataFrame([r for r in rows[hdr_i + 1:] if r and r[0].strip()], columns=None)
++    data = pd.DataFrame([r for r in rows[hdr_i + 1:] if r and "".join(r).strip()], columns=None)
++    if data.empty:
++        data = pd.DataFrame(columns=["Date"] + ids)
+     data = data.iloc[:, : len(ids) + 1]
+     data.columns = ["Date"] + ids
+-    data["Date"] = pd.to_datetime(data["Date"], errors="coerce")
+-    data = data.dropna(subset=["Date"])
++    data["Date"] = _ddp_dates(data["Date"])
+     for c in ids:
+         data[c] = pd.to_numeric(data[c].replace({"ND": None, "NC": None, "NA": None}), errors="coerce")
+     return data, desc, unit
+@@ -71,13 +100,22 @@ class H15Ingestor:
+         if self.fetcher is None:
+             raise C.FetchError(f"{self.catalog_id}: offline and nothing stored")
+         url = tmpl.replace("{from}", start.strftime("%m/%d/%Y")).replace("{to}", end.strftime("%m/%d/%Y"))
+-        content = self.fetcher.request(url)
+-        data, _, _ = parse_ddp_csv(content)
+-        if len(data) and not C.holdout_open() and data["Date"].max() >= C.holdout_start(self.root):
++        resp = self.fetcher.request_full(url)
++        fetched_at = self.now or C.utcnow()
++        content = resp.body
++        data, _, _ = parse_ddp_csv(content)            # fails closed on any data row without a parseable date
++        if data.empty:
++            raise C.HoldoutFilterError(f"{self.catalog_id}: no dated data row in the response; not stored")
++        if not C.holdout_open() and data["Date"].max() >= C.holdout_start(self.root):
+             raise C.guard.IngestionRefused(f"{self.catalog_id}: response extends into the holdout; not stored")
++        if data["Date"].max() > pd.Timestamp(end):
++            raise C.HoldoutFilterError(f"{self.catalog_id}: response extends past the requested end {end}; not stored")
++        note = {"from": str(start), "to": str(end),
++                "complete_response": bool(pd.Timestamp(end) >= pd.Timestamp(fetched_at).normalize()
++                                          - pd.Timedelta(days=1))}
++        note.update(C.publication_info(resp.headers, fetched_at))
+         rf, _ = self.raw.save(source=self.catalog_id, logical="ddp_package", filename="h15.csv", content=content,
+-                              url=url, ingestor=self.name, notes={"from": str(start), "to": str(end)},
+-                              fetched_at=self.now)
++                              url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
+         return [rf]
+ 
+     def resolve(self, desc: dict[str, str]) -> dict[str, str]:
+@@ -94,9 +132,17 @@ class H15Ingestor:
+         return out
+ 
+     def build_rows(self, entry: dict) -> pd.DataFrame:
+-        versions = []
++        versions, snaps, lags = [], [], []
+         for rf in self.raw.versions(self.catalog_id, "ddp_package"):
+             data, desc, unit = parse_ddp_csv(self.raw.read(rf))
++            pub = C.published_at(rf)
++            if pub is not None and rf.notes.get("complete_response") and len(data):
++                lags.append(float(math.ceil((pub - data["Date"].max()) / pd.Timedelta(days=1))))
++            to = rf.notes.get("to")
++            frm = rf.notes.get("from")
++            snaps.append({"observed_from": rf.fetched_at, "published_at": pub,
++                          "covered_from": pd.Timestamp(frm) if frm else None,
++                          "covered_until": (pd.Timestamp(to) + pd.Timedelta(days=1)) if to else None})
+             res = self.resolve(desc)
+             self.report["resolved_series"] = {k: {"id": v, "description": desc[v], "unit": unit.get(v)}
+                                               for k, v in res.items()}
+@@ -110,12 +156,19 @@ class H15Ingestor:
+             versions.append((rf.fetched_at, rf.sha256, obs))
+         if not versions:
+             raise C.FetchError(f"{self.catalog_id}: no stored file")
++        olag = max(lags) if lags else None
+         avail = C.Availability(frequency="D", catalog_max_lag_days=entry.get("max_release_lag_days"),
+                                assumed_max_lag_days=self.s.get("assumed_max_release_lag_days"),
+                                assumed_basis=self.s.get("assumed_basis"),
+-                               release_time=self.s.get("release_time_et", "00:00"))
+-        rows = C.build_vintages(versions, avail, self.catalog_id, "snapshot+reconstructed")
+-        self.report.update({"availability": avail.report, "rows": int(len(rows))})
++                               release_time=self.s.get("release_time_et", "00:00"),
++                               observed_lag_days=olag,
++                               observed_basis=("max over complete stored responses of published_at - newest date"
++                                               if olag is not None else None))
++        rows = C.build_vintages(versions, avail, self.catalog_id, "snapshot+reconstructed", snapshots=snaps)
++        self.report.update({"availability": avail.report, "rows": int(len(rows)),
++                            "publication": {"observed_lag_days": olag,
++                                            "status": "observed lag used where later than the lag rule"
++                                            if olag is not None else "no complete-to-present response stored"}})
+         return rows
+ 
+     def rebuild(self, store_file: Path | None = None) -> pd.DataFrame:
+diff --git a/src/ingestion/release_calendar.py b/src/ingestion/release_calendar.py
+index a24385a..cd1f287 100644
+--- a/src/ingestion/release_calendar.py
++++ b/src/ingestion/release_calendar.py
+@@ -17,7 +17,7 @@ import re
+ 
+ import pandas as pd
+ 
+-from src.ingestion.common import PERIOD_OFFSET, period_end, strip_tags
++from src.ingestion.common import PERIOD_OFFSET, HoldoutFilterError, period_end, strip_tags
+ 
+ MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december"]
+@@ -90,7 +90,10 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None
+             try:
+                 rel = pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
+             except ValueError:
+-                continue
++                # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
++                # calendar_series(before=...) works on these dates)
++                raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY date; "
++                                         "nothing stored") from None
+             per = _parse_period(text, freq)
+             rule = "text"
+             if per is None:
+@@ -106,8 +109,12 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None
+ 
+ 
+ def calendar_series(cal: pd.DataFrame, before: pd.Timestamp | None = None) -> pd.Series:
+-    """period -> release_date, optionally keeping only releases strictly before `before` (the holdout start)."""
++    """period -> release_date, optionally keeping only releases strictly before `before` (the holdout start).
++    Fails closed: a row without a parseable release date or period raises HoldoutFilterError."""
+     if cal.empty:
+         return pd.Series(dtype="datetime64[ns]")
+-    c = cal if before is None else cal[pd.to_datetime(cal["release_date"]) < pd.Timestamp(before)]
++    rd = pd.to_datetime(cal["release_date"], errors="coerce")
++    if rd.isna().any() or pd.to_datetime(cal["period"], errors="coerce").isna().any():
++        raise HoldoutFilterError("release calendar row without a parseable release date or period")
++    c = cal if before is None else cal[rd < pd.Timestamp(before)]
+     return pd.Series(pd.to_datetime(c["release_date"]).values, index=pd.DatetimeIndex(c["period"]))
+diff --git a/src/ingestion/sources.yaml b/src/ingestion/sources.yaml
+index 4558bc0..763124a 100644
+--- a/src/ingestion/sources.yaml
++++ b/src/ingestion/sources.yaml
+@@ -113,6 +113,12 @@ BLS_CPS_WEEKLY_EARNINGS_DECILES:
+ BLS_CES_PAYROLLS:
+   prefix: ce
+   release_code: empsit
++  # Director decision 4 (Wave 4); written into every run's metrics.json (availability, limitations) by src.run.
++  vintage_limitation: >-
++    Revised series (monthly revisions and annual benchmarks) entered at the latest revision with first-release
++    availability dates (no first-print archive is cleared). The baseline payroll term therefore carries revision
++    information that was not available at the decision date. Assumed, not shown, to bias the baseline toward
++    hindsight, which would make C1 and C2 harder to pass.
+   frequency: M
+   start_year: 1975
+   mapping_files: [industry, datatype]
+@@ -126,6 +132,12 @@ BLS_CES_PAYROLLS:
+ BLS_CPS_UNEMPLOYMENT:
+   prefix: ln
+   release_code: empsit
++  # Director decision 4 (Wave 4); written into every run's metrics.json (availability, limitations) by src.run.
++  vintage_limitation: >-
++    Seasonally adjusted series whose history is revised (annual seasonal-factor revisions) entered at the latest
++    revision with first-release availability dates (no first-print archive is cleared). The baseline unemployment term
++    therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias
++    the baseline toward hindsight, which would make C1 and C2 harder to pass.
+   frequency: M
+   start_year: 1975
+   mapping_files: []
+diff --git a/src/run.py b/src/run.py
+index ea32848..b9317f3 100644
+--- a/src/run.py
++++ b/src/run.py
+@@ -1,15 +1,26 @@
+ """Entry point for every recorded result: python -m src.run experiments/<id>/config.yaml (spec section 10).
+ 
+-Run contract (unchanged from Wave 0): refuse on a dirty git tree; run tests/test_leakage.py and
+-tests/test_known_answer.py and refuse if they fail; create experiments/<id>/runs/<UTC timestamp>/; increment the trial
++Run contract (Wave 0, with the Wave 4 precondition gate): refuse on a dirty git tree; run tests/test_leakage.py and
++tests/test_known_answer.py and refuse if they fail; run steps 1 to 4 below (prepare(): no target value) and, if a
++confirmatory config's card preconditions are not all met, record the stop under experiments/<id>/precondition_checks/
++without counting a trial and stop; otherwise create experiments/<id>/runs/<UTC timestamp>/; increment the trial
+ counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
+-trial number. A preflight (inputs exist, frozen card and frozen mapping present) refuses before anything is counted.
++trial number. A preflight (inputs exist, frozen card and frozen mapping present; a confirmatory config records every
++required interpretation and maps the card's preconditions to checks) refuses before anything is counted.
++
++Preconditions (audit wave4_pipeline finding 2): every precondition of the frozen card is mapped in the config
++(preconditions.card_map, matched by the sha256 of the card text) to checks run by code. For a confirmatory config a
++card precondition that failed, could not be verified, or is not mapped stops the run before any target value: no pass
++or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so) and no trial
++is counted. Exploratory configs record the same statuses and continue.
+ 
+ Experiment body (builder, Wave 4), run_experiment():
+   1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
+   2. build every feature through src.asof.as_of at each decision date (src/features/design.py);
+-  3. preconditions (C1: decile history start and revision status; C2: CE tables with documented release dates give
+-     at least ten non-overlapping origins, else the test is downgraded to exploratory and stops here) -> preconditions.json;
++  3. preconditions (C1: decile history start and revision status, and the MDE of step 4; C2: CE tables with
++     documented release dates give at least ten non-overlapping origins, else the test is downgraded to exploratory
++     and stops here); each card precondition is pass, fail or unverified -> preconditions.json; the readings of the
++     card that no recorded decision covers (config `interpretations`) and the run's limitations go into metrics.json;
+   4. the walk-forward design is fixed from dates and features only (src.models.walkforward.design_from_dates: first
+      origin and every training window, with the explicit embargo rule target_end(s) + embargo_days < t, target_end
+      = the decision date horizon months later), and the minimum detectable effect is simulated for exactly that
+@@ -94,6 +105,14 @@ def _write_json(path: Path, obj) -> None:
+ # ---------------------------------------------------------------------------------------------------------------
+ def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
+     problems = []
++    if cfg.get("confirmatory"):
++        missing = [k for k in REQUIRED_INTERPRETATIONS if k not in (cfg.get("interpretations") or {})]
++        if missing:
++            problems.append(f"confirmatory config does not record the interpretations {missing}")
++        card_p = root / cfg.get("frozen_card", "")
++        card = yaml.safe_load(card_p.read_text()) if card_p.is_file() else {}
++        if (card or {}).get("preconditions") and not (cfg.get("preconditions") or {}).get("card_map"):
++            problems.append("confirmatory config maps no card precondition to a check (preconditions.card_map)")
+     for p in cfg.get("inputs", []):
+         if not (root / p).exists():
+             problems.append(f"input missing: {p}")
+@@ -216,26 +235,149 @@ def registry_family_pvalues(root: Path, own_id: str, own_p: float, exclude_run:
+     return {"ids": ids, "pvalues": pv, "sources": src, "complete": all(h in found or h == own_id for h in ids)}
+ 
+ 
+-def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFrame | None = None,
+-                   trial_number: int | None = None) -> dict:
++class _ListHandler(logging.Handler):
++    """Collects formatted log lines before the run directory exists (prepare() runs before the trial is counted)."""
++
++    def __init__(self):
++        super().__init__()
++        self.lines: list[str] = []
++        fmt = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
++        fmt.converter = time.gmtime
++        self.setFormatter(fmt)
++
++    def emit(self, record):
++        self.lines.append(self.format(record))
++
++
++STOP_STATUSES = ("precondition_not_met", "downgraded_exploratory")
++
++
++def card_precondition_status(cfg: dict, card: dict, checks: dict) -> list[dict]:
++    """One entry per precondition of the frozen card (in card order), evaluated from the config's card_map.
++
++    A card precondition with no mapping, a mapping whose text_sha256 does not match the card text, or a mapped check
++    that was not run is "unverified". Otherwise "pass" if every mapped check passed, "fail" if any failed,
++    "pending" if the only open check is one evaluated later in prepare() (the MDE), else "unverified"."""
++    items = list(card.get("preconditions") or [])
++    cmap = {}
++    for e in (cfg.get("preconditions", {}) or {}).get("card_map") or []:
++        i = int(e["card_index"])
++        if i < 0 or i >= len(items):
++            raise ValueError(f"preconditions.card_map names card precondition {i}; the card has {len(items)}")
++        cmap[i] = e
++    out = []
++    for i, text in enumerate(items):
++        sha = hashlib.sha256(str(text).encode()).hexdigest()[:16]
++        e = cmap.get(i)
++        rec = {"card_index": i, "text": text, "text_sha256": sha, "binding": True,
++               "on_fail": (e or {}).get("on_fail", "refuse"), "checks": list((e or {}).get("checks") or [])}
++        if e is None or not rec["checks"]:
++            rec.update(status="unverified", reason="no check is mapped to this card precondition in the config")
++        elif str(e.get("text_sha256", "")) != sha:
++            rec.update(status="unverified", reason="config card_map text_sha256 does not match the frozen card text")
++        else:
++            st = {c: (checks.get(c) or {}).get("status", "not run") for c in rec["checks"]}
++            rec["check_status"] = st
++            vals = set(st.values())
++            if vals == {"pass"}:
++                rec["status"] = "pass"
++            elif vals & {"fail", "fail_downgrade"}:
++                rec["status"] = "fail"
++            elif vals <= {"pass", "pending"}:
++                rec["status"] = "pending"
++            else:
++                rec["status"] = "unverified"
++        out.append(rec)
++    return out
++
++
++def _precondition_decision(cfg: dict, cards: list[dict], confirmatory: bool) -> tuple[str | None, str | None]:
++    """(stop status or None, reason). Confirmatory: any binding card precondition failed or unverified stops the run
++    before any target value (downgrade where the card says so); exploratory: recorded only, unless the config sets
++    on_unverified: refuse."""
++    bad = [c for c in cards if c["status"] in ("fail", "unverified")]
++    if not bad:
++        return None, None
++    down = [c for c in bad if c["status"] == "fail" and c.get("on_fail") == "downgrade"]
++    if confirmatory or (cfg.get("preconditions", {}) or {}).get("on_unverified", "record") == "refuse":
++        if down and confirmatory:
++            return "downgraded_exploratory", "card precondition failed; the card downgrades the test to exploratory: " \
++                + "; ".join(c["text"][:120] for c in down)
++        return "precondition_not_met", "card precondition(s) " + ", ".join(
++            f"{c['card_index']} ({c['status']})" for c in bad) + " not met: no pass or fail is reported"
++    return None, None
++
++
++def _resolve_setting(cfg: dict, path: str):
++    cur = cfg
++    for k in str(path).split("."):
++        if not isinstance(cur, dict) or k not in cur:
++            return None
++        cur = cur[k]
++    return cur
++
++
++def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
++    """The readings of the frozen card that the config declares (config `interpretations`), each checked against the
++    setting the code uses (a mismatch refuses the run before anything is counted), plus facts computed from features
++    only (no target): how many decision dates the C rounding reading decides."""
++    from src.features.design import c_rounding
++    from src.regimes.core_cpi import regime_c
++    decl = dict(cfg.get("interpretations") or {})
++    for k, v in decl.items():
++        if isinstance(v, dict) and v.get("setting") is not None and "value" in v:
++            got = _resolve_setting(cfg, v["setting"])
++            if got != v["value"]:
++                raise ValueError(f"interpretation {k}: declared {v['setting']} = {v['value']!r} but the config "
++                                 f"sets {got!r}")
++    facts = {"code_constants": {"hodrick_1b_dependent_variable": "r1q", "hodrick_1b_null_resid": "demean",
++                                "ivx_dependent_variable": "r1q", "ivx_regressors": "one term column, no controls",
++                                "stambaugh_dependent_variable": "rx12", "stambaugh_controls": [],
++                                "w_moments_include_current_quarter": True,
++                                "target_curve_row_tolerance_days": 5, "lag_rx12_curve_row_tolerance_days": 10}}
++    rounding = c_rounding(cfg)
++    facts["c_rule_rounding_applied"] = rounding
++    if feats is not None and "core_g12" in feats:
++        thr = float(cfg.get("features", {}).get("C", {}).get("threshold_pct", 3.0))
++        x = feats["core_g12"].to_numpy(dtype=float)
++        a = regime_c(x, thr)
++        b = regime_c(np.floor(x * 10.0 + 0.5) / 10.0, thr)
++        ok = np.isfinite(a) & np.isfinite(b)
++        facts["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] = int((a[ok] != b[ok]).sum())
++        facts["c_rule_dates_with_core_change"] = int(ok.sum())
++    return {"declared": decl, "facts": facts,
++            "note": "readings not covered by a recorded decision (audit/wave4_pipeline.md finding 7 and related "
++                    "findings), recorded before any target data load; changing one after target data are loaded is a "
++                    "new trial"}
++
++
++REQUIRED_INTERPRETATIONS = ("c_rule_rounding", "hodrick_series", "subperiod_specification", "w_standardization",
++                            "stambaugh_ivx", "target_and_lag_tolerance", "undated_period_availability",
++                            "curve_baseline_lag", "revised_baseline_series")
++
++
++def prepare(cfg: dict, root: Path = ROOT, store: pd.DataFrame | None = None) -> dict:
++    """Steps 1 to 4 (card, store, mapping, features, preconditions, design, MDE): no target value is computed and
++    nothing is counted. main() calls this before the trial counter moves; a confirmatory config whose binding card
++    preconditions are not all met stops here (ctx["stop"]) and is recorded without a trial."""
+     from src.asof import validate_store
+-    from src.evaluation import inference as inf
+-    from src.features import curve
+     from src.features.calendar import decision_dates
+-    from src.features.design import (AUX, FWD, build_features, build_targets, full_sample_cp, make_cp_feature_fn,
+-                                     realizable)
++    from src.features.design import AUX, FWD, build_features, realizable
+     from src.features.pit import PointInTime
+     from src.ingestion.common import holdout_open, holdout_start
+     from src.models import walkforward as wf
+-    from src.regimes.core_cpi import label_periods
+ 
+-    run_dir = Path(run_dir)
+-    run_dir.mkdir(parents=True, exist_ok=True)
+-    log = _logger(run_dir)
+-    alpha = float(cfg.get("inference", {}).get("alpha", 0.05))
++    handler = _ListHandler()
++    log = logging.getLogger(f"src.run.prepare.{id(handler)}")
++    log.setLevel(logging.INFO)
++    log.handlers.clear()
++    log.addHandler(handler)
++    log.propagate = False
++    ctx: dict = {"log_lines": handler.lines, "stop": None}
+     m: dict = {"experiment_id": cfg["experiment_id"], "hypothesis_id": cfg["hypothesis_id"],
+                "confirmatory": bool(cfg.get("confirmatory", False)), "status": "running",
+-               "trial_number": trial_number, "config_sha256": _cfg_hash(cfg)}
++               "trial_number": None, "config_sha256": _cfg_hash(cfg)}
++    ctx["m"] = m
+ 
+     # 1. card, store, mapping ------------------------------------------------------------------------------------
+     card_path = root / cfg["frozen_card"]
+@@ -275,48 +417,102 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
+     sample = sample.loc[complete.loc[sample.index]]
+     log.info("sample %s to %s, %d dates, %d incomplete dates dropped", sample.index.min().date(),
+              sample.index.max().date(), len(sample), len(dropped))
++    m["interpretations"] = interpretation_record(cfg, sample)
++    m["availability"] = availability_summary(store, cfg)
++    m["limitations"] = limitations(m["availability"])
+ 
+-    # 3. preconditions -------------------------------------------------------------------------------------------
++    # 3. preconditions from data (no target) ------------------------------------------------------------------------
+     real = realizable(pit, sample.index, cfg, hs)
+-    pre = preconditions(cfg, sample, real, pit, root,
+-                        target_ends(sample.index, int(cfg.get("target", {}).get("horizon_months", 12))))
+-    _write_json(run_dir / "preconditions.json", pre)
++    hm = int(cfg.get("target", {}).get("horizon_months", 12))
++    tend = target_ends(sample.index, hm)
++    pre = preconditions(cfg, sample, real, pit, root, tend)
++    pre["checks"]["mde_recorded_before_targets"] = {"status": "pending",
++                                                    "rule": "MDE simulated for this design before any target value"}
++    pre["card"] = card_precondition_status(cfg, card, pre["checks"])
++    stop, why = _precondition_decision(cfg, pre["card"], m["confirmatory"])
++    ctx.update({"card": card, "store": store, "pit": pit, "mapping": mapping, "hs": hs, "sample": sample,
++                "real": real, "dropped": dropped, "regime": regime, "preds": preds, "base": base, "fwd": fwd,
++                "aux": aux, "use_cp": use_cp, "hm": hm, "tend": tend, "pre": pre})
++    if stop is None:
++        # 4. design and MDE, before any target value ------------------------------------------------------------
++        wc = cfg.get("walk_forward", {})
++        emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
++        fo = wc.get("first_origin", {})
++        rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), hm,
++                                          condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)),
++                                          target_end=tend)
++        wfd = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend)
++        m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
++                       "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
++                       "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
++                       "first_forecast_origin_from_dates": wfd["first_origin"], "embargo_days": emb, "cw_lags": cwl,
++                       "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; "
++                                       "target_end(s) = decision date horizon_months after s (shift_decision_date)",
++                       "horizon_months": hm, "holdout_start": hs, "regime_column": regime, "predictors": preds,
++                       "baseline": base}
++        mde = compute_mde(cfg, sample, real, wfd, preds, base, regime, root)
++        ok = bool(mde.get("design")) and "grid" in mde
++        pre["checks"]["mde_recorded_before_targets"] = {
++            "status": "pass" if ok else "fail", "rule": "MDE simulated for this design before any target value",
++            "mde_status": mde.get("status", "computed"), "detectable": mde.get("detectable")}
++        pre["card"] = card_precondition_status(cfg, card, pre["checks"])
++        stop, why = _precondition_decision(cfg, pre["card"], m["confirmatory"])
++        log.info("MDE computed from dates and features only: %s",
++                 {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
++        ctx.update({"emb": emb, "cwl": cwl, "rule": rule, "wfd": wfd, "first_test": wfd["first_origin"],
++                    "mde": mde})
++    else:
++        pre["checks"]["mde_recorded_before_targets"] = {
++            "status": "not evaluated", "rule": "MDE simulated for this design before any target value",
++            "reason": "an earlier card precondition was not met"}
++    binding = [c for c in pre["card"] if c["binding"]]
++    pre["binding_all_pass"] = all(c["status"] == "pass" for c in binding)
++    pre["enforcement"] = ("confirmatory: every card precondition must pass before any target value; otherwise the "
++                          "run stops, is recorded without a trial and reports no pass or fail" if m["confirmatory"]
++                          else "exploratory: preconditions recorded, not enforced")
++    pre["stop"] = stop
++    pre["stop_reason"] = why
+     m["preconditions"] = pre
+-    if pre.get("downgrade"):
+-        m["status"] = "downgraded_exploratory"
+-        m["note"] = pre["downgrade"]
+-        log.warning("downgraded to exploratory before any target data load: %s", pre["downgrade"])
++    ctx["stop"] = stop
++    if stop is not None:
++        m["status"] = stop
++        m["confirmatory_status"] = stop
++        m["note"] = why
++        log.warning("stopped before any target value: %s", why)
++    else:
++        m["confirmatory_status"] = "valid" if m["confirmatory"] else "exploratory"
++    return ctx
++
++
++def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFrame | None = None,
++                   trial_number: int | None = None, prepared: dict | None = None) -> dict:
++    from src.evaluation import inference as inf
++    from src.features.design import build_targets, full_sample_cp, make_cp_feature_fn
++    from src.models import walkforward as wf
++
++    ctx = prepared if prepared is not None else prepare(cfg, root, store)
++    run_dir = Path(run_dir)
++    run_dir.mkdir(parents=True, exist_ok=True)
++    with open(run_dir / "log.txt", "a") as f:
++        f.writelines(ln + "\n" for ln in ctx["log_lines"])
++    log = _logger(run_dir)
++    alpha = float(cfg.get("inference", {}).get("alpha", 0.05))
++    m = ctx["m"]
++    m["trial_number"] = trial_number
++    m["trial_counted"] = trial_number is not None
++    pre = ctx["pre"]
++    _write_json(run_dir / "preconditions.json", pre)
++    if ctx["stop"] is not None:
+         _write_json(run_dir / "metrics.json", m)
++        log.warning("no target value computed; status %s", m["status"])
+         return m
+-    unverified = [k for k, v in pre["checks"].items() if v.get("status") == "unverified"]
+-    failed = [k for k, v in pre["checks"].items() if v.get("status") == "fail"]
+-    if failed:
+-        raise PreconditionFailed(f"preconditions failed: {failed}")
+-    if unverified and cfg.get("preconditions", {}).get("on_unverified", "record") == "refuse":
+-        raise PreconditionFailed(f"preconditions unverified: {unverified}")
+-    m["confirmatory_status"] = ("exploratory" if not m["confirmatory"] else
+-                                "precondition_unverified" if unverified else "valid")
+-
+-    # 4. design and MDE, before any target value -----------------------------------------------------------------
+-    wc = cfg.get("walk_forward", {})
+-    emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
+-    hm = int(cfg.get("target", {}).get("horizon_months", 12))
+-    tend = target_ends(sample.index, hm)
+-    fo = wc.get("first_origin", {})
+-    rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), hm,
+-                                      condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)),
+-                                      target_end=tend)
+-    wfd = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend)
+-    first_test = wfd["first_origin"]
+-    m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
+-                   "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
+-                   "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
+-                   "first_forecast_origin_from_dates": first_test, "embargo_days": emb, "cw_lags": cwl,
+-                   "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; "
+-                                   "target_end(s) = decision date horizon_months after s (shift_decision_date)",
+-                   "horizon_months": hm, "holdout_start": hs, "regime_column": regime, "predictors": preds,
+-                   "baseline": base}
+-    mde = compute_mde(cfg, sample, real, wfd, preds, base, regime, root)
++    if m["confirmatory"] and not pre.get("binding_all_pass"):
++        raise PreconditionFailed("confirmatory run reached step 4 with a card precondition not met")
++    store, pit, hs, sample, real = ctx["store"], ctx["pit"], ctx["hs"], ctx["sample"], ctx["real"]
++    regime, preds, base, fwd, aux, use_cp = (ctx["regime"], ctx["preds"], ctx["base"], ctx["fwd"], ctx["aux"],
++                                             ctx["use_cp"])
++    hm, tend, emb, cwl, rule, first_test, mde = (ctx["hm"], ctx["tend"], ctx["emb"], ctx["cwl"], ctx["rule"],
++                                                 ctx["first_test"], ctx["mde"])
+     _write_json(run_dir / "mde.json", mde)
+     m["mde"] = mde
+     log.info("MDE recorded before targets: %s", {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
+@@ -370,6 +566,8 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
+         m["unweighted_mechanism"] = _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp, tend)
+ 
+     # 9. threshold, Holm --------------------------------------------------------------------------------------------
++    if m["confirmatory"] and not (m.get("preconditions") or {}).get("binding_all_pass"):
++        raise PreconditionFailed("refusing to report pass or fail: a card precondition is not met")
+     m["threshold"], own_p = evaluate_threshold(cfg, m, alpha)
+     fam = registry_family_pvalues(root, cfg["hypothesis_id"], own_p, exclude_run=run_dir)
+     adj = inf.holm(fam["pvalues"])
+@@ -384,7 +582,6 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
+     clauses = m["threshold"]["clauses"]
+     m["threshold"]["pass"] = bool(all(c["pass"] for c in clauses.values() if c["pass"] is not None))
+     m["promotion_gate_spec7"] = promotion_gate(cfg, m)
+-    m["availability"] = availability_summary(store, cfg)
+     m["status"] = "completed"
+ 
+     # 10. outputs --------------------------------------------------------------------------------------------------
+@@ -498,7 +695,7 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
+                   tend: pd.Series | None = None) -> dict:
+     from src.models.walkforward import count_nonoverlapping
+     checks: dict = {}
+-    out = {"checks": checks, "downgrade": None}
++    out = {"checks": checks}
+     kinds = cfg.get("preconditions", {}).get("checks", [])
+     if "decile_history_and_revisions" in kinds:
+         from src.features.labor import D1, MED
+@@ -526,8 +723,9 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
+                                            "first_documented_origin": sample.index[ok.to_numpy()].min()
+                                            if ok.any() else None}
+         if n < n_min:
+-            out["downgrade"] = (f"CE quintile tables with documented release dates give {n} non-overlapping origins, "
+-                                f"fewer than {n_min}: C2 downgraded to exploratory before any target data load")
++            checks["ce_documented_origins"]["reading"] = (
++                "CE quintile tables with documented release dates give fewer non-overlapping origins than required; "
++                "card C2 downgrades the test to exploratory before any target data load")
+     return out
+ 
+ 
+@@ -588,7 +786,7 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series
+         hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
+         methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
+         hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
+-               "null_resid": hr["null_resid"],
++               "null_resid": hr["null_resid"], "dependent_variable": "r1q", "regressors": names,
+                "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12); "
+                        "null_resid 'demean' is the joint null that nothing predicts (Hodrick 1992); the sign test "
+                        "never decides on Hodrick 1B alone (largest p across methods)"}
+@@ -677,6 +875,9 @@ def _persistence(cfg, data, blk, preds, regime, terms, alpha) -> dict:
+         except ValueError as exc:
+             r["ivx"] = {"status": f"not computed: {exc}"}
+         r["x_column"] = xcol
++        r["specification"] = {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
++                              "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
++                                      "horizon_periods": int(ic.get("ivx_horizon_periods", h))}}
+         res[tname] = r
+     out["by_term"] = res
+     out["status"] = "ok"
+@@ -852,13 +1053,35 @@ def promotion_gate(cfg, m) -> dict:
+ 
+ 
+ def availability_summary(store: pd.DataFrame, cfg) -> dict:
++    """Per series: availability rules used, vintage mode, source, resolved IDs, and whether its values are revised
++    values stored at the latest revision with first-release availability (sources.yaml vintage_limitation; director
++    decision 4, audit finding 5)."""
++    from src.ingestion.common import load_settings
++    settings = load_settings()
+     out = {}
+     for (sid, rule), n in store.groupby(["series_id", "available_at_rule"]).size().items():
+         out.setdefault(sid, {"rules": {}})["rules"][rule] = int(n)
+     for sid, g in store.groupby("series_id"):
++        out.setdefault(sid, {"rules": {}})
+         out[sid]["vintage_mode"] = sorted(g["vintage_mode"].dropna().unique().tolist())
+         out[sid]["source"] = sorted(g["source"].dropna().unique().tolist())
+         out[sid]["source_series_id"] = sorted(g["source_series_id"].dropna().astype(str).unique().tolist())[:5]
++        notes = [str((settings.get(src) or {}).get("vintage_limitation") or "").strip() for src in out[sid]["source"]]
++        notes = [n for n in notes if n]
++        out[sid]["revised_values_at_latest_vintage"] = bool(notes)
++        if notes:
++            out[sid]["vintage_limitation"] = notes[0] if len(notes) == 1 else notes
++    return out
++
++
++def limitations(avail: dict) -> list[dict]:
++    """Run-level limitations derived from the store (written into every metrics.json, so a model card cannot omit
++    them): series whose revised values enter at the latest revision with first-release availability."""
++    out = []
++    for sid, a in sorted(avail.items()):
++        if a.get("revised_values_at_latest_vintage"):
++            out.append({"series": sid, "source": a.get("source"), "kind": "revised_series_at_latest_vintage",
++                        "limitation": a.get("vintage_limitation")})
+     return out
+ 
+ 
+@@ -938,6 +1161,10 @@ def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1
+                     "inputs_sha256", {}).get(cfg.get("store")) if (recorded[0] / "run_meta.json").exists() else None}
+         _write_json(out / "reproduction_meta.json", meta)
+         mm = run_experiment(cfg, out, root, store=store, trial_number=None)
++        if mm.get("status") != recorded[1].get("status"):
++            print(f"{cp}: reproduction status {mm.get('status')} differs from the recorded {recorded[1].get('status')}",
++                  file=sys.stderr)
++            status = 1
+         cmp = _compare(recorded[1], mm)
+         worst = max((abs(v["delta"]) for v in cmp.values() if v["delta"] is not None), default=0.0)
+         _write_json(out / "comparison.json", {"max_abs_delta": worst, "tolerance": tol, "deltas": cmp})
+@@ -951,6 +1178,26 @@ def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1
+ # ---------------------------------------------------------------------------------------------------------------
+ # entry point
+ # ---------------------------------------------------------------------------------------------------------------
++def record_uncounted(cfg: dict, out: Path, ctx: dict | None, extra: dict, tb: str | None) -> Path:
++    """Record a stop before the trial counter moved (precondition not met, card downgrade, or an error in steps 1 to
++    4) under experiments/<id>/precondition_checks/<timestamp>/: preconditions.json, metrics.json (trial_counted
++    false, trial_number null, no threshold) and log.txt. Nothing here is a result."""
++    out.mkdir(parents=True, exist_ok=False)
++    m = dict(ctx["m"]) if ctx else {"experiment_id": cfg.get("experiment_id"), "hypothesis_id": cfg.get("hypothesis_id"),
++                                    "confirmatory": bool(cfg.get("confirmatory")), "config_sha256": _cfg_hash(cfg)}
++    m.update(extra)
++    m["trial_number"] = None
++    m["trial_counted"] = False
++    if ctx:
++        _write_json(out / "preconditions.json", ctx["pre"])
++    _write_json(out / "metrics.json", m)
++    with open(out / "log.txt", "w") as f:
++        f.writelines(ln + "\n" for ln in (ctx or {}).get("log_lines", []))
++        if tb:
++            f.write(tb)
++    return out
++
++
+ def main(argv: list[str]) -> int:
+     if argv and argv[0] == "--reproduce":
+         if len(argv) < 2:
+@@ -974,7 +1221,23 @@ def main(argv: list[str]) -> int:
+     if tests.returncode != 0:
+         print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
+         return 1
+-    run_dir = cfg_path.parent / "runs" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
++    # steps 1 to 4 (features, preconditions, design, MDE; no target value) run before the trial counter moves
++    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
++    try:
++        ctx = prepare(cfg, ROOT)
++    except Exception as exc:
++        rec = record_uncounted(cfg, cfg_path.parent / "precondition_checks" / stamp, None,
++                               {"status": "failed_before_count", "error": f"{type(exc).__name__}: {exc}"},
++                               traceback.format_exc())
++        print(f"stopped before any target value; no trial counted: {rec.relative_to(ROOT)}: "
++              f"{type(exc).__name__}: {exc}", file=sys.stderr)
++        return 1
++    if ctx["stop"] is not None:
++        rec = record_uncounted(cfg, cfg_path.parent / "precondition_checks" / stamp, ctx, {}, None)
++        print(json.dumps({"precondition_record": str(rec.relative_to(ROOT)), "status": ctx["stop"],
++                          "trial_counted": False}))
++        return 0 if ctx["stop"] == "downgraded_exploratory" else 1
++    run_dir = cfg_path.parent / "runs" / stamp
+     run_dir.mkdir(parents=True)
+     state = load_state()
+     state["trial_count"] = int(state.get("trial_count", 0)) + 1
+@@ -986,7 +1249,7 @@ def main(argv: list[str]) -> int:
+             "config_sha256": _cfg_hash(cfg)}
+     _write_json(run_dir / "run_meta.json", meta)
+     try:
+-        metrics = run_experiment(cfg, run_dir, ROOT, trial_number=state["trial_count"])
++        metrics = run_experiment(cfg, run_dir, ROOT, trial_number=state["trial_count"], prepared=ctx)
+     except Exception as exc:
+         failure = {"experiment_id": cfg.get("experiment_id"), "hypothesis_id": cfg.get("hypothesis_id"),
+                    "confirmatory": bool(cfg.get("confirmatory")), "status": "failed",
+diff --git a/tests/test_pipeline_experiment.py b/tests/test_pipeline_experiment.py
+index 0e3060d..6c67d78 100644
+--- a/tests/test_pipeline_experiment.py
++++ b/tests/test_pipeline_experiment.py
+@@ -99,6 +99,30 @@ def test_run_uses_conservative_inference_and_explicit_embargo(c1_run):
+     assert m["walk_forward"]["settings"]["target_end_source"] == "explicit"
+ 
+ 
++def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
++    """Wave 4 audit fixes (findings 2, 5, 7): every card precondition passed before targets, every unrecorded reading
++    is in metrics.json with its code facts, and the revised baseline series are flagged and listed as limitations."""
++    out, m, _ = c1_run
++    pre = m["preconditions"]
++    assert pre["binding_all_pass"] is True and [c["status"] for c in pre["card"]] == ["pass", "pass"]
++    assert pre["checks"]["mde_recorded_before_targets"]["status"] == "pass"
++    assert json.loads((out / "preconditions.json").read_text())["card"][1]["card_index"] == 1
++    it = m["interpretations"]
++    assert set(R.REQUIRED_INTERPRETATIONS) <= set(it["declared"])
++    assert it["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
++    assert isinstance(it["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"], int)
++    hod = m["coefficients"]["hodrick_1b"]
++    assert hod["dependent_variable"] == "r1q" and hod["null_resid"] == "demean"
++    spec = m["coefficients"]["persistence"]["by_term"]["W_1mC"]["specification"]
++    assert spec["stambaugh"]["controls"] == [] and spec["ivx"]["dependent_variable"] == "r1q"
++    assert all("spec" in s for s in m["subperiods"] if s.get("has_data"))
++    lim = {x["series"] for x in m["limitations"]}
++    assert lim == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
++    av = m["availability"]
++    assert av["CES_TOTAL_NONFARM_SA"]["revised_values_at_latest_vintage"] is True
++    assert av["CPI_U_NSA_CORE"]["revised_values_at_latest_vintage"] is False
++
++
+ def test_null_effect_is_not_promoted(tmp_path):
+     root, world, tr = build_world(tmp_path / "null", effect_b=0.0, seed=21)
+     m = R.run_experiment(_cfg("C1", n_sims=50), tmp_path / "run", root, store=C.read_store(root))
+@@ -151,6 +175,7 @@ def test_c2_downgrades_before_target_load_without_documented_ce_dates(synthetic_
+     m = R.run_experiment(cfg, tmp_path / "run", root, store=store)
+     assert m["status"] == "downgraded_exploratory"
+     assert m["preconditions"]["checks"]["ce_documented_origins"]["n_nonoverlapping_documented"] == 0
++    assert m["preconditions"]["card"][0]["status"] == "fail" and "threshold" not in m
+     for f in ("mde.json", "predictions.parquet", "features.parquet"):
+         assert not (tmp_path / "run" / f).exists()
+     assert (tmp_path / "run" / "metrics.json").exists()
+diff --git a/tests/test_pipeline_failclosed.py b/tests/test_pipeline_failclosed.py
+new file mode 100644
+index 0000000..c00a014
+--- /dev/null
++++ b/tests/test_pipeline_failclosed.py
+@@ -0,0 +1,378 @@
++"""Fail-closed date filters and observed publication timestamps (Wave 4 audit fixes: audit/wave4_pipeline.md finding
++1 and 11, director decision 1). SYNTHETIC fixtures only (tests/test_pipeline_synthetic.py); no network.
++
++Every malformed-date fixture must stop ingestion with HoldoutFilterError before the affected raw file, its MANIFEST
++row or any store row is written."""
++import csv
++import datetime as dt
++import hashlib
++import json
++
++import numpy as np
++import pandas as pd
++import pytest
++
++from src.ingestion import common as C
++from src.ingestion import frb_gsw
++from src.ingestion import release_calendar as RC
++from src.ingestion.bls_labstat import check_api_holdout, parse_api_response
++from src.ingestion.registry import get
++from tests.test_pipeline_synthetic import (GSW_URL, HOLDOUT, SYNTHETIC_LABEL, FakeTransport, World, fetcher, listing,
++                                           make_root, tsv)
++
++NOW = pd.Timestamp("2026-12-15 12:00")
++LM = "Tue, 08 Dec 2026 15:30:00 GMT"
++
++
++def _manifest(root):
++    p = root / "data" / "MANIFEST.csv"
++    if not p.exists():
++        return []
++    with open(p, newline="") as f:
++        return list(csv.DictReader(f))
++
++
++def _gsw_world(tmp_path, seed=5):
++    root = make_root(tmp_path)
++    world = World(seed=seed)
++    world.make_curve(pd.Series(dtype=float))
++    return root, world, FakeTransport(world)
++
++
++def _serve_gsw(tr, edit=None, headers=None):
++    """Transport serving the synthetic curve file, optionally edited line by line, with the given headers."""
++    def t(req, timeout):
++        if req.full_url == GSW_URL:
++            tr.requests.append(req.full_url)
++            body = tr.world.gsw_csv()
++            if edit is not None:
++                body = edit(body.decode()).encode()
++            return 200, dict(headers or {}), body
++        return tr(req, timeout)
++    return t
++
++
++def _lines(text):
++    return text.split("\n")
++
++
++def _reformat_dates(text, pred, fmt):
++    out = []
++    for ln in _lines(text):
++        tok = ln.split(",", 1)[0]
++        if len(tok) == 10 and tok[4] == "-" and tok[:2] in ("19", "20") and pred(tok):
++            d = pd.Timestamp(tok)
++            ln = d.strftime(fmt) + ln[10:]
++        out.append(ln)
++    return "\n".join(out)
++
++
++def _first_holdout_line_us_format(text):
++    done = {"n": 0}
++
++    def pred(tok):
++        if tok >= "2024-01-01" and done["n"] == 0:
++            done["n"] = 1
++            return True
++        return False
++    return _reformat_dates(text, pred, "%m/%d/%Y")
++
++
++def _all_lines_us_format(text):
++    return _reformat_dates(text, lambda tok: True, "%m/%d/%Y")
++
++
++def _invalid_pre_holdout_date(text):
++    out, done = [], False
++    for ln in _lines(text):
++        if not done and ln.startswith("2019-"):
++            ln, done = "2019-13-01" + ln[10:], True
++        out.append(ln)
++    return "\n".join(out)
++
++
++def _truncated_before_holdout(text):
++    return "\n".join(ln for ln in _lines(text) if not ln.startswith(("2024-", "2025-")))
++
++
++def _data_line_before_header(text):
++    out = []
++    for ln in _lines(text):
++        if ln.startswith("Date,"):
++            out.append("2024-02-02,1.0,2.0,3.0")
++        out.append(ln)
++    return "\n".join(out)
++
++
++@pytest.mark.parametrize("edit", [_first_holdout_line_us_format, _all_lines_us_format, _invalid_pre_holdout_date,
++                                  _truncated_before_holdout, _data_line_before_header],
++                         ids=["one_holdout_line_mmddyyyy", "every_line_mmddyyyy", "invalid_pre_holdout_date",
++                              "no_holdout_line_while_sealed", "data_like_line_before_header"])
++def test_gsw_cut_fails_closed_on_malformed_dates(tmp_path, edit):
++    root, world, tr = _gsw_world(tmp_path)
++    with pytest.raises(C.HoldoutFilterError):
++        get("FRB_GSW_NOMINAL_CURVE", root=root, fetcher=fetcher(_serve_gsw(tr, edit)), now=NOW).ingest()
++    assert not (root / "data" / "raw" / "FRB_GSW_NOMINAL_CURVE").exists(), "nothing written to raw storage"
++    assert not any(r["series_id"] == "FRB_GSW_NOMINAL_CURVE" for r in _manifest(root)), "no MANIFEST row"
++    assert not C.store_path(root).exists(), "no store written"
++
++
++def test_gsw_stored_file_is_verified_and_records_publication_timestamps(tmp_path):
++    root, world, tr = _gsw_world(tmp_path)
++
++    def with_release_line(text):
++        return text.replace("Series description lines would be here (synthetic)",
++                            "Last updated: December 8, 2026 (synthetic)", 1)
++    ing = get("FRB_GSW_NOMINAL_CURVE", root=root, now=NOW,
++              fetcher=fetcher(_serve_gsw(tr, with_release_line, {"Last-Modified": LM, "ETag": '"synthetic"'})))
++    rows = ing.ingest()
++    (man,) = [r for r in _manifest(root) if r["series_id"] == "FRB_GSW_NOMINAL_CURVE"]
++    note = json.loads(man["notes"])
++    assert note["holdout_lines_dropped"] > 0 and note["data_lines_kept"] > 0
++    assert pd.Timestamp(note["last_kept_date"]) < HOLDOUT and note["complete_response"] is False
++    assert note["http_last_modified"] == LM and note["http_last_modified_utc"] == "2026-12-08T15:30:00"
++    assert note["http_etag"] == '"synthetic"'
++    assert note["page_release_dates"][0]["date"] == "2026-12-08"
++    assert pd.Timestamp(note["published_at_utc"]) >= pd.Timestamp("2026-12-08 15:30")
++    assert note["published_at_basis"] in ("page_release_date", "http_last_modified")
++    text = (root / man["path"]).read_text()
++    assert SYNTHETIC_LABEL in text
++    data = [ln for ln in text.splitlines() if ln[:2] in ("19", "20")]
++    assert len(data) == note["data_lines_kept"] and max(pd.to_datetime([d.split(",")[0] for d in data])) < HOLDOUT
++    # while sealed, the newest lines are holdout lines: no observed lag is derived and the lag rule stands
++    pub = ing.report["publication"]
++    assert pub["observed_lag_days"] is None and pub["files"][0]["complete_response"] is False
++    assert set(rows["available_at_rule"]) == {"lag:assumed_max_release_lag_days"}
++    assert (rows["obs_date"] < HOLDOUT).all()
++
++
++def test_gsw_parse_refuses_rows_without_iso_dates():
++    cols = ["BETA0"]
++    ok = b"preamble\nDate,BETA0\n2020-01-02,1.0\n"
++    df, _ = frb_gsw.parse_csv(ok, cols)
++    assert list(df["Date"]) == [pd.Timestamp("2020-01-02")]
++    for bad in (b"preamble\nDate,BETA0\n2020-01-02,1.0\n01/03/2020,1.0\n", b"Date,BETA0\n2020-02-30,1.0\n",
++                b"Date,BETA0\n,1.0\n"):
++        with pytest.raises(C.HoldoutFilterError):
++            frb_gsw.parse_csv(bad, cols)
++
++
++def test_holdout_cut_lines_verifies_its_result():
++    cut = pd.Timestamp("2024-01-01")
++    body = b"note line\nDate,X\n2023-12-29,1\n2024-01-02,2\n\n"
++    stored, note = C.holdout_cut_lines(body, frb_gsw.line_dates, cut, require_drop=True)
++    assert stored == b"note line\nDate,X\n2023-12-29,1\n\n"
++    assert note["holdout_lines_dropped"] == 1 and note["data_lines_kept"] == 1 and note["stored_is_byte_prefix"] is False
++    assert note["full_response_sha256"] == hashlib.sha256(body).hexdigest()
++    assert "2024-01-02" not in json.dumps(note), "nothing about dropped lines beyond their count"
++    # nothing to drop: unchanged bytes unless the response must reach the holdout
++    early = b"Date,X\n2023-12-29,1\n"
++    assert C.holdout_cut_lines(early, frb_gsw.line_dates, cut)[0] == early
++    with pytest.raises(C.HoldoutFilterError):
++        C.holdout_cut_lines(early, frb_gsw.line_dates, cut, require_drop=True)
++    with pytest.raises(C.HoldoutFilterError):                       # no data line at all
++        C.holdout_cut_lines(b"Date,X\n", frb_gsw.line_dates, cut)
++    with pytest.raises(C.HoldoutFilterError):                       # no header
++        C.holdout_cut_lines(b"just text\n", frb_gsw.line_dates, cut)
++
++    calls = {"n": 0}
++
++    def inconsistent(lines):                                        # different answers on re-read
++        calls["n"] += 1
++        out = frb_gsw.line_dates(lines)
++        return out if calls["n"] == 1 else [None] * len(lines)
++    with pytest.raises(C.HoldoutFilterError):
++        C.holdout_cut_lines(body, inconsistent, cut)
++
++
++def test_h15_refuses_rows_with_unparseable_dates(tmp_path):
++    root = make_root(tmp_path)
++    desc = {"S3M": "3-month constant maturity (synthetic)", "S1Y": "1-year constant maturity (synthetic)",
++            "S2Y": "2-year constant maturity (synthetic)", "S3Y": "3-year constant maturity (synthetic)",
++            "S5Y": "5-year constant maturity (synthetic)"}
++    head = ['"Series Description",' + ",".join(f'"{d}"' for d in desc.values()),
++            '"Unit:",' + ",".join('"Percent:_Per_Year"' for _ in desc),
++            '"Time Period",' + ",".join(f'"{k}"' for k in desc)]
++    url = "https://www.federalreserve.gov/datadownload/Output.aspx?synthetic=1&from={from}&to={to}&filetype=csv"
++    for bad_date in ("2019/01/15", "Jan 15 2019", ""):
++        lines = head + ["2019-01-14," + ",".join(["1.00"] * 5), bad_date + "," + ",".join(["1.00"] * 5)]
++        body = ("\n".join(lines) + "\n").encode()
++        ing = get("FRB_H15", root=root, fetcher=fetcher(lambda r, t, b=body: (200, {}, b)), now=NOW,
++                  overrides={"package_url": url})
++        with pytest.raises(C.HoldoutFilterError):
++            ing.fetch(dt.date(2019, 12, 31))
++        assert not (root / "data" / "raw" / "FRB_H15").exists()
++    # a well-formed response records the publication headers
++    lines = head + ["2019-01-14," + ",".join(["1.00"] * 5)]
++    body = ("\n".join(lines) + "\n").encode()
++    ing = get("FRB_H15", root=root, fetcher=fetcher(lambda r, t: (200, {"Last-Modified": LM}, body)), now=NOW,
++              overrides={"package_url": url})
++    (rf,) = ing.fetch(dt.date(2019, 12, 31))
++    assert rf.notes["http_last_modified"] == LM and rf.notes["complete_response"] is False
++
++
++def _flatfile_world(tmp_path, edit_rows=None):
++    root = make_root(tmp_path)
++    world = World(seed=12)
++    tr = FakeTransport(world)
++    sid = world.ids["CPS_UNEMPLOYMENT_RATE_SA"]
++    rows = [[sid, d.year, f"M{d.month:02d}", f"{v:.1f}", ""] for d, v in world.series["CPS_UNEMPLOYMENT_RATE_SA"]
++            .items()]
++    rows += [[sid, y, "M13", "5.0", ""] for y in (2022, 2023, 2024)]        # annual averages
++    if edit_rows is not None:
++        rows = edit_rows(rows)
++    tr.files["ln/ln.data.1.AllData"] = tsv(["series_id", "year", "period", "value", "footnote_codes"], rows)
++    tr.files["ln/"] = listing("ln", ["ln.data.1.AllData", "ln.series"])
++    bls = dict(C.load_settings()["bls"])
++    bls["values_via"] = "flatfile"
++    return root, world, tr, {"bls": bls}
++
++
++def test_bls_flatfile_filter_drops_holdout_periods_and_verifies(tmp_path):
++    root, world, tr, ov = _flatfile_world(tmp_path)
++    rows = get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW, overrides=ov).ingest()
++    (man,) = [r for r in _manifest(root) if r["path"].split("/")[3] == "ln_data_1_AllData"]
++    note = json.loads(man["notes"])
++    assert note["holdout_lines_dropped"] > 0 and pd.Timestamp(note["last_kept_date"]) < HOLDOUT
++    body = (root / man["path"]).read_text().splitlines()
++    assert body[0].startswith("series_id\tyear\tperiod")
++    assert all(int(ln.split("\t")[1]) < HOLDOUT.year for ln in body[1:] if ln.strip())
++    assert (rows["obs_date"] < HOLDOUT).all() and len(rows) > 0
++
++
++@pytest.mark.parametrize("bad", [("2O24", "M01"), ("2023", "M1"), ("2023", "13"), ("", "M05")],
++                         ids=["letter_in_year", "short_period", "bare_number_period", "empty_year"])
++def test_bls_flatfile_filter_fails_closed_on_malformed_lines(tmp_path, bad):
++    def edit(rows):
++        r = list(rows[10])
++        r[1], r[2] = bad
++        return rows[:10] + [r] + rows[11:]
++    root, world, tr, ov = _flatfile_world(tmp_path, edit)
++    with pytest.raises(C.HoldoutFilterError):
++        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW, overrides=ov).ingest()
++    assert not any(r["path"].split("/")[3] == "ln_data_1_AllData" for r in _manifest(root))
++    assert not C.store_path(root).exists()
++
++
++def test_bls_api_responses_are_checked_before_storage(tmp_path):
++    def resp(points):
++        return json.dumps({"status": "REQUEST_SUCCEEDED", "Results": {"series": [
++            {"seriesID": "SYNTHX", "data": [{"year": y, "period": p, "value": "1"} for y, p in points]}]}}).encode()
++    assert len(check_api_holdout(resp([("2023", "M12"), ("2023", "M13")]), HOLDOUT)) == 2
++    with pytest.raises(C.HoldoutFilterError):
++        check_api_holdout(resp([("2023", "M12"), ("2024", "M01")]), HOLDOUT)
++    for bad in (("2023", "M1"), ("23", "M01"), ("2023", "X01")):
++        with pytest.raises(C.HoldoutFilterError):
++            parse_api_response(resp([bad]))
++    # through the ingestor: a response that holds a holdout period is never stored
++    root = make_root(tmp_path)
++    world = World(seed=13)
++    tr = FakeTransport(world)
++
++    def leaky(req, timeout):
++        status, h, body = tr(req, timeout)
++        if "publicAPI" in req.full_url:
++            js = json.loads(body)
++            js["Results"]["series"][0]["data"].insert(0, {"year": "2024", "period": "M01", "value": "1"})
++            body = json.dumps(js).encode()
++        return status, h, body
++    with pytest.raises(C.HoldoutFilterError):
++        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(leaky), now=NOW).ingest()
++    assert not any(r["path"].split("/")[3].startswith("api_") for r in _manifest(root))
++
++
++def test_other_date_filters_fail_closed():
++    with pytest.raises(C.HoldoutFilterError):
++        C.drop_holdout_rows(pd.DataFrame({"obs_date": [pd.Timestamp("2020-01-01"), None], "v": [1, 2]}))
++    with pytest.raises(C.HoldoutFilterError):
++        C.drop_holdout_rows(pd.DataFrame({"obs_date": ["2020-01-01", "not a date"], "v": [1, 2]}))
++    kept, n = C.drop_holdout_rows(pd.DataFrame({"obs_date": pd.to_datetime(["2023-12-31", "2024-01-01"])}))
++    assert len(kept) == 1 and n == 1
++    with pytest.raises(C.HoldoutFilterError):
++        RC.parse_archive_index('<li>CPI for March 2001 <a href="/news.release/archives/cpi_13452001.htm">x</a></li>',
++                               "cpi", "M")
++    assert C.period_end_of_code("2023", "M12") == pd.Timestamp("2023-12-31")
++    assert C.period_end_of_code("2023", "M02") == pd.Timestamp("2023-02-28")
++    assert C.period_end_of_code("2023", "M13") == pd.Timestamp("2023-12-31")
++    assert C.period_end_of_code("2023", "Q02") == pd.Timestamp("2023-06-30")
++    assert C.period_end_of_code("2023", "S01") == pd.Timestamp("2023-06-30")
++    assert C.period_end_of_code("2023", "A01") == pd.Timestamp("2023-12-31")
++    for y, p in (("2023", "M00"), ("2023", "Q6"), ("202", "M01"), ("2023", "")):
++        with pytest.raises(ValueError):
++            C.period_end_of_code(y, p)
++
++
++def test_fetcher_keeps_headers_and_publication_info_is_bounded():
++    f = C.Fetcher(transport=lambda r, t: (200, {"Last-Modified": LM, "Date": LM}, b"x"),
++                  settings={"defaults": {"min_interval_seconds": {"default": 0.0}}}, sleep=lambda s: None)
++    r = f.request_full("https://example.invalid/x")
++    assert r.body == b"x" and r.headers["Last-Modified"] == LM and f.request("https://example.invalid/x") == b"x"
++    info = C.publication_info({"last-modified": LM}, NOW)
++    assert info["published_at_utc"] == "2026-12-08T15:30:00" and info["published_at_basis"] == "http_last_modified"
++    future = C.publication_info({"Last-Modified": "Fri, 01 Jan 2027 00:00:00 GMT"}, NOW)
++    assert future["published_at_utc"] is None and future["publication_timestamps_implausible"]
++    none = C.publication_info({}, NOW)
++    assert none["published_at_utc"] is None and none["published_at_basis"] == "not shown by the source"
++    assert C.publication_info({"Last-Modified": "garbage"}, NOW)["published_at_utc"] is None
++
++
++def test_observed_publication_lag_replaces_a_shorter_lag_rule():
++    obs = pd.DataFrame({"obs_date": pd.to_datetime(["2020-01-02"]), "period_end": pd.to_datetime(["2020-01-02"])})
++    a, r = C.Availability("D", assumed_max_lag_days=14, release_time="00:00", observed_lag_days=30).resolve(obs)
++    assert r.iloc[0] == "lag:observed_publication_lag" and a.iloc[0] == pd.Timestamp("2020-02-02")
++    a, r = C.Availability("D", assumed_max_lag_days=14, release_time="00:00", observed_lag_days=5).resolve(obs)
++    assert r.iloc[0] == "lag:assumed_max_release_lag_days" and a.iloc[0] == pd.Timestamp("2020-01-17")
++    # the observed lag is taken only from a stored file that is the complete response
++    df = pd.DataFrame({"Date": pd.to_datetime(["2025-12-26"])})
++    full = C.RawFile("p", "s", 1, "u", "S", NOW, "i", {"published_at_utc": "2026-01-13T15:00:00",
++                                                         "complete_response": True}, "l")
++    cut = C.RawFile("p", "s", 1, "u", "S", NOW, "i", {"published_at_utc": "2026-01-13T15:00:00",
++                                                        "complete_response": False}, "l")
++    assert frb_gsw.observed_lag_days(full, df) == 19.0
++    assert frb_gsw.observed_lag_days(cut, df) is None
++
++
++def test_first_seen_floor_uses_publication_time_when_later_than_the_lag_rule():
++    def obs(dates):
++        d = pd.to_datetime(dates)
++        return pd.DataFrame({"series_id": "X", "obs_date": d, "period_end": d, "value": 1.0, "source_series_id": "x"})
++    avail = C.Availability("D", assumed_max_lag_days=14, release_time="00:00")
++    t1, t2, p2 = pd.Timestamp("2026-12-01"), pd.Timestamp("2026-12-10"), pd.Timestamp("2026-12-08 15:30")
++    v1, v2 = obs(["2010-01-04"]), obs(["2010-01-04", "2010-01-05", "2015-06-01"])
++    snaps = [{"observed_from": t1, "published_at": None, "covered_from": None, "covered_until": HOLDOUT},
++             {"observed_from": t2, "published_at": p2, "covered_from": None, "covered_until": HOLDOUT}]
++    rows = C.build_vintages([(t1, "a", v1), (t2, "b", v2)], avail, "S", "snapshot", snapshots=snaps)
++    by = rows.set_index("obs_date")
++    assert by.loc["2010-01-04", "available_at_rule"] == "lag:assumed_max_release_lag_days"
++    for d in ("2010-01-05", "2015-06-01"):          # absent from a snapshot that covered it: published after t1
++        assert by.loc[d, "available_at_rule"] == C.FIRST_SEEN_RULE and by.loc[d, "available_at"] == p2
++    # no publication timestamp: the ingest time; outside the earlier snapshot's coverage: lag rule unchanged
++    snaps2 = [dict(snaps[0], covered_until=pd.Timestamp("2012-01-01")), dict(snaps[1], published_at=None)]
++    by = C.build_vintages([(t1, "a", v1), (t2, "b", v2)], avail, "S", "snapshot", snapshots=snaps2).set_index(
++        "obs_date")
++    assert by.loc["2010-01-05", "available_at"] == t2 and by.loc["2010-01-05", "available_at_rule"] == C.FIRST_SEEN_RULE
++    assert by.loc["2015-06-01", "available_at_rule"] == "lag:assumed_max_release_lag_days"
++    # without snapshot metadata the earlier behaviour is unchanged
++    plain = C.build_vintages([(t1, "a", v1), (t2, "b", v2)], avail, "S", "snapshot")
++    assert set(plain["available_at_rule"]) == {"lag:assumed_max_release_lag_days"}
++    # documented (explicit) availability is never moved
++    v2e = v2.assign(available_at=pd.Timestamp("2010-02-01"), available_at_rule="archived_first_print")
++    ex = C.build_vintages([(t1, "a", v1), (t2, "b", v2e)], avail, "S", "snapshot", snapshots=snaps)
++    assert (ex.set_index("obs_date").loc["2010-01-05", "available_at_rule"]) == "archived_first_print"
++
++
++def test_gsw_backfilled_value_is_available_only_from_its_publication(tmp_path):
++    root, world, tr = _gsw_world(tmp_path, seed=14)
++    get("FRB_GSW_NOMINAL_CURVE", root=root, fetcher=fetcher(_serve_gsw(tr)), now=NOW).ingest()
++    d = world.curve.index[(world.curve.index.year == 1982)][3]
++    assert np.isnan(world.curve.loc[d, "BETA3"])
++    world.curve.loc[d, "BETA3"] = 0.0                                  # a value the Board adds later
++    later = NOW + pd.Timedelta(days=3)
++    lm2 = "Mon, 16 Dec 2026 15:00:00 GMT"
++    store = get("FRB_GSW_NOMINAL_CURVE", root=root, fetcher=fetcher(_serve_gsw(tr, headers={"Last-Modified": lm2})),
++                now=later).ingest()
++    row = store[(store["series_id"] == "GSW_BETA3") & (store["obs_date"] == d)]
++    assert len(row) == 1 and row["available_at_rule"].iloc[0] == C.FIRST_SEEN_RULE
++    assert row["available_at"].iloc[0] == pd.Timestamp("2026-12-16 15:00")
++    other = store[(store["series_id"] == "GSW_BETA0") & (store["obs_date"] == d)]
++    assert other["available_at_rule"].iloc[0] == "lag:assumed_max_release_lag_days"
+diff --git a/tests/test_pipeline_preconditions.py b/tests/test_pipeline_preconditions.py
+new file mode 100644
+index 0000000..80753a2
+--- /dev/null
++++ b/tests/test_pipeline_preconditions.py
+@@ -0,0 +1,204 @@
++"""Card preconditions are enforced for confirmatory runs (audit/wave4_pipeline.md finding 2) and the readings the
++auditor listed as unrecorded are recorded (finding 7). SYNTHETIC fixtures only; every root is a pytest temporary
++directory, and the trial counter is never touched (src.conductor.common state functions are replaced by spies)."""
++import hashlib
++import json
++import shutil
++import types
++
++import numpy as np
++import pandas as pd
++import pytest
++import yaml
++
++from src import run as R
++from src.ingestion import common as C
++from tests.test_pipeline_synthetic import REPO, synthetic_world  # noqa: F401
++
++CARDS = {"C1": "H-rates_front_end-01", "C2": "H-fiscal_inflation-02"}
++
++
++def _cfg(name, n_sims=50, **changes):
++    c = yaml.safe_load((REPO / "experiments" / name / "config.yaml").read_text())
++    c["mde"]["n_sims"] = n_sims
++    c.update(changes)
++    return c
++
++
++def _sub_root(root, dst, first_print_status=None):
++    """Copy of the synthetic root's governance inputs, cards, registry and ingest reports (not raw data)."""
++    for rel in ("hypotheses", "governance"):
++        shutil.copytree(root / rel, dst / rel)
++    shutil.copytree(root / "data" / "store" / "reports", dst / "data" / "store" / "reports")
++    if first_print_status is not None:
++        p = dst / "data" / "store" / "reports" / "BLS_CPS_WEEKLY_EARNINGS_DECILES" / "ingest_report.json"
++        rep = json.loads(p.read_text())
++        rep["first_print_check"]["status"] = first_print_status
++        p.write_text(json.dumps(rep))
++    return dst
++
++
++def _sha(t):
++    return hashlib.sha256(t.encode()).hexdigest()[:16]
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# rules
++# ---------------------------------------------------------------------------------------------------------------
++def test_card_precondition_rules():
++    card = {"preconditions": ["A text", "B text"]}
++    cmap = [{"card_index": 0, "text_sha256": _sha("A text"), "checks": ["a"]},
++            {"card_index": 1, "text_sha256": _sha("B text"), "checks": ["b"], "on_fail": "downgrade"}]
++    cfg = {"preconditions": {"card_map": cmap}}
++
++    def decide(checks, confirmatory=True, c=cfg):
++        cards = R.card_precondition_status(c, card, checks)
++        return [x["status"] for x in cards], R._precondition_decision(c, cards, confirmatory)[0]
++    assert decide({"a": {"status": "pass"}, "b": {"status": "pass"}}) == (["pass", "pass"], None)
++    assert decide({"a": {"status": "unverified"}, "b": {"status": "pass"}}) == (["unverified", "pass"],
++                                                                                "precondition_not_met")
++    assert decide({"a": {"status": "fail"}, "b": {"status": "pass"}})[1] == "precondition_not_met"
++    assert decide({"a": {"status": "pass"}, "b": {"status": "fail_downgrade"}})[1] == "downgraded_exploratory"
++    assert decide({"a": {"status": "pass"}})[0] == ["pass", "unverified"]                  # check never ran
++    assert decide({"a": {"status": "pass"}, "b": {"status": "pending"}}) == (["pass", "pending"], None)
++    # exploratory: recorded, not enforced (unless the config asks to refuse)
++    assert decide({"a": {"status": "unverified"}, "b": {"status": "fail_downgrade"}}, confirmatory=False)[1] is None
++    refuse = {"preconditions": {"card_map": cmap, "on_unverified": "refuse"}}
++    assert decide({"a": {"status": "unverified"}, "b": {"status": "pass"}}, False, refuse)[1] == "precondition_not_met"
++    # an unmapped card precondition, or a mapping whose text hash does not match the card, is unverified
++    assert decide({"a": {"status": "pass"}}, c={"preconditions": {"card_map": cmap[:1]}}) == (
++        ["pass", "unverified"], "precondition_not_met")
++    bad = [dict(cmap[0], text_sha256="0" * 16), cmap[1]]
++    assert decide({"a": {"status": "pass"}, "b": {"status": "pass"}}, c={"preconditions": {"card_map": bad}})[1] \
++        == "precondition_not_met"
++    with pytest.raises(ValueError):
++        R.card_precondition_status({"preconditions": {"card_map": [{"card_index": 5, "checks": ["a"]}]}}, card, {})
++
++
++def test_confirmatory_configs_map_every_card_precondition_and_record_interpretations():
++    for name, card_id in CARDS.items():
++        cfg = _cfg(name)
++        card = yaml.safe_load((REPO / "hypotheses" / "frozen" / f"{card_id}.yaml").read_text())
++        st = R.card_precondition_status(cfg, card, {})
++        assert len(st) == len(card["preconditions"]) and all(s.get("reason") is None for s in st), \
++            "every card precondition is mapped with a matching text hash"
++        assert set(R.REQUIRED_INTERPRETATIONS) <= set(cfg["interpretations"])
++        assert cfg["preconditions"]["on_unverified"] == "refuse"
++        assert R.preflight(cfg, REPO) == [] or all("input missing" in p or "frozen mapping" in p
++                                                   for p in R.preflight(cfg, REPO))
++        for drop in ("interpretations", "preconditions"):
++            c2 = dict(cfg)
++            c2[drop] = {} if drop == "interpretations" else {"checks": cfg["preconditions"]["checks"]}
++            assert any("interpretations" in p or "card_map" in p for p in R.preflight(c2, REPO))
++    for name in ("C1x_h15", "C2x_residual_core"):
++        cfg = _cfg(name)
++        assert cfg["confirmatory"] is False and cfg["preconditions"]["on_unverified"] == "record"
++
++
++def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_band():
++    cfg = _cfg("C1")
++    feats = pd.DataFrame({"core_g12": [3.04, 3.06, 2.9, 3.0, np.nan]})
++    rec = R.interpretation_record(cfg, feats)
++    assert rec["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
++    assert rec["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] == 1
++    assert rec["facts"]["c_rule_dates_with_core_change"] == 4
++    assert rec["facts"]["code_constants"]["hodrick_1b_dependent_variable"] == "r1q"
++    assert rec["declared"]["c_rule_rounding"]["value"] == "one_decimal"
++    wrong = _cfg("C1")
++    wrong["features"]["C"]["rounding"] = "none"                 # setting no longer matches the recorded reading
++    with pytest.raises(ValueError):
++        R.interpretation_record(wrong, feats)
++    bad = _cfg("C1")
++    bad["features"]["C"]["rounding"] = "two_decimals"
++    bad["interpretations"]["c_rule_rounding"]["value"] = "two_decimals"
++    with pytest.raises(ValueError):
++        R.interpretation_record(bad, feats)
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# end to end on the synthetic world
++# ---------------------------------------------------------------------------------------------------------------
++@pytest.mark.parametrize("status", ["unverified", "parser_unreliable"])
++def test_confirmatory_run_with_unverified_precondition_reports_no_pass_or_fail(synthetic_world, tmp_path, status):
++    root, world, tr = synthetic_world
++    sub = _sub_root(root, tmp_path / "root", first_print_status=status)
++    out = tmp_path / "run"
++    m = R.run_experiment(_cfg("C1"), out, sub, store=C.read_store(root))
++    assert m["status"] == "precondition_not_met" and m["confirmatory_status"] == "precondition_not_met"
++    assert "threshold" not in m and "walk_forward" not in m and "coefficients" not in m
++    pre = m["preconditions"]
++    assert pre["card"][0]["status"] == "unverified" and pre["binding_all_pass"] is False
++    assert pre["checks"]["decile_not_revised_or_first_prints"]["status"] == "unverified"
++    assert pre["checks"]["mde_recorded_before_targets"]["status"] == "not evaluated"
++    for f in ("metrics.json", "preconditions.json", "log.txt"):
++        assert (out / f).exists(), f
++    for f in ("mde.json", "predictions.parquet", "features.parquet"):
++        assert not (out / f).exists(), f
++    saved = json.loads((out / "metrics.json").read_text())
++    assert saved["status"] == "precondition_not_met" and "threshold" not in saved
++
++
++def test_exploratory_run_records_the_unverified_precondition_and_continues(synthetic_world, tmp_path):
++    root, world, tr = synthetic_world
++    sub = _sub_root(root, tmp_path / "root", first_print_status="unverified")
++    cfg = _cfg("C1", confirmatory=False, experiment_id="C1_exploratory_test")
++    cfg["preconditions"]["on_unverified"] = "record"
++    m = R.run_experiment(cfg, tmp_path / "run", sub, store=C.read_store(root))
++    assert m["status"] == "completed" and m["confirmatory_status"] == "exploratory"
++    assert m["preconditions"]["card"][0]["status"] == "unverified"
++    assert m["preconditions"]["card"][1]["status"] == "pass"            # MDE computed before targets
++    assert m["threshold"]["clauses"]["holm"]["pass"] is None             # exploratory: never a confirmatory claim
++
++
++def test_main_counts_no_trial_when_a_card_precondition_is_not_met(synthetic_world, tmp_path, monkeypatch):
++    rc, calls, sub = _main(synthetic_world, tmp_path, monkeypatch, first_print_status="unverified")
++    assert rc == 1
++    assert [c for c in calls if c != "prepare"] == [], "the trial counter was neither read nor written"
++    assert not (sub / "experiments" / "C1" / "runs").exists()
++    (rec,) = list((sub / "experiments" / "C1" / "precondition_checks").glob("*/metrics.json"))
++    m = json.loads(rec.read_text())
++    assert m["status"] == "precondition_not_met" and m["trial_counted"] is False and m["trial_number"] is None
++    assert "threshold" not in m
++    assert (rec.parent / "preconditions.json").exists() and (rec.parent / "log.txt").exists()
++
++
++def test_main_counts_the_trial_only_after_preconditions_pass(synthetic_world, tmp_path, monkeypatch):
++    rc, calls, sub = _main(synthetic_world, tmp_path, monkeypatch)
++    assert rc == 0
++    assert calls[0] == "prepare" and calls[1] == "load_state" and calls[2][0] == "save_state"
++    assert calls[2][1]["trial_count"] == 1 and len([c for c in calls if c[0] == "save_state"]) == 1
++    (run,) = list((sub / "experiments" / "C1" / "runs").glob("*"))
++    m = json.loads((run / "metrics.json").read_text())
++    assert m["status"] == "completed" and m["trial_number"] == 1 and m["confirmatory_status"] == "valid"
++    assert m["preconditions"]["binding_all_pass"] is True
++    assert not (sub / "experiments" / "C1" / "precondition_checks").exists()
++    log = (run / "log.txt").read_text()
++    assert log.index("MDE computed") < log.index("MDE recorded before targets") < log.index("walk-forward")
++
++
++def _main(world_fixture, tmp_path, monkeypatch, first_print_status=None):
++    import src.conductor.common as cc
++    root, world, tr = world_fixture
++    sub = _sub_root(root, tmp_path / "root", first_print_status=first_print_status)
++    cfg = _cfg("C1")
++    cfg["inputs"] = []
++    (sub / "experiments" / "C1").mkdir(parents=True)
++    (sub / "experiments" / "C1" / "config.yaml").write_text(yaml.safe_dump(cfg, sort_keys=False))
++    calls: list = []
++    state = {"trial_count": 0}
++    monkeypatch.setattr(cc, "tree_is_dirty", lambda: False)
++    monkeypatch.setattr(cc, "head_sha", lambda: "0" * 40)
++    monkeypatch.setattr(cc, "load_state", lambda: calls.append("load_state") or dict(state))
++    monkeypatch.setattr(cc, "save_state", lambda s: calls.append(("save_state", dict(s))))
++    monkeypatch.setattr(R, "ROOT", sub)
++    monkeypatch.setattr(R, "preflight", lambda c, root=None: [])
++    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0))
++    store = C.read_store(root)
++    orig = R.prepare
++
++    def prep(c, r=None, store_=None):
++        calls.append("prepare")
++        return orig(c, sub, store=store)
++    monkeypatch.setattr(R, "prepare", prep)
++    rc = R.main(["experiments/C1/config.yaml"])
++    return rc, calls, sub

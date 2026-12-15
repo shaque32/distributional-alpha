@@ -5,4 +5,4 @@ warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be remo
 =========================== short test summary info ============================
 SKIPPED [1] tests/test_known_answer.py:78: needs published textbook Newey-West, Hodrick (1992) and Clark-West (2007) reference values, sourced and verified in Wave 4
 SKIPPED [1] tests/test_leakage.py:72: per-source schema contracts are written with each ingestor in Wave 4
-156 passed, 2 skipped in 214.22s (0:03:34)
+156 passed, 2 skipped in 230.12s (0:03:50)
