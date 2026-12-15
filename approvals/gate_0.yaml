@@ -1,0 +1,12 @@
+# Gate 0 approval. Only Arsh edits this file (from their own GitHub account).
+# To approve: change "decision: pending" to "decision: approved", fill decided_on, add any notes, and commit.
+# To reject or ask for changes: set "decision: changes_requested" and say what to change in notes.
+gate: 0
+scope: >-
+  Card schema v1 (hypotheses/SCHEMA.yaml), governance (GOVERNANCE.md, governance/), and the Wave 0 platform
+  verification results and fallbacks (reports/platform_verification.yaml, reports/CHECKPOINT_0.md).
+approved_sha: 67f1cc716b050bdc1cee7d7c4f0b0c78595cc8a7
+decision: pending
+decided_on: ""
+account_plan: ""   # optional: e.g. "Max" or "Enterprise with zero data retention" (verification check 3)
+notes: ""
