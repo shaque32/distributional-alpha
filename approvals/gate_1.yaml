@@ -1,0 +1,18 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml)
+gate: '1'
+approver: director
+decision: approved
+decided_on: '2026-12-15'
+approved_sha: bca6e35169945dde758409a7f8a4e02f9805bc58
+scope: Freeze two confirmatory hypotheses (C1 H-rates_front_end-01, C2 H-fiscal_inflation-02) and the cleared data
+  list
+evidence:
+- reports/CHECKPOINT_3.md
+- hypotheses/registry.csv (two rows)
+- hypotheses/frozen/
+- reviews/*.citations.md and reviews/*.review.{fable,opus}.md
+- hypotheses/ranking.csv
+- data/catalog.yaml (cleared-gate1 entries)
+- governance/holdout.lock
+reasoning: Both frozen tests follow registered designs written by independent referees; data list is free federal
+  and Board sources only; holdout lock committed.
