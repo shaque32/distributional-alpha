@@ -1,0 +1,63 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: SEC_EDGAR_10K
+source: SEC EDGAR filings (10-K segment data)
+url: https://www.sec.gov/edgar/search/
+license: ''
+tos_url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: free
+api_key_env: null
+rate_limit: 10 requests per second (SEC fair access policy; declared User-Agent required)
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: firm
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate with two fields still blank, so ingestion will refuse it until they are filled. The EDGAR
+  access page states free access for anyone and the request limit, but the text read does not state the copyright or
+  public-domain status of filings or whether they may be redistributed. Next step: fetch the SEC website policy page
+  (https://www.sec.gov/about/privacy-information appeared in search results; not fetched) and fill license and
+  redistribution_allowed from it. No API key or account is mentioned. Privacy point for the human: the SEC asks
+  automated clients to declare a User-Agent with a company name and a contact email; agents must not put the user's
+  personal details in a request header without explicit instruction, so the human must choose that value before any
+  ingestion. The page does not say what happens when the limit is exceeded beyond that such traffic "will be managed".
+  Filing timestamps make filings point-in-time by nature, but the page read gives only acceptance hours and index
+  update times as a paraphrase, so vintage_mode and lags stay blank. Extracting segment revenue from 10-K filings is
+  an engineering task (XBRL coverage of segment data varies by filer and year; not verified here). The page is silent
+  on AI processing.
+status: candidate
+evidence:
+- fields: [cost]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'Anyone can access and download this information for free.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'Current max request rate: 10 requests/second.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'To ensure everyone has equitable access to SEC EDGAR content, please use efficient scripting.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'reserves the right to limit request rates to preserve fair access for all users.'
+- fields: [rate_limit]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'declare your user agent in request headers'
+- fields: [rate_limit]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'will be managed to ensure fair access for all users.'
+- fields: [url]
+  url: https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data
+  quote: 'Submissions by company and extracted XBRL data are available via RESTful APIs on data.sec.gov.'

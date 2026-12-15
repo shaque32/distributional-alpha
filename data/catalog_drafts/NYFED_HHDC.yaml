@@ -1,0 +1,74 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: NYFED_HHDC
+source: New York Fed Household Debt and Credit Report (transition into delinquency)
+url: https://www.newyorkfed.org/microeconomics/hhdc
+license: New York Fed Terms of Use (non-exclusive licence to use, copy and distribute Content; last updated 6/9/2023); underlying panel is New York Fed Consumer Credit Panel / Equifax
+tos_url: https://www.newyorkfed.org/privacy/termsofuse.html
+redistribution_allowed: 'conditional (general Content licence allows distribution with notices and the Consumer Credit Panel / Equifax attribution; whether the Equifax-derived aggregates count as third-party content is not explicit; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: quarterly
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: zip
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate because the terms name this report as New York Fed analysis and give an attribution format
+  for Consumer Credit Panel data, which this agent reads as permitting use with attribution. The human should confirm
+  that reading at Gate 1, since the terms also say third-party content needs the owner's permission and the panel
+  comes from Equifax. Construct validity: the report page as read mentions transition into early delinquency and into
+  serious delinquency by loan type, and shows no breakdown by income, ZIP code, age or credit score; it links to
+  "Statistics by area and year" and "Statistics by county". The split_unit value zip is the Wave 0 skeleton value and
+  is NOT confirmed; the spreadsheet was not opened, so the headline transition series should be assumed aggregate by
+  loan type until someone inspects the file. They are not a lower-income split. Release lag is not verified: the page
+  labels the second-quarter 2026 report "(August 2026)", and the press-release link contains 20260811, which would be
+  42 days after quarter end, but no release date appears in the text. Revision policy and vintage availability were
+  not on the pages read; use snapshot mode from first ingest, or reconstructed mode with a lag of at least one quarter
+  plus the maximum observed delay, until verified. Data and report links found on the page are in the evidence list.
+  The terms are silent on AI processing and give no numeric rate limit. No fee or login was seen.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'The New York Fed grants you a non-exclusive license, subject to the Terms, to use, copy, and distribute Content'
+  note: Sentence fragment; the reader said the rest covers personal or business purposes.
+- fields: [license]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'The Quarterly Report on Household Debt and Credit is analysis based on New York Fed Consumer Credit Panel / Equifax data.'
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'If you use the Consumer Credit Panel data, the proper attribution format is “New York Fed Consumer Credit Panel / Equifax.”'
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'Third-party content the New York Fed publishes on the Website is owned by another party, and the New York'
+  note: Cut off; the reader said permission must come from the owner for use beyond viewing on the website.
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'When you copy or distribute any Content, you must include any copyright notice and other source identifiers'
+- fields: [frequency]
+  url: https://www.newyorkfed.org/householdcredit/hhdc-iframe
+  quote: 'Quarterly Report on Household Debt and Credit (August 2026)'
+- fields: [frequency, typical_release_lag_days]
+  url: https://www.newyorkfed.org/householdcredit/hhdc-iframe
+  quote: 'HOUSEHOLD DEBT AND CREDIT REPORT (Q2 2026)'
+  note: The stored copy read was retrieved 2026-10-25, so a later report may exist.
+- fields: [split_unit]
+  url: https://www.newyorkfed.org/householdcredit/hhdc-iframe
+  quote: 'Transition rates into serious delinquency unchanged.'
+- fields: [split_unit]
+  url: https://www.newyorkfed.org/householdcredit/hhdc-iframe
+  quote: 'Transition into early delinquency ticked up for auto loans and mortgages'
+  note: Partial sentence. Data link on the page - https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q2 ; report link - https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/HHDC_2026Q2 (neither was fetched).

@@ -4,3 +4,7 @@ ts,wave,role,model,source,agent_ref,input_tokens,output_tokens,total_tokens,dura
 2026-12-15T07:47:33Z,0,pilot_coding,claude-fable-5-2,subagent_tool,,,,57431,160.723,,cost not reported by platform
 2026-12-15T07:47:33Z,0,pilot_card,claude-fable-5-2,subagent_tool,,,,47333,19.104,,cost not reported by platform
 2026-12-15T07:47:33Z,0,probe_effort,claude-opus-5-5,subagent_tool,,,,42591,7.046,,cost not reported by platform
+2026-12-15T08:10:07Z,1,rates_front_end,claude-fable-5-2,subagent_tool,a7dbaae87d271e624,,,184174,895.184,,cost not reported by platform
+2026-12-15T08:10:07Z,1,consumer_credit,claude-fable-5-2,subagent_tool,ab9a156737b45e0c7,,,162148,733.947,,cost not reported by platform
+2026-12-15T08:10:07Z,1,equities_kshape,claude-fable-5-2,subagent_tool,aed6c297506c6b70e,,,151160,679.682,,cost not reported by platform
+2026-12-15T08:10:07Z,1,data_licensing,claude-fable-5-2,subagent_tool,a84667c7db61e8ed9,,,182827,841.628,,cost not reported by platform

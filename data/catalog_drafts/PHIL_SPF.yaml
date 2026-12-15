@@ -1,0 +1,41 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: PHIL_SPF
+source: Philadelphia Fed Survey of Professional Forecasters
+url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
+license: ''
+tos_url: ''
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: native
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED as terms-unclear, for the same reason as PHIL_RTDSM: no terms-of-use or reuse statement for
+  philadelphiafed.org was found; the Real-Time Data Research hub page carries "Copyright 2026. All rights reserved.
+  Federal Reserve Bank of Philadelphia." The SPF page itself was not fetched (fetch budget), so release schedule,
+  release lag, file formats and citation wording are not verified. Search results show quarterly releases exist
+  through the fourth quarter of 2026 and separate data-file pages per variable. vintage_mode native is the Wave 0
+  skeleton value (a survey is fixed at its release date) and was not verified by a quote. SPF is one of the free
+  expectation-error targets named in SPEC section 2, so resolving these terms is a priority for the human.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
+  quote: 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia.'
+  note: Footer line on the parent hub page; no reuse statement was found.

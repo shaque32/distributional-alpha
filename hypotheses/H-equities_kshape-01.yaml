@@ -1,0 +1,150 @@
+id: H-equities_kshape-01
+version: 1
+supersedes: null
+author_agent: equities_kshape (claude-fable-5-2, Wave 1)
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Expected to hold where low-income spending is driven by current labour income and confidence rather than by
+  transfers: expansions and ordinary slowdowns with stable inflation, such as 2010 to 2019. Not expected to hold
+  in the pandemic transfer period (2020 to 2021) or when headline inflation is high (2021 to 2023 and, per
+  research/regime/FACTS.yaml, the current regime; those values are not yet raw-verified).
+sign_flip_conditions: >-
+  (1) Transfers: stimulus or benefit payments raise low-income spending while low-income sentiment falls, so the
+  sign goes to zero or reverses. (2) Inflation shock: a fall in bottom-tercile sentiment coincides with
+  middle-income trade-down into value retailers, which raises their revenue; the revenue sign can reverse while
+  margins fall (see H-equities_kshape-03). (3) Fed staff report that the link between sentiment and spending
+  weakened after mid-2022; if that persists the effect is zero in any regime. (4) If the top tercile gap is
+  driven by equity prices, the relative return is a market-beta effect and vanishes after beta-neutralizing
+  (see H-equities_kshape-04).
+transmission_channel: not_applicable
+mechanism: >-
+  FLOW claim. A change in the gap between bottom-tercile and top-tercile consumer sentiment is an early reading of
+  the relative change in spending by those groups. Firms whose customers are mostly low-income see relatively
+  weaker revenue when the bottom tercile deteriorates relative to the top, and the reverse. If analysts and
+  investors anchor on aggregate sentiment and aggregate retail sales, the group gap would add information about
+  relative revenue surprises and, at claim level 4, about relative returns. This card claims level 3 only:
+  a predictable relative revenue outcome against a statistical baseline. The level 4 version needs the
+  market-implied expectation (analyst consensus revenue for each basket), which is paid and not obtained, and
+  must beat the baseline set below including lagged market return and basket momentum.
+causal_chain:
+  - "Bottom-tercile minus top-tercile sentiment (UMich, self-reported income terciles) changes over three months."
+  - "Relative spending growth of low-income versus high-income households moves in the same direction over the next one to two quarters."
+  - "Firms with validated low-income revenue exposure report revenue growth above or below a seasonal baseline, relative to high-income-exposed firms."
+  - "Level 4 only, not claimed here: consensus does not fully reflect this, so the relative announcement and post-announcement factor-adjusted return has the same sign."
+why_overlooked: >-
+  It may not be overlooked. The income-tercile tables are public but published only after a four-week embargo, are
+  noisy (about a third of roughly 1,000 interviews per tercile), and firm-level income exposure is rarely
+  measured: the one direct precedent proxies it with market beta. A validated exposure measure with a
+  beta-neutral test is what has not been done in the literature found this wave.
+market_implied_expectation:
+  instrument: Analyst consensus revenue and earnings estimates and company guidance for each basket, immediately before each earnings announcement
+  source: I/B/E/S or similar (paid, not available under Gate 0 rules). Free proxy, labelled as a proxy - seasonal-random-walk revenue forecast from SEC XBRL data, and the pre-announcement return once a price source is approved.
+  obtained: false
+baseline_set:
+  - "Change in the aggregate Index of Consumer Sentiment over the same window"
+  - "Lagged aggregate retail sales and real PCE growth (vintage data)"
+  - "Lagged market excess return and lagged house-price return (wealth effect on the top tercile)"
+  - "Lagged relative revenue growth and lagged relative return of the two baskets (momentum)"
+  - "Change in retail gasoline and food-at-home prices"
+  - "Fama-French five factors plus momentum for the return target; market beta of the long-short basket set to zero"
+  - "Consensus earnings revisions (paid; replaced by the pre-announcement basket return as a proxy)"
+alternative_forecast: >-
+  Relative revenue surprise next quarter (low-exposure basket minus high-exposure basket) = a + b x (three-month
+  change in bottom-minus-top tercile sentiment, as public at the decision date) + baseline terms. Predicted
+  sign: b > 0. Univariate or ridge with at most three variables.
+predictors:
+  - name: Index of Consumer Sentiment, bottom income tercile minus top income tercile, three-month change
+    source: University of Michigan Surveys of Consumers, table "The Index of Consumer Sentiment, Current, and Expected Within Income Terciles" (data.sca.isr.umich.edu); usage agreement applies, redistribution not cleared
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 35
+    vintage_mode: reconstructed
+    split_unit: self_reported_income_tercile
+  - name: Firm low-income versus high-income revenue exposure score (conditioning variable used to form baskets, not a time-series signal)
+    source: SEC EDGAR 10-K Item 1 and 1A text score, cross-checked against BLS Consumer Expenditure Survey aggregate expenditure shares by quintiles of income before taxes
+    stock_or_flow: stock
+    frequency: annual
+    release_lag_days: null
+    vintage_mode: reconstructed
+    split_unit: firm
+target: >-
+  Primary (free): relative revenue surprise, defined as year-over-year revenue growth minus a seasonal
+  random-walk forecast, equal-weighted low-exposure basket minus high-exposure basket, for the fiscal quarter
+  announced after the decision date; revenue from SEC Financial Statement Data Sets as filed. Secondary
+  (blocked until a price source is approved): beta-neutral relative return of the two baskets over the next
+  three months in excess of a Fama-French five-factor plus momentum model. This is a listed-equity excess-return
+  target; the revenue surprise against a seasonal random walk is a proxy for surprise against consensus.
+horizon_months: 3
+n_eff_estimate: 58
+min_detectable_oos_r2: 0.11
+tradable_instrument: >-
+  Research target only at this stage. If promoted: equal-weighted long-short baskets of large-cap US consumer
+  names selected by the exposure score, beta-neutral. Sector ETFs are not a substitute because they do not
+  separate customers by income.
+tradable_proxy_tracking_error: >-
+  Not measured. A basket of perhaps 15 to 30 names per side will carry large idiosyncratic risk; a
+  staples-versus-discretionary ETF pair is expected to track it poorly. Borrow cost and short-squeeze history
+  of the short side are not assessed.
+evidence:
+  - type: observed
+    text: A working paper reports that the sentiment gap between high-income and low-income groups predicts the relative performance of high-end versus low-end firms. Claim level asserted by its authors is 3 to 5; not replicated.
+    citation_url: "https://finance.business.uconn.edu/wp-content/uploads/sites/723/2023/03/SSRN-id4386368.pdf"
+    quote: "is indicative of the future performance of high-end product firms compared with low-end product firms."
+  - type: observed
+    text: In that paper, exposure to high-end demand is proxied by market beta, not by a measure of customer income. This is the construct-validity gap this card addresses.
+    citation_url: "https://finance.business.uconn.edu/wp-content/uploads/sites/723/2023/03/SSRN-id4386368.pdf"
+    quote: "We partition all stocks each year (starting in the year 2000) into four portfolios according to the magnitude of their beta."
+  - type: observed
+    text: The income split is three equal groups by reported income, recomputed every month (a self-reported tercile, not a quintile and not administrative income).
+    citation_url: "https://data.sca.isr.umich.edu/faq.php"
+    quote: "Each month, consumers in the sample are divided into three equal-sized groups based on their reported incomes."
+  - type: observed
+    text: The tercile tables become public only after an embargo, which limits their use for nowcasting the quarter just ended.
+    citation_url: "https://data.sca.isr.umich.edu/faq.php"
+    quote: "The data on this site is updated after a public embargo that ends four weeks after the month's final release date."
+  - type: observed
+    text: Contradicting evidence. Fed staff find that sentiment has become a weaker guide to actual purchases after the pandemic.
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/tracking-consumer-sentiment-versus-how-consumers-are-doing-based-on-verified-retail-purchases-20250424.html"
+    quote: "consumer sentiment surveys on their own have become weaker indicators of future consumer behavior"
+  - type: observed
+    text: Firm-level real-time sales measures built from proprietary data predicted post-announcement returns in an earlier sample, which shows the channel exists for precise data; it does not show it for coarse public surveys.
+    citation_url: "https://www.nber.org/papers/w22366"
+    quote: "our post-quarter measure is related negatively to announcement returns, and positively to post-announcement returns."
+  - type: speculation
+    text: Card-transaction and receipt panels at firm level are widely sold to institutional investors, so a monthly public survey split by tercile is probably already subsumed in prices and consensus. No source was fetched for this.
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Market timing: the sentiment gap tracks equity prices through the top tercile, and the basket spread is a beta or quality spread. Check by beta-neutralizing and adding lagged market return."
+  - "Aggregate sentiment or gasoline prices carry all the information; the tercile gap adds nothing."
+  - "Sampling noise: with about a third of roughly 1,000 interviews per tercile, three-month changes in the gap are mostly noise."
+  - "Sector composition: the low-exposure basket is staples-heavy and the high-exposure basket is discretionary, so the result is the known defensive-versus-cyclical spread."
+  - "Published-result decay or data mining in the precedent paper."
+falsification_rule: >-
+  Reject if, in walk-forward tests on development data to 2023-12-31, out-of-sample R-squared against the nested
+  baseline is at or below zero or Clark-West one-sided p is 0.05 or more; or if the sign of b differs between
+  2010 to 2019 and 2020 to 2023 in a way not listed under sign_flip_conditions; or if the result disappears
+  when one consumer cycle is left out; or if the return result disappears after beta-neutralizing. Also reject
+  the card outright if the exposure score fails the acceptance rule in research/equities_kshape/NOTES.md
+  section (b), because the baskets would then be invalid.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2009-01"
+  notes: >-
+    Revenue from SEC Financial Statement Data Sets (from January 2009, quarterly updates). Tercile sentiment
+    history is reported in a secondary source to start in 1980, but the binding constraint is XBRL revenue and
+    the exposure score. UMich tables are free to read but under a usage agreement; redistribution and AI
+    processing terms are not cleared (BLOCKED-PENDING-HUMAN until data_licensing answers). Ken French factors
+    are free to download but may not be redistributed. Analyst consensus is paid. No single-name daily price
+    source with clear free terms has been identified; the return target is blocked until one is.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate of 58 is the count of non-overlapping quarters from 2009Q3 to 2023Q4; the number of distinct consumer cycles in that window is about three, so the effective sample for regime claims is far smaller."
+  - "min_detectable_oos_r2 of 0.11 is a back-of-envelope value, (1.645 + 0.842) squared divided by 58, for 80 percent power at one-sided 5 percent; the quant engine must recompute it."
+  - "release_lag_days of 35 is an assumption (final release near month end plus the four-week embargo plus margin); replace with the maximum observed delay."
+  - "Was the tercile embargo different in the past? If tercile tables were once released faster or slower, reconstructed vintages are wrong."
+  - "UMich survey mode and sample changes over time may break the series (not verified this wave)."
+  - "Small cross-section: a clean large-cap universe is perhaps 30 to 60 names (author estimate, unverified)."
+  - "Fiscal quarters differ across retailers; the decision date must be set per firm."

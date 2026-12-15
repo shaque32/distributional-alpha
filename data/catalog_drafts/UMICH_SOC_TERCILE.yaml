@@ -1,0 +1,63 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: UMICH_SOC_TERCILE
+source: University of Michigan Surveys of Consumers by income tercile
+url: https://data.sca.isr.umich.edu/
+license: CC-BY-NC-ND for researchers at a university, government or nonprofit research organization, or strictly internal use; other uses need a separate licence from the University (copyright The Regents of the University of Michigan)
+tos_url: https://data.sca.isr.umich.edu/agreement.php
+redistribution_allowed: 'no (redistribution needs a separate licence from the University; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: self_reported_income_tercile
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED as free-but-restricted with terms unclear for this lab's purpose. The usage agreement grants a
+  non-commercial, no-derivatives licence to institutional researchers and to strictly internal use, and requires a
+  separate licence for redistribution and for use in "a data product or predictor that you intend to sell or
+  otherwise commercialize". An independent researcher building predictors of market returns sits between those two
+  cases: internal and unsold, but aimed at trading. The no-derivatives condition may also bear on publishing derived
+  features. Only the human can decide, or write to umsurvey@umich.edu. Not verified this wave: whether the
+  income-tercile tables are downloadable without a login (the agreement page shows a sponsor login link), any delay
+  between release to sponsors and public release, the release schedule, release lag and revision policy; the reader
+  found no embargo or fee statement on the agreement page. Required credit line is in the evidence list. The
+  agreement is silent on automated access and AI processing, so rows must stay out of model context.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'Copyright © 1946–2026 The Regents of the University of Michigan.'
+- fields: [license]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'CC-BY-NC-ND license'
+  note: Returned as "available under the [CC-BY-NC-ND license]" where the brackets are link markup added by the reader.
+- fields: [license]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'If you are a researcher at a university, government, or nonprofit research organization'
+- fields: [license, redistribution_allowed]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'strictly internal purposes, without the ability to redistribute the data'
+- fields: [redistribution_allowed]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'interested in redistributing the data on this website'
+- fields: [license]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'a data product or predictor that you intend to sell or otherwise commercialize'
+- fields: [redistribution_allowed]
+  url: https://data.sca.isr.umich.edu/agreement.php
+  quote: 'Surveys of Consumers, Survey Research Center, University of Michigan.'
+  note: Required credit line.

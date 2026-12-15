@@ -1,0 +1,50 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: FRB_H15
+source: Federal Reserve Board H.15 Selected Interest Rates
+url: https://www.federalreserve.gov/releases/h15/
+license: Public domain unless otherwise indicated (Federal Reserve Board website disclaimer)
+tos_url: https://www.federalreserve.gov/disclaimer.htm
+redistribution_allowed: 'yes (public domain unless otherwise indicated; citation to the Board requested; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Licence taken from the Board's site-wide disclaimer; the first quote is a sentence fragment and the reader said the
+  sentence continues with permission to distribute without asking, which must be confirmed against raw text. The H.15
+  release page and the Data Download Program page were not fetched this wave, so frequency, release time, release lag,
+  revision policy, download limits and any note on third-party inputs are not verified and stay blank. The disclaimer
+  page has no sentence on automated access or rate limits, and none on AI processing; public-domain status means no
+  copyright licence is needed, but that reading is this agent's inference, so ai_processing_allowed stays blank. No
+  fee or login was seen; cost stays null because no fee statement was captured. No native vintages are documented
+  here; use snapshot or reconstructed mode until verified. Wave 0 noted that this container's network policy blocks
+  federalreserve.gov for code, which is an ingestion problem separate from licensing.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: "Unless otherwise indicated, information on Board's website is in the public domain and may be copied"
+  note: Sentence fragment; the remainder was paraphrased by the reader as permission to distribute without asking.
+- fields: [redistribution_allowed]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: 'Please cite to the Board as the source of the information.'
+- fields: [license]
+  url: https://www.federalreserve.gov/disclaimer.htm
+  quote: 'Permission to use copyrighted materials must be obtained from the original source and cannot be obtained from the Board.'
+  note: Applies to non-Board content on the site.

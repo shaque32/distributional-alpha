@@ -1,0 +1,53 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: STOOQ_DAILY_EQ
+source: Stooq daily historical prices for US-listed equities and ETFs
+url: https://stooq.com/db/h/
+license: Stooq terms of service (permitted uses of general price data not defined in the text read)
+tos_url: https://stooq.com/terms.html
+redistribution_allowed: 'no (not without the consent of Stooq; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: firm
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED as terms-unclear. This was the only free source of single-name daily prices examined; it does not have
+  terms clear enough for the lab. The terms of service as read forbid redistribution without consent, are governed
+  by Polish law where silent, and do not say what use of the downloaded data is permitted, whether bulk or automated
+  download is allowed, or where the US price data come from; index data from named third parties carry personal,
+  non-commercial limits. The bulk download page (title seen in search results as "Free Historical Market Data") was
+  not fetched, so file coverage, adjustment for splits and dividends, inclusion of delisted companies and any
+  download limit or CAPTCHA are not verified. A price history without delisted names would bias any H2 or H3 test
+  toward survivors. No statement on fees for the historical files was captured; accounts are optional per the terms.
+  The terms are silent on AI processing. Other free-tier price sources (API-key services, portal sites) were not
+  examined because they need accounts or were outside the fetch budget.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [redistribution_allowed]
+  url: https://stooq.com/terms.html
+  quote: 'Redistribution of data found on the website is not allowed without the consent of Stooq.'
+- fields: [license]
+  url: https://stooq.com/terms.html
+  quote: 'In cases not covered by this terms of service, the provisions of Polish law shall apply.'
+- fields: [license]
+  url: https://stooq.com/terms.html
+  quote: '© 2000-2017 Stooq.'
+- fields: [license]
+  url: https://stooq.com/terms.html
+  quote: 'A Stooq user account can be created by filling in and sending us a registration form.'
+  note: Accounts are optional per the reader; not needed to visit the site.

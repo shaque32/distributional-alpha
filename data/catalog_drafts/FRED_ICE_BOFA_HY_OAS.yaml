@@ -1,0 +1,61 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: FRED_ICE_BOFA_HY_OAS
+source: ICE BofA US High Yield Index Option-Adjusted Spread via FRED (BAMLH0A0HYM2)
+url: https://fred.stlouisfed.org/series/bamlh0a0hym2
+license: Third-party copyright (ICE Data Indices, LLC), displayed on FRED under FRED Terms of Use
+tos_url: https://fred.stlouisfed.org/legal/
+redistribution_allowed: 'no (third-party copyrighted series; permission must come from the data owner; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: FRED_API_KEY
+rate_limit: 120 requests per minute (HTTP 429 above that; temporary block possible)
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED: third-party copyrighted index data. The reader's paraphrase of the series Notes (not quote-verified beyond
+  the two fragments below) says reproduction needs prior written permission from ICE Data Indices, the data are for
+  internal use only, and that starting in April 2026 the series includes only 3 years of observations on FRED; the
+  metadata period shown was 2023-12-12 to 2026-12-10. If that reading is right, the free history is far too short for
+  any H2 test even apart from licensing. The reader described the series as daily, percent, not seasonally adjusted;
+  these were not returned as quotes so the fields are left blank. Sector-level (consumer) high-yield spreads were not
+  found on any free source this wave. Full index history is a paid product from the index owner; no price was looked
+  up. AI processing is not addressed in the fragments captured for this series beyond the general FRED terms.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license]
+  url: https://fred.stlouisfed.org/series/bamlh0a0hym2
+  quote: 'Copyright, 2023, ICE Data Indices'
+  note: Fragment of the copyright line in the series Notes.
+- fields: [license]
+  url: https://fred.stlouisfed.org/series/bamlh0a0hym2
+  quote: 'ICE BofA Indices'
+  note: Release name as shown on the series page.
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Series with a copyright notice are owned by third parties and have special restrictions.'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'you must contact the data owner to obtain permission.'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'The Bank cannot give you such permission.'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+  quote: 'Before using data series owned by third parties for anything other than your own personal use,'
+- fields: [rate_limit]
+  url: https://fred.stlouisfed.org/docs/api/fred/errors.html
+  quote: 'Up to 120 requests per minute are allowed before being served a 429 error code.'

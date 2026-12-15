@@ -1,0 +1,175 @@
+id: H-consumer_credit-02
+version: 1
+supersedes: null
+author_agent: "consumer_credit (claude-fable-5-2, Wave 1)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  Should hold when credit stress is diverging across borrower tiers for reasons the aggregate hides: a rate-hiking
+  phase with elevated inflation and no offsetting transfers, as from 2022 onward (and the current phase per
+  research/regime/FACTS.yaml, not yet raw-verified). Requires credit scores to be informative about tier, which
+  fails after periods of forbearance-driven score inflation. Data exist only from 2012 Q3, so the testable regime
+  is one cycle.
+sign_flip_conditions: >-
+  (1) Targeted transfers and forbearance compress the tier gap and lift lower-tier repayment, so subprime-exposed
+  lenders out-perform as the gap narrows (2020 H2 to 2021); the relation is the same sign in changes but a level
+  rule would have been wrong-footed. (2) Score migration: when forbearance raises scores, borrowers who are
+  economically lower tier are counted in higher bands, so the measured gap understates stress and then overstates
+  it when scores fall back (for example the 2025 Q1 student-loan reporting cliff). (3) If lenders tighten
+  underwriting quickly, a widening household gap coincides with improving lender vintages and the sign flips to
+  positive for the lenders that tightened. (4) A widening gap driven by the top tier improving (wealth effects)
+  rather than the bottom tier worsening carries no negative information for subprime lenders.
+transmission_channel: not_applicable
+mechanism: >-
+  Claim-ladder level 3. The DISPERSION of credit stress across tiers, not its aggregate level, is the
+  distributional signal: when delinquency of the lowest credit-score band rises relative to the highest band, loss
+  rates at subprime-exposed lenders should diverge from those at prime-exposed lenders. The hypothesis is that a
+  widening tier gap predicts negative factor-adjusted RELATIVE returns of subprime-exposed lenders versus
+  prime-exposed lenders over the next three months, beyond the baseline. A long-short target removes most of the
+  common bank and rate factors that make single-basket tests a hidden recession bet.
+causal_chain:
+  - "Inflation and higher borrowing costs raise payment burdens most for lower-score and lower-income-area borrowers."
+  - "Their delinquency rises relative to upper-tier borrowers; the gap between tiers widens (observed after 2022 on a ZIP-income basis)."
+  - "Lenders whose receivables are concentrated in the lower tier see charge-offs rise relative to prime-focused lenders over the next two to three quarters."
+  - "If analysts model each lender from its own trailing metrics and an aggregate macro view, the cross-tier gap is under-weighted and relative returns are predictable."
+why_overlooked: >-
+  Aggregate delinquency series blend tiers, and macro models built on them mis-predict when composition shifts.
+  Tier-split public data are recent (2012 Q3), slow (about 99 days) and large-bank only, so they are little used in
+  real time. The regular NY Fed report does not publish an income split at all; the ZIP-income gap appears only in
+  occasional blog posts.
+market_implied_expectation:
+  instrument: >-
+    Relative valuation and relative returns of subprime-exposed versus prime-exposed listed lenders; relative net
+    charge-off guidance; relative spreads of subprime versus prime consumer asset-backed securities (research only,
+    not in the tradable universe, and not free).
+  source: "SEC EDGAR filings for guidance (free). No free market-implied measure of the tier gap exists for the sample."
+  obtained: false
+baseline_set:
+  - "Lagged relative issuer metrics: subprime-basket minus prime-basket monthly net charge-off and 30+ rates (EDGAR 8-K)"
+  - "Relative loan growth over prior one and three years"
+  - "Fama-French five factors plus momentum and a bank-industry portfolio, applied to the long-short return"
+  - "Change in 2-year Treasury yield and curve slope (H.15)"
+  - "High-yield ETF excess return over duration-matched Treasuries (PROXY for licensed spread index)"
+  - "Lagged aggregate releases: unemployment rate, initial claims, aggregate Fed charge-off and delinquency rates, NY Fed aggregate transition rates"
+  - "Lagged target (relative return) over one and three months"
+alternative_forecast: >-
+  A widening of the gap between lowest-band and highest-band card delinquency (and of the under-40 versus 40-plus
+  gap in serious-delinquency transitions) predicts a negative three-month factor-adjusted return of
+  subprime-exposed lenders minus prime-exposed lenders, incremental to the baseline.
+predictors:
+  - name: "Large-bank credit card 30+ and 90+ days past due rates by credit-score band: lowest band minus highest band, quarterly change"
+    source: "Philadelphia Fed Large Bank Credit Card and Mortgage Data (FR Y-14M)"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: 99
+    vintage_mode: snapshot
+    split_unit: credit_score
+  - name: "Share of card accounts making only the minimum payment (payment-behaviour flow)"
+    source: "Philadelphia Fed Large Bank Credit Card and Mortgage Data (FR Y-14M)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 99
+    vintage_mode: snapshot
+    split_unit: aggregate
+  - name: "Transition into serious delinquency (90+), credit cards and auto loans, under-40 minus 40-plus gap"
+    source: "NY Fed Quarterly Report on Household Debt and Credit"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Flow into serious card delinquency by ZIP-income quartile, lowest minus highest (validation only, not a standing series)"
+    source: "NY Fed Liberty Street Economics posts with chart-data files"
+    stock_or_flow: flow
+    frequency: irregular
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: zip
+target: >-
+  Three-month return of an equal-weighted subprime-exposed lender basket minus an equal-weighted prime-exposed
+  lender basket, in excess of a stated factor model (Fama-French five factors, momentum, bank-industry portfolio,
+  change in 2-year yield). Exposure is defined ex ante from each lender's 10-K disclosure of receivables by credit
+  score and re-validated yearly.
+horizon_months: 3
+n_eff_estimate: 45
+min_detectable_oos_r2: 0.12
+tradable_instrument: >-
+  Long-short pairs of large-cap listed consumer lenders (candidates from memory, unverified: subprime side OneMain,
+  Bread Financial, Credit Acceptance, Synchrony; prime side American Express and large diversified card banks).
+  Research target only at this stage.
+tradable_proxy_tracking_error: >-
+  Unknown. Few names per side, so idiosyncratic risk dominates; the basket is a proxy for the subprime-minus-prime
+  consumer credit spread, which is not freely available. Borrow cost and squeeze history for the short leg not
+  assessed.
+evidence:
+  - type: observed
+    text: "Level 1: the gap in card serious-delinquency flows between low-income and high-income ZIP codes widened after 2022 (ZIP-level split, not household)."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "the gap between borrowers living in higher-income neighborhoods and lower-income neighborhoods has expanded."
+  - type: observed
+    text: "The split unit is ZIP-code mean adjusted gross income, in quartiles of equal population."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "Borrowers are divided into four quartiles of equal population by the mean adjusted gross income in their zip code."
+  - type: observed
+    text: "That measure is a flow: balances newly 90+ days past due as a share of balances not previously so."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "The flow into serious delinquency is defined as the percent of balance not 90+ days past due in the previous quarter"
+  - type: observed
+    text: "Level 1: in 2023 the rise in new card delinquency was concentrated in particular groups, on a person-level transition measure."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2023/11/credit-card-delinquencies-continue-to-rise-who-is-missing-payments"
+    quote: "it is disproportionately driven by Millennials, those with auto or student loans"
+  - type: observed
+    text: "The only regular credit-score split of card performance starts in 2012 Q3."
+    citation_url: "https://www.philadelphiafed.org/surveys-and-data/y14-methodology"
+    quote: "All time series start in 2012Q3."
+  - type: observed
+    text: "It covers large banks only, though these hold most bank card balances."
+    citation_url: "https://www.philadelphiafed.org/surveys-and-data/y14-methodology"
+    quote: "represent roughly three-fourths of total U.S. bank card balances"
+  - type: observed
+    text: "Its history is revised, so only snapshots taken from first ingest are point-in-time."
+    citation_url: "https://www.philadelphiafed.org/surveys-and-data/y14-methodology"
+    quote: "the historical data will periodically change"
+  - type: observed
+    text: "Level 3: composition matters for prediction. Adding the nonprime share of balances brings a macro model of card delinquency much closer to observed rates."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html"
+    quote: "doing so considerably reduces the difference between the predicted and actual delinquency rates"
+  - type: observed
+    text: "Score migration during the pandemic distorts credit-score splits."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "During the pandemic, deferments, forbearances, and loan modifications contributed to increasing credit scores"
+  - type: speculation
+    text: "No study was found linking the tier gap in delinquency to relative returns of subprime versus prime lenders. The predicted relation is the author's conjecture."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Each lender's own monthly charge-off and delinquency data already reveal its tier exposure; the household gap adds nothing."
+  - "Relative returns lead the measured gap, because the score-band data arrive about 99 days after quarter end."
+  - "The long-short return is a size or quality factor bet (subprime lenders are smaller and more levered), absorbed by the factor model."
+  - "Regulatory events specific to subprime lenders (late-fee rules, rate caps) drive relative returns and correlate with stress periods by coincidence."
+  - "Underwriting response: lenders tighten as the gap widens, so later vintages improve and relative returns recover."
+falsification_rule: >-
+  Reject if the tier-gap change does not give out-of-sample R-squared above zero against the nested baseline with
+  Clark-West one-sided p below 0.05 on 2012 Q3 to 2023 Q4, or if the sign of the coefficient differs between
+  2012 to 2019 and 2022 to 2023, or if the NY Fed age-gap predictor and the score-band predictor disagree in sign.
+  Because the sample holds at most one cycle, a pass is to be labelled exploratory and cannot be promoted without
+  forward paper-trade evidence.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2012-Q3 for the credit-score split; about 2003 (unverified) for the NY Fed age split"
+  notes: >-
+    Philadelphia Fed files are free CSV downloads; the page shows a copyright notice and no explicit data licence,
+    so reuse terms are undetermined. History is revised, with no confirmed vintage archive (a FRED mirror seen in
+    search results may give ALFRED vintages; unverified). The ZIP-income flow is not a standing series and can
+    only validate, not drive, a backtest. No free market series measures the subprime-minus-prime credit spread;
+    the listed-equity long-short basket is the proposed PROXY. Free daily prices for delisted lenders are unsourced.
+priority_scores: {}
+open_risks:
+  - "Effective sample: 45 non-overlapping quarters and at most one credit cycle; leave-one-cycle-out validation cannot be run meaningfully. Likely untestable at the promotion-gate standard."
+  - "min_detectable_oos_r2 of 0.12 is a rough author approximation for 45 observations and must be recomputed by code."
+  - "The main predictor is a past-due STOCK rate, not a transition flow; spec section 2 allows only flows to predict market errors under two years, so the score-band series should enter as a quarterly change and be flagged."
+  - "Split units differ across predictors (credit score, age, ZIP); none is household income and results must be labelled by their true unit."
+  - "Large-bank coverage under-represents non-bank and monoline subprime lenders, which are the short leg."
+  - "Small number of listed names per leg; survivorship bias from delisted subprime lenders."
+  - "All quotes came through a summarizing fetch tool and are not yet checked against raw pages."

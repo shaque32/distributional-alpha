@@ -1,0 +1,61 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: FRED_THREEFYTP10
+source: Kim-Wright 10y term premium via FRED
+url: https://fred.stlouisfed.org/series/THREEFYTP10
+license: FRED Terms of Use (proprietary; use limited to own non-commercial, educational and personal uses; see evidence)
+tos_url: https://fred.stlouisfed.org/legal/
+redistribution_allowed: 'no (not without prior written permission of the Bank; storing, caching and archiving are also listed as prohibited; see evidence)'
+ai_processing_allowed: 'restricted (use in development or training of software, machine learning or large language models is listed as prohibited; inference-only use is not addressed; see evidence)'
+cost: free (no fee stated; API key registration required)
+api_key_env: FRED_API_KEY
+rate_limit: 120 requests per minute (HTTP 429 above that; temporary block possible)
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED when pulled through FRED: API key registration (authenticated) and the FRED terms on storing, caching and
+  AI-related use (see ALFRED_VINTAGES draft for the reasoning). The series page itself was not fetched this wave, so
+  its source note, frequency, units, release lag and revision behaviour are not verified. The estimates originate at
+  the Federal Reserve Board; a direct Board download would fall under the Board disclaimer (public domain unless
+  otherwise indicated) but that Board page was not fetched and its URL is not recorded here. Model-based estimates
+  may be re-estimated over the full history; this is an unverified concern, so treat as vintage_mode unknown.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license, tos_url]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'you are free to use FRED for your own non-commercial, educational, and personal uses'
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Store, cache, or archive any portion of the FRED® Services or FRED® Content'
+  note: Fragment of a bullet in the list of prohibited acts.
+- fields: [redistribution_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'without the prior written permission of the Bank, is strictly prohibited.'
+- fields: [ai_processing_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'Use the FRED® Services or FRED® Content in connection with the development or training of any software program'
+- fields: [ai_processing_allowed]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'or system or machine learning, including, but not limited to, large language models.'
+- fields: [cost]
+  url: https://fred.stlouisfed.org/legal/
+  quote: 'You are free to access and use FRED at no cost, subject to the full terms and conditions of the service.'
+- fields: [api_key_env]
+  url: https://fred.stlouisfed.org/docs/api/terms_of_use.html
+  quote: 'In order to use the FRED® API, you must have register for an API Key.'
+- fields: [rate_limit]
+  url: https://fred.stlouisfed.org/docs/api/fred/errors.html
+  quote: 'Up to 120 requests per minute are allowed before being served a 429 error code.'

@@ -1,0 +1,73 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: NYFED_SOFR_EFFR
+source: New York Fed reference rates (SOFR, EFFR)
+url: https://www.newyorkfed.org/markets/reference-rates
+license: New York Fed Terms of Use (non-exclusive licence to use, copy and distribute Content; last updated 6/9/2023)
+tos_url: https://www.newyorkfed.org/privacy/termsofuse.html
+redistribution_allowed: 'yes, conditional (keep copyright notice and source identifiers; pass on the same terms; include the reference-rate notice; see evidence)'
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Licence terms are clear for use, copying and distribution with notices. The exact text of the notice that must
+  accompany reference-rate data was not captured (the quote below is cut off) and must be copied from the raw terms
+  page before any output that shows these rates. Automated access is permitted subject to a condition whose wording
+  was cut off; no numeric rate limit was found on the terms page or the reference-rate information page. Publication
+  timing and revision rules were returned only as a paraphrase, so the lag and revision fields stay blank. Paraphrase,
+  not quote-verified: EFFR and OBFR are published at about 9:00 a.m. ET on the next business day; SOFR is published
+  one business day after its value date; a same-day revision can occur at about 2:30 p.m. ET if the rate changes by
+  more than one basis point; first SOFR value date 2018-04-02, first published 2018-04-03; a Markets Data API exists
+  at markets.newyorkfed.org with no stated rate limit. The terms are silent on AI processing. No fee or login was
+  seen; cost stays null because no fee statement was captured.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'The New York Fed grants you a non-exclusive license, subject to the Terms, to use, copy, and distribute Content'
+  note: Sentence fragment; the reader said the rest covers personal or business purposes.
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'When you copy or distribute any Content, you must include any copyright notice and other source identifiers'
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'If you distribute the Content, you must make the Content available with the same permissions, conditions,'
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'If you use or distribute reference rate data or related information posted to the website, you must include'
+  note: Cut off before the required notice text.
+- fields: [redistribution_allowed]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: '© [year] Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org.'
+  note: Default attribution format.
+- fields: [rate_limit]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'Access the Content, manually or through an automated process or device, provided your access does not have'
+  note: Cut off; the reader said the condition is that access does not disrupt the website.
+- fields: [license]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'are calculated using data provided under a license granted to the New York Fed by DTCC Solutions LLC'
+  note: Third-party input to SOFR and BGCR named in the terms.
+- fields: [license]
+  url: https://www.newyorkfed.org/privacy/termsofuse.html
+  quote: 'Last Updated: 6/9/2023'
+- fields: [typical_release_lag_days, revision_policy]
+  url: https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates
+  quote: ''
+  note: Paraphrase only was returned for this page; no verbatim text captured. See known_issues.

@@ -1,0 +1,67 @@
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: CME_FF_SOFR_FUT
+source: CME fed funds and SOFR futures settlement history
+url: https://www.cmegroup.com/market-data/datamine-historical-data.html
+license: CME Group market data licence (licence agreements must be completed at order; agreement text not read)
+tos_url: ''
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: 'UNVERIFIED: paid. CME settlement-data FAQ quotes subscriptions from $105 per month, $105 per month per DCM, or $2,100 per month depending on the End of Market Summary dataset; which dataset and how many months of history fed funds and SOFR futures need was not determined'
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED: paid and authenticated. Historical end-of-day files are sold through DataMine, which needs a CME Group
+  login and completed licence agreements; the lab may not buy data or create accounts. The dollar figures are from
+  CME's own FAQ as read through a stored copy and are UNVERIFIED for the specific products and history H1 needs; the
+  DataMine product page as read shows no prices. The FAQ says retrieval fees are the licence fee plus the DataMine
+  fee, and that only the DataMine fee applies for internal use. Free access found: the FAQ says settlement data on
+  the website become freely available to view after midnight Central time; how many days of history the site shows
+  and whether those pages may be downloaded or stored were not stated, and the "Data Terms of Use" linked in the
+  footer was not read, so current-day viewing is not a licensed source of history. Educational access: no free or
+  discounted academic programme is described on the two pages read (student and educator appear only as form
+  options); the page https://www.cmegroup.com/education/academic-resources appeared in search results but was not
+  fetched. tos_url stays blank because the governing data terms were not read. Under SPEC section 6, hypotheses whose
+  market input is paid stop until purchase is approved; see MARKET_DATA_GAP.md for the free proxy.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [cost]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: 'A client may purchase a subscription that can vary from  $105/per month'
+  note: Fragment as returned, including the double space.
+- fields: [cost]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: ', $105/per month per DCM, or $2,100/per month depending on the End of Market Summary dataset chosen.'
+- fields: [cost]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: 'Retrieval fees equate to the applicable license fee plus the DataMine fee.'
+- fields: [cost]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: 'If for internal use only, then only the DataMine fee applies.'
+- fields: [license]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: 'To access data via DataMine, create a CME Group login at login.cmegroup.com'
+- fields: [cost]
+  url: https://www.cmegroup.com/articles/faqs/access-to-cme-group-settlement-data-faq.html
+  quote: 'Settlement data posted on the website will be delayed until midnight CT, then will be freely available to view.'
+- fields: [license]
+  url: https://www.cmegroup.com/datamine.html
+  quote: 'Create an account or login to place an order.'
+- fields: [license]
+  url: https://www.cmegroup.com/datamine.html
+  quote: 'Complete the required license agreements.'
