@@ -212,10 +212,10 @@ def cmd_lint(args) -> int:
 
 # ---------- status and checkpoint ----------
 def _pytest_summary() -> str:
-    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--no-header", "-p", "no:cacheprovider"], cwd=ROOT,
+    r = subprocess.run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider"], cwd=ROOT,
                        capture_output=True, text=True)
-    lines = [l for l in r.stdout.strip().splitlines() if l.strip()]
-    return lines[-1] if lines else "no output"
+    lines = [l.strip("= ") for l in r.stdout.splitlines() if re.search(r"\d+ (passed|failed|error)", l)]
+    return lines[-1] if lines else "no summary (exit code %d)" % r.returncode
 
 
 def status_dict(run_tests: bool = False) -> dict:
