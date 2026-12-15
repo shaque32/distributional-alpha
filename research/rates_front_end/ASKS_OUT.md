@@ -34,6 +34,18 @@ Format: one entry per question.
   question: H-rates_front_end-04 flips the sign of the stress-to-rates relation when real-time 12-month core PCE inflation is above 2.5 percent. Is there a better ex-ante regime variable for the inflationary side (deficit-financed transfers after bottom-end stress, tariffs)? In particular, does a fiscal-impulse measure with real-time vintages exist that would separate a Fed reaction from a fiscal reaction?
   status: open
 
+- to: data_licensing
+  question: (Wave 2b) The version 2 cards build every target from Federal Reserve Board yield data. The Board's fitted zero-coupon curve (https://www.federalreserve.gov/data/nominal-yield-curve.htm, file feds200628.csv) calls itself "a staff research product and not an official statistical release" and links a "Model disclaimer" that I did not read. Is it covered by the Board's public-domain disclaimer, and may it be stored and processed? If not, the cards fall back to H.15 constant-maturity yields. Please also record catalog entries for three inputs the cards now use - BLS Usual Weekly Earnings Table 5 (first decile and median, quarterly, unadjusted; start date and revision policy), the New York Fed ACM term premium file (re-estimation and revision behaviour), and the New York Fed Survey of Consumer Expectations chart data by household income (series names, brackets, release timing).
+  status: open
+
+- to: fiscal_inflation
+  question: (Wave 2b) H-rates_front_end-04 version 2 defines one inflation regime C from usable data - C = 1 if 12-month core CPI exceeds 3.0 (your K) OR the SEP median core PCE projection for the current year exceeds 2.5. In December 2026 the two legs disagree (2.9 against 3.3) and the or-rule gives C = 1. Can H-fiscal_inflation-02 adopt C in place of K so that the lab has one regime, and can we share one definition of the SEP funds-rate error (year-end target midpoint minus the SEP median from the last SEP of the previous year)?
+  status: open
+
+- to: housing
+  question: (Wave 2b) H-rates_front_end-04 version 2 adopts your sign for a rent-driven squeeze when inflation-constrained (non-positive) and uses the SEP core PCE leg you proposed inside an or-rule with core CPI above 3.0. Can H-housing-02 and H-housing-01 use that same C, and is CPI rent of primary residence minus core CPI (12-month rates) acceptable as the aggregate shelter-squeeze term, or should it be your vacancy and asking-rent pipeline?
+  status: open
+
 - to: international
   question: The r-star channel (inequality lowers the neutral rate through high-income saving) is untestable on US front-end data alone, with one or two secular episodes. Is there a cross-country panel with real-time-safe income-concentration flows and short-rate forecast errors that could test it cross-sectionally?
   status: open

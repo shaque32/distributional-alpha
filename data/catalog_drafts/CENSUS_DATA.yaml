@@ -1,0 +1,78 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: CENSUS_DATA
+source: US Census Bureau published data (Data API and files such as the Housing Vacancies and Homeownership tables)
+url: https://www.census.gov/data/developers/terms-of-service.html
+license: Census Bureau Data API terms of service (use to search, display, analyze and retrieve Census data permitted; no false attribution; no re-identification of respondents). No public-domain or copyright statement was found on the pages read
+tos_url: https://www.census.gov/data/developers/terms-of-service.html
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: No number stated on the terms page; use may be limited and access blocked if limits are exceeded or circumvented
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate, with a gap stated plainly. Two Census pages were read. The API terms of service allow using
+  the API to search, display, analyse and retrieve Census data, require a notice on services that use the API,
+  forbid modifying content while still citing the Census Bureau as the source, and forbid any use that identifies a
+  person, household or business. The citation policy page tells users who create their own estimates from
+  disseminated tables to cite the Census Bureau as the source of the original data, which presumes such reuse.
+  Neither page states that Census data are in the public domain or free of copyright, and neither addresses
+  redistribution or storage in words, so redistribution_allowed stays blank. The usual basis for treating Census
+  output as free to reuse is that works of the US government are not subject to copyright in the United States (17
+  U.S.C. 105); that is this agent's legal background knowledge, not a quote from a Census page, and it is not
+  entered as the licence. The director's Wave 2 brief already lists Census as usable federal data; this entry does
+  not contradict that but cannot add a public-domain quote. Not verified: whether an API key is required and what
+  the query limits are (the terms page gives no numbers; agents may not register for a key, so prefer direct file
+  downloads); whether the full run of past Housing Vacancies and Homeownership press-release files is still public
+  (the housing agent's question); frequency, lags and revisions of any specific series, which need their own
+  entries. The notice text applies only if the API is used. Silent on AI processing.
+status: candidate
+evidence:
+- fields: [license]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'You may use the Census Bureau API to develop a service or service to search, display, analyze, retrieve,'
+  note: Continues 'view and otherwise "get" information from Census Bureau data.'
+- fields: [license]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'All of the content, documentation, code and related materials made available to you through the API'
+  note: Continues "are subject to these terms."
+- fields: [license]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.'
+  note: Required notice text for services that use the API.
+- fields: [license]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'You may not modify or falsely represent content accessed through the API'
+  note: Continues "and still claim the source is the Census Bureau."
+- fields: [license]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'Therefore, users will not use these data, alone or in combination with any other Census or non-Census data,'
+  note: Continues "to identify any individual person, household, business or other entity;"
+- fields: [rate_limit]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'Your use of the API may be subject to certain limitations on access, calls, or use as set forth within this Agreement'
+- fields: [rate_limit]
+  url: https://www.census.gov/data/developers/terms-of-service.html
+  quote: 'your ability to use the API may be temporarily or permanently blocked.'
+- fields: [license]
+  url: https://www.census.gov/about/policies/citation.html
+  quote: 'Data users who create their own estimates using data from disseminated tables'
+  note: Continues with the next fragment.
+- fields: [license]
+  url: https://www.census.gov/about/policies/citation.html
+  quote: 'and other data should cite the Census Bureau as the source of the original data only.'

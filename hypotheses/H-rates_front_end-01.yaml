@@ -1,182 +1,222 @@
 id: H-rates_front_end-01
-version: 1
-supersedes: null
-author_agent: "rates_front_end (claude-fable-5-2, Wave 1)"
+version: 2
+supersedes: hypotheses/archive/H-rates_front_end-01.v1.yaml
+author_agent: "rates_front_end (claude-fable-5-2, Wave 2b)"
 status: proposed
 claim_level: 4
 regime_conditions: >-
-  Refinement of spec H1. Predicted sign (bottom-end stress up, then front-end yields end BELOW the forward-implied
-  path, so positive excess returns on 6-month to 2-year Treasuries over shorter bills) is claimed only when the Fed
-  is not inflation-constrained: the latest real-time 12-month core PCE inflation is at or below 2.5 percent
-  (the 2 percent objective plus half a point; the threshold is a proposal to be frozen before Gate 1), including
-  the effective-lower-bound case where the market prices lift-off (2009 to 2015). The relation is stated as
-  symmetric: bottom-end strength (strong low-wage nominal wage growth, falling new delinquencies) predicts yields
-  ending ABOVE the implied path. Current regime per research/regime/FACTS.yaml (policy rate raised on 2026-12-09,
-  core PCE 3.3 percent): inflation-constrained, so this card does NOT predict "realized below implied" today.
+  Refinement of spec H1, rebuilt on usable data in Wave 2b (no Atlanta Fed, BEA, FRED or Philadelphia Fed input
+  is needed for the registered test). Claimed only when the Fed is not inflation-constrained, C(t) = 0. C is
+  defined ex ante in H-rates_front_end-04 from BLS core CPI and the Board SEP: C = 1 if the latest published
+  12-month core CPI rate exceeds 3.0 percent, or the latest SEP median core PCE projection for the current
+  year exceeds 2.5 percent. With C = 0, NOMINAL income stress at the bottom of the wage distribution
+  (first-decile usual weekly earnings growing more slowly than the median) predicts 1- to 2-year Treasury
+  yields ending BELOW the forward path (positive rx12). The relation is symmetric: low-wage strength predicts
+  yields above the path. Level 4 here means an error in Treasury 1- to 2-year pricing, where the forward rate
+  from the Board yield curve is the market-implied expectation. It is not a claim about fed funds or SOFR
+  futures, whose history is paid. Current regime: core CPI 2.9 percent (FACTS.yaml), SEP median core PCE for
+  2026 read as 3.3 percent on 2026-12-09, policy rate raised that day. C = 1, so the card makes no "below the
+  path" prediction today.
 sign_flip_conditions: >-
-  (1) Inflation-constrained regime (real-time core PCE above 2.5 percent): rising delinquency is partly the intended
-  effect of tight policy and falling real income at the bottom is partly caused by the inflation the Fed is fighting,
-  so the predicted coefficient is zero or negative; the pre-declared rule is in H-rates_front_end-04.
-  (2) Fiscal offset: if bottom-end stress triggers deficit-financed transfers, the 12-month effect on rates can be
-  positive (question sent to fiscal_inflation). (3) Proxy artefact: in a flight to quality, bill yields fall for
-  safety reasons, which raises measured bill excess returns with no policy error. A sign change outside (1) to (3)
-  counts as an unpredicted flip and fails the card under spec section 3.
+  Written from the losing episodes in research/automation_history/EPISODES.md; each rule uses only data known
+  at the decision date. (1) C = 1: coefficient zero or negative, rule in H-rates_front_end-04. (2) Source rule
+  for credit: a rise in delinquency transitions counts as demand stress only when the wage gap W is positive
+  at the same date (confirmed). With W at or below zero it is treated as credit supply, loan mix or a price
+  squeeze, and its predicted coefficient is zero. (3) Price-driven stress (real pay falling because prices
+  rise, or the rent squeeze of H-housing-02) is not in W by construction and is given no "below the path"
+  sign in any regime. (4) Fiscal offset: when the means-tested transfer flow m(t) of H-fiscal_inflation-01
+  (Daily Treasury Statement) is more than one recursive standard deviation above its mean, the predicted
+  coefficient is zero. m is a control with that card's definition, not a stress predictor, because the same
+  cash line rises with stress (automatic) and with legislated transfers (demand-adding). (5) Flight to
+  quality lowers Treasury yields for safety reasons (proxy artefact). (6) Mortgage lock-in (H-housing-01)
+  overlaps C = 1 after 2022 and gets no separate sign. Episodes: 2021 to 2023, C = 1 and W negative by the
+  wage-compression evidence, so no receiver signal and the symmetric rule points above the path; the 2022
+  delinquency rise is unconfirmed. 2016 to 2018, C = 0 but W at or below zero by recollection, so the rising
+  auto delinquency flow is unconfirmed and gives no signal. 2013, C = 0 and stress confirmed by recollection:
+  positive, at 2 years only (the 5-year position lost). 1994: not claimed; core CPI at end-1993 is recollected
+  as just above 3.0, so no sign; if code finds C = 0 and W positive then, the episode counts against the card.
+  Any sign change outside (1) to (6) is an unpredicted flip under spec section 3.
 transmission_channel: aggregate_data_surprise
 mechanism: >-
-  Low-wage households spend most of marginal income and hold thin buffers, so their nominal earnings growth and
-  their new transitions into delinquency may move before aggregate consumption and employment releases do. If
-  forecasters and front-end pricing condition mainly on aggregate releases, bottom-end deterioration arrives later
-  as negative surprises in the aggregate data the Fed reacts to. The Fed has no distribution-specific instrument or
-  goal, so the effect on the policy path runs through those aggregate surprises: the path ends below what was
-  priced. The level 4 claim is the conditional part only: predictability of excess returns that remains after the
-  baseline information set. The unconditional mean excess return is premium and is not counted.
+  Low-wage workers spend most of marginal income and hold thin buffers, so their nominal earnings may weaken
+  before aggregate employment and price releases do. If front-end pricing conditions mainly on aggregate
+  releases, weakness at the bottom arrives later as negative surprises in the aggregate data the Fed reacts
+  to, and the policy path ends below what was priced. The Fed has no distribution-specific goal, so the effect
+  runs only through those aggregate surprises. Only nominal weakness carries this sign: a price squeeze lowers
+  real income at the bottom while raising the inflation the Fed responds to. Only conditional predictability
+  after the baseline counts; the unconditional mean excess return is premium.
 causal_chain:
-  - "Low-wage nominal wage growth slows relative to the overall measure and new 30+ day delinquency transitions on card and auto debt rise (both FLOWS)."
-  - "Spending by high-MPC households weakens before aggregate real PCE, payrolls and unemployment show it."
-  - "Later aggregate releases come in weaker than survey nowcasts and forecasts (testable with SPF forecast errors for unemployment and real consumption)."
-  - "The FOMC responds to the aggregate data: eases more, hikes less, or delays lift-off relative to the priced path."
-  - "6-month to 2-year Treasury yields end below the forwards implied at the start, giving positive holding-period excess returns over shorter bills."
+  - "First-decile usual weekly earnings grow more slowly than the median over four quarters (W positive, a FLOW from the BLS quarterly release)."
+  - "Where the report exists (2010 onward), transitions into 30+ day delinquency on card and auto debt rise at the same time (confirmed stress)."
+  - "Spending by high-MPC households weakens before payrolls, unemployment and core CPI show it."
+  - "Later aggregate releases come in weak relative to what was priced; the FOMC eases more, or tightens less, than the forward path."
+  - "The 1-year Treasury yield one year ahead ends below the forward rate: rx12 is positive."
 why_overlooked: >-
-  Speculation, not evidence. The candidate predictors are low-frequency, smoothed (12-month averages, 4-quarter
-  sums), not split by income in the form markets watch, and several became public only after 2010 to 2014. The
-  front-end literature explains predictable excess returns with aggregate cycle variables or equity returns, and
-  the fetched abstracts do not mention distributional data. It is equally possible that nothing is overlooked and
-  these series add no information beyond payrolls and aggregate delinquency.
+  Speculation. The decile table of the quarterly earnings release is not a market-moving statistic, is not
+  seasonally adjusted and is noisy; the published front-end literature explains excess returns with aggregate
+  cycle variables. It is at least as likely that nothing is overlooked and that W adds nothing to payrolls,
+  unemployment and median earnings.
 market_implied_expectation:
   instrument: >-
-    Meeting-by-meeting path from 30-day fed funds futures (front 12 months) and 3-month SOFR futures beyond.
-    Free proxy actually proposed: forward rates implied by H.15 Treasury bill yields and the Federal Reserve
-    Gurkaynak-Sack-Wright zero-coupon curve at 6, 12 and 24 months.
-  source: "CME historical settlements (believed paid, not obtained); proxy from Federal Reserve H.15 and https://www.federalreserve.gov/data/nominal-yield-curve.htm"
+    1-year Treasury rate one year ahead implied by the Federal Reserve Board fitted zero-coupon curve,
+    f(t) = 2*y2(t) - y1(t). Fallback if that file is not cleared: the same formula on H.15 constant-maturity
+    1-year and 2-year yields. The fed funds and SOFR futures path would be the object for a futures claim and
+    is paid.
+  source: "Federal Reserve Board, https://www.federalreserve.gov/data/nominal-yield-curve.htm (feds200628.csv) and H.15, https://www.federalreserve.gov/releases/h15/. Never FRED. CME settlements are paid and not obtained."
   obtained: false
 baseline_set:
-  - "Lagged target (previous non-overlapping excess return)."
-  - "Yield-curve slope (2-year zero minus 3-month bill) and a forward-spread factor of Cochrane-Piazzesi type from 1 to 5 year forwards, estimated recursively."
-  - "SPF median path for the 3-month bill rate minus the current bill rate (survey forecast)."
-  - "FOMC SEP median path minus the bill-implied path, from 2012 only."
-  - "Lagged aggregate releases at real-time vintages: payroll growth, unemployment rate, real PCE growth, core CPI, 12-month core PCE inflation."
-  - "The aggregate counterparts of the predictors: overall Wage Growth Tracker and total-balance transition into 30+ day delinquency. The distributional series must add to these."
-  - "A credit spread, if a free series with adequate history is confirmed by data_licensing."
-  - "Macro factor of Ludvigson-Ng type only if point-in-time vintages are confirmed; otherwise omitted and stated."
+  - "Lagged target (previous non-overlapping rx12)."
+  - "Slope (2-year zero minus H.15 3-month bill) and a forward-spread factor of Cochrane-Piazzesi type from 1- to 5-year forwards of the Board curve, estimated recursively."
+  - "FOMC SEP median funds rate for the next year-end minus f(t), from 2012 only."
+  - "Lagged aggregate releases as first published where BLS archives exist, otherwise with the lag rule: payroll growth, unemployment rate, 12-month headline and core CPI."
+  - "Aggregate counterparts of the predictors: four-quarter growth of MEDIAN usual weekly earnings, and the total-balance transition into 30+ day delinquency. W and D must add to these."
+  - "C(t) as a regime intercept."
+  - "From 2007 only: the means-tested transfer flow m(t) of H-fiscal_inflation-01 (fiscal offset control)."
+  - "Omitted and stated: survey forecasts (SPF excluded), real PCE (BEA excluded), credit spreads and a Ludvigson-Ng factor (no free point-in-time source)."
 alternative_forecast: >-
-  Two-variable linear model added to the baseline: x1 = lowest-wage-quartile minus overall 12-month-average nominal
-  wage growth, sign reversed so that higher means more stress; x2 = change over four quarters in the transition
-  rate into 30+ day delinquency for credit cards and auto loans (simple average). Forecast: expected 12-month
-  excess return = baseline forecast + b1*x1 + b2*x2 with b1 and b2 positive when not inflation-constrained.
-  Estimated walk-forward with ridge shrinkage; no parameter is chosen on target data before registration.
+  rx12(t) = baseline(t) + a*C(t) + b*W(t)*(1 - C(t)), predicted b > 0. W(t) = -100*[four-quarter log change
+  of first-decile usual weekly earnings minus four-quarter log change of the median], full-time wage and
+  salary workers aged 16 and over, not seasonally adjusted, latest quarter published by the decision date;
+  standardized recursively and winsorized at 3 standard deviations. Secondary, 2010 onward, exploratory:
+  add d1*D*1[W > 0] + d2*D*1[W <= 0], where D is the four-quarter change in the transition rate into 30+ day
+  delinquency (average of credit card and auto, percent of balance); predicted d1 > 0 and d2 = 0. Expanding
+  walk-forward from 2000-01 with ridge shrinkage; no parameter chosen on target data before registration.
 predictors:
-  - name: "Atlanta Fed Wage Growth Tracker, 1st average-wage quartile minus overall, 12-month moving average of median nominal wage growth"
-    source: "Federal Reserve Bank of Atlanta, https://www.atlantafed.org/chcs/wage-growth-tracker (built from CPS microdata)"
+  - name: "W: first-decile minus median four-quarter growth of usual weekly earnings of full-time wage and salary workers, sign reversed (higher means low-wage pay is lagging)"
+    source: "BLS, Usual Weekly Earnings of Wage and Salary Workers, Table 5 (Current Population Survey), https://www.bls.gov/news.release/wkyeng.t05.htm"
     stock_or_flow: flow
-    frequency: monthly
-    release_lag_days: 14
+    frequency: quarterly
+    release_lag_days: 21
     vintage_mode: reconstructed
     split_unit: other
-  - name: "Transition into 30+ day delinquency, credit card and auto loans, percent of balance, four-quarter change"
-    source: "Federal Reserve Bank of New York, Quarterly Report on Household Debt and Credit, pages 13 and 14 (Consumer Credit Panel / Equifax)"
+  - name: "D: transition into 30+ day delinquency, credit card and auto loans, percent of balance, four-quarter change; enters only through the confirmed and unconfirmed terms"
+    source: "Federal Reserve Bank of New York, Quarterly Report on Household Debt and Credit, Data Underlying Report (reports from 2010 Q2), https://www.newyorkfed.org/microeconomics/databank.html"
     stock_or_flow: flow
     frequency: quarterly
     release_lag_days: 45
     vintage_mode: reconstructed
     split_unit: other
+  - name: "Regime variable C, as registered in H-rates_front_end-04 (12-month core CPI above 3.0 percent, or SEP median core PCE projection for the current year above 2.5 percent)"
+    source: "BLS Consumer Price Index; Federal Reserve Board Summary of Economic Projections"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "BLOCKED replication only, not part of the registered test: Atlanta Fed Wage Growth Tracker, 1st wage quartile minus overall (the version 1 predictor)"
+    source: "Federal Reserve Bank of Atlanta, https://www.atlantafed.org/chcs/wage-growth-tracker (excluded under data/MARKET_DATA_GAP.md unless cleared)"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 14
+    vintage_mode: reconstructed
+    split_unit: other
 target: >-
-  PROXY for fed funds and SOFR futures excess returns, built from free data. Primary (12 months):
-  rx12 = 2*y2(t) - y1(t+12m) - y1(t), the log return from buying a 2-year zero-coupon Treasury and selling it one
-  year later as a 1-year zero, minus the 1-year yield (Federal Reserve zero-coupon curve). Secondary (6 months):
-  rx6 = y1(t) - 0.5*y6m(t+6m) - 0.5*y6m(t), with the 6-month point from the H.15 bill rate. Both are net of carry
-  and roll-down by construction. Reported separately: (a) unconditional mean (premium), (b) conditional
-  predictability after the baseline (the only part that counts). Co-registered second target, which is NOT a
-  proxy for a tradable return but the survey expectation error required by spec section 2: realized quarterly
-  average 3-month bill rate four quarters ahead minus the SPF median forecast (TBILL). Predicted sign under
-  stress when not inflation-constrained: rx positive, SPF error (realized minus forecast) negative.
+  PROXY for fed funds and SOFR futures excess returns, built only from Federal Reserve Board yield data.
+  Primary: rx12(t) = 2*y2(t) - y1(t+12m) - y1(t), zero-coupon yields at 1 and 2 years from the Board fitted
+  curve (a staff research product on the Board website); if that file is not cleared, the same formula on
+  H.15 constant-maturity yields, labelled a par-yield approximation. Decision dates: last business day of
+  January, April, July and October (the month of each earnings release). Secondary (6 months):
+  rx6 = y1(t) - 0.5*y6m(t+6m) - 0.5*y6m(t) with the H.15 6-month yield. Both are net of carry and roll-down.
+  Reported separately: (a) unconditional mean (premium), (b) conditional predictability after the baseline
+  (the only part that counts). Survey-error co-target from usable data: the SEP funds-rate error of
+  H-rates_front_end-02 (2012 onward, the Committee's error, not the market's); the SPF bill-rate error of
+  version 1 is kept only if the Philadelphia Fed is cleared.
 horizon_months: 12
-n_eff_estimate: 13
-min_detectable_oos_r2: 0.43
+n_eff_estimate: 26
+min_detectable_oos_r2: 0.23
 tradable_instrument: >-
-  For the spec section 8 profile: CME 30-day fed funds futures, 3-month SOFR futures and 2-year Treasury note
-  futures. Contract specifications, DV01 and margin not verified in Wave 1. The research target is cash Treasury
-  bills and zero-coupon yields, not these contracts.
+  2-year Treasury note futures for the proxy itself; CME 30-day fed funds futures and 3-month SOFR futures for
+  the spec section 8 profile. Specifications, DV01 and margin not verified. The research target is cash
+  Treasury yields.
 tradable_proxy_tracking_error: >-
-  Not estimated: it needs the paid futures history. Known sources of gap, unquantified: (1) the spread between
-  Treasury bill yields and overnight-index rates (safety and liquidity premium, bill supply, debt-ceiling
-  episodes), which moves in stress and is therefore correlated with the predictors; (2) the fitted zero-coupon
-  curve excludes bills, so mixing it with H.15 bill rates adds a basis; (3) a 2-year note future tracks the
-  cheapest-to-deliver note and embeds financing. A result on the proxy must not be described as a futures result.
+  Not estimated: it needs the paid futures history. Known gaps, unquantified: the spread between Treasury and
+  overnight-index rates (safety premium, supply, debt-ceiling episodes), which moves in stress and so is
+  correlated with the predictors; the fitted curve excludes bills, so the 6-month leg mixes two sources; a
+  note future tracks the cheapest-to-deliver issue and embeds financing. A proxy result must not be described
+  as a futures result.
 evidence:
   - type: observed
-    text: "Level 3 (predictable outcome). Excess returns on fed funds futures are predictable with aggregate cycle variables, so any distributional predictor must beat an aggregate-employment baseline."
+    text: "Level 3. Fed funds futures excess returns are predictable with aggregate cycle variables, so W must beat an aggregate-employment baseline."
     citation_url: "https://www.frbsf.org/research-and-insights/publications/working-papers/2006/09/futures-prices-as-risk-adjusted-forecasts-of-monetary-policy/"
     quote: "Excess returns are surprisingly well predicted by macroeconomic indicators such as employment growth"
   - type: observed
-    text: "Level 3. Survey-measured short-rate expectation errors are large and persistent, which makes the SPF error a meaningful second target."
-    citation_url: "https://ideas.repec.org/a/oup/rfinst/v31y2018i9p3265-3306..html"
-    quote: "I document large and persistent errors in"
+    text: "Data fact. BLS publishes the first decile and the median of usual weekly earnings every quarter, not seasonally adjusted; this is the usable wage-level predictor."
+    citation_url: "https://www.bls.gov/news.release/wkyeng.t05.htm"
+    quote: "Table 5. Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers"
   - type: observed
-    text: "Data fact. The low-wage series is defined on wage quartiles (not household income) and is published by the Atlanta Fed from CPS microdata."
-    citation_url: "https://www.atlantafed.org/chcs/wage-growth-tracker?panel=2"
-    quote: "Those in the lowest 25 percent of average wages are in the 1st quartile"
+    text: "Data fact, one observed release lag: third-quarter 2026 data were released 21 days after the quarter ended."
+    citation_url: "https://www.bls.gov/news.release/wkyeng.nr0.htm"
+    quote: "For release 10:00 a.m. (ET) Wednesday, October 21, 2026"
   - type: observed
-    text: "Data fact. Disaggregated Wage Growth Tracker cuts are 12-month moving averages, so the predictor is smoothed and highly persistent."
-    citation_url: "https://www.atlantafed.org/blogs/macroblog/2024/02/05/looking-back-at-10-years-of-atlanta-feds-wage-growth-tracker"
-    quote: "cuts of the data with more disaggregated groupings are only shown as 12-month moving averages"
+    text: "Data fact. The NY Fed report and its underlying data file are offered from the second quarter of 2010, which fixes the start of the delinquency leg."
+    citation_url: "https://www.newyorkfed.org/microeconomics/databank.html"
+    quote: "Q2 2010 TO DATE"
   - type: observed
-    text: "Data fact. The NY Fed report publishes transition into 30+ day delinquency by loan type as a four-quarter moving sum; it has no split by income."
+    text: "Data fact. The delinquency flow is split by loan type, not by income."
     citation_url: "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/HHDC_2022Q1"
     quote: "Transition into Delinquency (30+) by Loan Type"
   - type: observed
-    text: "Data fact. The survey target exists from 1981: the SPF 3-month bill forecast."
-    citation_url: "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/spf-documentation.pdf"
-    quote: "First survey to include this variable: 1981:Q3."
+    text: "Data fact bearing on the target. The Board yield curve is published on the Board website but is not an official release; its use needs a catalog decision, hence the H.15 fallback."
+    citation_url: "https://www.federalreserve.gov/data/nominal-yield-curve.htm"
+    quote: "No, this model is a staff research product and not an official statistical release."
   - type: observed
-    text: "Level 1 (structural fact) bearing on the symmetric sign: after the pandemic the low-wage end saw unusually strong wage growth, the opposite of the 2009 to 2015 configuration."
+    text: "Level 1, losing episode 2021 to 2023. Low-wage pay was rising faster than the rest, so W as defined points to strength at the bottom in nominal terms."
     citation_url: "https://www.nber.org/papers/w31010"
     quote: "led to an unexpected compression in the US wage distribution"
+  - type: observed
+    text: "Level 1, same episode. The Committee recorded strain on lower-income budgets and kept tightening (quote taken from H-automation_history-01; not fetched by this agent)."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20221214.pdf"
+    quote: "budgets were stretched for low-to-moderate-income households"
   - type: speculation
-    text: "Level 2 (mechanism), unverified in this wave: that earnings of high-MPC workers are more cyclical and lead aggregate demand (recalled from Patterson, The Matching Multiplier and the Amplification of Recessions; not fetched)."
+    text: "From research/automation_history/EPISODES.md, not fetched by this agent: in 2016 to 2018 the flow into serious auto delinquency rose for years in a strong labour market while the Fed tightened. This is the case behind the confirmation rule. That W was at or below zero in those years, and positive in 2009 to 2013, is recollection and must be computed."
     citation_url: null
     quote: null
   - type: speculation
-    text: "Gary Stevenson's account of his post-2008 trade is the source of the hypothesis only; it is an unverified single-practitioner anecdote and is not used as evidence or for calibration."
+    text: "Gary Stevenson's account is the source of the hypothesis only; it is an unverified single-practitioner anecdote and is not used as evidence or for calibration."
     citation_url: null
     quote: null
 competing_explanations:
-  - "Time-varying risk premium: front-end excess returns are countercyclical and the predictors are just cycle proxies (Piazzesi and Swanson). Separated in H-rates_front_end-03."
-  - "Generic expectation errors in easing cycles that any cyclical indicator predicts; distribution adds nothing beyond the aggregate counterpart. Tested in H-rates_front_end-02."
-  - "Proxy artefact: bill safety premium rises in stress and inflates bill excess returns without any policy surprise."
-  - "Look-ahead: the wage series is reconstructed and the delinquency series is taken from later report vintages; smoothing windows overlap the forecast origin if lags are set too short."
-  - "Small sample: 2010 to 2015 is a single zero-lower-bound episode with one-signed errors that a constant explains."
+  - "Time-varying risk premium: front-end excess returns are countercyclical and W is a cycle proxy. Separated in H-rates_front_end-03."
+  - "Composition: when low earners lose full-time jobs the first decile rises, so W can read as strength in a recession."
+  - "Sampling noise: the first decile of a household survey moves by amounts comparable to the signal."
+  - "Legislated wage floors move the first decile for reasons unrelated to demand."
+  - "Small sample: the positive-sign evidence is mostly the 2009 to 2015 lower-bound episode, which a constant explains."
 falsification_rule: >-
-  Fail (and report the Stevenson-type mechanism as not generalizing for this target) if any of the following holds
-  on the development sample (2010-Q3 to 2023-Q4, non-overlapping and Hodrick-corrected overlapping estimates, most
-  conservative reported): (1) walk-forward out-of-sample R-squared of baseline plus predictors versus the nested
-  baseline is at or below zero, or the one-sided Clark-West p-value is 0.05 or more, for rx12; (2) the stress
-  coefficients are not positive in 2010-Q3 to 2015-Q4; (3) the sign in 2021 to 2023 differs from the sign that the
-  pre-declared regime rule in H-rates_front_end-04 assigns using only real-time data; (4) the result disappears
-  when any one policy cycle is left out; (5) the predictors do not also predict the SPF 3-month bill error with
-  the matching sign (then any rx12 result is reclassified as premium, level 3, under H-rates_front_end-03).
-  The thresholds of the spec section 7 promotion gate apply on top of these.
+  REGISTERED TEST TO FREEZE. Predictor: W(t)*(1 - C(t)) as defined above. Target: rx12 from Board yield data.
+  Horizon: 12 months. Sign: b > 0. Baseline: the baseline_set of this card. Sample: quarterly decision dates
+  1990-01 to 2022-10. Test: expanding walk-forward from 2000-01, out-of-sample R-squared against the nested
+  baseline with the one-sided Clark-West test; coefficient inference by the most conservative of Hodrick,
+  Newey-West (lag at least 6 quarters) and the non-overlapping January regression, with Stambaugh correction
+  and IVX if the AR(1) of W exceeds 0.9. Threshold: the card FAILS if (1) out-of-sample R-squared is at or
+  below zero or Clark-West p is 0.05 or more; (2) b is not positive; (3) the sign of b differs across the
+  subperiods 1990 to 2007, 2008 to 2015 and 2016 to 2022; (4) the result disappears when any one policy cycle
+  is left out; (5) on 2010 onward the unconfirmed delinquency term predicts positive rx12 at one-sided 5
+  percent while the confirmed term does not (the source rule is then wrong). A pass is called an expectation
+  error only if regression B of H-rates_front_end-03 also passes; otherwise it is premium, level 3. The spec
+  section 7 promotion gate applies on top. On failure the Stevenson-type mechanism is reported as not
+  generalizing for this target.
 data_feasibility:
   free: true
   licensed: false
-  history_start: "2010-08"
+  history_start: "1990-01"
   notes: >-
-    All inputs are free public aggregates; licence and terms are not yet confirmed (licensed=false means not yet
-    confirmed, not that a paid licence is needed). The market input (futures settlements) is believed paid and is
-    replaced by the labelled proxy. Spec H1's first predictor, bottom-two-quintile real disposable income growth,
-    has NO point-in-time history before 2020 (BEA prototype first published 2020-03-06 and each release revises all
-    earlier years; Realtime Inequality published from 2022), so it cannot be tested honestly in 2009 to 2015 and is
-    replaced here by low-wage nominal wage growth. The delinquency series is public in real time only from the
-    first NY Fed quarterly report (recollection: August 2010, to be confirmed), so 2009 to mid-2010 is not covered.
-    The wage series was first published about 2014; before that it must be rebuilt from CPS public-use microdata
-    with the release-calendar lag. Raw capture by code was blocked for federalreserve.gov and newyorkfed.org in
-    Wave 0; ingestion paths need the data_licensing agent.
+    All inputs of the registered test are in the usable set of data/MARKET_DATA_GAP.md (BLS, Federal Reserve
+    Board, New York Fed); licensed=false means catalog entries are not yet approved. The sample starts in 1990
+    by design: fed funds futures began shortly before then (recollection), so the proxy has a tradable
+    counterpart from that date. The quarterly decile series is recollected to start in 1979; if it starts
+    later the sample shortens. BLS states that seasonally adjusted estimates are revised; the unadjusted
+    series used here are taken as unrevised (to be confirmed), so vintages are reconstructed from release
+    dates. The delinquency leg exists from the 2010 Q2 report. The Board yield curve is a staff research
+    product with a model disclaimer that was not read; data_licensing must clear it or the H.15 fallback is
+    used. The futures path is paid. The version 1 predictor (Atlanta Fed) is blocked and kept as a
+    replication only. Raw capture by code was blocked for federalreserve.gov, bls.gov and newyorkfed.org in
+    Wave 0.
 priority_scores: {}
 open_risks:
-  - "n_eff_estimate 13 is the count of non-overlapping 12-month observations in 2010-Q3 to 2023-Q4; it spans about two policy cycles. The 6-month target gives about 26."
-  - "min_detectable_oos_r2 0.43 is an approximation (Fisher z, one predictor, one-sided 5 percent, 80 percent power, n = 13, in-sample correlation); about 0.23 for n = 26. Code must recompute it. With effects of this size required, the card is close to untestable on its own sample; H-rates_front_end-02 uses a longer sample for that reason."
-  - "Both predictors are smoothed and have AR(1) likely above 0.9: Stambaugh correction and IVX inference are required."
-  - "Split units are wage quartile and loan type, not household income quintile. The result must not be described as an income-group result."
-  - "The wage series covers people employed in both months, so it misses job losers and can look strong in a recession (composition)."
-  - "release_lag_days are typical values (wage series: second Friday of the following month; delinquency report: about six weeks after quarter end); maximum observed delays, including the 2024 pause in the wage series, are not yet measured."
-  - "The sealed holdout (2024 onward) appears to lie wholly in the inflation-constrained regime, so it can test only the flipped or zero sign, not the Stevenson sign. This rests on recollected, unverified core PCE values for 2024 and 2025."
-  - "The model that wrote this card knows post-2010 history, so sign statements for 2021 to 2023 are not ex ante in the strict sense."
+  - "n_eff_estimate 26 counts non-overlapping January origins with C = 0 (1996 to 2021 by recollection of core CPI); the full 1990 to 2022 sample has 33. About four easing and three tightening cycles fall in C = 0."
+  - "min_detectable_oos_r2 0.23 is the version 1 approximation (Fisher z, one predictor, one-sided 5 percent, 80 percent power, n = 26); code must recompute it. The delinquency terms have about 13 observations and cannot pass alone."
+  - "Split unit is the wage decile of full-time workers, not household income. It must not be called an income-group result."
+  - "Forking paths: first decile against first quartile; the industry alternative (earnings of production workers in leisure and hospitality and retail trade, the two lowest-paid sectors in BLS Table B-8, against total private); the winsorizing rule; the 1990 start. One of each is frozen here and every other counts as a trial."
+  - "The confirmation rule and the sign rules were written by a model that knows the 2013, 2016 to 2018 and 2021 to 2023 outcomes. Only the holdout and forward periods are clean."
+  - "The holdout (2024 onward) appears to be mostly C = 1, so it tests the zero or negative sign of H-rates_front_end-04, not the positive sign claimed here."
+  - "release_lag_days 21 and 45 are single observations or version 1 values, not measured maxima."

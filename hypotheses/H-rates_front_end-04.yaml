@@ -1,172 +1,218 @@
 id: H-rates_front_end-04
-version: 1
-supersedes: null
-author_agent: "rates_front_end (claude-fable-5-2, Wave 1)"
+version: 2
+supersedes: hypotheses/archive/H-rates_front_end-04.v1.yaml
+author_agent: "rates_front_end (claude-fable-5-2, Wave 2b)"
 status: proposed
 claim_level: 3
 regime_conditions: >-
-  Regime and sign-flip card for spec H1; it supplies the ex-ante rule that cards 01 and 02 refer to. Registered
-  regime variable: C(t) = 1 (inflation-constrained) if the most recent 12-month core PCE inflation rate, at the
-  vintage available on the decision date, exceeds 2.5 percent; else C(t) = 0. The 2.5 threshold (objective plus
-  half a point) is a proposal that must be frozen before Gate 1 and before any target data is loaded.
-  C = 0, including the effective lower bound with lift-off priced (2009 to 2015): bottom-end stress predicts a
-  policy path BELOW the implied path (positive front-end excess returns), and bottom-end strength predicts a path
-  above it. C = 1: the stress coefficient is predicted to be zero or negative. Current regime per FACTS.yaml:
-  policy rate raised to 4 to 4-1/4 percent on 2026-12-09, core PCE 3.3 percent, so C = 1 and this card predicts
-  that distributional stress does NOT forecast "realized below implied" over the next 12 months.
+  Regime and sign-rule card for spec H1; it supplies the ex-ante rule that H-rates_front_end-01 to -03 refer
+  to. Version 1 used real-time core PCE (BEA, excluded). Version 2 defines the regime from usable data only.
+  REGISTERED REGIME VARIABLE: C(t) = 1 (inflation-constrained) if either (a) the latest published 12-month
+  percent change of the CPI-U for all items less food and energy, not seasonally adjusted, exceeds 3.0, or
+  (b) the latest SEP median projection of core PCE inflation for the current calendar year exceeds 2.5
+  (midpoint of the central tendency where no median is printed; leg (b) exists only from the start of the
+  SEP). Otherwise C = 0. Leg (a) is the same variable as K in H-fiscal_inflation-02, so the lab has one
+  inflation regime. The "or" is deliberate: the "below the path" sign is claimed only when neither usable
+  measure flags a constraint. Thresholds are proposals to be frozen before Gate 1 and before target data is
+  loaded. SIGN MAP by source of bottom-end stress. Nominal income (wage gap W): positive rx12 when C = 0,
+  zero when C = 1. Delinquency transitions: as W when W is positive at the same date, zero otherwise. Price
+  squeeze, food and energy or rent: non-positive when C = 1; no claim here when C = 0 (H-fiscal_inflation-02
+  claims positive, H-housing-02 claims zero for rent). Current regime: leg (a) reads 0 (core CPI 2.9
+  percent, FACTS.yaml) and leg (b) reads 1 (SEP median core PCE for 2026 read as 3.3 on 2026-12-09), so
+  C = 1: distributional stress is predicted NOT to forecast "realized below implied" over the next 12 months.
 sign_flip_conditions: >-
-  Two ex-ante reasons for the flip when C = 1. (1) Composition of the real-income shock: real income growth at the
-  bottom equals nominal income growth minus the inflation that group faces. Nominal weakness is a demand signal
-  and keeps its sign in every regime. A price squeeze (necessities inflation above core) lowers real income at the
-  bottom while raising the inflation the Fed must respond to, so it predicts a path at or above the implied path.
-  (2) Reaction function: Fed communications give distributional outcomes no separate weight; they enter through
-  the employment leg, and since the August 2025 statement the employment language is symmetric again. With
-  inflation above objective, rising delinquency is partly the intended transmission of tight policy. The rule
-  itself would be wrong, and the sign would flip back, if stress under C = 1 preceded an aggregate labour-market
-  break large enough to dominate the inflation mandate; that is the falsification case below.
+  Why the sign depends on C and on the source. (1) Real income at the bottom is nominal income less the
+  prices that group pays. Nominal weakness is a demand signal. A price squeeze lowers real income while
+  raising the inflation the Fed responds to; the rent pipeline of H-housing-02 is the same case with a
+  longer lag, and this card adopts its sign for C = 1. (2) The reaction function gives distribution no
+  separate weight; with inflation above objective, rising delinquency is partly the intended effect of tight
+  policy. (3) A delinquency rise not matched by lagging low-wage pay reflects credit supply or loan mix and
+  carries no demand signal. How the rule reads the losing episodes documented by automation_history
+  (EPISODES.md), with core CPI dates recollected and to be computed: 2021 to 2023, C = 1 from spring 2021, W
+  negative, stress was price-driven: no receiver signal; the proxy loss of about 3.57 points from 2022-01
+  (hand arithmetic in that file) is on the predicted side. 2016 to 2018, C = 0, the auto delinquency flow rose while W was at or below zero:
+  rule (3), no signal. 2013, C = 0, nominal weakness: positive at 2 years, which is what the proxy shows;
+  the loss was at 5 years. 2004 to 2006, C = 0 by recollection, backdrop unknown: scored as it falls. 1994,
+  core CPI recollected just above 3.0 at end-1993, so C = 1 and no positive sign; pre-emptive tightening is
+  not something the rule claims to predict. Known risks to the rule, stated before any test: in 1990 to 1992
+  core CPI was above 3.0 (recollection) and the Fed eased through a recession, which would give a positive
+  coefficient under C = 1; in mid-2008 and 2011 headline inflation was high while core stayed below 3.0, so
+  C = 0 and the rule does not misread them. Mortgage lock-in (H-housing-01) coincides with C = 1 after 2022
+  and cannot be separated on US data; it is counted in the same family and gets no extra sign.
 transmission_channel: reaction_function
 mechanism: >-
-  The policy rate responds to aggregate inflation and aggregate employment. Distributional data have no argument of
-  their own in the reaction function: they matter either as information about future aggregates (card 01) or
-  because the weight on employment shortfalls changes with the policy framework. From 2020-08-27 to 2025-08-22 the
-  FOMC statement described maximum employment as a broad-based and inclusive goal and spoke of shortfalls; the
-  2025 statement removed both. So the mapping from bottom-end stress to the policy path is state-dependent in a
-  way that can be written down before looking at returns: positive excess returns after stress when inflation is
-  at or below objective, none or negative when inflation is above it. The card also splits bottom-end real-income
-  stress into a nominal part and a price part, which predicts the flip without relying on a threshold.
+  The policy rate responds to aggregate inflation and aggregate employment. Distributional data have no
+  argument of their own in the reaction function: they matter as information about future aggregates (card
+  01). From 2020-08-27 to 2025-08-22 the FOMC statement described maximum employment as a broad-based and
+  inclusive goal; the 2025 statement removed that wording. So the mapping from bottom-end stress to the
+  policy path depends on a state that can be written down before looking at returns: when no usable
+  inflation measure is above the stated thresholds, weak nominal income at the bottom is followed by easier
+  policy than priced; when one is, it is not. The same logic sorts stress by source, because a price squeeze
+  is itself inflation.
 causal_chain:
-  - "Bottom-end stress rises: low-wage nominal wage growth slows (nominal part), necessities prices rise faster than core (price part), new delinquencies rise."
-  - "The FOMC reads these through its aggregate mandate: the nominal part lowers expected employment and inflation, the price part raises measured inflation."
-  - "If C = 0, the employment reading dominates and policy ends easier than priced; if C = 1, the inflation reading dominates and policy does not ease on distributional stress alone."
-  - "Front-end excess returns after stress are positive when C = 0 and zero or negative when C = 1."
+  - "Bottom-end stress rises from one of three sources: lagging low-wage nominal pay, prices of necessities or rent rising faster than core, or delinquency driven by credit supply."
+  - "The FOMC reads these through its aggregate mandate: the nominal part lowers expected employment and inflation, the price part raises measured inflation, the credit-supply part does neither."
+  - "If C = 0 the employment reading dominates for the nominal part and policy ends easier than priced; if C = 1 the Committee does not ease on distributional stress alone."
+  - "rx12 after nominal stress is positive when C = 0 and not positive when C = 1; after a price squeeze it is not positive when C = 1."
 why_overlooked: >-
-  Speculation. A trader who learned the stress-means-lower-rates association in 2009 to 2015 would carry it into an
-  inflation regime where it does not apply; conversely, nothing here is hidden from a market that understands the
-  Fed's mandate, so the conditional relation may already be fully priced. The card's main use is governance: it
-  fixes the predicted sign by regime before testing, so that a later flip is either predicted or disqualifying.
+  Speculation. A trader who learned "stress means lower rates" in 2009 to 2015 could carry it into an
+  inflation regime; the documented 2022 loss of a long-Treasury manager who reasoned from squeezed household
+  budgets is of that kind (EPISODES.md). Equally, nothing here is hidden from a market that understands the
+  mandate, so the conditional relation may be fully priced. The card's main use is governance: it fixes the
+  sign by regime and source before testing, so that a later flip is either predicted or disqualifying.
 market_implied_expectation:
   instrument: >-
-    Fed funds futures and SOFR futures path over 12 months (believed paid, not obtained). Proxy: forwards implied by
-    H.15 bill yields and the Federal Reserve zero-coupon curve. FACTS.yaml records only the proxy for the current
-    date: 3-month bill 4.26, 1-year 4.69, 2-year 4.74 percent on 2026-12-11, with the market-implied path marked
-    not obtained.
-  source: "CME (paid, not obtained); Federal Reserve H.15 and https://www.federalreserve.gov/data/nominal-yield-curve.htm for the proxy; research/regime/FACTS.yaml"
+    1-year Treasury rate one year ahead implied by Federal Reserve Board yield data (fitted zero-coupon
+    curve; H.15 constant-maturity fallback), as in H-rates_front_end-01. The fed funds and SOFR futures path
+    is paid and not obtained. FACTS.yaml records only H.15 values for the current date.
+  source: "Federal Reserve Board, https://www.federalreserve.gov/data/nominal-yield-curve.htm and https://www.federalreserve.gov/releases/h15/; never FRED. CME settlements paid, not obtained."
   obtained: false
 baseline_set:
-  - "Everything in the baseline of H-rates_front_end-01, including lagged core and headline inflation, so that the price part must add to inflation data the market already has."
-  - "C(t) itself as a regime intercept, so that different average premia across regimes are not credited to the predictors."
-  - "FOMC SEP median path minus the bill-implied path (from 2012)."
+  - "Everything in the baseline of H-rates_front_end-01, including lagged headline and core CPI, so that the regime terms must add to inflation data the market already has."
+  - "C(t) as a regime intercept, so that different average premia across regimes are not credited to the predictors."
+  - "FOMC SEP median funds rate for the next year-end minus the forward rate from Board yield data (from 2012)."
 alternative_forecast: >-
-  rx12 = baseline + a*C + b1*x + b2*(x*C) + g*p, where x is the stress composite of card 01 (equal-weight
-  standardized sum of its two predictors, standardized recursively) and p is the price squeeze (12-month headline
-  CPI inflation minus 12-month core CPI inflation). Predicted: b1 > 0, b1 + b2 <= 0, g <= 0. Stated forward
-  prediction for the current regime (C = 1): the fitted contribution of x to 12-month front-end excess returns
-  from December 2026 is not positive.
+  Core test: rx12 = baseline + a*C + b0*W*(1 - C) + b1*W*C, with W the wage gap of H-rates_front_end-01.
+  Predicted: b0 > 0; b1 not positive and not above b0. Price check, C = 1 origins only: rx12 = baseline +
+  g1*q + g2*s, where q is 12-month headline CPI inflation minus 12-month core CPI inflation and s is 12-month
+  inflation of CPI rent of primary residence minus 12-month core CPI inflation; predicted g1 <= 0 and
+  g2 <= 0. Forward statement from the registration date: while C = 1, the fitted contribution of W to rx12
+  is not positive, and a receiver position justified by household stress has no predicted edge.
 predictors:
-  - name: "Bottom-end stress composite: low-wage quartile wage-growth gap (sign reversed) and four-quarter change in transition into 30+ day delinquency on card and auto debt"
-    source: "Atlanta Fed Wage Growth Tracker; NY Fed Quarterly Report on Household Debt and Credit (as in H-rates_front_end-01)"
-    stock_or_flow: flow
-    frequency: quarterly
-    release_lag_days: 45
-    vintage_mode: reconstructed
-    split_unit: other
-  - name: "Price squeeze: 12-month headline CPI inflation minus 12-month core CPI inflation"
-    source: "BLS Consumer Price Index, real-time vintages via ALFRED (coverage to be confirmed)"
+  - name: "Regime variable C, leg (a): 12-month percent change of CPI-U all items less food and energy, not seasonally adjusted, above 3.0"
+    source: "BLS Consumer Price Index release, https://www.bls.gov/news.release/cpi.nr0.htm"
     stock_or_flow: flow
     frequency: monthly
     release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Regime variable C, leg (b): SEP median projection of core PCE inflation for the current year above 2.5 (the Committee's own real-time estimate; no BEA data needed)"
+    source: "Federal Reserve Board, Summary of Economic Projections, for example https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 0
     vintage_mode: native
     split_unit: aggregate
-  - name: "Regime variable C: real-time 12-month core PCE inflation above 2.5 percent"
-    source: "BEA Personal Income and Outlays, real-time vintages via ALFRED (coverage to be confirmed)"
+  - name: "W: first-decile minus median four-quarter growth of usual weekly earnings, sign reversed (same definition as H-rates_front_end-01; registered once)"
+    source: "BLS, Usual Weekly Earnings of Wage and Salary Workers, Table 5, https://www.bls.gov/news.release/wkyeng.t05.htm"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 21
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Price squeeze terms q (headline minus core CPI, 12-month rates) and s (CPI rent of primary residence minus core CPI, 12-month rates)"
+    source: "BLS Consumer Price Index, not seasonally adjusted indexes"
     stock_or_flow: flow
     frequency: monthly
-    release_lag_days: 30
-    vintage_mode: native
+    release_lag_days: 15
+    vintage_mode: reconstructed
     split_unit: aggregate
 target: >-
-  Same PROXY target as H-rates_front_end-01: rx12 = 2*y2(t) - y1(t+12m) - y1(t) from the Federal Reserve
-  zero-coupon curve (proxy for a 12-month fed funds or SOFR futures excess return), plus the SPF 3-month bill
-  expectation error four quarters ahead (survey error, not a proxy for a tradable return). Unconditional means are
-  reported by regime and are premium; only the conditional coefficients b1, b2 and g are the claim.
+  Same PROXY target as H-rates_front_end-01, built only from Federal Reserve Board yield data:
+  rx12 = 2*y2(t) - y1(t+12m) - y1(t) (proxy for a 12-month fed funds or SOFR futures excess return).
+  Unconditional means are reported by regime and are premium; only the conditional coefficients b0, b1, g1
+  and g2 are the claim. Survey-side check from usable data: the SEP funds-rate error of H-rates_front_end-02
+  by regime (descriptive; the SPF error of version 1 only if cleared).
 horizon_months: 12
-n_eff_estimate: 3
+n_eff_estimate: 7
 min_detectable_oos_r2: null
 tradable_instrument: >-
-  As in card 01: fed funds, SOFR and 2-year Treasury note futures. This card implies no position in the current
-  regime; it says a receiver position justified by distributional stress has no predicted edge while C = 1.
+  As in card 01: 2-year Treasury note, fed funds and SOFR futures. The card implies no position in the
+  current regime; it says a receiver position justified by distributional stress has no predicted edge
+  while C = 1.
 tradable_proxy_tracking_error: >-
-  Not estimated (needs paid futures history). Same sources of gap as card 01: bill-to-overnight-index spread,
-  fitted-curve versus bill basis, futures financing.
+  Not estimated (needs paid futures history). Same gaps as card 01: Treasury-to-overnight-index spread,
+  fitted-curve basis, futures financing.
 evidence:
   - type: observed
-    text: "Level 1 (fact about the stated reaction function). From August 2020 the FOMC framed maximum employment in distributional terms."
+    text: "Level 1 (stated reaction function). From August 2020 the FOMC framed maximum employment in distributional terms."
     citation_url: "https://www.federalreserve.gov/newsevents/speech/powell20200827a.htm"
     quote: "In addition, our revised statement emphasizes that maximum employment is a broad-based and inclusive goal."
-  - type: observed
-    text: "Level 1. The statement as amended on 2025-08-22 keeps distribution only as a description of benefits; the fetch reported that the words inclusive and shortfalls no longer appear."
-    citation_url: "https://www.federalreserve.gov/monetarypolicy/monetary-policy-strategy-tools-and-communications-statement-on-longer-run-goals-monetary-policy-strategy-2025.htm"
-    quote: "fosters broad-based economic opportunities and benefits for all Americans"
   - type: observed
     text: "Level 1. The 2025 review returned to flexible inflation targeting, removing the asymmetric elements adopted in 2020."
     citation_url: "https://www.federalreserve.gov/newsevents/speech/powell20250822a.htm"
     quote: "we returned to a framework of flexible inflation targeting"
   - type: observed
-    text: "Level 2 (mechanism, model-based). Fed staff research treats distribution as a consequence of strategy choice through employment, not as a direct policy input."
+    text: "Level 2 (model-based). Fed staff treat distribution as a consequence of strategy choice through employment, not as a direct policy input."
     citation_url: "https://www.federalreserve.gov/econres/feds/distributional-considerations-for-monetary-policy-strategy.htm"
     quote: "disproportionate improvements for historically disadvantaged households"
   - type: observed
-    text: "Level 1, current regime. In October 2026 the Committee held the range (two members preferred an increase, and per the fetch summary a few participants noted strain on lower- and middle-income budgets from necessities prices); FACTS.yaml records an increase on 2026-12-09. Distributional strain was discussed and did not prevent tightening."
+    text: "Level 1, current regime. In October 2026 the Committee held the range while, per the fetch summary, a few participants noted strain on lower- and middle-income budgets; FACTS.yaml records an increase on 2026-12-09."
     citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
     quote: "maintain the target range for the federal funds rate at 3-3/4 to 4 percent"
+  - type: observed
+    text: "Current value of leg (b). The December 2026 projection table has a core PCE row; the median for 2026 was read as 3.3 percent (September projection rows are also printed). Leg (b) is therefore 1 today."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
+    quote: "Core PCE inflation"
+  - type: observed
+    text: "Data fact for leg (b) in early years: the January 2012 page prints central tendencies and ranges, not medians, and has no core PCE row, so the midpoint rule and the exact start of leg (b) must be fixed from each table."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20120125.htm"
+    quote: "Figure 1. Central tendencies and ranges of economic projections, 2012-14 and over the longer run"
+  - type: observed
+    text: "Data fact for leg (a) and the price terms: unadjusted CPI-U indexes are not revised, so the regime can be rebuilt from release dates without a vintage archive."
+    citation_url: "https://www.bls.gov/cpi/questions-and-answers.htm"
+    quote: "so these series are final when issued."
   - type: observed
     text: "Level 3. The policy rule that forecasters perceive changes over time, which is what a regime-dependent coefficient requires."
     citation_url: "https://www.nber.org/papers/w30480"
     quote: "The perceived rule varies significantly over time, with important consequences for monetary policy and bond markets."
   - type: observed
-    text: "Level 1. In the post-pandemic tight labour market low-wage real wage growth was strong, the mirror image of the stress case, during the period when the policy path ended far above earlier pricing."
-    citation_url: "https://www.nber.org/papers/w31010"
-    quote: "post-pandemic labor market tightness became strongly predictive of real wage growth among low-wage workers"
+    text: "Losing episode 2021 to 2023 (quote taken from H-automation_history-01; not fetched by this agent). With strain on lower-income budgets recorded, no easing was contemplated."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/files/fomcminutes20221214.pdf"
+    quote: "No participants anticipated that it would be appropriate to begin reducing the federal funds rate target in 2023."
+  - type: observed
+    text: "Losing episode 1994 (quote taken from H-automation_history-01; not fetched by this agent). Futures under-priced the tightening; the rule does not claim to predict it."
+    citation_url: "https://www.federalreserve.gov/econresdata/notes/feds-notes/2015/effects-of-fomc-communications-before-policy-tightening-in-1994-and-2004-20150924.html"
+    quote: "substantially underestimated the subsequent tightening"
   - type: speculation
-    text: "No Fed document was found in this wave that says distributional or low-income data enter the policy decision with their own weight. Absence within 25 fetches is not proof of absence; press-conference transcripts were not read."
+    text: "All dates at which C switches before 2026 are recollection (core CPI above 3.0 until the mid-1990s, below it from then until spring 2021, with a near miss in 2006) and must be computed from BLS data before the definition is frozen. A threshold that sits this close to the 2006 peak is fragile."
     citation_url: null
     quote: null
   - type: speculation
-    text: "Recollection, not fetched: in 2006 to 2007 rising subprime delinquency preceded large cuts although the last policy move had been an increase, with core PCE inflation near 2 to 2.5 percent. This is why the regime variable is the inflation gap and not the direction of the last policy move."
+    text: "Recollection, not fetched: in 2006 to 2007 rising delinquency preceded large cuts although the last policy move had been an increase. This is why the regime variable is an inflation measure and not the direction of the last policy move."
     citation_url: null
     quote: null
 competing_explanations:
-  - "The apparent regime dependence is one episode (2021 to 2023) and reflects the pandemic and fiscal transfers, not a stable rule."
-  - "Term premium differs by regime (inflation risk premium is higher when C = 1) and drives the difference in excess returns; the regime intercept only partly controls for this."
-  - "The price squeeze is headline-minus-core inflation, which markets see monthly; a non-positive coefficient would be trivial if the baseline already spans it."
-  - "A fiscal reaction to bottom-end stress (transfers) rather than the Fed's reaction function produces the flip."
+  - "The regime dependence is one episode after 1996 (2021 to 2023) and reflects the pandemic and fiscal transfers, not a stable rule."
+  - "Term premium differs by regime (inflation risk premium is higher when C = 1); the regime intercept only partly controls for this."
+  - "The source of stress, not the level of inflation, sets the sign (H-automation_history-01); C then adds nothing once W is nominal."
+  - "Mortgage lock-in, not inflation, attenuated the stress signal after 2022 (H-housing-01)."
+  - "The price terms are public monthly inflation data; a non-positive coefficient is trivial if the baseline already spans them."
 falsification_rule: >-
-  The regime rule is rejected, and with it the ex-ante justification for any sign flip in cards 01 and 02, if:
-  (1) on development data the estimated b1 + b2 is positive and larger than b1 (stress predicts MORE positive
-  excess returns when inflation-constrained); or (2) g is positive and significant (a price squeeze predicts a
-  path below implied); or (3) when the holdout is opened under Gate 3, periods with C = 1 show stress predicting
-  positive excess returns with one-sided Clark-West p below 0.05. In case (3) the Stevenson sign would hold even
-  in an inflation regime, which would be reported as evidence against this card and for a regime-independent
-  form of H1. If instead cards 01 and 02 show a sign change that this rule did not assign in advance, spec
-  section 3 applies and the mechanism is reported as not generalizing.
+  REGISTERED TEST TO FREEZE. Regime: C(t) exactly as defined above. Predictors: W*(1 - C) and W*C; price
+  check q and s on C = 1 origins. Target: rx12 from Board yield data. Horizon: 12 months. Baseline: the
+  baseline_set of this card. Sample: quarterly decision dates 1990-01 to 2022-10, then the holdout under
+  Gate 3. Test: coefficients with the most conservative of Hodrick, Newey-West (lag at least 6 quarters) and
+  non-overlapping January estimates; one-sided tests at 5 percent. Signs: b0 > 0, b1 <= 0, g1 <= 0,
+  g2 <= 0. The regime rule is REJECTED, and with it the ex-ante justification for any sign flip in cards 01
+  and 02, if (1) b1 is positive at one-sided 5 percent and larger than b0 (stress predicts more positive
+  excess returns when constrained); or (2) g1 or g2 is positive at one-sided 5 percent (a price squeeze
+  predicts a path below implied while C = 1; this would also contradict H-housing-02); or (3) when the
+  holdout is opened, origins with C = 1 show W predicting positive rx12 with one-sided Clark-West p below
+  0.05. In case (3) the Stevenson sign holds in an inflation regime and a regime-independent H1 is reported
+  instead. With about seven non-overlapping C = 1 observations the development test is labelled UNTESTABLE
+  WITH POWER; its use is the frozen definition and the forward test. If cards 01 or 02 show a sign change
+  that this rule did not assign in advance, spec section 3 applies.
 data_feasibility:
   free: true
   licensed: false
-  history_start: "2010-08"
+  history_start: "1990-01"
   notes: >-
-    Free public aggregates; licensed=false means terms not yet confirmed. Stress composite in real time from about
-    2010-08 (first NY Fed quarterly report, recollection to be confirmed). CPI and core PCE vintages are expected
-    from ALFRED but coverage was not verified in Wave 1, and Wave 0 found fred.stlouisfed.org blocked for code in
-    this container. Market-implied path is paid; proxy as in card 01. An explicit 2 percent objective exists only
-    from January 2012, so C is not well defined on the same basis before then; extending the test before the
-    mid-1990s with the Michigan gap of card 02 would need a different, separately registered definition (for
-    example inflation relative to long-horizon survey expectations).
+    Usable inputs only: BLS CPI and earnings, Board SEP and yield data; no BEA, FRED or ALFRED series.
+    licensed=false means catalog entries are not yet approved. Unadjusted CPI indexes are final when issued,
+    so leg (a) is rebuilt from the BLS release calendar; release delays (for example during funding lapses)
+    must be taken from the calendar, not assumed. Leg (b) is native-vintage by construction but needs a
+    parser per table layout, and early tables print central tendencies; the first SEP with a core PCE
+    projection was not verified (recollection: 2007). In development data the two legs are recollected to
+    agree; they disagree in December 2026, which is why the combination rule is fixed now. An explicit 2
+    percent objective exists only from January 2012, so C is weakly founded before the mid-1990s; those
+    origins form a pre-declared subperiod. The market-implied path is paid; proxy as in card 01.
 priority_scores: {}
 open_risks:
-  - "Untestable with power on development data: since 2010 the state C = 1 occurs in one episode (about 2021-Q2 to 2023-Q4), roughly three non-overlapping 12-month observations, hence n_eff_estimate 3 and min_detectable_oos_r2 null. The card is mainly a pre-registered sign rule and a forward test."
-  - "The dates at which C switches are recollected (core PCE above 2.5 percent from spring 2021, and still above it through 2024 to 2026); only the October 2026 value in FACTS.yaml is recorded. They must be recomputed from real-time vintages."
-  - "If C = 1 throughout 2024 to 2026, the sealed holdout contains no C = 0 observations and cannot confirm the Stevenson sign at all; the director should decide before Gate 1 whether H1's registered sign is regime-conditional."
-  - "The threshold 2.5 and the alternative definitions (last policy move, inflation relative to survey expectations) are forking paths; one must be frozen and every other one counted as a trial."
-  - "The author model knows the 2021 to 2026 outcomes, so the rule is not blind to them; only forward paper testing from a registered date is clean."
-  - "The price-squeeze variable is aggregate, not distributional. A CPI by income group would be better; whether BLS publishes one with real-time history was not checked."
-  - "release_lag_days 15 and 30 are typical values, not measured maxima; FACTS.yaml shows the November 2026 PCE release was scheduled for 2026-12-23."
+  - "n_eff_estimate 7 counts non-overlapping January origins with C = 1 in 1990 to 2022 (1990 to 1995 and 2022, by recollection): three episodes, hence min_detectable_oos_r2 null. The card is mainly a pre-registered definition and a forward test."
+  - "Forking paths: the two thresholds, the or-rule, leg (a) alone (which is K of H-fiscal_inflation-02), leg (b) alone (the substitute proposed in H-housing-02), the source split P of H-automation_history-01, and the lock-in state of H-housing-01. One definition is frozen here; all of these belong to one family and every alternative run counts as a trial."
+  - "Today the legs disagree (core CPI 2.9 percent against an SEP core PCE median of 3.3). The or-rule settles it, but a rule chosen with that disagreement in view is not blind; the fiscal and housing cards should adopt the same C or state why not."
+  - "If C = 1 through most of 2024 to 2026, the holdout cannot confirm the positive sign at all. The director should decide before Gate 1 whether H1's registered sign is regime-conditional."
+  - "The author model knows the outcomes of every episode named here, and the 1990 to 1992 easing is a known threat to b1 <= 0. Only forward testing from a registered date is clean."
+  - "The price terms are aggregate. BLS publishes a CPI by income quintile only once a year (reported by housing and fiscal_inflation), so it cannot replace them in real time."
+  - "release_lag_days 15 and 21 are typical or single observed values; 0 for the SEP means it is public on the decision day."

@@ -59,4 +59,35 @@ Format: one entry per question.
     date) for 2020 to 2026, including the federal student-loan pause, on-ramp, default and collections dates from
     official sources? The consumer_credit cards need it to define the regime in which reported delinquency flows
     are not informative.
+  status: answered in research/fiscal_inflation/ANSWERS.md (partial; announcement dates and collections date missing)
+
+# Wave 2b additions
+
+- to: data_licensing
+  question: >-
+    The version 2 cards replace equity returns with loss outcomes. Please add catalog entries and terms for:
+    (a) the Federal Reserve Board release "Charge-Off and Delinquency Rates on Loans and Leases at Commercial
+    Banks" (https://www.federalreserve.gov/releases/chargeoff/): is it covered by the same Board disclaimer as
+    H.15 and G.19, what are the first quarters of the credit card and other consumer series, and is there any
+    archive of past vintages? (b) the SEC Financial Statement and Notes data sets (needed for net charge-offs,
+    which are not on the face of the statements); the SEC page read says site information "is considered public
+    information and may be copied or further distributed". (c) Bank Call Report data by institution (FFIEC
+    Central Data Repository bulk files or the FDIC BankFind API): licence, start dates of consumer loan and
+    charge-off detail, and whether amended reports overwrite history. H-consumer_credit-03 is testable with power
+    only if (c) is cleared.
+  status: open
+
+- to: data_licensing
+  question: >-
+    Is the Board's Senior Loan Officer Opinion Survey (net tightening of standards on consumer loans) usable
+    under the Board disclaimer? It is the natural supply-side control for H-consumer_credit-03 and -05 and is
+    currently listed as a missing baseline.
+  status: open
+
+- to: equities_kshape
+  question: >-
+    H-consumer_credit-01 and -03 now define a lender universe and a lower-tier indicator from 10-K credit-score
+    disclosures (share of consumer receivables below a 660 score, threshold not yet frozen). If you build a firm
+    exposure score from 10-K text, can the same reading pass cover consumer lenders so that one validated
+    classification exists?
   status: open

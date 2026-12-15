@@ -1,0 +1,194 @@
+id: H-consumer_credit-05
+version: 1
+supersedes: null
+author_agent: "consumer_credit (claude-fable-5-2, Wave 2b)"
+status: proposed
+claim_level: 3
+regime_conditions: >-
+  New in Wave 2b. It uses the housing and fiscal Wave 2 flows where they bear on credit stress: the renter squeeze
+  s of H-housing-03 and the means-tested transfer cash flow m of H-fiscal_inflation-01, both with their
+  definitions unchanged. Claim (level 3, an outcome, not a price): these upstream household cash-flow measures
+  predict the change in bank consumer-loan charge-off rates over the next four quarters, beyond lagged
+  charge-offs, delinquency, unemployment and credit growth. Regime variables, all from usable data and adopted
+  from the cards that defined them: K = 1 if the latest published BLS 12-month core CPI rate is above 3.0 percent
+  (H-fiscal_inflation-02); slack S = 1 if the three-month average unemployment rate is at least 0.5 point above
+  its low of the previous 12 months (H-fiscal_inflation-01). The claim for s holds in both K states. The claim
+  for m holds only when S = 0. Current readings: K = 0 on core CPI of 2.9 percent per research/regime/FACTS.yaml
+  (not raw-verified); S, s and m were not computed.
+sign_flip_conditions: >-
+  (1) Shelter and inflation. H-housing-02 predicts that rent-driven stress is hawkish for RATES when K = 1, the
+  opposite of the Stevenson sign. For LOSSES this card predicts no flip: a renter squeeze raises charge-offs in
+  both K states. When K = 1 no easing arrives to relieve it and floating card rates rise, so the effect may be
+  larger; that size difference is a conjecture and is not part of pass or fail. A negative coefficient on s in
+  either K state is an unpredicted flip and fails the card. Caveat: on the 3.0 percent rule most of the years
+  before the mid-1990s are K = 1 (recollection), so K partly marks an era. (2) Transfers and slack. When S = 1
+  transfers rise because unemployment rises, and losses rise with them; this reverse causation was stated in
+  advance by the fiscal card, so m is claimed only for S = 0, with unemployment-benefit withdrawals as a
+  control. (3) Forbearance. In 2020 to 2021 lender deferrals cut charge-offs while transfers rose; the two cannot
+  be separated, so results are reported with and without origins from 2020 Q1 to 2021 Q4. (4) Borrowing to
+  cope: squeezed households may draw on cards before they default, which moves losses beyond four quarters and
+  biases the coefficient toward zero. Losing episodes (research/automation_history/EPISODES.md). 2021 to 2023:
+  the price-driven case that broke the rates trade. Here it is not a flip: rent outran pay from about 2022
+  (recollection in H-housing-03) and the card predicts rising charge-offs. 2016 to 2018: s and m gave no signal
+  in a strong labour market, so losses that rose then belong to supply (H-consumer_credit-03); credit growth
+  lagged three years is in the baseline for that reason. 2013: transfers contracted with S = 0 (recollection),
+  which predicts higher losses, and losses fell (recollection); this is a known strike against m, stated before
+  any test. 1994 and 2004 to 2006: inside the sample for s, not examined.
+transmission_channel: not_applicable
+mechanism: >-
+  Delinquency and charge-off are the end of a cash-flow problem. Two flows reach lower-income borrowers before
+  any delinquency is recorded. Rent is a first claim on a renter's income, and renters are concentrated at the
+  bottom of the income distribution; when rent grows faster than lower-wage pay, the cash left for card, auto
+  and personal-loan payments shrinks. Means-tested transfers and tax refunds work the other way: they are the
+  cash that lower-tier borrowers use to stay current or to cure. Both are published within weeks (CPI and
+  earnings monthly, Treasury cash daily), months before the losses they would cause. The card asks whether they
+  add to the standard predictors of charge-offs. It claims a predictable outcome only: no price, spread or
+  consensus forecast is available to test whether such an outcome would be a surprise to the market.
+causal_chain:
+  - "Rent growth exceeds lower-wage pay growth (s rises), or means-tested transfer cash falls in real terms while unemployment is not rising (m falls with S = 0). Both are FLOWS."
+  - "Lower-income renter households have less cash after housing costs; some miss card, auto or personal-loan payments within one to two quarters."
+  - "Missed payments reach charge-off 120 to 180 days later; bank charge-off rates on consumer loans rise over the following four quarters."
+  - "If unemployment, lagged delinquency and earlier credit growth already explain the rise, the cash-flow measures add nothing."
+why_overlooked: >-
+  Speculation. Loss forecasting leans on unemployment and on lenders' own delinquency roll rates; a Federal
+  Reserve staff model built that way under-predicted card delinquency after the pandemic. Rent against pay and
+  Treasury programme cash are public but are not standard inputs to loss models, as far as the author knows. It
+  is just as likely that they add nothing once real wages and unemployment are in the baseline.
+market_implied_expectation:
+  instrument: >-
+    None obtained. The level 4 objects would be consensus charge-off forecasts for lenders (paid), consumer
+    asset-backed or high-yield consumer-sector spreads (paid or research only) and lender equity returns (no
+    licensed price source).
+  source: "Not obtained; see data/MARKET_DATA_GAP.md, H2 rows 1, 3 and 5"
+  obtained: false
+baseline_set:
+  - "Lagged target: four-quarter change in the charge-off rate through the latest quarter usable under the lag rule"
+  - "Board delinquency rate (30 days or more past due) on credit cards, level and four-quarter change"
+  - "Unemployment rate, level and 12-month change (BLS)"
+  - "Aggregate real wage growth: 12-month growth of production and nonsupervisory hourly earnings minus 12-month CPI inflation, so that the rent term must add to an ordinary real-wage measure (as in H-housing-03)"
+  - "G.19 revolving credit growth over the prior one and three years (the supply-side rival, H-consumer_credit-03)"
+  - "Intercepts for K and S; change in the 2-year Treasury yield over the prior 12 months (H.15)"
+  - "From 2003 only, as a horse race: the NY Fed 30+ day transition flow x of H-consumer_credit-01"
+  - "Missing and stated: consensus loss forecasts, credit spreads, senior loan officer survey standards (not in the catalog)"
+alternative_forecast: >-
+  c(q+4) - c(q) = baseline + d1*s + d2*(s*K), where c is the charge-off rate and s is standardised recursively.
+  Predicted: d1 > 0 and d1 + d2 > 0. Separate model, one extra trial, months with S = 0 only:
+  c(q+4) - c(q) = baseline + e1*m, predicted e1 < 0. Univariate additions to the baseline, ridge, walk-forward.
+  Decision date: the last business day of the second month after quarter q; Board rates enter through q-1.
+predictors:
+  - name: "s: renter squeeze, 12-month growth of CPI-U rent of primary residence minus 12-month growth of average hourly earnings of production and nonsupervisory employees (definition of H-housing-03, not redefined)"
+    source: "BLS Consumer Price Index; BLS Current Employment Statistics"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "m: means-tested transfer cash flow, 12-month log change of the trailing three-month sum of Daily Treasury Statement withdrawals for SNAP, WIC, TANF and SSI, deflated by CPI (definition of H-fiscal_inflation-01, not redefined)"
+    source: "US Treasury Daily Treasury Statement, Deposits and Withdrawals of Operating Cash; CPI from BLS"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "K: 12-month core CPI inflation above 3.0 percent; S: three-month average unemployment rate at least 0.5 point above its 12-month low (regime variables, as published)"
+    source: "BLS Consumer Price Index release; BLS Employment Situation"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+target: >-
+  Primary: change over the next four quarters in the charge-off rate on credit card loans at all commercial
+  banks, not seasonally adjusted (Federal Reserve Board, Charge-Off and Delinquency Rates on Loans and Leases at
+  Commercial Banks; net of recoveries, annualised, compiled from Call Reports). Secondary, one extra trial: the
+  same for other consumer loans. Development targets end with the release published by 2023-12-31. A loss
+  outcome against a statistical baseline: not a return, not a spread, not a market error, and an aggregate for
+  banks, not for listed lenders.
+horizon_months: 12
+n_eff_estimate: 31
+min_detectable_oos_r2: 0.2
+tradable_instrument: >-
+  None claimed. A bank charge-off rate is not tradable under the spec section 8 profile, and the instruments
+  that carry this risk (lender shares, consumer asset-backed and high-yield spreads) have no licensed free
+  history.
+tradable_proxy_tracking_error: >-
+  Not applicable: no tradable instrument or proxy return is used.
+evidence:
+  - type: observed
+    text: "Level 2: NY Fed staff attribute the post-2022 rise in card distress in lower-income areas to prices and borrowing costs, the squeeze channel."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "namely high inflation and rising borrowing costs"
+  - type: observed
+    text: "Level 2: the same authors attribute the 2020 to 2021 improvement partly to transfers, the channel behind m (confounded with forbearance, as they also say)."
+    citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/"
+    quote: "forbearances, stimulus payments, and reduced consumption led to improved payment behavior."
+  - type: observed
+    text: "Level 3, room for added predictors: a Federal Reserve staff macro model under-predicts card delinquency after the pandemic."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html"
+    quote: "The model notably underpredicts the delinquency rate in levels in the post pandemic period."
+  - type: observed
+    text: "Against novelty: in that note, adding borrower composition closes much of the gap, so the missing factor may be credit supply and mix, not household cash flow."
+    citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html"
+    quote: "doing so considerably reduces the difference between the predicted and actual delinquency rates"
+  - type: observed
+    text: "Data fact. Definition of the target."
+    citation_url: "https://www.federalreserve.gov/releases/chargeoff/"
+    quote: "Charge-offs are the value of loans and leases removed from the books and charged against loss reserves."
+  - type: observed
+    text: "Data fact. The target is published about two months after the quarter, long after s and m for the same quarter."
+    citation_url: "https://www.federalreserve.gov/releases/ChargeOff/about.htm"
+    quote: "Data for each calendar quarter become available approximately sixty days after the end of the quarter."
+  - type: observed
+    text: "Level 2, timing of the chain: charge-off follows a missed payment on a fixed clock (180 days for open-end credit, 120 for closed-end)."
+    citation_url: "https://www.federalreserve.gov/frrs/guidance/uniform-retail-credit-classification-and-account-management-policy.htm"
+    quote: "open-end retail loans that become past due 180 cumulative days"
+  - type: speculation
+    text: "Per H-housing-03 (observed there, not re-fetched here): rent takes a far larger budget share in the lowest income quintile and nearly a third of renters with income under 50,000 dollars reported being behind on rent. Per H-fiscal_inflation-01 (observed there): the Daily Treasury Statement carries daily programme lines for SNAP, WIC, TANF and SSI from October 2005."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "No source read here shows that a rent-minus-pay measure or Treasury transfer cash predicts bank charge-off rates. Both links are the author's conjecture."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Unemployment and ordinary real wage growth carry everything; the rent term and the transfer term add nothing."
+  - "Supply side: charge-offs follow credit growth two to three years earlier (H-consumer_credit-03)."
+  - "Mean reversion of charge-off rates after extremes (2010, 2021), which the lagged target must absorb."
+  - "Rent measurement lag: CPI rent trails market rents, so s is partly a lagged housing-cycle and business-cycle variable."
+  - "Composition: production-worker hourly earnings rise when low-paid jobs are lost, so s falls in recessions for a reason unrelated to renters' budgets."
+  - "One episode for m: the 2020 to 2021 transfers and forbearance explain any result."
+falsification_rule: >-
+  Registered test. Predictor: s, the renter squeeze. Target: four-quarter change in the credit card charge-off
+  rate, all commercial banks, not seasonally adjusted (Board release). Horizon: 12 months. Sign: d1 > 0 and
+  d1 + d2 > 0. Baseline: the baseline_set above. Sample: quarterly origins from the first quarter the release
+  allows through 2022 Q3. Test: walk-forward out-of-sample R-squared against the nested baseline, Clark-West
+  one-sided, most conservative of non-overlapping annual origins and Hodrick-corrected quarterly origins, with
+  Stambaugh-corrected coefficients and IVX inference because s is persistent. Threshold: reject if out-of-sample
+  R-squared is at or below zero or p is 0.05 or more; or if the coefficient on s is negative in either K state;
+  or if the result disappears when any one loss cycle is left out (in particular 2008 to 2010 or 2022 to
+  2023). Second, separate trial: m with S = 0, origins 2006 Q4 to 2022 Q3, sign e1 < 0, same test; with about
+  16 non-overlapping observations it is labelled exploratory whatever the result. A pass is a predictable
+  outcome and says nothing about mispricing.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "1991-Q1"
+  notes: >-
+    Inputs: BLS (CPI, earnings, unemployment), Treasury Fiscal Data (Daily Treasury Statement, from 2005-10-03
+    per the fiscal card), Federal Reserve Board (charge-off release, G.19, H.15). All are federal sources in or
+    next to the usable set; licensed=false means catalog entries are pending, and the charge-off release has no
+    catalog entry yet. history_start is the recollected start of the credit card charge-off series and is NOT
+    verified; the release pages read did not state it. The release is revised when banks amend Call Reports and
+    no vintage archive was seen, so it is final-vintage with the lag rule of spec section 6; the seasonally
+    adjusted version is not used. The category list (credit cards, other consumer) was confirmed only from a
+    methodology page and a corrections notice, not from the data file. No market input is available.
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 31 counts non-overlapping years 1991 to 2022 for s; the sample holds about four loss cycles (mid-1990s, 2001, 2008 to 2010, 2022 to 2023), which is the number that matters. For m the count is about 16 with one large episode."
+  - "min_detectable_oos_r2 0.20 is the rough approximation used by other cards (one predictor, one-sided 5 percent, 80 percent power, n = 31); code must recompute it."
+  - "split_unit is aggregate for s: it is not measured for low-income renter households. m is split by programme eligibility, not by household income."
+  - "The target is all commercial banks, not listed consumer lenders and not lower-tier lenders; a lender-panel version on SEC filings (lower-tier minus prime) would add a trial and has about one cycle."
+  - "Shares predictors with H-housing-03 and H-fiscal_inflation-01 and a target family with H-consumer_credit-01; count them as one family for multiple-testing control."
+  - "The K and S thresholds are other agents' proposals and are not yet frozen; a different inflation rule (SEP-based) would be a different trial."
+  - "The author model knows the 2022 to 2026 path of rents, transfers and charge-offs; the 2013 strike against m and the 2022 fit of s were both known when the card was written."
+  - "Quotes came through a summarizing reader and must pass the code citation check."

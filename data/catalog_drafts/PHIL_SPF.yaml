@@ -1,17 +1,18 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; terms found and status changed in Wave 2b, 2026-12-15).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: PHIL_SPF
 source: Philadelphia Fed Survey of Professional Forecasters
 url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
-license: ''
-tos_url: ''
-redistribution_allowed: ''
+license: Federal Reserve Bank of Philadelphia online terms of use (inside the Privacy Notice page); content may be used for informational, educational and research purposes only; copyright reserved
+tos_url: https://www.philadelphiafed.org/about-us/privacy-notice
+redistribution_allowed: 'no (not granted: the terms allow use for informational, educational and research purposes only and the site footer reserves all rights; see evidence)'
 ai_processing_allowed: ''
 cost: null
 api_key_env: null
-rate_limit: null
-frequency: null
+rate_limit: No number stated; the terms prohibit excessive access that could adversely affect the site for others
+frequency: quarterly
 units: null
 seasonal_adj: null
 vintage_mode: native
@@ -26,16 +27,67 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  BLOCKED as terms-unclear, for the same reason as PHIL_RTDSM: no terms-of-use or reuse statement for
-  philadelphiafed.org was found; the Real-Time Data Research hub page carries "Copyright 2026. All rights reserved.
-  Federal Reserve Bank of Philadelphia." The SPF page itself was not fetched (fetch budget), so release schedule,
-  release lag, file formats and citation wording are not verified. Search results show quarterly releases exist
-  through the fourth quarter of 2026 and separate data-file pages per variable. vintage_mode native is the Wave 0
-  skeleton value (a survey is fixed at its release date) and was not verified by a quote. SPF is one of the free
-  expectation-error targets named in SPEC section 2, so resolving these terms is a priority for the human.
-status: BLOCKED-PENDING-HUMAN
+  Wave 2b: the Bank's terms were found. They sit under the heading "Online Terms of Use and Privacy Notice" on the
+  Privacy Notice page, which is why Wave 1 searches for a terms page found nothing. Status changed from
+  BLOCKED-PENDING-HUMAN to candidate, with conditions, because the terms expressly allow research use and this lab
+  is a research system that makes no trades. Conditions: (1) research use only. If the lab's output were ever used
+  for real trading or any commercial product, this source would fall outside the terms as read. (2) No
+  redistribution: nothing in the terms grants it and the footer reads "All rights reserved", so files stay in
+  data/raw (gitignored), are never committed, and replication clones download their own copy. (3) Low request
+  volume: excessive access is prohibited, with no number given. Points the terms do not settle, stated so the
+  director can decide against this recommendation: the terms say "used", not "copied" or "stored"; this agent reads
+  downloading the files the Bank offers for download as use for research, but the terms do not say so in words. The
+  terms may change without notice. They are silent on AI processing, citation and data mining. The first sentence
+  of the terms section says some content may be copyrighted by others and needs the owner's permission; no such
+  marking was seen on the SPF page. The SPF page lists data pages for mean, median, dispersion, individual and
+  probability forecasts, a documentation PDF, an errata PDF and a text file of past survey dates ("Dates of Previous
+  Surveys"), and the quarters released in 2026 (Q1 in March, Q2 in May, Q3 in August, Q4 in November, as paraphrased
+  by the reader). Release dates and response deadlines must be read from the dates file before first_snapshot_date
+  and lags are filled; it was not fetched. The errata file means published values are occasionally corrected, so
+  vintage_mode native (a survey is fixed at its release date) holds only after checking the errata. Start year 1968
+  and the 1990 takeover were returned partly as paraphrase.
+status: candidate
 evidence:
-- fields: [license, redistribution_allowed]
-  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research
-  quote: 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia.'
-  note: Footer line on the parent hub page; no reuse statement was found.
+- fields: [license, tos_url]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'The content provided on this website may be used for informational, educational, and research purposes only.'
+- fields: [license, tos_url]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'By using this website or the information, materials, or other content available on or through it,'
+  note: Continues with the next fragment.
+- fields: [license, tos_url]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'you agree that such use is governed by the following terms, which include our privacy policy.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'We reserve the right to change these terms without notice.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Some of the content on this website may be copyrighted.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Permission to use such copyrighted material must be obtained from the owner.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'We do not permit the use of our name in any advertising,'
+  note: Continues "as an endorsement for any product or service, or for any other commercial purpose."
+- fields: [rate_limit]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'You may not access this website in a manner that could interfere with or disrupt the site.'
+- fields: [rate_limit]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'Without limiting the foregoing, you may not engage in excessive access to the website'
+  note: Continues "in a way that could adversely affect the site for others."
+- fields: [rate_limit]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'We reserve the right to restrict such activity in our discretion.'
+- fields: [license]
+  url: https://www.philadelphiafed.org/about-us/privacy-notice
+  quote: 'All content available on or through this website is provided on an “as is,” “as available” basis.'
+- fields: [redistribution_allowed]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
+  quote: 'Copyright 2026. All rights reserved. Federal Reserve Bank of Philadelphia'
+  note: Footer line as returned for this page (no final full stop in the reader's quote).
+- fields: [frequency, source]
+  url: https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters
+  quote: 'The Survey of Professional Forecasters is the oldest quarterly survey of macroeconomic forecasts in the United States.'

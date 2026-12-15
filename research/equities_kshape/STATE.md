@@ -1,30 +1,33 @@
 # STATE: equities_kshape
 
-Updated: 2026-12-15, end of Wave 1.
+Updated: 2026-12-15, end of Wave 2b (amendment pass).
 
 Done:
-- Four cards written (hypotheses/H-equities_kshape-01 to -04), all status proposed, none above claim level 3.
-  - 01: income-tercile sentiment gap predicts relative revenue surprise (core of spec H3).
-  - 02: dated low-income transfer shocks as the validation test for the firm exposure score (level 2).
-  - 03: inflation-squeeze regime, where trade-down makes revenue and gross-margin signs differ (level 2).
-  - 04: upper arm is a wealth effect; guard against the K-shape basket being a market-beta bet.
-- NOTES.md answers questions (a) to (e); SOURCES.md has 19 cited pages; ASKS_OUT.md has seven open asks.
+- Cards 01 to 04 revised to version 2 (version 1 kept in hypotheses/archive/). No card added or withdrawn.
+  All status proposed, none above claim level 3, no return target (no licensed single-name prices).
+  - 01: lower-paid job-class wage-bill gap (BLS payroll data) predicts LOW-INC minus HIGH-INC revenue surprise.
+  - 02: Daily Treasury Statement transfer cash times exposure score; this is the outcome validation of the score.
+  - 03: quintile-weighted price squeeze (shared with H-fiscal_inflation-02) predicts lower relative gross margin;
+    revenue signs split by component, with the shelter sign taken from H-housing-03.
+  - 04: lagged market and house-price returns as wealth-effect guard.
+- Michigan and Atlanta Fed predictors removed. Inflation regime variable is the BLS core CPI rule of
+  H-fiscal_inflation-02, used as intercept and split only.
+- EXPOSURE_SCORE.md specifies the firm score (CEX Table 1101 tilt plus 10-K dictionaries), the shared targets
+  and a five-part acceptance rule. SOURCES.md has a Wave 2b section (14 fetches).
+- Each falsification_rule ends with the registered test to freeze.
 
-Main findings:
-- No free, regular spending FLOW split by household income exists; only sentiment (UMich terciles, embargoed
-  four weeks) and wage growth by individual wage quartile (Atlanta Fed).
-- The closest published result uses market beta as its exposure proxy, so it does not validate H3.
-- Fed staff report that sentiment became a weaker guide to spending after 2022.
-- Analyst consensus is paid, and no single-name daily price source with clear free terms was found, so return
-  targets are blocked and nothing here is an alpha claim.
+Honest limits:
+- Effective sample is about 13 independent years and three consumer cycles (three transfer episodes for 02).
+  As time series the cards are close to untestable; version 1 overstated this.
+- All four cards share one target with H-housing-03: one family.
+- The exposure score is unbuilt and unvalidated. If it fails, every card is blocked.
 
 Open questions:
-- Price source and UMich usage terms (data_licensing).
-- Verified transfer dates; inflation by income group (fiscal_inflation).
-- Does a firm exposure score built from 10-K text and CEX shares pass validation at all?
-- Quotes came through a summarizing fetch tool and need the code check against raw text.
+- One lab-wide inflation regime rule (core CPI 3.0 against SEP or core PCE 2.5) must be frozen by the director.
+- SIC code meanings, XBRL tag names, the SIC to CEX crosswalk and how stimulus payments were booked in the
+  Daily Treasury Statement are unverified.
+- Depth of archived first-print payroll tables B-4 and B-9.
+- Catalog terms for BLS, Treasury, SEC, FHFA and the Kenneth French library.
 
-Next step: in the amendment pass, fold in answers, replace assumed release lags, and write the acceptance rule
-for the exposure score. With no price source, H3 can be frozen only as a revenue and margin hypothesis.
-
-Deviations: one read-only Bash call before the no-shell rule was read; one fetch wasted (see NOTES.md).
+Next step: card adversaries (Wave 3). Before Gate 1, freeze the dictionaries, crosswalk and universe rule, then
+run acceptance steps V1 to V4, which need no target data.

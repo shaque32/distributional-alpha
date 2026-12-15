@@ -254,3 +254,139 @@ WebFetch calls used: 25 of 25 (one of them failed and returned nothing; it is li
 - ALFRED release page for G.19 (https://alfred.stlouisfed.org/release?rid=14), which suggests native vintages exist.
 - FRED series RCCCBBALDPD90P (large-bank card balances 90 or more days past due), which suggests the Philadelphia
   Fed series are mirrored on FRED.
+
+# Wave 2b additions (amendment pass)
+
+All fetches made on 2026-12-15 (UTC) through WebFetch, with the same limits as above: quotes are the fragments the
+tool returned inside quotation marks, capped near 125 characters, often from a stored copy, and NOT yet checked
+against raw page text. WebFetch calls used in Wave 2b: 12 (S24 to S35; none failed). Four WebSearch calls were used
+only to find official URLs.
+
+## S24 Fahlenbrach, Prilmeier, Stulz, NBER WP 22089 (second read of S11)
+- url: https://www.nber.org/papers/w22089
+- fetched_at: 2026-12-15 (stored copy, retrieval time not reported)
+- quotes:
+  - "increase their loan loss reserves"
+- PARAPHRASE (the tool would not return the abstract verbatim): sample is US banks 1973 to 2014; after the
+  high-growth period the fast-growing banks report a lower return on assets; the under-performance is more than
+  twelve percentage points on a benchmark-adjusted basis; mergers do not explain it. Not used as quotes.
+
+## S25 NY Fed, Quarterly Report on Household Debt and Credit, 2026 Q3 (second read of S01)
+- url: https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q3.pdf
+- fetched_at: 2026-12-15
+- quotes (chart titles, with page numbers as the tool reported them):
+  - "Auto Loan Originations by Credit Score" (page 8)
+  - "Credit Score at Origination: Auto Loans" (page 9)
+  - "Mortgage Originations by Credit Score" (page 6)
+  - "Transition into Serious Delinquency (90+) for Auto Loans by Age" (page 26)
+  - "Transition into Serious Delinquency (90+) for Credit Cards by Age" (page 27)
+  - "Credit score from 2026:Q1 on is VantageScore 4.0; earlier reports use Equifax Risk Score 3.0."
+- note: the last quote confirms the paraphrase passed on in research/housing/ANSWERS.md. The score bands used in the
+  origination chart were not returned; "below 620" in H-consumer_credit-03 is a recollection.
+
+## S26 Federal Reserve Board, Charge-Off and Delinquency Rates on Loans and Leases at Commercial Banks (main page)
+- url: https://www.federalreserve.gov/releases/chargeoff/
+- fetched_at: 2026-12-15
+- quotes:
+  - "Charge-offs are the value of loans and leases removed from the books and charged against loss reserves."
+  - "Delinquent loans and leases are those past due thirty days or more and still accruing interest."
+  - "The 100 largest banks are measured by consolidated foreign and domestic assets."
+  - "Last update: December 1, 2026."
+- note: the page read did not list loan categories or the first quarter of data.
+
+## S27 Federal Reserve Board, charge-off release, calculation method page
+- url: https://www.federalreserve.gov/releases/chargeoff/calc_method.htm
+- fetched_at: 2026-12-15
+- quotes:
+  - "calculated from data available in the Report of Condition and Income (Call Report)."
+  - "the flow of a bank's net charge-offs (gross charge-offs minus recoveries) during a quarter"
+  - "multiplied by 400 to express them as annual percentage rates."
+  - "Credit cards and related plans"
+  - "credit card and other consumer loans appear on RC-K"
+  - "the data for earlier quarters were revised in the manner described below."
+- note: series start date and seasonal adjustment method not stated.
+
+## S28 Federal Reserve Board, charge-off release, about page
+- url: https://www.federalreserve.gov/releases/ChargeOff/about.htm
+- fetched_at: 2026-12-15
+- quotes:
+  - "These data are compiled from the quarterly FFIEC"
+  - "filed each quarter by all commercial banks."
+  - "Data for each calendar quarter become available approximately sixty days after the end of the quarter."
+- note: series start date not stated.
+
+## S29 Federal Reserve Board, Data Download Program, charge-off and delinquency rates (change log page)
+- url: https://www.federalreserve.gov/feeds/chgdel.html
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-01 07:54 UTC)
+- quotes:
+  - "Corrections to charge-off rates for credit cards and other consumer loans"
+- note: used only to confirm that separate credit card and other consumer loan series exist and that past values
+  have been corrected. No series names were returned.
+
+## S30 SEC, Financial Statement Data Sets
+- url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-11 06:37 UTC)
+- quotes:
+  - "The Financial Statement Data Sets below provide the numeric information from the face financials of all financial statements."
+  - "extracted from corporate financial reports filed with the Commission using eXtensible Business Reporting Language (XBRL)"
+  - "we cannot guarantee the accuracy of the data sets."
+  - "they are not a substitute for such filings"
+  - "Data sets will be updated quarterly."
+  - "January 2009 - September 2026."
+- note: the tool also returned a sentence saying the information is presented without change from the as-filed
+  reports; it contains inner quotation marks and is not used as a quote.
+
+## S31 SEC, Financial Statement and Notes data sets
+- url: https://www.sec.gov/data-research/sec-markets-data/financial-statement-notes-data-sets
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-13 06:16 UTC)
+- quotes:
+  - "provide the text and detailed numeric information from all financial statements and their notes."
+  - "These data sets will be updated monthly."
+  - "Prior to November 2020, the data sets were updated quarterly."
+  - "January 2009 - November 2026."
+- note: which XBRL tags lenders use for net charge-offs, recoveries and past-due receivables was NOT checked.
+
+## S32 SEC, privacy and website information page (dissemination policy)
+- url: https://www.sec.gov/about/privacy-information
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-13 16:58 UTC)
+- quotes:
+  - "Information presented on sec.gov is considered public information and may be copied or further distributed"
+  - "Please consider appropriate citation to the SEC as the source."
+  - "Current guidelines limit users to a total of no more than 10 requests per second,"
+- note: relevant to the open SEC licence fields in data/MARKET_DATA_GAP.md; the decision belongs to data_licensing
+  and the user.
+
+## S33 FFIEC agencies, Uniform Retail Credit Classification and Account Management Policy (Federal Reserve copy)
+- url: https://www.federalreserve.gov/frrs/guidance/uniform-retail-credit-classification-and-account-management-policy.htm
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-15 03:05 UTC)
+- quotes:
+  - "Closed-end retail loans that become past due 120 cumulative days"
+  - "open-end retail loans that become past due 180 cumulative days"
+  - "from the contractual due date should be classified loss and charged off."
+
+## S34 FDIC, BankFind Suite API documentation
+- url: https://api.fdic.gov/banks/docs/
+- fetched_at: 2026-12-15 (stored copy retrieved 2026-12-15 00:32 UTC)
+- quotes:
+  - "for financial information for financial institutions."
+- PARAPHRASE: the page says users are currently not required to register or obtain a key (the sentence has inner
+  quotation marks, so it is not recorded as a quote). No licence, public-domain statement, date range or mention of
+  Call Reports was found on the page. Not cited as evidence in any card.
+
+## S35 FDIC, Open Data at the FDIC
+- url: https://www.fdic.gov/about/open-data-fdic
+- fetched_at: 2026-12-15 (stored copy, retrieval time not reported)
+- quotes: none usable. Licence, key requirement and coverage were all "not stated" on the page read. Not cited.
+
+## Wave 2b search-only leads (URLs seen in WebSearch results, pages NOT fetched, not evidence)
+- FFIEC Central Data Repository public data distribution, https://cdr.ffiec.gov/ (bulk Call Report data).
+- FDIC BankFind Suite bulk data, https://banks.data.fdic.gov/bankfind-suite/bulkdata
+- SEC DERA economics note on usage of public structured data sets,
+  https://www.sec.gov/files/dera-econ-note-pub-data-2609.pdf
+
+## Cross-references, not fetched by this agent
+- Programme dates used for the T window and in H-consumer_credit-04 (stimulus rounds, advance child tax credit,
+  student-loan pause and on-ramp) are taken from research/fiscal_inflation/ANSWERS.md, answer 2.
+- Renter and rent-arrears facts in H-consumer_credit-05 are taken from H-housing-03; the Daily Treasury Statement
+  facts from H-fiscal_inflation-01. They enter the cards as speculation items with no URL of their own.
+- Episode facts are taken from research/automation_history/EPISODES.md.

@@ -125,3 +125,74 @@ H.15, G.19, DFA, SEP and CPI release schedules and lags; the Board's fitted yiel
 Treasury Department's own yield-curve data and terms; the New York Fed report spreadsheet contents; CME's data terms
 of use and academic resources page; the Stooq bulk download page; the Consumer Expenditure Survey; any API-key
 price service. Reference-rate publication times were returned only as a paraphrase and are recorded as such.
+
+## Wave 2b follow-up
+
+Author: data_licensing agent, Wave 2b, 2026-12-15. This section updates the tables above; where the two differ,
+this section is the later reading. Earlier text is kept unchanged. Evidence is in the drafts named below and in the
+"Wave 2b" part of `research/data_licensing/SOURCES.md`. Answers to the other agents' questions are in
+`research/data_licensing/ANSWERS.md`. The same reader limits apply: quotes are fragments from a summarising reader
+and must be checked against raw page text by code before any merge. 25 fetches were used.
+
+### Terms settled in this pass
+
+| Source | Finding from the source's own pages | Recommended status | Draft |
+|---|---|---|---|
+| BEA (personal income and outlays; distribution of personal income) | Two BEA help pages say website information is in the public domain and may be used or reproduced without specific permission; a citation is requested. Files are listed at plain URLs with no login or key mentioned. The API still needs registration and is not used | candidate, direct file download only | BEA_PCE, BEA_DIST_PI |
+| Philadelphia Fed (SPF; Real-Time Data Set) | Terms exist inside the Privacy Notice page: content "may be used for informational, educational, and research purposes only"; excessive access prohibited; footer reserves all rights | candidate with conditions: research use only, never redistributed or committed, low request volume | PHIL_SPF, PHIL_RTDSM |
+| Atlanta Fed Wage Growth Tracker | The data page has no terms of its own; the site terms allow reproduction only when not for commercial gain and prohibit derivative works except as provided | BLOCKED-PENDING-HUMAN (derivative-works clause; non-commercial condition undefined) | ATLFED_WGT_QUARTILE |
+| Treasury Fiscal Data (Daily and Monthly Treasury Statement) | "The data is offered free, without restriction," and may be copied, adapted and redistributed for any purpose; no account or token; no rate-limit number published (HTTP 429 exists) | candidate | TREAS_FISCALDATA_DTS, TREAS_FISCALDATA_MTS |
+| Federal Reserve Board nominal zero-coupon curve | Hosted on the Board's site with no separate terms; the Board's public-domain statement applies because nothing on the page indicates otherwise. CSV: https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv | candidate, snapshot mode | FRB_GSW_NOMINAL_CURVE |
+| SEC EDGAR and Financial Statement Data Sets | Information on sec.gov "is considered public information and may be copied or further distributed"; limit of 10 requests per second in total; unclassified bots not allowed, so a declared User-Agent is needed | candidate | SEC_EDGAR_10K (licence fields filled), SEC_FSDS |
+| Census Bureau | API terms allow search, display, analysis and retrieval; no re-identification; no public-domain sentence found on the two pages read | candidate, with that gap stated | CENSUS_DATA |
+| OECD | Terms page and press release returned navigation only on four fetches; nothing readable | BLOCKED-PENDING-HUMAN (terms unread, not known to be restrictive) | OECD_DATA |
+| ECB and ESCB statistics | Free reuse if the source is quoted and statistics are not modified; third-party data excluded | candidate for ESCB-owned series; ownership of each series still to check | ECB_STATS |
+| BIS statistics | Conditions returned mostly as paraphrase (cite the BIS, do not mislead); ends "No other use is permissible." | BLOCKED-PENDING-HUMAN until checked against raw text; probably permissive | BIS_STATS |
+
+### Changes to the tables above
+
+- H1 row 7 (zero-coupon or forward-rate curve): now verified and proposed as candidate (FRB_GSW_NOMINAL_CURVE). It
+  is a fitted model that the Board re-estimates and replaces at each update, with no archive of past files on the
+  page, so it enters in snapshot mode; history can change and fitted yields are not quoted prices.
+- H1 row 9 (Survey of Professional Forecasters): terms found; moves from blocked to candidate for research use only.
+  The survey-error target named in SPEC section 2 becomes available if the director accepts the conditions.
+- H3 rows 4 and 5 (SEC EDGAR): licence fields filled; no longer pending.
+- Predictor-side table: the Philadelphia Fed real-time data set moves from blocked to candidate (research use only);
+  it is the only native-vintage macro source open to the lab while ALFRED stays excluded, and it covers aggregate
+  variables only. BEA moves from blocked to candidate on licence grounds, but BEA's distribution of personal income
+  is annual, published with a lag of more than a year (the July 2026 release added 2024 as provisional) and revised
+  in full at each release, so as read it cannot serve as a flow predictor at 6- and 12-month horizons (SPEC section
+  2 treats such series as conditioning variables). One fragment on the BEA page mentions "timely estimates at the
+  quintile level"; whether a regular higher-frequency product exists was not verified. The Atlanta Fed wage series
+  stays blocked. Michigan stays blocked (not re-examined).
+- New usable inputs: Treasury Fiscal Data cash and budget statements, for the fiscal_inflation cards.
+
+### Still paid or missing (unchanged, not re-examined in this pass)
+
+- Fed funds and SOFR futures settlement history: paid (CME). The rates cards run on the Treasury proxy: H.15 bill
+  and constant-maturity yields plus the Board's fitted zero-coupon curve, both under the Board's public-domain
+  statement. This is a proxy for the futures return and must be labelled as one.
+- Single-name daily equity returns, including delisted and acquired companies: no free source with usable terms was
+  found. Cards that need returns of individual consumer lenders are survivorship-limited at best and should stay at
+  portfolio-level proxies (French library, local use only) or at accounting targets from SEC data.
+- Exchange-traded fund price histories for a high-yield minus Treasury proxy: same gap, no licensed free price
+  source.
+- Consumer-sector high-yield spreads, aggregate spread history before the last three years, consensus earnings
+  estimates and revisions: no free source found.
+
+### Blocks that are about access, not licence
+
+- This agent has no shell and tested no download. Wave 0 recorded bea.gov, federalreserve.gov and treasury.gov as
+  blocked for code in this container. Whether api.fiscaldata.treasury.gov, apps.bea.gov and philadelphiafed.org are
+  reachable by code is unknown. A cleared licence does not help until the builder confirms reachability.
+- SEC asks for a User-Agent with a contact address. The human must choose that value; agents must not put the
+  user's personal details in a header on their own.
+- No BEA, Census or other API key may be created by an agent. Entries above are written for keyless file access.
+
+### Not verified in this pass
+
+Treasury Monthly Treasury Statement dataset page and both archives of dated PDF issues; Treasury's own yield-curve
+CSV terms (home.treasury.gov); the Board's inflation-indexed curve page; first dates of H.15 series; Michigan table
+dates and embargo; the New York Fed report's first issue and release dates (the background page lists report PDFs
+back to 2014 Q1 only); FHFA, CFPB, Freddie Mac, Bank of England, IMF and Eurostat terms; BLS release archives; the
+French library industry definitions; CME academic access.

@@ -1,128 +1,180 @@
 id: H-equities_kshape-02
-version: 1
-supersedes: null
-author_agent: equities_kshape (claude-fable-5-2, Wave 1)
+version: 2
+supersedes: hypotheses/archive/H-equities_kshape-02.v1.yaml
+author_agent: equities_kshape (claude-fable-5-2, Wave 2b)
 status: proposed
 claim_level: 2
 regime_conditions: >-
-  Holds in any regime in which a dated, legislated change in cash transfers falls mainly on low-income
-  households and those households are liquidity-constrained (they spend the cash soon after receipt). The
-  usable episodes are in 2020 to 2023: pandemic stimulus payments, the advance child tax credit and its
-  expiry, and the end of SNAP emergency allotments. Dates other than the SNAP date are from memory and are
-  unverified this wave.
+  Outcome validation of the firm exposure score E (step V5 of research/equities_kshape/EXPOSURE_SCORE.md), and
+  the transfer arm of the K-shape test. Holds in any regime in which cash paid to low-income households under
+  federal programmes changes and recipients spend it soon after receipt. Version 2 replaces the hand list of
+  events with the programme cash flow of H-fiscal_inflation-01 (Daily Treasury Statement withdrawals for SNAP,
+  WIC, TANF and SSI), available from 2005-10 and observed the next business day; dated events remain as a sign
+  check. In the 2010 to 2023 development window the variation comes from about three episodes: the 2009 to 2013
+  benefit increase and its end, the 2020 to 2021 expansion, and the 2021 to 2023 withdrawal. No inflation regime
+  variable is used: the target is firm revenue, not a policy path. Current regime: CBO projects lower transfers
+  to the bottom from 2025 legislation (cited in H-fiscal_inflation-01); the card would then predict relative
+  weakness for LOW-INC firms, but no data from 2024 on may be used before Gate 3.
 sign_flip_conditions: >-
-  (1) If recipients save the transfer or pay down debt (high liquidity, as in 2021), the revenue response is
-  near zero. (2) A transfer cut can raise revenue at the cheapest retailers through trade-down from other
-  stores while cutting it at slightly more expensive low-income-exposed chains, so the sign can differ within
-  the low-exposure basket. (3) Food-restricted benefits such as SNAP shift category mix toward consumables
-  rather than total revenue. (4) Staggered state timing dilutes the national effect.
+  (1) Recipients save the cash or repay debt: response near zero. (2) A cut can push shoppers from mid-priced
+  chains to the cheapest ones, so signs can differ inside the LOW-INC group. (3) Food-restricted benefits shift
+  the mix toward consumables more than total revenue. (4) Lockdown: in bucket 2020 Q2 stores selling
+  non-essentials were closed, which favours the hypothesis for an unrelated reason; that bucket is reported but
+  excluded from the pass rule. (5) Year-over-year base effects are not a flip: predictor and target are both
+  12-month changes. Losing episodes: in the early-twenties hiking cycle transfers were withdrawn while lower-paid
+  nominal pay grew fast and prices rose, so this card predicts a negative contribution from m at the same time
+  as H-equities_kshape-01 predicts a positive one from x_N; the coefficient on m is therefore estimated with
+  x_N in the model, and a wrong sign on m in 2022 to 2023 fails the validation. Rental assistance, eviction
+  moratoria (H-housing-03) and the 2013 payroll-tax change (recollection) are not in m: known blind spots.
 transmission_channel: not_applicable
 mechanism: >-
-  FLOW claim and measurement test. A legislated change in transfers to low-income households changes their
-  spending in the same quarter. A firm exposure score is a valid measure of low-income revenue exposure only if
-  firms ranked high on it show a larger revenue response to these shocks than firms ranked as
-  high-income-exposed. This card is the outcome-based validation of the exposure measure that spec section 6
-  requires, using shocks that are independent of the sentiment and wage signals in the other cards. Because the
-  shocks were public and scheduled in advance, no abnormal return is predicted: this is a claim about cash
-  flows (level 2), not about market error.
+  FLOW claim and measurement test. Means-tested transfers go to low-income households with a high propensity to
+  spend. If E measures what it claims, firms ranked as LOW-INC must show a larger revenue response to changes in
+  that cash than firms ranked as HIGH-INC. Because the programme changes were legislated and public, no abnormal
+  return is predicted: this is a claim about cash flows (level 2), not about market error. A failure means the
+  baskets are invalid and cards 01, 03 and 04 and H-housing-03 cannot run.
 causal_chain:
-  - "A law or program rule changes cash or near-cash transfers to low-income households on a known date."
-  - "Low-income household spending changes within the quarter (high marginal propensity to consume)."
-  - "Firms with high low-income exposure scores report relative revenue growth, against a seasonal baseline, that moves with the transfer change."
-  - "If the score does not sort this response with the predicted sign, the score is rejected and cards 01, 03 and 04 lose their baskets."
+  - "A law or programme rule changes cash paid under SNAP, WIC, TANF or SSI; the Daily Treasury Statement records the withdrawal the next business day (m, FLOW)."
+  - "Recipient households change spending within the quarter."
+  - "Revenue surprise rises with m more for firms with a high exposure score E than for firms with a low one."
+  - "If the interaction of E and m is not positive, E is rejected as a measure of low-income revenue exposure."
 why_overlooked: >-
-  Not an overlooked trade: companies and analysts discuss benefit changes openly, for example in 10-K risk
-  factors. What is missing is the use of these episodes as a pre-specified test of an income-exposure measure
-  before that measure is used in return prediction. The precedent paper found this wave validates nothing
-  about customer income.
+  Not an overlooked trade: companies name benefit changes in their risk factors and analysts discuss them. What
+  is missing is the use of programme cash as a pre-specified test of a customer-income measure before that
+  measure is used to study returns. The precedent paper validates nothing about customer income.
 market_implied_expectation:
-  instrument: Not applicable to the level 2 claim. For any later level 4 extension - analyst consensus revenue for the affected quarter, and the basket return over the announcement of the transfer change
-  source: Consensus is paid (I/B/E/S or similar) and not obtained; event dates come from public law and agency notices
+  instrument: Not applicable to the level 2 claim. A level 4 extension would need analyst consensus revenue for the affected quarters and basket returns around the announcement of each transfer change.
+  source: Consensus is paid and not obtained; no licensed single-name price source exists (data/MARKET_DATA_GAP.md).
   obtained: false
 baseline_set:
-  - "Seasonal random-walk revenue forecast per firm"
-  - "Sector fixed effects (staples versus discretionary) and firm size"
-  - "Aggregate retail sales growth in the event quarter"
-  - "Placebo quarters with no transfer change"
+  - "Bucket fixed effects (all firms share the quarter's macro shock) and two-digit SIC sector by bucket fixed effects."
+  - "E interacted with x_N of H-equities_kshape-01, so transfers must add to labour income."
+  - "E interacted with headline CPI 12-month inflation (nominal revenue rises with prices; SNAP benefits are indexed to food costs)."
+  - "Firm size (log of trailing revenue) interacted with m."
+  - "Placebo: the same statistic in buckets where the absolute value of m is in its lowest third."
 alternative_forecast: >-
-  In an event quarter, relative revenue surprise (low-exposure minus high-exposure basket) has the sign of the
-  transfer change: negative after a cut, positive after a payment. Tested as a pooled cross-sectional
-  regression of firm revenue surprise on exposure score times signed event indicator, clustered by event.
+  Firm-level panel on development buckets: SUR(i, b) = fixed effects + theta * E(i, y) * m(b) + controls, where
+  m(b) is the transfer flow of H-fiscal_inflation-01 measured to the last month of bucket b (coincident, not a
+  forecast). Predicted theta > 0. Event sign check: in buckets 2021 Q1 (+), 2021 Q3 (+), 2022 Q1 (-) and
+  2023 Q2 (-), the cross-sectional rank correlation between E and SUR has the sign shown.
 predictors:
-  - name: Signed indicator of a legislated change in transfers aimed at low-income households (event date from public law or agency notice)
-    source: Public laws and agency notices (USDA Food and Nutrition Service, IRS, Treasury); one event verified this wave from a secondary source, the rest unverified
+  - name: "m: trailing three-month sum of Daily Treasury Statement withdrawals for SNAP, WIC, TANF and SSI, deflated by CPI all items, 12-month log change (definition shared with H-fiscal_inflation-01, not rebuilt)"
+    source: "US Treasury, Bureau of the Fiscal Service, Daily Treasury Statement, Deposits and Withdrawals of Operating Cash (fiscaldata.treasury.gov API); BLS CPI"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "r (secondary, reported separately): the same transform of individual income tax refunds, plus stimulus and advance child tax credit payments under whatever line they were booked"
+    source: "US Treasury Daily Treasury Statement, same table; the booking of 2020 to 2021 payments must be read from the statements before freezing"
+    stock_or_flow: flow
+    frequency: daily
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Signed event indicator for the four pre-declared buckets (sign check only)"
+    source: "Dates from USDA Economic Research Service and the Pandemic Response Accountability Committee; advance child tax credit dates as verified in research/fiscal_inflation/ANSWERS.md"
     stock_or_flow: flow
     frequency: irregular
     release_lag_days: 0
     vintage_mode: none
     split_unit: other
-  - name: Firm low-income versus high-income revenue exposure score
-    source: SEC EDGAR 10-K text score and BLS Consumer Expenditure Survey aggregate expenditure shares by quintiles of income before taxes
+  - name: "E: firm customer-income exposure score"
+    source: "SEC EDGAR Form 10-K text and BLS Consumer Expenditure Survey Table 1101; research/equities_kshape/EXPOSURE_SCORE.md"
     stock_or_flow: stock
     frequency: annual
     release_lag_days: null
     vintage_mode: reconstructed
     split_unit: firm
 target: >-
-  Firm-level revenue surprise in event quarters (year-over-year revenue growth minus a seasonal random-walk
-  forecast, from SEC Financial Statement Data Sets as filed), compared across exposure-score groups. A proxy
-  for surprise against consensus. No return target.
+  Firm-level revenue surprise SUR(i, b): year-over-year log revenue growth minus its mean over the previous four
+  quarters, SEC Financial Statement Data Sets as first filed (research/equities_kshape/EXPOSURE_SCORE.md section
+  6). A PROXY for surprise against consensus. No return target.
 horizon_months: 3
-n_eff_estimate: 5
+n_eff_estimate: 3
 min_detectable_oos_r2: null
 tradable_instrument: >-
-  None. This card validates a measure and makes no trading claim. Any return test around these events would be
-  a separate, exploratory card.
+  None. This card validates a measure and makes no trading claim.
 tradable_proxy_tracking_error: Not applicable (no tradable instrument is proposed).
 evidence:
   - type: observed
-    text: A large low-income transfer was cut on a known date. SNAP emergency allotments ended nationally after February 2023 for the states still paying them (secondary source; the agency notice could not be fetched).
-    citation_url: "https://www.cbpp.org/blog/end-of-snaps-temporary-emergency-allotments-resulted-in-substantial-benefit-cut"
-    quote: "ended after February 2023 benefits were issued in 32 states"
+    text: "Data fact. The Daily Treasury Statement has a programme line for SNAP withdrawals; read for record date 2023-03-15, where lines for WIC, TANF, SSI, unemployment benefits and individual tax refunds were also present."
+    citation_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date:eq:2023-03-15&page[size]=300"
+    quote: "USDA - Supp Nutrition Assist Prog (SNAP)"
   - type: observed
-    text: The size of the cut per household was material for low-income budgets, and 18 states ended earlier, which gives staggered timing.
-    citation_url: "https://www.cbpp.org/blog/end-of-snaps-temporary-emergency-allotments-resulted-in-substantial-benefit-cut"
-    quote: "an average decrease of $86 per person or $163 per household"
+    text: "Dated programme fact. Emergency allotments ended in stages; the fetch summary adds that the remaining States ended them after the February 2023 benefit."
+    citation_url: "https://www.ers.usda.gov/amber-waves/2024/june/snap-spending-rose-and-fell-with-pandemic-era-changes-to-benefit-amounts"
+    quote: "From April 2021 through the end of September 2022, 17 States stopped issuing emergency allotments."
   - type: observed
-    text: A large discount retailer states in its annual report that its customers have low or fixed incomes, which is the kind of text the exposure score reads.
+    text: "Dated programme fact. A temporary increase in maximum SNAP benefits began in January 2021 (extended to September 2021 per the fetch summary)."
+    citation_url: "https://www.ers.usda.gov/amber-waves/2024/june/snap-spending-rose-and-fell-with-pandemic-era-changes-to-benefit-amounts"
+    quote: "In January 2021, maximum benefits were temporarily increased through June 2021 by 15 percent of the initial FY 2021 amounts."
+  - type: observed
+    text: "Dated programme fact. An earlier benefit increase ran from 2009 to 2013, which gives one episode before the pandemic; its end month was not obtained."
+    citation_url: "https://www.ers.usda.gov/amber-waves/2024/june/snap-spending-rose-and-fell-with-pandemic-era-changes-to-benefit-amounts"
+    quote: "maximum benefits were increased by 13.6 percent in response to the Great Recession from 2009–13."
+  - type: observed
+    text: "Dated programme fact. Third round of stimulus payments, March 2021."
+    citation_url: "https://www.pandemicoversight.gov/news/articles/update-three-rounds-stimulus-checks-see-how-many-went-out-and-how-much"
+    quote: "Round 3, March 2021: $1,400 per income tax filer, $1,400 per child (American Rescue Plan Act)"
+  - type: observed
+    text: "A discount retailer states that its customers have low or fixed incomes: the kind of sentence Leg B of the score counts."
     citation_url: "https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/dg-20250131x10k.htm"
     quote: "Many of our customers have fixed or low incomes and limited discretionary spending dollars."
   - type: observed
-    text: The same filing lists changes to tax credits and refunds among risks to its sales, so the firm itself links low-income cash flows to revenue.
+    text: "The same filing names cuts in government assistance as a risk to its sales, so the firm itself links programme cash to revenue."
     citation_url: "https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/dg-20250131x10k.htm"
-    quote: "tax law changes that negatively affect credits and refunds"
+    quote: "decreases in, or elimination of, government assistance programs or subsidies"
   - type: observed
-    text: Consumer Expenditure Survey tables by income quintile exist back to 1989 and give the independent category leg of the exposure score.
-    citation_url: "https://www.bls.gov/cex/tables/calendar-year/aggregate-group-share.htm"
-    quote: "Below are tables and discontinued tables listed back to 1989."
+    text: "A home-furnishings retailer describes the opposite customer base; an anchor for the high-income dictionary."
+    citation_url: "https://www.sec.gov/Archives/edgar/data/1528849/000156459019010132/rh-10k_20190202.htm"
+    quote: "particularly affected by the financial health of the higher end customer"
+  - type: observed
+    text: "Data fact. The Consumer Expenditure Survey table used for Leg A of the score gives each income quintile's share of aggregate spending by item."
+    citation_url: "https://www.bls.gov/cex/tables/calendar-year/aggregate-group-share/cu-income-quintiles-before-taxes-2022.pdf"
+    quote: "Table 1101. Quintiles of income before taxes: Shares of annual aggregate expenditures and sources of income,"
+  - type: observed
+    text: "Size of the 2023 cut per household, from an advocacy research group (secondary source)."
+    citation_url: "https://www.cbpp.org/blog/end-of-snaps-temporary-emergency-allotments-resulted-in-substantial-benefit-cut"
+    quote: "an average decrease of $86 per person or $163 per household"
   - type: speculation
-    text: Other candidate events (three rounds of pandemic stimulus payments in 2020 and 2021, advance child tax credit payments in the second half of 2021 and their expiry in January 2022, annual tax-refund timing) are recalled from memory. Their dates and amounts were not verified this wave.
+    text: "Advance child tax credit payments ran from 2021-07-15 to December 2021 per research/fiscal_inflation/ANSWERS.md (IRS page read by that agent, not by this one). Under which Daily Treasury Statement lines the stimulus and child tax credit payments were booked is unknown."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Two anchor filings do not validate the text dictionaries. No source fetched shows that a text and expenditure-share score sorts firms' response to transfer cash."
     citation_url: null
     quote: null
 competing_explanations:
-  - "Event quarters coincide with other shocks (reopening, inflation, supply chains), so the revenue difference is not caused by the transfer."
-  - "The exposure score proxies for sector (staples versus discretionary) and the response is a sector effect."
-  - "Firms pre-announce and manage inventory around known benefit changes, smoothing reported revenue."
-  - "Nominal revenue rises with inflation regardless of transfers; real volumes are not observed in XBRL."
+  - "Event quarters coincide with reopening, inflation and supply disruptions, so the revenue difference is not caused by transfers."
+  - "E proxies for sector (food and consumables against discretionary goods) and the response is a sector effect; hence the sector by bucket fixed effects."
+  - "Programme cash follows the labour market with a lag, so m is a lagged unemployment variable."
+  - "SNAP benefits are indexed to food costs, so m restates past food inflation, which raises grocers' nominal revenue directly."
+  - "Firms manage inventory and promotions around known benefit dates, smoothing reported revenue."
 falsification_rule: >-
-  The exposure score fails validation if the coefficient on exposure score times signed event indicator is not
-  positive with the pre-registered one-sided test clustered by event, or if fewer than a pre-set majority of
-  individual events show the predicted sign, or if the same regression on placebo quarters gives an effect of
-  similar size. A failed validation is reported as such and blocks the basket definitions used by cards 01, 03
-  and 04.
+  Registered test to freeze. Predictor: E times m, with m measured to the end of bucket b. Target: SUR(i, b).
+  Horizon: coincident quarter. Sign: theta > 0. Baseline: the fixed effects and controls listed above. Test:
+  pooled panel on development buckets to 2023 Q4 without 2020 Q2, standard errors clustered by bucket with a
+  wild cluster bootstrap. Threshold: theta positive at one-sided p below 0.05; the predicted sign in at least
+  three of the four event buckets; theta positive in both halves when the buckets are split at 2019 Q4; and a
+  placebo effect smaller than half the main one. If any part fails, E fails validation: the result is reported
+  as such, and the basket definitions used by cards 01, 03 and 04 and by H-housing-03 are blocked.
 data_feasibility:
   free: true
   licensed: false
   history_start: "2009-01"
   notes: >-
-    All inputs are public: SEC Financial Statement Data Sets (2009 on), EDGAR 10-K text, BLS Consumer
-    Expenditure Survey tables, public laws and agency notices. SEC notes it cannot guarantee the accuracy of
-    the data sets, so revenue tags need cleaning. The 2020 to 2023 events fall inside development data; any
-    event from 2024 on is in the sealed holdout and must not be used before Gate 3.
+    All inputs are federal releases or SEC filings: Daily Treasury Statement (from 2005-10-03 per
+    H-fiscal_inflation-01), BLS CPI and Consumer Expenditure Survey, SEC Financial Statement Data Sets (first
+    file 2009 Q1) and EDGAR 10-K text. licensed=false means catalog terms are not yet recorded. Statement line
+    names changed over time (H-fiscal_inflation-01 lists changes in 2021, 2022 and 2023), so a line mapping per
+    period is required. Wave 0 recorded treasury.gov as blocked for code in this container; reachability of the
+    API from code is not confirmed. The split unit of m is programme eligibility, not household income.
 priority_scores: {}
 open_risks:
-  - "n_eff_estimate of 5 is the author's count of candidate events and four of them are unverified; with clustering by event, inference rests on about five observations."
-  - "min_detectable_oos_r2 is null because the test is a pooled cross-sectional event comparison, not a time-series forecast; power must be computed for the event design before testing, and the claim may be labelled untestable."
-  - "Using these events for validation spends them: they cannot later be reported as independent evidence for cards 01, 03 or 04."
-  - "Event dates must be the public announcement or legislated date, set before any revenue data are loaded."
-  - "The SNAP evidence is from an advocacy research group, not a statistical agency; replace with the USDA notice."
+  - "n_eff_estimate 3 is the number of transfer episodes in the development window (2009 to 2013, 2020 to 2021, 2021 to 2023). Events inside an episode share macro shocks and are not independent. The cross-section of firms adds precision within a bucket, not independent time variation."
+  - "min_detectable_oos_r2 is null: the test is a coincident panel interaction, not a forecast. Power must be computed for the clustered design before testing; with three episodes the result may have to be labelled untestable."
+  - "Validation spends the development quarters: they cannot later be cited as independent evidence for cards 01, 03 or 04."
+  - "The four event buckets and their signs were chosen by a model that knows what retailers reported; only the continuous flow m is mechanical."
+  - "Stimulus payments went to most households, not only low-income ones; r is not low-income specific and is reported separately."
+  - "Real growth of indexed programmes is small in ordinary years, so most variance in m comes from legislation."

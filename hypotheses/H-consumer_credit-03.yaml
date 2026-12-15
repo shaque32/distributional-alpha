@@ -1,174 +1,213 @@
 id: H-consumer_credit-03
-version: 1
-supersedes: null
-author_agent: "consumer_credit (claude-fable-5-2, Wave 1)"
+version: 2
+supersedes: hypotheses/archive/H-consumer_credit-03.v1.yaml
+author_agent: "consumer_credit (claude-fable-5-2, Wave 2b)"
 status: proposed
 claim_level: 3
 regime_conditions: >-
-  Should hold in credit-expansion phases when lenders compete for volume and extend more credit to lower-tier
-  borrowers: for example 2004 to 2007 and 2021 to 2022. The published evidence it rests on covers banks in general
-  over long samples, not consumer lenders or the lower tier specifically. It does not require any particular
-  policy-rate regime, but the pay-off arrives when funding costs or unemployment turn, so it is slow and can carry
-  for years before it pays.
+  Supply-side card and the registered rival of H-consumer_credit-01. It rests on the one place where published
+  predictability exists: banks with fast loan growth later under-perform, earn less and add to reserves.
+  Retargeted in Wave 2b from lender equity returns (no licensed price source) to lender LOSS outcomes from
+  filings: level 3, no price claim. Should hold in credit expansions, when lenders compete for volume. Registered
+  state variable from usable data: recovery state R = 1 if the three-year log growth of G.19 revolving consumer
+  credit outstanding, as published at the origin date, is at or below zero; else R = 0. The claim is for R = 0.
+  Transfer window T (2020 Q2 to 2021 Q4, defined in H-consumer_credit-01): origins whose starting or ending loss
+  measure overlaps T are excluded from the primary estimate. The card uses NO inflation regime variable: a
+  tightening cycle changes when losses arrive, not their sign.
 sign_flip_conditions: >-
-  (1) Origination growth that follows a tightening phase (recovery from a trough, as in 2010 to 2013) is a sign of
-  healing, not of loosened standards, and predicts positive lender returns; the predictor must therefore be growth
-  relative to its own multi-year norm or conditioned on lending standards. (2) Transfers that raise lower-tier
-  repayment capacity (2020 to 2021) let fast-growing subprime lenders out-perform for longer. (3) If growth comes
-  from pricing power rather than looser underwriting (higher rates on the same borrowers), margins rise and the
-  sign can be positive. (4) Securitization or forward-flow sales move the credit risk off the lender's balance
-  sheet, so the equity holder does not bear the later losses.
+  (1) Healing: growth after a contraction (R = 1, about 2010 to 2013) reflects repaired balance sheets and is
+  predicted to carry no loss signal; those origins are set aside by rule, not after the fact. (2) Transfers
+  (T = 1) let fast growers post low losses for longer; excluded as above. (3) Growth from portfolio purchases or
+  mergers is not underwriting growth; lender-quarters with a disclosed acquisition are dropped by rule. (4) Loans
+  sold or securitised leave the balance sheet, so the lender does not bear the later losses; the measure uses
+  receivables held for investment, and growth windows that span the 2010 consolidation of securitised card
+  receivables are flagged (recollection of that accounting change, to be confirmed). Losing episodes
+  (research/automation_history/EPISODES.md). 2016 to 2018 is this card's own case, not a loss: subprime auto
+  delinquency rose for years in a strong labour market, which EPISODES attributes to credit supply and loan mix.
+  Registered sub-prediction: lenders in the top growth quartile over 2012 to 2015 show larger loss-rate
+  increases over 2016 to 2018 than the bottom quartile, with unemployment falling. 2021 to 2023: lending grew
+  fast in 2021 to 2022, but an eight-quarter outcome for those origins is reported after 2023-12-31, so that
+  episode sits in the sealed holdout and is not development evidence. 1994 and 2004 to 2006: outside the SEC
+  sample; inside the bank panel if it is cleared. 2013: no supply signal, no forecast. Housing and fiscal cards
+  do not change the sign: rent or transfer shocks decide WHEN weak vintages default, which is why
+  H-consumer_credit-05 is a separate card.
 transmission_channel: not_applicable
 mechanism: >-
-  Claim-ladder level 3 for the distributional version; the underlying bank-level result is a level 4 claim made by
-  the cited papers, not by this lab. This is the supply-side counterpart of spec H2 and its main rival. A surge in
-  the FLOW of new credit to lower-tier borrowers (originations to low-score borrowers and low-income census tracts,
-  and fast loan growth at subprime-exposed lenders) signals loosened standards. Lenders under-reserve while growing,
-  losses arrive one to three years later, and equity under-performs. The hypothesis is that lower-tier origination
-  growth predicts NEGATIVE factor-adjusted returns of subprime-exposed lenders at a 12-month horizon (also 24 and
-  36), beyond the baseline. Borrower stress flows are then a lagging symptom of an earlier supply flow.
+  A surge in the FLOW of new credit signals loosened standards. Lenders reserve too little while growing; the new
+  loans season; charge-offs and provisions rise one to three years later. Borrower stress flows are then a
+  lagging symptom of an earlier supply flow. The card tests this in two steps. Step A (supply): across consumer
+  lenders at one date, faster three-year receivables growth predicts a larger rise in the loss rate over the next
+  eight quarters, after the lender's own current loss, delinquency and allowance ratios. Step B (distributional
+  increment): the same growth predicts a larger rise at lower-tier lenders than at prime lenders. Step A alone is
+  a lending result with nothing distributional in it; only step B bears on the lab's central question. The loss
+  rate uses a lagged denominator so that growth cannot lower it mechanically.
 causal_chain:
-  - "Lenders expand originations to lower-score and lower-income-area borrowers (FLOW of new credit rises relative to norm)."
-  - "Reserves per dollar of loans fall during the expansion because recent vintages have not yet seasoned."
-  - "One to three years later the vintages season, delinquency transitions and charge-offs rise, provisions catch up."
-  - "Equity of the fast-growing lenders under-performs if investors did not anticipate the riskier marginal loans."
+  - "A lender expands consumer receivables faster than its peers over three years (FLOW of new credit)."
+  - "Its reserves per dollar of loans fall, because recent vintages have not yet seasoned."
+  - "The vintages season over the next four to eight quarters; net charge-offs and provisions rise relative to slower-growing peers."
+  - "The rise is larger where the new lending went to lower-score borrowers."
+  - "Level 4, NOT claimed: whether equity prices or analyst forecasts fail to anticipate this cannot be tested without licensed prices or consensus data."
 why_overlooked: >-
-  Not overlooked in academic work on banks, but the distributional cut is: public origination flows by borrower
-  tier (CFPB census-tract income and credit-score splits) arrive about seven months late and are rarely used by
-  equity investors, who see fast receivables growth as good news while it is happening.
+  Not overlooked for bank equity returns: the result was published in 2016 to 2018. What has not been shown in any
+  source read here is the consumer-lender version on loss outcomes, or the lower-tier increment. The seasoning of
+  new loans is well understood by lenders and analysts, so the plausible finding is a predictable outcome that
+  is fully expected.
 market_implied_expectation:
   instrument: >-
-    Valuation multiples and analyst loss forecasts for fast-growing consumer lenders; management receivables-growth
-    and net charge-off guidance.
-  source: "SEC EDGAR 8-K and 10-K (free) for guidance and growth; analyst forecasts are likely paid and not obtained."
+    None obtained. Wanted: analyst net charge-off and provision forecasts and lender equity returns. Management
+    receivables-growth and loss guidance is public in 8-K exhibits but unstructured.
+  source: "Paid analyst-estimate databases and unlicensed price sources (not obtained); SEC EDGAR for guidance text"
   obtained: false
 baseline_set:
-  - "Lender's own trailing one-year and three-year loan growth (the published predictor; the distributional flow must add to it)"
-  - "Lagged issuer monthly net charge-off and delinquency rates and allowance-to-loans ratio"
-  - "Fama-French five factors plus momentum, plus bank-industry portfolio return; asset growth (investment factor) is essential because the cited result must be distinguished from the general asset-growth effect"
-  - "Aggregate G.19 revolving and nonrevolving credit growth"
-  - "Senior loan officer survey net tightening on consumer loans"
-  - "High-yield ETF excess return over duration-matched Treasuries (PROXY for licensed spread index)"
-  - "Unemployment rate, yield-curve slope, lagged target return"
+  - "Date fixed effects, so that only differences across lenders at the same date count"
+  - "Lender's own loss rate L at the origin date and its change over the prior four quarters (lagged target)"
+  - "Lender's own 30+ day delinquency rate and allowance-to-receivables ratio at the origin date"
+  - "Log receivables (size) and total asset growth, so that loan growth must add to the general asset-growth effect"
+  - "Lower-tier indicator E as a main effect"
+  - "For the time-series reading only: G.19 credit growth, unemployment rate, and the NY Fed 30+ day transition flow x of H-consumer_credit-01 (the rival: once growth is in, stress flows should add nothing)"
+  - "Missing and stated: consensus loss forecasts (paid); senior loan officer survey standards (a Board survey, not yet in the catalog)"
 alternative_forecast: >-
-  When originations to lower-tier borrowers grow faster than their trailing norm, subprime-exposed lenders'
-  factor-adjusted returns over the following 12 months are lower than the baseline predicts; the cross-section
-  version is that the lenders with the fastest receivables growth under-perform the slowest.
+  At each origin quarter t with R = 0 and no overlap with T: L(i,t+8) - L(i,t) = a(t) + b*G(i,t) + d*G(i,t)*E(i)
+  + controls. G is the within-date percentile rank of g(i,t), the three-year log growth of consumer receivables
+  held for investment. L(i,t) is net charge-offs over the four quarters ending at t divided by receivables at
+  t-4. E(i) = 1 if the lender's latest 10-K before t reports at least 30 percent of consumer receivables to
+  borrowers with a credit score below 660 or its nearest disclosed band (threshold to be frozen). Predicted:
+  b > 0 (step A) and d > 0 (step B). Estimated period by period and averaged (Fama-MacBeth).
 predictors:
-  - name: "New credit card and auto loan originations in low and moderate income census tracts, year-over-year growth relative to trailing norm"
-    source: "CFPB Consumer Credit Trends (Consumer Credit Information Panel)"
-    stock_or_flow: flow
-    frequency: monthly
-    release_lag_days: 210
-    vintage_mode: none
-    split_unit: other
-  - name: "New originations by borrower credit-score band, lower bands, year-over-year growth (CFPB borrower risk profile pages; page not fetched, unverified)"
-    source: "CFPB Consumer Credit Trends"
-    stock_or_flow: flow
-    frequency: monthly
-    release_lag_days: 210
-    vintage_mode: none
-    split_unit: credit_score
-  - name: "Large-bank credit card originations and purchase volume by credit score"
-    source: "Philadelphia Fed Large Bank Credit Card and Mortgage Data (FR Y-14M)"
-    stock_or_flow: flow
-    frequency: quarterly
-    release_lag_days: 99
-    vintage_mode: snapshot
-    split_unit: credit_score
-  - name: "Lender-level receivables growth, one-year and three-year"
-    source: "SEC EDGAR 10-Q and 10-K"
+  - name: "g: three-year log growth of consumer receivables held for investment, by lender, as filed; used as a within-date rank"
+    source: "SEC Financial Statement Data Sets (10-Q and 10-K, XBRL)"
     stock_or_flow: flow
     frequency: quarterly
     release_lag_days: 40
     vintage_mode: native
     split_unit: firm
-  - name: "Consumer credit outstanding, net flow, revolving and nonrevolving (aggregate control)"
+  - name: "Long-sample version, only if cleared at Gate 1: three-year growth of credit card and other consumer loans by bank"
+    source: "Bank Call Reports (FFIEC Central Data Repository or FDIC BankFind API); terms not recorded in the catalog"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: firm
+  - name: "E: lower-tier lender indicator from 10-K disclosure of receivables by credit score (conditioning variable, re-set yearly)"
+    source: "SEC EDGAR 10-K text"
+    stock_or_flow: stock
+    frequency: annual
+    release_lag_days: null
+    vintage_mode: native
+    split_unit: credit_score
+  - name: "R: recovery state, three-year log growth of G.19 revolving credit outstanding at or below zero"
     source: "Federal Reserve G.19"
     stock_or_flow: flow
     frequency: monthly
     release_lag_days: 37
-    vintage_mode: native
+    vintage_mode: reconstructed
     split_unit: aggregate
+  - name: "Descriptive only, not in the test: share of auto loan originations to borrowers with a credit score below 620, four-quarter change"
+    source: "NY Fed Quarterly Report on Household Debt and Credit (chart: Auto Loan Originations by Credit Score)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: credit_score
 target: >-
-  Twelve-month return of an equal-weighted basket of subprime-exposed listed consumer lenders in excess of a stated
-  factor model (Fama-French five factors, momentum, bank-industry portfolio). Cross-sectional secondary target:
-  factor-adjusted return of the fastest-growing tercile of consumer lenders minus the slowest tercile.
-horizon_months: 12
-n_eff_estimate: 18
-min_detectable_oos_r2: 0.26
+  Change over eight quarters in the lender's lagged-denominator loss rate, L(i,t+8) - L(i,t), from SEC filings as
+  filed (net charge-offs from the Financial Statement and Notes data sets; receivables from the face
+  financials). Secondary, one extra trial: the same with provision for credit losses in place of net charge-offs,
+  with a break at CECL adoption (2020-01-01). Lender universe U, fixed each year from the prior 10-K: SEC
+  registrants classed as personal credit institutions by SIC code, plus bank and finance registrants whose
+  credit card, auto and other consumer non-real-estate loans exceed half of loans held for investment, with
+  average receivables of at least 1 billion dollars (SIC code lists and thresholds to be frozen before values
+  are read). Failed and acquired lenders stay in the sample until their last filing. A loss outcome, a PROXY for
+  surprise against consensus: not a return, not a market error.
+horizon_months: 24
+n_eff_estimate: 3
+min_detectable_oos_r2: null
 tradable_instrument: >-
-  Large-cap listed consumer-lender common stocks, long-short by receivables growth, hedged with a financial-sector
-  ETF. Research target only at this stage.
+  None claimed at level 3. If a licensed price source is approved, the version 1 instrument applies: large-cap
+  listed consumer lenders, long slow growers and short fast growers, hedged with a financial-sector fund.
 tradable_proxy_tracking_error: >-
-  Not applicable to the equity target itself. As a proxy for consumer-sector credit spreads, tracking error is
-  unknown and expected to be large. A slow short position in growing lenders has carry and squeeze risk that has
-  not been assessed.
+  Not applicable: no return series can be built from usable data. Version 1 noted that a slow short position in
+  growing lenders carries carry and squeeze risk that was never assessed.
 evidence:
   - type: observed
-    text: "Level 4 claim in the source, for US banks generally: top-quartile loan-growth banks under-perform bottom-quartile banks over the next three years."
+    text: "Level 4 claim in the source, for US banks 1973 to 2014: top-quartile loan-growth banks under-perform bottom-quartile banks over the next three years."
     citation_url: "https://www.nber.org/papers/w22089"
     quote: "significantly underperforms the common stock of banks with loan growth in the bottom quartile"
+  - type: observed
+    text: "Level 3, the outcome this card targets: after the high-growth period the same banks earn a lower return on assets and add to reserves (fragment from the abstract)."
+    citation_url: "https://www.nber.org/papers/w22089"
+    quote: "increase their loan loss reserves"
   - type: observed
     text: "Level 2: fast-growing banks reserve less while growing."
     citation_url: "https://www.nber.org/papers/w22089"
     quote: "These banks reserve less for loan losses when their loans grow quickly than other banks."
   - type: observed
-    text: "The source attributes the result to investors and banks under-estimating the risk of the marginal loans."
-    citation_url: "https://www.nber.org/papers/w22089"
-    quote: "failing to properly appreciate the extent to which the fast loan growth results from making riskier loans"
-  - type: observed
-    text: "Level 4 claim in the source, 20 developed countries: bank credit expansion predicts lower bank equity returns over one to three years despite higher crash risk."
+    text: "Level 4 claim in the source, 20 developed countries: bank credit expansion predicts lower bank equity returns over one to three years."
     citation_url: "https://www.nber.org/papers/w22695"
     quote: "increased bank equity crash risk, but despite the elevated crash risk, also predicts lower mean bank equity returns"
   - type: observed
-    text: "A free monthly flow of new card credit by neighbourhood income exists; the split unit is census tract relative income, not household."
-    citation_url: "https://www.consumerfinance.gov/data-research/consumer-credit-trends/credit-cards/lending-neighborhood-income-level"
-    quote: "Low income census tract (relative income less than 50%)"
-  - type: observed
-    text: "That series is slow: data to April 2026 were published in November 2026."
-    citation_url: "https://www.consumerfinance.gov/data-research/consumer-credit-trends/credit-cards/lending-neighborhood-income-level"
-    quote: "The most recent data available in this visualization are for April 2026."
-  - type: observed
-    text: "G.19 publishes a net credit flow, but with no income or score split; it is a control, not a distributional predictor."
-    citation_url: "https://www.federalreserve.gov/Releases/g19/current/"
-    quote: "Flow data represent changes in the level of credit due to economic and financial activity."
-  - type: observed
-    text: "Issuers guide to receivables growth, so the market sees planned supply flows directly."
+    text: "Against a surprise: issuers guide to receivables growth, so the market sees planned supply directly."
     citation_url: "https://investors.synchrony.com/filings-regulatory/sec-filings/all-sec-filings/content/0001601712-26-000003/a4q25earningspresentatio.htm"
     quote: "Mid-single digit Ending loan receivables growth"
+  - type: observed
+    text: "Data fact. Receivables and provisions are on the face of the statements and are published as structured data from 2009."
+    citation_url: "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets"
+    quote: "The Financial Statement Data Sets below provide the numeric information from the face financials of all financial statements."
+  - type: observed
+    text: "Data fact. A public origination flow by credit score exists for auto loans (descriptive use only; the score changed to VantageScore 4.0 from 2026 Q1)."
+    citation_url: "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q3.pdf"
+    quote: "Auto Loan Originations by Credit Score"
+  - type: observed
+    text: "Data fact for the long-sample version. Every commercial bank files the report from which loan balances and charge-offs by loan type are taken."
+    citation_url: "https://www.federalreserve.gov/releases/ChargeOff/about.htm"
+    quote: "filed each quarter by all commercial banks."
   - type: speculation
-    text: "That the bank-level loan-growth result carries over to consumer lenders, and that lower-tier origination flows add to a lender's own loan growth, has not been shown in any source read here."
+    text: "That the bank-level result carries over to consumer lenders and to loss outcomes, and that it is stronger for lower-tier lenders, is not shown in any source read here."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Per research/automation_history/EPISODES.md episode 4 (its source, not re-fetched here): the flow into serious auto delinquency rose from 2012 to 2018 in a strong labour market. Used to motivate the registered sub-prediction, not as evidence."
     citation_url: null
     quote: null
 competing_explanations:
-  - "General asset-growth or investment effect: any fast-growing firm under-performs; nothing is specific to lower-tier credit."
-  - "The lender's own loan growth subsumes the household-tier origination flow, which then adds nothing."
-  - "Compensated risk: fast growers are riskier and the factor model misses a crash-risk premium (the cited cross-country paper argues against this, but for bank indexes)."
-  - "Post-publication decay: the loan-growth effect was published in 2017 and 2018 and may have been traded away."
-  - "Composition: origination growth in low-income tracts reflects gentrification or population shifts in those tracts, not looser standards."
+  - "Seasoning arithmetic that everyone expects: new loans default later by construction, so the outcome is predictable and fully anticipated; nothing here could become a market error."
+  - "General asset-growth effect: any fast-growing firm disappoints; nothing is specific to consumer credit (hence the asset-growth control)."
+  - "Lower-tier lenders have higher and more volatile loss rates in levels, so d > 0 may be a scale effect; a proportional (log) version must agree in sign."
+  - "Survivor and attrition bias: lenders that fail stop filing when losses peak, which biases b toward zero."
+  - "Post-publication change: lenders and supervisors know the result, and CECL (2020) front-loads provisions."
+  - "Growth chosen by strong lenders: firms with better underwriting grow faster and lose less, which gives b below zero."
 falsification_rule: >-
-  Reject if lower-tier origination growth relative to norm does not predict 12-month factor-adjusted returns of
-  subprime-exposed lenders with the stated negative sign after controlling for each lender's own loan growth and
-  the investment factor, with out-of-sample R-squared above zero and Clark-West one-sided p below 0.05; or if the
-  cross-sectional fast-minus-slow return is not negative in both the pre-2012 and post-2012 halves; or if the
-  result depends on the 2007 to 2009 cycle alone.
+  Registered test. Predictor: G, within-date rank of three-year consumer receivables growth. Target: eight-quarter
+  change in the lagged-denominator net charge-off rate L. Horizon: 24 months. Sign: b > 0; increment d > 0.
+  Baseline: the baseline_set above with date fixed effects. Test: Fama-MacBeth mean of period slopes, most
+  conservative of (i) non-overlapping origins two years apart and (ii) all quarterly origins with Newey-West
+  lag 12; one-sided. Threshold: reject step A if the mean slope b is not positive with p below 0.05, or if the
+  top-minus-bottom growth quartile difference in the target is not positive in each half of the origin dates, or
+  if the result disappears when any one expansion is left out, or if the 2012 to 2015 sub-prediction has the
+  wrong sign. Reject step B if d is not positive with p below 0.05; then the result, if any, is reported as
+  supply-side only and outside the central question. Sample, fixed at Gate 1 by data clearance and not by
+  results: the bank panel if cleared (step A only, since it has no credit-score split); otherwise the SEC panel,
+  origins 2012 Q1 to 2018 Q1 with R = 0, which the card itself labels untestable at the promotion standard.
 data_feasibility:
   free: true
   licensed: false
-  history_start: "2005 for CFPB originations (from memory, unverified; the page did not state a start date); 2012-Q3 for Philadelphia Fed"
+  history_start: "2009-Q1"
   notes: >-
-    CFPB provides CSV downloads; no licence statement was found on the page. No vintages, so the series can enter a
-    backtest only with a lag of at least its maximum observed publication delay plus one period; the observed delay
-    is about seven months and update timing is irregular. Lender loan growth from EDGAR is free and point-in-time.
-    Target needs free daily equity prices including delisted lenders (unsourced). Analyst loss forecasts are likely
-    paid.
+    Usable now: SEC structured data sets (January 2009 onward, as filed, public information per the SEC site),
+    Federal Reserve G.19, NY Fed report. licensed=false means catalog entries are pending. XBRL tags for
+    receivables by class and for net charge-offs were NOT checked and many lenders use custom tags. The
+    long-sample bank panel needs Call Report data: the FDIC API page says no key or registration is required but
+    states no licence, and the FFIEC bulk site was not read; start dates of loan-type detail (recollection: 1980s
+    for consumer loans, 2011 for auto loans) are unverified. CFPB origination series by tract income (version 1)
+    are dropped: about seven months late, no vintages, terms not recorded. Philadelphia Fed series are excluded.
+    Equity returns and consensus forecasts are unavailable, so level 4 cannot be reached.
 priority_scores: {}
 open_risks:
-  - "Effective sample: about 18 non-overlapping 12-month windows from 2005 to 2023 and two credit expansions; at 24 or 36 months the count halves or worse. Close to untestable in time series; the cross-sectional version has more power but few listed names."
-  - "min_detectable_oos_r2 of 0.26 is a rough author approximation for 18 observations and must be recomputed by code."
-  - "Split unit is census tract relative income or credit score, not household income."
-  - "The CFPB publication lag and update pattern may have changed over time; the seven-month figure is one observation."
-  - "The CFPB credit-score origination page was not fetched; its existence is inferred from a search result title."
-  - "This card is the main competing explanation for H-consumer_credit-01 and 02; if it holds, stress flows are lagging symptoms."
-  - "All quotes came through a summarizing fetch tool and are not yet checked against raw pages."
+  - "Effective sample on the SEC panel: after the R and T rules and the holdout boundary, origins run from about 2014 to 2018 Q1, roughly 3 independent two-year windows and one expansion. n_eff_estimate 3. This is a descriptive check, not a test."
+  - "min_detectable_oos_r2 is null: the test is a cross-section of lenders per date, not a time-series forecast, and no power calculation exists yet for the Fama-MacBeth slope. On a cleared bank panel the count would be perhaps 13 two-year windows and three expansions (recollection, unverified)."
+  - "The decisive data (Call Reports) are not cleared. Without them the card should not take a confirmatory slot."
+  - "Step B needs the lower-tier classification, which exists only for SEC registrants and is unvalidated; the bank panel can test step A only."
+  - "The 2021 to 2023 episode, the most relevant one for the current regime, is in the holdout for this horizon, and the author model knows broadly how it went."
+  - "Forking paths to freeze: three-year growth window, eight-quarter horizon, 660 score threshold, 30 percent share, 1 billion dollar size floor, the R rule, acquisition filter."
+  - "Securitisation and loan sales: off-balance-sheet lending hides growth, and the 2010 accounting change creates a jump in reported card receivables."
+  - "Quotes came through a summarizing reader; the NBER fragments are short because the reader would not return the abstract verbatim."

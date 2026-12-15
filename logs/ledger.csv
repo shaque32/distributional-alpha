@@ -12,3 +12,8 @@ ts,wave,role,model,source,agent_ref,input_tokens,output_tokens,total_tokens,dura
 2026-12-15T08:28:44Z,2,international,claude-fable-5-2,subagent_tool,a56ee8e6a089e3d1b,,,183783,687.479,,cost not reported by platform
 2026-12-15T08:28:44Z,2,fiscal_inflation,claude-fable-5-2,subagent_tool,a82d416f23a03d6b1,,,201107,931.455,,cost not reported by platform
 2026-12-15T08:28:44Z,2,automation_history,claude-fable-5-2,subagent_tool,a39cd54e363e34510,,,224694,1038.275,,cost not reported by platform
+2026-12-15T08:47:05Z,2b,rates_front_end,claude-fable-5-2,subagent_tool,af9d85cb87b53a65d,,,303996,983.786,,cost not reported by platform
+2026-12-15T08:47:05Z,2b,consumer_credit,claude-fable-5-2,subagent_tool,a3b216a78eee5b994,,,290517,833.642,,cost not reported by platform
+2026-12-15T08:47:05Z,2b,equities_kshape,claude-fable-5-2,subagent_tool,a09594773d853484e,,,295333,918.307,,cost not reported by platform
+2026-12-15T08:47:05Z,2b,data_licensing,claude-fable-5-2,subagent_tool,a7a42c68afaec0fbf,,,201166,835.059,,cost not reported by platform
+2026-12-15T08:47:05Z,2b,probe_rates_front_end_type,claude-fable-5-2,subagent_tool,ab597c383da608800,,,8214,4.303,,platform probe

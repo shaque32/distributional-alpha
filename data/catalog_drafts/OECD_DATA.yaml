@@ -1,0 +1,47 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: OECD_DATA
+source: OECD data (OECD Data Explorer) and Economic Outlook projections
+url: https://www.oecd.org/en/about/terms-conditions.html
+license: ''
+tos_url: https://www.oecd.org/en/about/terms-conditions.html
+redistribution_allowed: ''
+ai_processing_allowed: ''
+cost: null
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  BLOCKED because the terms could not be read, which is not evidence of a restrictive licence. Four fetches were
+  spent: the Terms and Conditions page twice (first 100,000 characters, then the remainder) and an OECD press
+  release twice
+  (https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html).
+  All four returned navigation menus and topic teasers only; the body text of both pages was absent from what the
+  reader received. The international agent reported the same result on three fetches. The only relevant text
+  captured is the press release's meta description, which says the OECD has moved to an open-access information
+  model; it names no licence. Search-result titles for these pages mention open access, and this agent recalls that
+  the OECD announced a Creative Commons Attribution licence in July 2024, but that recollection was not confirmed
+  from page text and must not be entered as the licence. Not known: the licence name and version, exceptions for
+  third-party and member-country data, whether Economic Outlook projections are covered, attribution wording, API
+  limits, and anything on text and data mining or AI use. Next step for the human or a later wave: open the terms
+  page in a browser and paste the licence section, or have the builder fetch the raw HTML with code and check it.
+status: BLOCKED-PENDING-HUMAN
+evidence:
+- fields: [license]
+  url: https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html
+  quote: 'The Organisation for Economic Co-operation and Development (OECD) has transitioned to an open-access information model.'
+  note: Meta description of the press release page; the body text was not returned. Not a licence statement.

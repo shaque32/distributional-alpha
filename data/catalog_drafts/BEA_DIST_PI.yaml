@@ -1,24 +1,25 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; terms found and status changed in Wave 2b, 2026-12-15).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: BEA_DIST_PI
 source: BEA distribution of personal income
 url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
-license: ''
-tos_url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-redistribution_allowed: ''
+license: Public domain unless stated otherwise (BEA website FAQ); may be used or reproduced without specific permission; citation requested
+tos_url: https://www.bea.gov/help/faq/147
+redistribution_allowed: 'yes (public domain; may be used or reproduced without specific permission; citation "Source: U.S. Bureau of Economic Analysis" requested; see evidence)'
 ai_processing_allowed: ''
 cost: null
-api_key_env: BEA_API_KEY
-rate_limit: 100 requests per minute, 100 MB per minute, 30 errors per minute; HTTP 429 and a 60-second timeout when exceeded
-frequency: null
+api_key_env: null
+rate_limit: null
+frequency: annual (per the page text read; see known_issues)
 units: null
 seasonal_adj: null
-vintage_mode: ''
+vintage_mode: snapshot
 first_snapshot_date: null
 typical_release_lag_days: null
 max_release_lag_days: null
-revision_policy: null
+revision_policy: Each release revises all previous years; the newest year is provisional
 benchmark_source: null
 split_unit: household
 owner_agent: data_licensing
@@ -26,34 +27,54 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  BLOCKED for the same two reasons as BEA_PCE: the API needs a registered UserID, and the copyright or public-domain
-  status of BEA data was not verified from a BEA page within the fetch budget, so license and redistribution_allowed
-  stay blank. Neither is evidence of a restrictive licence. The distribution page itself was not fetched, so this
-  agent has NOT verified the points that matter most for H1: whether the series is available through the API at all
-  or only as spreadsheet files, its frequency (annual or quarterly), how long after the reference period it is
-  published, how far back it goes, and how heavily it is revised. H1 names bottom-two-quintile real disposable income
-  growth as a predictor; if this product is annual or published with a long lag it cannot serve as a flow predictor at
-  6- and 12-month horizons, and the rates and consumer-credit authors should not assume it can. No native vintages are
-  documented in the pages read. The terms are silent on AI processing.
-status: BLOCKED-PENDING-HUMAN
+  Wave 2b: status changed from BLOCKED-PENDING-HUMAN to candidate on licence grounds, for direct file download only
+  (the BEA API needs a registered UserID and is not used; api_key_env set to null). The licence statement is in two
+  BEA help pages; fragments, to be confirmed against raw text. The data page lists files at plain URLs with no login
+  or key mentioned, for example the national summary file
+  https://apps.bea.gov/data/special-topics/distribution-of-personal-income/national/summary-file.csv ; the download
+  was not tested by code, and Wave 0 noted that bea.gov is blocked for code in this container. Licence clearance does
+  NOT make this a usable H1 predictor. The page describes annual distributions; the July 2026 release added 2024 as
+  provisional and updated 2012 to 2023, and the page says the release revises all previous years. That is a lag of
+  well over a year for final values, annual frequency and full-history revision: under SPEC section 2 this behaves
+  as a slow conditioning variable, not a flow predictor at 6- and 12-month horizons. One fragment on the page refers
+  to "timely estimates at the quintile level" built from annual distributions and current NIPA totals; whether that
+  is a regular quarterly product with its own release dates was not verified. No archive of past releases was seen
+  on the page, so earlier vintages cannot be assumed to exist: use snapshot mode from the first download. The state
+  statistics are labelled prototype. Silent on AI processing.
+status: candidate
 evidence:
-- fields: [license, tos_url]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'All of the content, documentation, code and related materials made available to you through the API'
-  note: Scope sentence fragment; the reader gave the continuation as "are subject to these terms."
+- fields: [license, redistribution_allowed]
+  url: https://www.bea.gov/help/faq/147
+  quote: 'is in the public domain and may be used or reproduced without specific permission.'
+  note: Answer to the question "Are the information and data presented on the BEA web site copyright-protected?". Fragment; the reader said the sentence opens with an "unless stated otherwise" qualifier.
 - fields: [license]
-  url: https://apps.bea.gov/API/_pdf/bea_api_tos.pdf
-  quote: 'This product uses the Bureau of Economic Analysis (BEA) Data API but is not endorsed or certified by BEA.'
-  note: Required notice text.
+  url: https://www.bea.gov/help/faq/145
+  quote: 'the information posted on the BEA web site is in the public domain.'
+- fields: [redistribution_allowed]
+  url: https://www.bea.gov/help/faq/145
+  quote: 'Source: U.S. Bureau of Economic Analysis'
+  note: Citation wording that BEA says it would appreciate (the surrounding sentence was paraphrased by the reader).
+- fields: [source, split_unit]
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  quote: 'and measure how it is distributed across households nationally and by state.'
+- fields: [frequency]
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  quote: 'published annual distributions and current NIPA totals to generate timely estimates at the quintile level'
+  note: Fragment; the sentence around it was not returned, so what product it describes is not verified.
+- fields: [revision_policy, vintage_mode]
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  quote: 'The distribution of personal income release revises all previous years and provides provisional data for 2024.'
+- fields: [revision_policy, typical_release_lag_days]
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  quote: 'The release added new statistics for 2024 and updated the entire series from 2012 to 2023'
+- fields: [revision_policy]
+  url: https://www.bea.gov/data/special-topics/distribution-of-personal-income
+  quote: 'Prototype statistics showing how personal income and disposable personal income are distributed across households'
+  note: Refers to the state-level statistics; continues "in each state and the District of Columbia were updated in July 2026."
+- fields: [url]
+  url: https://www.bea.gov/open-data
+  quote: 'Datasets are available to download in CSV, XLS, and/or ZIP Formats.'
 - fields: [api_key_env]
   url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
   quote: 'Before using the API, users must obtain a unique 36-character UserID by registering at'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Number of requests per minute (100), and/or'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Data volume retrieved per minute (100 MB), and/or'
-- fields: [rate_limit]
-  url: https://apps.bea.gov/api/_pdf/bea_web_service_api_user_guide.pdf
-  quote: 'Errors per minute (30)'
+  note: Wave 1 evidence. Applies to the API only, which this entry does not use.

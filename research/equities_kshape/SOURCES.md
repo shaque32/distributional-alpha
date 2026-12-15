@@ -176,3 +176,144 @@ produced nothing usable (listed at the end).
   paper). Not cited.
 - https://nber.org/papers/w8417 (citation details only, no abstract). Not cited; the econpapers page above is used.
 - https://www.usda.gov/node/52572 (client error, nothing retrieved). Not cited. This call is included in the 25.
+
+# Wave 2b additions (amendment pass)
+
+All fetches below were made with WebFetch on 2026-12-15 (UTC date; the tool gives no clock time). Where the tool
+served a stored copy, its `retrieved_at` is given. Quotes are copied exactly as the tool returned them and must be
+re-checked by code against raw page text. Items 11 and 12 above were read again with new prompts; the new quotes
+are listed here under their original numbers. WebFetch calls used in Wave 2b: 14 of 25, all cited. Three
+WebSearch calls were used only to find the URLs of items 23, 24 and 29.
+
+11. (re-read) url: https://www.sec.gov/dera/data/financial-statement-data-sets
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-12-11 06:37 UTC)
+    quotes:
+    - "provide the numeric information from the face financials of all financial statements"
+    - "the numeric data from the primary financial statements as rendered by the Commission"
+    - "January 2009 - September 2026"
+    paraphrase only: earliest file 2009 Q1 (2009q1.zip), latest 2026 Q3; documentation link is item 21.
+
+12. (re-read) url: https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/dg-20250131x10k.htm
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-06-05 11:50 UTC; first 100,000 of 120,000 characters read)
+    quotes:
+    - "the consumables category typically accounts for the lowest gross profit margin"
+    - "our sales mix continued to shift from non-consumables toward consumables in 2024"
+    - "cause them to shift their spending to our lower margin product choices"
+    - "Dollar General shoppers from a wide range of income brackets and life stages"
+    - "decreases in, or elimination of, government assistance programs or subsidies"
+    - "changes to certain government assistance programs, such as Supplemental Nutrition Assistance Program"
+    - "The percentage of net sales of each of our four categories of merchandise"
+    paraphrase only: consumables at 82.2 percent (2024), 81.0 percent (2023) and 79.7 percent (2022) of net sales.
+
+20. url: https://www.bls.gov/cpi/research-series/r-cpi-i.htm
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-12-14 03:18 UTC)
+    quotes:
+    - "Relative importance values for select aggregates are also available."
+    - "BLS plans for an annual release in March using data from the prior year."
+    - "Monthly indexes are available from December 2005 for the R-CPI-I and R-C-CPI-I."
+    - "BLS sometimes revises research indexes to incorporate information that was not available"
+    - "household-weighted ranking distributes the sample weights relatively equally across quintiles."
+    paraphrase only: file "R-CPI-I relative importance, December 2005–December 2024 (XLSX)" at
+    https://www.bls.gov/cpi/research-series/r-cpi-i-ri.xlsx (file not opened).
+
+21. url: https://www.sec.gov/files/financial-statement-data-sets.pdf
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-11-10 05:50 UTC)
+    quotes:
+    - "one record for each XBRL submission with amounts rendered by the Commission"
+    - "one row for each distinct amount appearing on the primary financial statements"
+    - "The count of the number of quarters represented by the data value, rounded to the nearest whole number."
+    - "The end date for the data value, rounded to the nearest month end."
+    - "TRUE indicates that the submission information was subsequently amended."
+    paraphrase only: field names SUB adsh, cik, name, sic, countryba, form, period, fy, fp, filed, accepted,
+    prevrpt; NUM adsh, tag, version, ddate, qtrs, uom, value, coreg, segments.
+
+22. url: https://www.bls.gov/cex/tables/calendar-year/aggregate-group-share/cu-income-quintiles-before-taxes-2022.pdf
+    fetched_at: 2026-12-15
+    quotes:
+    - "Table 1101. Quintiles of income before taxes: Shares of annual aggregate expenditures and sources of income,"
+    - "Consumer Expenditure Surveys, 2022"
+    - "(Aggregates in millions of dollars, unless otherwise indicated)"
+    paraphrase only (values returned in a summary table, to be re-read by code): shares for lowest to highest
+    quintile of 8.9, 13.1, 16.9, 22.5, 38.6 for annual aggregate expenditures; 12.7, 15.1, 19.4, 22.9, 30.0 for
+    food at home; 8.1, 12.2, 16.6, 23.5, 39.6 for food away from home; 20.3, 22.0, 22.7, 20.0, 14.9 for rented
+    dwellings; 6.0, 8.3, 11.7, 19.0, 54.9 for other lodging; 9.3, 12.5, 17.7, 23.3, 37.2 for apparel and services.
+    Item 6 (index page, re-read): XLSX tables listed from 2004, PDF back to 1989; no descriptive sentence found.
+
+23. url: https://www.bls.gov/news.release/empsit.toc.htm
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-12-14 10:58 UTC)
+    quotes: none (the tool returned table titles as paraphrase only).
+    paraphrase only: Table B-4 is indexes of aggregate weekly hours and payrolls for all private employees
+    (empsit.t20.htm); Table B-9 is the same for production and nonsupervisory employees (empsit.t25.htm).
+    Not used as card evidence.
+
+24. url: https://www.bls.gov/ces/data/employment-and-earnings/2019/table9b_201912.htm
+    fetched_at: 2026-12-15 (first 100,000 of 120,000 characters read)
+    quotes:
+    - "December 2019 ‐ B‐9b. Indexes of aggregate weekly hours and payrolls for production and nonsupervisory employees"
+    - "on private nonfarm payrolls by industry sector, not seasonally adjusted"
+    - "[2002=100]"
+    - "Index of aggregate weekly payrolls"
+    not confirmed: footnotes defining the index and production and nonsupervisory employees were not in the text read.
+
+25. url: https://www.bls.gov/news.release/archives/wkyeng_01212021.pdf
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-12-04 00:51 UTC)
+    quotes:
+    - "For release 10:00 a.m. (ET) Thursday, January 21, 2021 USDL-21-0080"
+    - "Table 5. Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers by"
+    - "selected characteristics, 4th quarter 2020 averages, not seasonally adjusted"
+    - "using a scientifically selected national sample of about 60,000 eligible households"
+    - "Data shown in this news release are not seasonally adjusted unless otherwise specified."
+
+26. url: https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date:eq:2023-03-15&page[size]=300
+    fetched_at: 2026-12-15 (first 100,000 of 100,190 characters read; line names only, no amounts recorded)
+    quotes:
+    - "USDA - Supp Nutrition Assist Prog (SNAP)"
+    - "USDA - Supp Nutrition Assist Prog (WIC)"
+    - "HHS - Temp Assistance for Needy Families"
+    - "SSA - Supplemental Security Income"
+    - "DOL - Unemployment Benefits"
+    - "Taxes - Individual Tax Refunds (EFT)"
+
+27. url: https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm
+    fetched_at: 2026-12-15 (first 100,000 of 120,000 characters read)
+    quotes:
+    - "the first-quintile budget share is more than 10.9 percentage points greater than the fifth-quintile budget share"
+    - "the first-quintile budget share is 7.4 percentage points smaller than the fifth-quintile budget share"
+    - "The inflation gap between the two quintiles was 0.28 percentage point per year."
+    - "For this article, we equivalize household income by dividing it by the square root of household size."
+    paraphrase only (chart values, 2021, lowest against highest quintile): food at home 11.1 against 7.1 percent;
+    fuels and utilities 5.8 against 3.5; motor fuels 3.5 against 2.6; food away from home 3.9 against 4.9;
+    lodging away from home 0.6 against 1.9; rent 14.8 against 3.8.
+
+28. url: https://www.ers.usda.gov/amber-waves/2024/june/snap-spending-rose-and-fell-with-pandemic-era-changes-to-benefit-amounts
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-12-05 15:19 UTC)
+    quotes:
+    - "Monthly issuance began in most States in March or April 2020."
+    - "From April 2021 through the end of September 2022, 17 States stopped issuing emergency allotments."
+    - "In January 2021, maximum benefits were temporarily increased through June 2021 by 15 percent of the initial FY 2021 amounts."
+    - "maximum benefits were increased by 13.6 percent in response to the Great Recession from 2009–13."
+    - "Federal spending on SNAP totaled $112.8 billion in FY 2023."
+    paraphrase only: remaining States ended emergency allotments after the February 2023 benefit; the 15 percent
+    increase was extended through September 2021.
+
+29. url: https://www.sec.gov/Archives/edgar/data/1528849/000156459019010132/rh-10k_20190202.htm
+    fetched_at: 2026-12-15 (stored copy, retrieved_at 2026-04-01 21:27 UTC; first 100,000 of 120,000 characters read)
+    document: RH Form 10-K for the fiscal year ended 2019-02-02
+    quotes:
+    - "We target consumers of high-end home furnishings as customers for our products."
+    - "particularly affected by the financial health of the higher end customer"
+    - "In recent periods the stock market has experienced significant volatility as well as periods of significant decline"
+    - "the higher end consumer that we believe makes up the bulk of our customer demand"
+    - "proximity to affluent consumers"
+
+30. url: https://www.pandemicoversight.gov/news/articles/update-three-rounds-stimulus-checks-see-how-many-went-out-and-how-much
+    fetched_at: 2026-12-15 (stored copy, retrieval time not reported)
+    quotes:
+    - "Round 1, March 2020: $1,200 per income tax filer, $500 per child (CARES Act)"
+    - "Round 2, December 2020: $600 per income tax filer, $600 per child (Consolidated Appropriations Act, 2021)"
+    - "Round 3, March 2021: $1,400 per income tax filer, $1,400 per child (American Rescue Plan Act)"
+    - "More than 476 million payments totaling $814 billion in financial relief went to households impacted by the pandemic."
+
+Not fetched in Wave 2b and labelled as such in the cards: the SEC SIC code list; the XBRL taxonomy for revenue
+and cost tags; archived Employment Situation tables B-4 and B-9; the FHFA index pages (taken from
+research/housing/ANSWERS.md); the IRS advance child tax credit page (taken from research/fiscal_inflation/ANSWERS.md).

@@ -1,9 +1,10 @@
-# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15). Not merged into data/catalog.yaml.
+# DRAFT catalog entry (Wave 1, data_licensing agent, 2026-12-15; data page read in Wave 2b, 2026-12-15; status unchanged).
+# Not merged into data/catalog.yaml.
 # Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
 # serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
 series_id: ATLFED_WGT_QUARTILE
 source: Atlanta Fed Wage Growth Tracker by wage quartile
-url: https://www.atlantafed.org/chcs/wage-growth-tracker
+url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
 license: Federal Reserve Bank of Atlanta Terms of Use (copyrighted; reproduction of Bank-owned content permitted if not for commercial gain and with attribution)
 tos_url: https://www.atlantafed.org/en/terms-of-use
 redistribution_allowed: 'conditional (reproduction permitted only if not for commercial gain or monetary profit and with attribution; derivative works otherwise prohibited; see evidence)'
@@ -11,14 +12,14 @@ ai_processing_allowed: ''
 cost: null
 api_key_env: null
 rate_limit: null
-frequency: null
+frequency: monthly (three-month moving average)
 units: null
 seasonal_adj: null
-vintage_mode: ''
+vintage_mode: snapshot
 first_snapshot_date: null
 typical_release_lag_days: null
 max_release_lag_days: null
-revision_policy: null
+revision_policy: Historical values can change; the page reports methodology adjustments applied to 2023 to 2025 data and a pause in releases that ended in July 2024
 benchmark_source: null
 split_unit: other
 owner_agent: data_licensing
@@ -26,15 +27,25 @@ ingestor_path: null
 schema_hash: null
 last_ingested_at: null
 known_issues: >-
-  BLOCKED as free-but-restricted with terms unclear for this lab's purpose. The terms permit reproducing Bank-owned
-  content when it is "not for commercial gain or monetary profit" and attributed, and separately prohibit creating
-  derivative works and exploiting the content except as expressly provided. Whether research into trading strategies
-  by an individual, with no real trades, counts as non-commercial, and whether features built from the series count
-  as derivative works, is not stated; the human must decide. The Wage Growth Tracker page itself was not fetched, so
-  frequency, the smoothing applied to the published series, release lag, revision policy and the exact definition of
-  the wage quartiles are not verified. Construct validity note carried from the skeleton: the split is by wage level
-  of employed individuals, not by household income group. The terms are silent on automated access, rate limits and
-  AI processing. No fee or login was seen.
+  Status stays BLOCKED-PENDING-HUMAN. Wave 2b read the Wage Growth Tracker page: it has no data-specific terms,
+  licence or citation text, only the site copyright line and a link to the site Terms of Use, so the site terms
+  govern the data file. Those terms were read a second time. They permit reproducing Bank-owned content when it is
+  "not for commercial gain or monetary profit" and attributed, and otherwise prohibit modifying, distributing,
+  publishing and creating derivative works "except as expressly provided" (the last phrase is the reader's
+  paraphrase). The restriction that blocks this source is the derivative-works clause: the lab would compute
+  features (first quartile minus overall) from the series, and the terms do not say whether that is permitted. The
+  non-commercial condition is probably met by a research lab that makes no trades, but the terms do not define it.
+  This differs from the Philadelphia Fed terms, which allow research use in words. The human can clear this by
+  reading the terms or writing to the Bank. Facts from the data page, now verified: one workbook is offered at
+  https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/research-and-data/data/wage-growth-tracker/wage-growth-data.xlsx
+  with no login mentioned; the source is the monthly Current Population Survey; the published series is smoothed
+  with a three-month moving average, so consecutive months overlap and are not independent observations; updates
+  usually come by the second Friday of the month, depending on when the Census Bureau publishes the microdata; the
+  quartiles are quartiles of average wages of individuals (lowest 25 percent is the 1st quartile), not household
+  income groups. The workbook was not opened, so whether it carries the full quartile history, and the first month,
+  are not verified. No archive of past workbooks was seen: snapshot mode only. A route that avoids these terms is to
+  rebuild the measure from the Current Population Survey public-use microdata; the terms and the practicality of
+  that were not examined. The terms are silent on automated access, rate limits and AI processing.
 status: BLOCKED-PENDING-HUMAN
 evidence:
 - fields: [license]
@@ -58,6 +69,37 @@ evidence:
 - fields: [redistribution_allowed]
   url: https://www.atlantafed.org/en/terms-of-use
   quote: 'or creating derivative works from the material on this website is expressly prohibited.'
+- fields: [redistribution_allowed]
+  url: https://www.atlantafed.org/en/terms-of-use
+  quote: 'modifying, distributing, transmitting, performing, broadcasting, publishing'
+  note: Wave 2b second read; list of acts prohibited except as expressly provided (the qualifier is the reader's paraphrase).
 - fields: [license]
   url: https://www.atlantafed.org/en/terms-of-use
   quote: 'To utilize materials in which the copyright is owned by a third party, you must contact that third party.'
+- fields: [license]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'Copyright © 2026 Federal Reserve Bank of Atlanta. All Rights Reserved.'
+- fields: [source, split_unit]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: "The Atlanta Fed's Wage Growth Tracker is a measure of the nominal wage growth of individuals."
+- fields: [source]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: "The data we use to compute the Atlanta Fed's Wage Growth Tracker are from the monthly Current Population Survey (CPS)"
+- fields: [frequency]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'The final step is to smooth the data using a three-month moving average.'
+- fields: [split_unit]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'Those in the lowest 25 percent of average wages are in the 1st quartile'
+- fields: [typical_release_lag_days]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'This is usually by the second Friday of the month.'
+- fields: [typical_release_lag_days]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'The exact timing depends on when the Bureau of the Census publishes the micro data from the CPS.'
+- fields: [revision_policy]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'Minor adjustments to methodology have been implemented to historical data from 2023 to 2025'
+- fields: [revision_policy]
+  url: https://www.atlantafed.org/research-and-data/data/wage-growth-tracker
+  quote: 'we temporarily paused releases, resuming updates of the Wage Growth Tracker in July 2024.'

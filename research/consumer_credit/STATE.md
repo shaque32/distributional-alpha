@@ -1,31 +1,32 @@
 # STATE: consumer_credit
 
-Updated 2026-12-15, end of Wave 1.
+Updated 2026-12-15, end of Wave 2b (amendment pass).
 
 Done:
-- Four cards. 01: delinquency transition flows to lender excess returns (level 3; author's prior is that it fails).
-  02: tier gap to subprime-minus-prime relative returns (level 3; one cycle of data). 03: lower-tier origination
-  growth to later lender under-performance (level 3; the rival, with published support for banks generally).
-  04: student-loan policy cliffs (level 2; exploratory, about four events).
-- NOTES.md answers the director's five questions. SOURCES.md has 23 sources with quotes. ASKS_OUT.md has seven asks.
-- Findings: no regular public delinquency FLOW is split by household income. NY Fed flows split by loan type and
-  age; income splits are ZIP-level and irregular; the credit-score split (Philadelphia Fed) starts 2012 Q3, lags
-  about 99 days and is a past-due stock. Published work shows same-quarter pricing of delinquency changes, not a
-  lead. ICE BofA spreads on FRED are limited to three years and internal use; the proposed free proxy target is a
-  factor-adjusted lender equity basket.
+- Target changed for the whole domain. Lender equity returns, spreads and consensus forecasts have no usable free
+  source, so every live card predicts lender LOSS outcomes from filings (claim level 3). No card claims a market
+  error; spec H2 as written is not testable in this build.
+- 01 v2: NY Fed 30+ day transition flow to the two-quarter change in lender net charge-off rates (SEC notes
+  data), beyond each lender's own filings. Prior: zero increment.
+- 02 v2: withdrawn (Philadelphia Fed predictor excluded, no prices, one cycle); its usable part is the lower-tier
+  interaction in 01.
+- 03 v2: supply side. Three-year receivables growth to the eight-quarter change in loss rate. On SEC data alone,
+  about three independent windows.
+- 04 v2: withdrawn (one development event; the rest in the sealed holdout).
+- 05 new: renter squeeze (housing) and Treasury transfer cash (fiscal) to the Board credit card charge-off rate.
+- Regime rule: BLS core CPI above 3.0 percent (the fiscal card's K), plus a calendar transfer window.
+- SOURCES.md: S24 to S35 added. ASKS_OUT.md: three new asks.
 
 Open questions:
-- Free equity returns including delisted lenders (survivorship).
-- Start date, release calendar and recoverable vintages of the NY Fed transition series.
-- Whether analyst loss forecasts exist free; otherwise a required baseline is missing.
-- Licence terms for every source.
+- XBRL tag coverage for net charge-offs and delinquency (unchecked).
+- Clearance of Call Report data (decides whether 03 is testable) and of the Board charge-off release.
+- Start dates of the NY Fed transition series and the Board card charge-off series.
+- Whether filings accepted in early 2024 for 2023 Q4 count as holdout.
+- Lender universe and lower-tier classification are unvalidated.
 - No quote is yet checked against raw page text.
-- Lender universe and exposure classification are unvalidated.
 
 Next step:
 - Code citation check; data_licensing answers.
-- If H2 stays confirmatory, freeze card 01 with the pandemic window pre-declared and card 03 as registered rival;
-  keep 02 and 04 exploratory.
+- For a confirmatory slot: 03 only with the bank panel; otherwise 05 (longest sample). 01 is the rival.
 
-Process note: before reading the common brief, the author ran one read-only shell command to open the brief, state,
-schema and regime files. The brief forbids shell use; none was used afterwards.
+Process note: Glob and Grep were not available; files were opened by path with Read. No shell was used.

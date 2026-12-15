@@ -1,0 +1,59 @@
+# DRAFT catalog entry (Wave 2b, data_licensing agent, 2026-12-15). NEW entry, not in the Wave 0 skeleton.
+# Quotes are fragments returned by WebFetch (a summarising reader that caps quotes near 125 characters and often
+# serves a stored copy). Each must be re-checked against raw page text by code before merge. Blank means not verified.
+series_id: ECB_STATS
+source: ECB and ESCB publicly released statistics (for example MIR interest rates, Distributional Wealth Accounts)
+url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+license: ESCB policy of free access and free reuse of publicly released statistics, on condition that the source is quoted and the statistics and metadata are not modified; third-party data excluded
+tos_url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+redistribution_allowed: 'conditional (free reuse if the source is quoted and the statistics, including metadata, are not modified; does not extend to third-party data; see evidence)'
+ai_processing_allowed: ''
+cost: free
+api_key_env: null
+rate_limit: null
+frequency: null
+units: null
+seasonal_adj: null
+vintage_mode: ''
+first_snapshot_date: null
+typical_release_lag_days: null
+max_release_lag_days: null
+revision_policy: null
+benchmark_source: null
+split_unit: aggregate
+owner_agent: data_licensing
+ingestor_path: null
+schema_hash: null
+last_ingested_at: null
+known_issues: >-
+  Proposed as candidate for statistics owned by the ESCB. The policy grants free reuse, for commercial or
+  non-commercial use, if the source is quoted and the statistics and metadata are not modified. Two cautions. (1)
+  "Not modified": the lab computes transformations (changes, spreads, country differences). This agent reads the
+  condition as forbidding presenting altered figures as ECB statistics, not forbidding calculation, but the page
+  does not say so; label derived series as the lab's own calculations with "Source: ECB statistics" for the inputs.
+  (2) Third-party data are excluded unless the originator agrees, and the page does not list which series are
+  third-party. Whether the specific series the international cards need are ESCB-owned was NOT verified: the RAI
+  floating-share series, MIR rates on outstanding housing loans and the Distributional Wealth Accounts were not
+  looked up, and neither were the RAI series' update status, first observation and country list. Each series needs
+  its own entry with that check before use. The policy does not mention storage, automated access, text and data
+  mining or AI processing. Reuse must also follow the disclaimers of the ECB and the national central banks, which
+  were not read. No rate limit or API terms were captured.
+status: candidate
+evidence:
+- fields: [license, redistribution_allowed, cost]
+  url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  quote: 'All publicly available ESCB statistics may be reused free of charge on the condition that the source is quoted'
+  note: Continues with the next fragment.
+- fields: [license, redistribution_allowed]
+  url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  quote: '(e.g. “Source: ECB statistics.”) and that the statistics (including metadata) are not modified.'
+- fields: [license]
+  url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  quote: 'The right of free reuse does not apply to third-party data without a prior permission from the originator.'
+- fields: [license]
+  url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  quote: 'irrespective of any subsequent commercial or non-commercial use.'
+- fields: [license]
+  url: https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
+  quote: 'The right of free reuse refers to statistics as made available to the public in standard format,'
+  note: Continues "which must be used in accordance with the respective disclaimers issued by the ECB and the NCBs."
