@@ -80,6 +80,9 @@ def check_approval(approval_file: str, remote: bool = True) -> GateResult:
         return res
     sha, email, _name = last.split("\t")
     res.commit = sha
+    mode = (load_yaml("governance/approval_mode.yaml") or {}).get("mode", "human")
+    if mode == "director_auto":
+        return _check_director_auto(res, doc, approval_file)
     approvers = _approvers()
     if remote:
         info = _remote_commit(sha)
@@ -97,4 +100,27 @@ def check_approval(approval_file: str, remote: bool = True) -> GateResult:
         res.passed, res.strength = True, "weak-local"
         return res
     res.reasons.append(f"local check failed: author email {email!r} is not an approver email")
+    return res
+
+
+def _check_director_auto(res: GateResult, doc: dict, approval_file: str) -> GateResult:
+    """Director-approved gate (governance/approval_mode.yaml): evidence cited and code checks re-run."""
+    from src.gates.checks import run_check
+    if str(doc.get("approver", "")).strip() != "director":
+        res.reasons.append("director_auto mode: approver must be 'director'")
+        return res
+    if not doc.get("evidence"):
+        res.reasons.append("director_auto mode: evidence list is empty")
+        return res
+    waves = load_yaml("governance/waves.yaml")["waves"]
+    checks = next((w.get("checks", []) for w in waves.values() if w["requires"] == approval_file), [])
+    failed = []
+    for c in checks:
+        ok, detail = run_check(c)
+        if not ok:
+            failed.append(f"{c} ({detail})")
+    if failed:
+        res.reasons.append("code checks failed: " + "; ".join(failed))
+        return res
+    res.passed, res.strength = True, "director-auto"
     return res
