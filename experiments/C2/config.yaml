@@ -1,0 +1,77 @@
+# Confirmatory test C2: hypotheses/frozen/H-fiscal_inflation-02.yaml (builder, Wave 4).
+# The run refuses (preflight, no trial counted) until the director freezes the CE-to-CPI mapping at
+# hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml. The builder's proposal is `mapping_proposal` below (kept in
+# this file because the builder may write only experiments/*/config.yaml; copy the block as the frozen file, or with
+# a top-level `mapping:` key). Each alternative mapping is a counted trial (see experiments/C2x_residual_core).
+experiment_id: C2
+hypothesis_id: H-fiscal_inflation-02
+frozen_card: hypotheses/frozen/H-fiscal_inflation-02.yaml
+confirmatory: true
+seed: 20261215
+store: data/store/store.parquet
+inputs:
+  - hypotheses/frozen/H-fiscal_inflation-02.yaml
+  - hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml
+  - hypotheses/registry.csv
+  - data/MANIFEST.csv
+  - data/store/store.parquet
+  - governance/holdout.lock
+  - governance/policy_cycles.yaml
+sources: [FRB_GSW_NOMINAL_CURVE, BLS_CPI, BLS_CPS_WEEKLY_EARNINGS_DECILES, BLS_CES_PAYROLLS, BLS_CPS_UNEMPLOYMENT,
+          BLS_CE_QUINTILE_SHARES]
+
+mapping:
+  frozen_file: hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml
+
+mapping_proposal:
+  mapping_version: proposal-1 (builder, Wave 4; not frozen)
+  quintiles: {low: Q1, high: Q5}          # CE lowest and highest quintiles of income before taxes
+  total_item: TOTAL                       # CE "Average annual expenditures": share denominator
+  groups:
+    food_at_home: {ce_items: [FOOD_HOME], cpi: CPI_U_NSA_FOOD_HOME}
+    household_energy: {ce_items: [NATURAL_GAS, ELECTRICITY, FUEL_OIL_OTHER], cpi: CPI_U_NSA_HH_ENERGY}
+    motor_fuel: {ce_items: [GASOLINE], cpi: CPI_U_NSA_MOTOR_FUEL}
+    rent_of_primary_residence: {ce_items: [RENTED_DWELLINGS], cpi: CPI_U_NSA_RENT_PRIMARY}
+  # residual share = 1 - sum of the four group shares; its price is CPI-U all items less food, shelter and energy.
+  # Open choice for the director: the residual also holds food away from home and owners' shelter, which this index
+  # excludes or prices differently (alternative: core CPI, experiments/C2x_residual_core).
+  residual: {cpi: CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY}
+  # Baseline "unweighted gap": equal-weight 12-month change of food at home, energy and rent, minus core.
+  unweighted_gap: {components: [CPI_U_NSA_FOOD_HOME, CPI_U_NSA_ENERGY, CPI_U_NSA_RENT_PRIMARY], minus: CPI_U_NSA_CORE}
+  energy_baseline: CPI_U_NSA_ENERGY       # baseline 12-month energy CPI change
+  construct_notes: >-
+    Split unit is the CE consumer unit by quintile of income before taxes (household), not the wage decile of C1.
+    Renters' rent only (CE rented dwellings); owners' implicit rent is in the residual. CE quintile tables before
+    the income-imputation change cover complete income reporters; the ingestor records which series it resolved.
+
+decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
+target: {name: rx12, source: gsw, horizon_months: 12, horizon_periods: 4}
+features:
+  W: {winsor_sd: 3.0, min_history_quarters: 8}
+  C: {threshold_pct: 3.0}                 # card: K(t) = C(t) of C1
+  cp: {fwd: [f1, f2, f3, f4, f5], aux: [rx2, rx3, rx4, rx5]}
+regime_column: K
+predictors: [q_CE, q_x_K]
+# card: C1 baseline plus 12-month energy CPI change and the unweighted gap times K (C, the C1 intercept, equals K)
+baseline: [lag_rx12, slope_2y_3m, cp, payroll_g12, ur, cpi_g12, core_g12, med_wage_g4, C, energy_g12, gap_x_K]
+sign_terms:
+  q_CE: {columns: [q_CE], direction: positive, test: significance, ivx_column: q_x_1mK}
+  # card: coefficient on q plus coefficient on q*K <= 0; read here as a condition on the point estimate
+  q_plus_qK: {columns: [q_CE, q_x_K], direction: negative, test: point_estimate, ivx_column: q_x_K}
+persistence_variable: q_CE
+subperiod_term: q_CE
+walk_forward: {embargo_days: 7, cw_lags: 6, first_origin: {n_min_nonoverlapping: 10, regime_value: 0}}
+inference: {alpha: 0.05, nw_lags: 6, nonoverlap_month: 1, ar1_threshold: 0.9, ivx_horizon_periods: 4,
+            ivx_always: true, t_promotion: 3.0}    # card: "IVX for signs"
+subperiods:                               # informational for C2 (spec promotion gate), not a card clause
+  - {name: "1990_2007", start: "1990-01-01", end: "2007-12-31"}
+  - {name: "2008_2015", start: "2008-01-01", end: "2015-12-31"}
+  - {name: "2016_2022", start: "2016-01-01", end: "2022-12-31"}
+loco: {drop: window}
+mde: {power: 0.8, alpha: 0.05, n_sims: 2000, innov_corr: 0.0, predictor_base: q_CE, active_mask_from_regime: false}
+holm: {pvalue: iut_max}
+preconditions:
+  checks: [ce_documented_origins, decile_history_and_revisions]
+  ce_min_nonoverlapping: 10               # card: ten non-overlapping origins with documented CE publication dates
+  on_unverified: record
+threshold: {kind: C2}

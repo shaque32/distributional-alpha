@@ -1,27 +1,807 @@
 """Entry point for every recorded result: python -m src.run experiments/<id>/config.yaml (spec section 10).
 
-Wave 0 skeleton: enforces the run contract (clean tree, leakage and known-answer tests pass, run directory with
-provenance, trial counter increment). The experiment body is implemented by the builder in Wave 4.
+Run contract (unchanged from Wave 0): refuse on a dirty git tree; run tests/test_leakage.py and
+tests/test_known_answer.py and refuse if they fail; create experiments/<id>/runs/<UTC timestamp>/; increment the trial
+counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
+trial number. A preflight (inputs exist, frozen card and frozen mapping present) refuses before anything is counted.
+
+Experiment body (builder, Wave 4), run_experiment():
+  1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
+  2. build every feature through src.asof.as_of at each decision date (src/features/design.py);
+  3. preconditions (C1: decile history start and revision status; C2: CE tables with documented release dates give
+     at least ten non-overlapping origins, else the test is downgraded to exploratory and stops here) -> preconditions.json;
+  4. the walk-forward design is fixed from dates and features only, and the minimum detectable OOS R-squared is
+     simulated for it (min_detectable_oos_r2_by_simulation) -> mde.json, before any target value is computed;
+  5. targets (rx12, r1q) from the curve with the holdout rule; expanding walk-forward OLS against the nested baseline
+     with one-sided Clark-West; in-sample coefficient inference (Newey-West, Hodrick 1B on r1q, non-overlapping
+     January regression; Stambaugh and IVX where the card asks); subperiod signs; leave-one-cycle-out; Holm across
+     the registry; every threshold clause marked pass or fail -> metrics.json, predictions.parquet, features.parquet,
+     log.txt.
+
+Reproduction: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch] rebuilds the store from the raw
+files in data/MANIFEST.csv (sha256 verified; --fetch re-downloads first), reruns each matching config into
+experiments/<id>/reproductions/<timestamp>/ without counting a trial (it refuses configs whose hash has no counted
+run), and compares coefficient, standard error, OOS R-squared and Clark-West p with the recorded run.
 """
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
+import logging
+import math
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
 import yaml
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
+OK_STATUSES = ("completed", "downgraded_exploratory")
 
 
 def _sha_file(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def _cfg_hash(cfg: dict) -> str:
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def jsonable(o):
+    if isinstance(o, dict):
+        return {str(k): jsonable(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, set)):
+        return [jsonable(v) for v in o]
+    if isinstance(o, pd.DataFrame):
+        return jsonable(o.to_dict("records"))
+    if isinstance(o, pd.Series):
+        return jsonable(o.to_dict())
+    if isinstance(o, (pd.Timestamp, np.datetime64)):
+        return None if pd.isna(o) else pd.Timestamp(o).isoformat()
+    if o is pd.NaT:
+        return None
+    if isinstance(o, np.ndarray):
+        return jsonable(o.tolist())
+    if isinstance(o, (np.bool_, bool)):
+        return bool(o)
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (float, np.floating)):
+        return None if not math.isfinite(float(o)) else float(o)
+    if isinstance(o, (dt.date, dt.datetime, pd.Timedelta)):
+        return o.isoformat()
+    if isinstance(o, (np.str_,)):
+        return str(o)
+    return o
+
+
+def _write_json(path: Path, obj) -> None:
+    path.write_text(json.dumps(jsonable(obj), indent=2, sort_keys=False, allow_nan=False) + "\n")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# preflight (before a trial is counted)
+# ---------------------------------------------------------------------------------------------------------------
+def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
+    problems = []
+    for p in cfg.get("inputs", []):
+        if not (root / p).exists():
+            problems.append(f"input missing: {p}")
+    if not (root / cfg["frozen_card"]).exists():
+        problems.append(f"frozen card missing: {cfg['frozen_card']}")
+    m = cfg.get("mapping") or {}
+    if m.get("frozen_file") and not (root / m["frozen_file"]).exists():
+        problems.append(f"frozen mapping missing: {m['frozen_file']} (the director freezes it from "
+                        f"experiments/<id>/config.yaml mapping_proposal before any target data load)")
+    return problems
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# small statistics helpers (all inference comes from src.evaluation.inference)
+# ---------------------------------------------------------------------------------------------------------------
+def _ols(y: np.ndarray, X: np.ndarray):
+    b = np.linalg.lstsq(X, y, rcond=None)[0]
+    return b, y - X @ b
+
+
+def _ar1(x: np.ndarray) -> float:
+    x = np.asarray(x, dtype=float)
+    x = x[np.isfinite(x)]
+    if len(x) < 5 or np.std(x[:-1]) == 0:
+        return float("nan")
+    b, _ = _ols(x[1:], np.column_stack([np.ones(len(x) - 1), x[:-1]]))
+    return float(b[1])
+
+
+def _contiguous(dates: pd.DatetimeIndex, step_months: int = 3) -> bool:
+    from src.features.calendar import shift_decision_date
+    return all(shift_decision_date(a, step_months) == b for a, b in zip(dates[:-1], dates[1:]))
+
+
+def _p_one_sided(t: float, dof: int | None = None) -> float:
+    if not np.isfinite(t):
+        return float("nan")
+    return float(stats.t.sf(t, dof)) if dof else float(stats.norm.sf(t))
+
+
+def _combo(beta, cov, idx: list[int]):
+    c = np.zeros(len(beta))
+    c[idx] = 1.0
+    est = float(c @ beta)
+    se = float(np.sqrt(max(c @ cov @ c, 0.0)))
+    return est, se
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# experiment
+# ---------------------------------------------------------------------------------------------------------------
+class PreconditionFailed(RuntimeError):
+    pass
+
+
+def _logger(run_dir: Path) -> logging.Logger:
+    lg = logging.getLogger(f"src.run.{run_dir}")
+    lg.setLevel(logging.INFO)
+    lg.handlers.clear()
+    h = logging.FileHandler(run_dir / "log.txt")
+    fmt = logging.Formatter("%(asctime)sZ %(levelname)s %(message)s")
+    fmt.converter = time.gmtime
+    h.setFormatter(fmt)
+    lg.addHandler(h)
+    lg.propagate = False
+    return lg
+
+
+def load_mapping(cfg: dict, root: Path):
+    from src.features import ce_mapping
+    m = cfg.get("mapping")
+    if not m:
+        return None, None
+    if m.get("frozen_file"):
+        mp, sha = ce_mapping.load(root / m["frozen_file"])
+        return mp, {"file": m["frozen_file"], "sha256": sha, "frozen": True}
+    if m.get("inline"):
+        mp = ce_mapping.validate(m["inline"])
+        return mp, {"file": None, "sha256": hashlib.sha256(json.dumps(mp, sort_keys=True).encode()).hexdigest(),
+                    "frozen": False}
+    raise ValueError("mapping needs frozen_file or inline")
+
+
+def registry_family_pvalues(root: Path, own_id: str, own_p: float, exclude_run: Path | None = None) -> dict:
+    """Family p-values across hypotheses/registry.csv: own p plus the latest completed confirmatory run of every
+    other registered hypothesis; a hypothesis without a result enters with p = 1 (the conservative bound)."""
+    reg = root / "hypotheses" / "registry.csv"
+    ids = list(pd.read_csv(reg)["id"]) if reg.exists() else [own_id]
+    if own_id not in ids:
+        ids.append(own_id)
+    found = {}
+    for mf in sorted((root / "experiments").glob("*/runs/*/metrics.json")):
+        if exclude_run is not None and mf.parent == exclude_run:
+            continue
+        try:
+            m = json.loads(mf.read_text())
+        except Exception:
+            continue
+        if m.get("confirmatory") and m.get("status") == "completed" and m.get("hypothesis_id") in ids:
+            p = (m.get("holm") or {}).get("own_family_p")
+            if p is not None:
+                found[m["hypothesis_id"]] = (mf.parent.name, float(p), str(mf.parent))
+    pv, src = [], {}
+    for h in ids:
+        if h == own_id:
+            pv.append(own_p)
+            src[h] = "this run"
+        elif h in found:
+            pv.append(found[h][1])
+            src[h] = found[h][2]
+        else:
+            pv.append(1.0)
+            src[h] = "no result yet: p = 1 (conservative)"
+    return {"ids": ids, "pvalues": pv, "sources": src, "complete": all(h in found or h == own_id for h in ids)}
+
+
+def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFrame | None = None,
+                   trial_number: int | None = None) -> dict:
+    from src.asof import validate_store
+    from src.evaluation import inference as inf
+    from src.features import curve
+    from src.features.calendar import decision_dates
+    from src.features.design import (AUX, FWD, build_features, build_targets, full_sample_cp, make_cp_feature_fn,
+                                     realizable)
+    from src.features.pit import PointInTime
+    from src.ingestion.common import holdout_open, holdout_start
+    from src.models import walkforward as wf
+    from src.regimes.core_cpi import label_periods
+
+    run_dir = Path(run_dir)
+    run_dir.mkdir(parents=True, exist_ok=True)
+    log = _logger(run_dir)
+    alpha = float(cfg.get("inference", {}).get("alpha", 0.05))
+    m: dict = {"experiment_id": cfg["experiment_id"], "hypothesis_id": cfg["hypothesis_id"],
+               "confirmatory": bool(cfg.get("confirmatory", False)), "status": "running",
+               "trial_number": trial_number, "config_sha256": _cfg_hash(cfg)}
+
+    # 1. card, store, mapping ------------------------------------------------------------------------------------
+    card_path = root / cfg["frozen_card"]
+    card = yaml.safe_load(card_path.read_text())
+    if card.get("id") != cfg["hypothesis_id"]:
+        raise ValueError(f"frozen card id {card.get('id')} != config hypothesis_id {cfg['hypothesis_id']}")
+    m["frozen_card"] = {"path": cfg["frozen_card"], "sha256": _sha_file(card_path)}
+    if store is None:
+        store = pd.read_parquet(root / cfg["store"])
+    validate_store(store)
+    hs = holdout_start(root)
+    if not holdout_open() and len(store) and (pd.to_datetime(store["obs_date"]) >= hs).any():
+        raise wf.HoldoutError(f"store holds observations on or after holdout_start {hs.date()}")
+    pit = PointInTime(store)
+    mapping, mapping_info = load_mapping(cfg, root)
+    m["mapping"] = mapping_info
+    log.info("store rows %d, series %d", len(store), store["series_id"].nunique())
+
+    # 2. features ------------------------------------------------------------------------------------------------
+    dc = cfg.get("decision", {})
+    start = dc.get("sample_start") or "1960-01-01"
+    dates = decision_dates(start, hs - pd.Timedelta(days=1), tuple(dc.get("months", (1, 4, 7, 10))))
+    feats = build_features(pit, dates, cfg, mapping)
+    regime = cfg.get("regime_column", "C")
+    preds = list(cfg["predictors"])
+    base = list(cfg["baseline"])
+    cpc = cfg.get("features", {}).get("cp", {})
+    fwd, aux = list(cpc.get("fwd", FWD)), list(cpc.get("aux", AUX))
+    use_cp = "cp" in base
+    need = [c for c in base if c != "cp"] + preds + [regime] + (fwd if use_cp else [])
+    complete = feats[need].notna().all(axis=1)
+    if not complete.any():
+        raise ValueError("no decision date has every feature")
+    first = complete[complete].index.min()
+    sample = feats.loc[feats.index >= first]
+    dropped = sample.index[~complete.loc[sample.index]]
+    sample = sample.loc[complete.loc[sample.index]]
+    log.info("sample %s to %s, %d dates, %d incomplete dates dropped", sample.index.min().date(),
+             sample.index.max().date(), len(sample), len(dropped))
+
+    # 3. preconditions -------------------------------------------------------------------------------------------
+    real = realizable(pit, sample.index, cfg, hs)
+    pre = preconditions(cfg, sample, real, pit, root)
+    _write_json(run_dir / "preconditions.json", pre)
+    m["preconditions"] = pre
+    if pre.get("downgrade"):
+        m["status"] = "downgraded_exploratory"
+        m["note"] = pre["downgrade"]
+        log.warning("downgraded to exploratory before any target data load: %s", pre["downgrade"])
+        _write_json(run_dir / "metrics.json", m)
+        return m
+    unverified = [k for k, v in pre["checks"].items() if v.get("status") == "unverified"]
+    failed = [k for k, v in pre["checks"].items() if v.get("status") == "fail"]
+    if failed:
+        raise PreconditionFailed(f"preconditions failed: {failed}")
+    if unverified and cfg.get("preconditions", {}).get("on_unverified", "record") == "refuse":
+        raise PreconditionFailed(f"preconditions unverified: {unverified}")
+    m["confirmatory_status"] = ("exploratory" if not m["confirmatory"] else
+                                "precondition_unverified" if unverified else "valid")
+
+    # 4. design and MDE, before any target value -----------------------------------------------------------------
+    wc = cfg.get("walk_forward", {})
+    emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
+    fo = wc.get("first_origin", {})
+    rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), 12,
+                                      condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)))
+    first_test = _first_origin_from_dates(sample, real, rule, emb)
+    m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
+                   "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
+                   "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
+                   "first_forecast_origin_from_dates": first_test, "embargo_days": emb, "cw_lags": cwl,
+                   "holdout_start": hs, "regime_column": regime, "predictors": preds, "baseline": base}
+    mde = compute_mde(cfg, sample, real, first_test, preds, base, regime)
+    _write_json(run_dir / "mde.json", mde)
+    m["mde"] = mde
+    log.info("MDE recorded before targets: %s", {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
+
+    # 5. targets ---------------------------------------------------------------------------------------------------
+    tg = build_targets(pit, sample.index, cfg, hs)
+    data = sample.join(tg)
+    if cfg.get("target", {}).get("source", "gsw") == "gsw":
+        m["curve_contract"] = _curve_contract(pit)
+    realized = data["rx12"].notna()
+    if not realized.equals(real.reindex(data.index).fillna(False)):
+        log.warning("realized targets differ from the date-based design (%d vs %d)", realized.sum(), real.sum())
+        m["design"]["realized_matches_design"] = False
+    else:
+        m["design"]["realized_matches_design"] = True
+    if use_cp:
+        data["cp"] = full_sample_cp(data, fwd, aux)        # in-sample version; the walk-forward re-estimates it
+    m["effective_sample"] = effective_sample(data, regime, root)
+    m["unconditional_mean_rx12"] = _mean_with_nw(data.loc[realized, "rx12"].to_numpy(), cwl)
+
+    # 6. walk-forward ---------------------------------------------------------------------------------------------
+    cols = ["rx12"] + base + preds + ([regime] if regime not in base else []) + (fwd + aux if use_cp else [])
+    cols = list(dict.fromkeys(cols))
+    wdata = data[cols]
+    fn = make_cp_feature_fn("cp", fwd, aux) if use_cp else None
+    res = wf.walk_forward(wdata, "rx12", base, preds, 12, rule, embargo_days=emb, cw_lags=cwl, feature_fn=fn)
+    m["walk_forward"] = {"first_origin": res.first_origin, "n_test": res.n_test, "oos_r2": res.oos_r2,
+                         "clark_west": res.clark_west, "cw_lags": res.cw_lags,
+                         "first_origin_matches_design": bool(res.first_origin == first_test)}
+    log.info("walk-forward: first origin %s, n_test %d", res.first_origin.date(), res.n_test)
+
+    # 7. in-sample coefficient inference ---------------------------------------------------------------------------
+    m["coefficients"] = coefficient_inference(cfg, data, base, preds, regime, alpha)
+
+    # 8. subperiods, LOCO, supplementary --------------------------------------------------------------------------
+    m["subperiods"] = subperiod_signs(cfg, data, base, preds, regime)
+    lc = cfg.get("loco", {})
+    cycles = wf.load_policy_cycles(root / "governance" / "policy_cycles.yaml")
+    loco = wf.leave_one_cycle_out(wdata, "rx12", base, preds, 12, rule, cycles=cycles, drop=lc.get("drop", "window"),
+                                  embargo_days=emb, cw_lags=cwl, feature_fn=fn)
+    m["loco"] = loco_table(cfg, loco.table, preds, alpha)
+    if cfg.get("threshold", {}).get("kind") == "C2":
+        m["unweighted_mechanism"] = _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp)
+
+    # 9. threshold, Holm --------------------------------------------------------------------------------------------
+    m["threshold"], own_p = evaluate_threshold(cfg, m, alpha)
+    fam = registry_family_pvalues(root, cfg["hypothesis_id"], own_p, exclude_run=run_dir)
+    adj = inf.holm(fam["pvalues"])
+    own_adj = float(adj[fam["ids"].index(cfg["hypothesis_id"])])
+    m["holm"] = {"pvalue_definition": cfg.get("holm", {}).get("pvalue", "iut_max"), "own_family_p": own_p,
+                 "family": fam, "adjusted": dict(zip(fam["ids"], adj)), "own_adjusted_p": own_adj,
+                 "provisional": not fam["complete"]}
+    hold = own_adj < alpha
+    m["threshold"]["clauses"]["holm"] = {"pass": bool(hold) if m["confirmatory"] else None,
+                                         "value": own_adj, "rule": f"Holm-adjusted family p < {alpha} across "
+                                         "hypotheses/registry.csv (missing results enter as p = 1)"}
+    clauses = m["threshold"]["clauses"]
+    m["threshold"]["pass"] = bool(all(c["pass"] for c in clauses.values() if c["pass"] is not None))
+    m["promotion_gate_spec7"] = promotion_gate(cfg, m)
+    m["availability"] = availability_summary(store, cfg)
+    m["status"] = "completed"
+
+    # 10. outputs --------------------------------------------------------------------------------------------------
+    pred = res.predictions.join(data[[regime] + preds], how="left")
+    pred.to_parquet(run_dir / "predictions.parquet")
+    data.astype({c: str for c in data.columns if data[c].dtype == object}).to_parquet(run_dir / "features.parquet")
+    _write_json(run_dir / "metrics.json", m)
+    log.info("threshold pass: %s", m["threshold"]["pass"])
+    return m
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# pieces of the experiment
+# ---------------------------------------------------------------------------------------------------------------
+def _first_origin_from_dates(sample: pd.DataFrame, real: pd.Series, rule, emb: int):
+    """First forecast origin implied by dates, realizability and features (walk_forward's own loop, no targets)."""
+    idx = sample.index
+    ends = idx + pd.DateOffset(months=12) + pd.Timedelta(days=emb)
+    has = real.reindex(idx).fillna(False).to_numpy()
+    for i, d in enumerate(idx):
+        mask = has & (ends < d)
+        if mask.any() and rule(sample.loc[mask], d):
+            return d
+    return None
+
+
+def compute_mde(cfg, sample, real, first_test, preds, base, regime) -> dict:
+    from src.evaluation import inference as inf
+    mc = cfg.get("mde", {})
+    rows = sample.loc[real.reindex(sample.index).fillna(False).to_numpy()]
+    if first_test is None or first_test not in rows.index:
+        return {"status": "not computed: no forecast origin in the realizable sample", "mde_population_r2": None,
+                "detectable": False}
+    base_term = cfg.get("mde", {}).get("predictor_base", preds[0])
+    x = rows[base_term].to_numpy(dtype=float)
+    mask = cfg.get("mde", {}).get("active_mask_from_regime", False)
+    active = tuple((1.0 - rows[regime].to_numpy(dtype=float)).tolist()) if mask else None
+    b_ar = [a for a in (_ar1(rows[c].to_numpy(dtype=float)) for c in base if c in rows.columns) if np.isfinite(a)]
+    design = {"n_origins": int(len(rows)), "first_test": int(rows.index.get_loc(first_test)), "horizon": 4,
+              "predictor_ar1": float(np.clip(_ar1(x), -0.99, 0.99)), "n_baseline": len(base),
+              "baseline_ar1": float(np.clip(np.median(b_ar), -0.99, 0.99)) if b_ar else 0.0, "embargo": 0,
+              "cw_lags": int(cfg.get("walk_forward", {}).get("cw_lags", 6)),
+              "innov_corr": float(mc.get("innov_corr", 0.0)), "active_mask": active,
+              "require_positive_oos_r2": True}
+    out = inf.min_detectable_oos_r2_by_simulation(design, power=float(mc.get("power", 0.8)),
+                                                  alpha=float(mc.get("alpha", 0.05)),
+                                                  n_sims=int(mc.get("n_sims", 2000)), seed=int(cfg.get("seed", 0)))
+    out["predictor_term_simulated"] = base_term
+    out["note"] = ("design from dates and features only; predictor AR(1) at the decision-date frequency; baseline "
+                   "terms simulated as AR(1) with the median persistence of the real baseline columns; "
+                   "embargo 0 in origin periods equals embargo_days with quarterly origins")
+    return out
+
+
+def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: Path) -> dict:
+    from src.models.walkforward import count_nonoverlapping
+    checks: dict = {}
+    out = {"checks": checks, "downgrade": None}
+    kinds = cfg.get("preconditions", {}).get("checks", [])
+    if "decile_history_and_revisions" in kinds:
+        from src.features.labor import D1, MED
+        starts = {s: (pit.rows(s)["obs_date"].min() if pit.has(s) else None) for s in (D1, MED)}
+        rep_p = root / "data" / "store" / "reports" / "BLS_CPS_WEEKLY_EARNINGS_DECILES" / "ingest_report.json"
+        rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
+        fpc = rep.get("first_print_check", {})
+        revs = int(sum((pit.rows(s)["available_at_rule"] == "observed_revision").sum() for s in (D1, MED)
+                       if pit.has(s)))
+        st = fpc.get("status", "unverified")
+        checks["decile_history_start"] = {"status": "pass" if all(starts.values()) else "fail",
+                                          "history_start": starts, "resolved_ids": rep.get("resolved_series")}
+        checks["decile_not_revised_or_first_prints"] = {
+            "status": "pass" if st in ("confirmed_not_revised", "revisions_found_first_prints_archived") else
+            "unverified", "first_print_check": fpc, "snapshot_revisions_observed": revs,
+            "ingest_report": str(rep_p.relative_to(root)) if rep_p.exists() else None,
+            "ingest_report_sha256": _sha_file(rep_p) if rep_p.exists() else None}
+    if "ce_documented_origins" in kinds:
+        n_min = int(cfg.get("preconditions", {}).get("ce_min_nonoverlapping", 10))
+        ok = sample["ce_documented"].fillna(False).astype(bool) & sample["q_CE"].notna() & real.reindex(
+            sample.index).fillna(False)
+        n = count_nonoverlapping(sample.index[ok.to_numpy()], 12)
+        checks["ce_documented_origins"] = {"status": "pass" if n >= n_min else "fail_downgrade",
+                                           "n_nonoverlapping_documented": n, "required": n_min,
+                                           "first_documented_origin": sample.index[ok.to_numpy()].min()
+                                           if ok.any() else None}
+        if n < n_min:
+            out["downgrade"] = (f"CE quintile tables with documented release dates give {n} non-overlapping origins, "
+                                f"fewer than {n_min}: C2 downgraded to exploratory before any target data load")
+    return out
+
+
+def _curve_contract(pit) -> dict:
+    from src.features import curve
+    p = pd.DataFrame({k: pit.final(f"GSW_{k}") for k in curve.PARAMS})
+    y = pd.DataFrame({n: pit.final(f"GSW_SVENY{n:02d}") for n in (1, 2, 5)})
+    return curve.check_svensson(p, y)
+
+
+def effective_sample(data: pd.DataFrame, regime: str, root: Path) -> dict:
+    from src.models.walkforward import count_nonoverlapping, load_policy_cycles
+    r = data.index[data["rx12"].notna().to_numpy()]
+    r0 = data.index[(data["rx12"].notna() & (data[regime] == 0)).to_numpy()]
+    cycles = load_policy_cycles(root / "governance" / "policy_cycles.yaml")
+    covered = [c["name"] for c in cycles if ((r >= c["start"]) & (r <= c["end"])).any()]
+    return {"n_realized_origins": len(r), "T_over_h": len(r) / 4.0, "n_nonoverlapping": count_nonoverlapping(r, 12),
+            "n_nonoverlapping_regime0": count_nonoverlapping(r0, 12), "n_regime0_origins": len(r0),
+            "policy_cycles_covered": covered, "n_policy_cycles_covered": len(covered)}
+
+
+def _mean_with_nw(y: np.ndarray, lags: int) -> dict:
+    from src.evaluation import inference as inf
+    y = y[np.isfinite(y)]
+    if len(y) < 3:
+        return {"mean": None}
+    X = np.ones((len(y), 1))
+    mu = float(y.mean())
+    se = float(np.sqrt(inf.newey_west_cov(X, y - mu, lags)[0, 0]))
+    return {"mean": mu, "nw_se": se, "nw_lags": lags, "n": len(y),
+            "note": "unconditional mean of rx12 over realized development origins: premium, not mispricing"}
+
+
+def coefficient_inference(cfg, data, base, preds, regime, alpha) -> dict:
+    from src.evaluation import inference as inf
+    ic = cfg.get("inference", {})
+    nw_lags = int(ic.get("nw_lags", 6))
+    h = int(cfg.get("target", {}).get("horizon_periods", 4))
+    names = ["const"] + base + preds
+    ins = data.dropna(subset=["rx12"] + base + preds)
+    y = ins["rx12"].to_numpy(dtype=float)
+    X = np.column_stack([np.ones(len(ins))] + [ins[c].to_numpy(dtype=float) for c in base + preds])
+    beta, u = _ols(y, X)
+    cov_nw = inf.newey_west_cov(X, u, nw_lags)
+    out = {"n": len(ins), "names": names, "ols_beta": dict(zip(names, beta)), "nw_lags": nw_lags}
+    terms = _sign_terms(cfg, preds)
+    methods = {}
+    methods["newey_west"] = {"beta": beta, "cov": cov_nw, "dof": None}
+    # Hodrick 1B on r1q over the contiguous block of complete rows with realized r1q
+    blk = data.dropna(subset=base + preds + ["r1q"])
+    hod = {"status": "not computed"}
+    if len(blk) > len(names) + h and _contiguous(blk.index) and blk["r1q"].notna().all():
+        Xb = np.column_stack([np.ones(len(blk))] + [blk[c].to_numpy(dtype=float) for c in base + preds])
+        hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
+        methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
+        hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
+               "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12)"}
+    elif len(blk):
+        hod = {"status": "not computed: rows not contiguous or too few", "n_rows": len(blk)}
+    out["hodrick_1b"] = hod
+    try:
+        no = inf.nonoverlap_ols(y, X, ins.index, month=int(ic.get("nonoverlap_month", 1)))
+        methods["nonoverlap_january"] = {"beta": no["beta"], "cov": no["cov"], "dof": no["dof"]}
+        out["nonoverlap_january"] = {"status": "ok", "n": no["n"], "dof": no["dof"], "month": no["month"]}
+    except ValueError as exc:
+        out["nonoverlap_january"] = {"status": f"not computed: {exc}"}
+    # per sign term: estimate, se, t and one-sided p in the registered direction, per method
+    out["terms"] = {}
+    for tname, spec in terms.items():
+        idx = [names.index(c) for c in spec["columns"]]
+        sgn = 1.0 if spec["direction"] == "positive" else -1.0
+        per = {}
+        for meth, d in methods.items():
+            est, se = _combo(np.asarray(d["beta"]), np.asarray(d["cov"]), idx)
+            t = sgn * est / se if se > 0 else float("nan")
+            per[meth] = {"estimate": est, "se": se, "t_registered_direction": t,
+                         "p_one_sided": _p_one_sided(t, d["dof"])}
+        mc_name, mc_t = inf.most_conservative({k: v["t_registered_direction"] for k, v in per.items()})
+        p_max = max((v["p_one_sided"] for v in per.values() if np.isfinite(v["p_one_sided"])), default=float("nan"))
+        out["terms"][tname] = {"columns": spec["columns"], "direction": spec["direction"],
+                               "test": spec.get("test", "significance"), "methods": per,
+                               "most_conservative": {"method": mc_name, "t": mc_t, "p_one_sided_max": p_max}}
+    # persistence, Stambaugh and IVX on the contiguous block
+    out["persistence"] = _persistence(cfg, data, blk if len(blk) else data, preds, regime, terms, alpha)
+    return out
+
+
+def _sign_terms(cfg, preds) -> dict:
+    st = cfg.get("sign_terms")
+    if st:
+        return st
+    return {preds[0]: {"columns": [preds[0]], "direction": "positive"}}
+
+
+def _persistence(cfg, data, blk, preds, regime, terms, alpha) -> dict:
+    from src.evaluation import inference as inf
+    ic = cfg.get("inference", {})
+    h = int(cfg.get("target", {}).get("horizon_periods", 4))
+    base_term = cfg.get("persistence_variable", preds[0])
+    ar = _ar1(blk[base_term].to_numpy(dtype=float)) if base_term in blk else float("nan")
+    out = {"variable": base_term, "ar1": ar, "threshold": float(ic.get("ar1_threshold", 0.9)),
+           "required": bool(np.isfinite(ar) and ar > float(ic.get("ar1_threshold", 0.9)))}
+    out["ivx_always"] = bool(ic.get("ivx_always", False))
+    res = {}
+    if "r1q" not in blk or blk["r1q"].isna().all() or not _contiguous(blk.index):
+        out["status"] = "not computed: no contiguous one-period return series"
+        return out
+    for tname, spec in terms.items():
+        xcol = spec.get("ivx_column", spec["columns"][0] if len(spec["columns"]) == 1 else None)
+        if xcol is None or xcol not in blk:
+            continue
+        x = blk[xcol].to_numpy(dtype=float)
+        r = {}
+        try:
+            yv = blk["rx12"].to_numpy(dtype=float)
+            r["stambaugh"] = {k: v for k, v in inf.stambaugh_bias_correction(yv, x, h).items() if k != "phi"}
+        except ValueError as exc:
+            r["stambaugh"] = {"status": f"not computed: {exc}"}
+        try:
+            r["ivx"] = inf.ivx_wald(blk["r1q"].to_numpy(dtype=float), x, int(ic.get("ivx_horizon_periods", h)))
+        except ValueError as exc:
+            r["ivx"] = {"status": f"not computed: {exc}"}
+        r["x_column"] = xcol
+        res[tname] = r
+    out["by_term"] = res
+    out["status"] = "ok"
+    return out
+
+
+def subperiod_signs(cfg, data, base, preds, regime) -> list[dict]:
+    sp = cfg.get("subperiods") or []
+    term = cfg.get("subperiod_term", preds[0])
+    base_x = [c for c in base if c != regime]
+    rows = []
+    for p in sp:
+        d = data[(data.index >= pd.Timestamp(p["start"])) & (data.index <= pd.Timestamp(p["end"]))
+                 & (data[regime] == 0)].dropna(subset=["rx12", term] + base_x)
+        rec = {"name": p["name"], "start": p["start"], "end": p["end"], "n_regime0": len(d)}
+        cols = None
+        if len(d) > len(base_x) + 3:
+            cols, rec["spec"] = base_x + [term], "baseline + term"
+        elif len(d) >= 3:
+            cols, rec["spec"] = [term], "term only (too few dates for the baseline)"
+        if cols is None or np.nanstd(d[term].to_numpy(dtype=float)) == 0:
+            rec.update({"has_data": False, "beta": None})
+        else:
+            X = np.column_stack([np.ones(len(d))] + [d[c].to_numpy(dtype=float) for c in cols])
+            b, _ = _ols(d["rx12"].to_numpy(dtype=float), X)
+            rec.update({"has_data": True, "beta": float(b[-1]), "positive": bool(b[-1] > 0)})
+        rows.append(rec)
+    return rows
+
+
+def loco_table(cfg, table: pd.DataFrame, preds, alpha) -> dict:
+    terms = _sign_terms(cfg, preds)
+    rows = []
+    for r in table.to_dict("records"):
+        ok = r["status"] == "ok" and np.isfinite(r["oos_r2"]) and r["oos_r2"] > 0 and r["cw_p"] < alpha
+        for tname, spec in terms.items():
+            est = sum(r.get(f"beta_{c}", np.nan) for c in spec["columns"])
+            good = est > 0 if spec["direction"] == "positive" else est <= 0
+            ok = ok and bool(np.isfinite(est) and good)
+        r["survives"] = bool(ok)
+        rows.append(r)
+    return {"drop": cfg.get("loco", {}).get("drop", "window"), "rows": rows,
+            "all_survive": bool(rows and all(r["survives"] for r in rows)),
+            "rule": "each deletion keeps OOS R2 > 0, Clark-West p < alpha and every registered sign "
+                    "(full-sample OLS on the reduced data); a deletion that leaves no forecast counts as not surviving"}
+
+
+def _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp) -> dict:
+    from src.models import walkforward as wf
+    b0 = [c for c in base if c != "gap_x_K"]
+    cols = list(dict.fromkeys(["rx12"] + base + [regime] + (fwd + aux if use_cp else [])))
+    try:
+        r = wf.walk_forward(data[cols], "rx12", b0, ["gap_x_K"], 12, rule, embargo_days=emb, cw_lags=cwl,
+                            feature_fn=fn)
+        return {"restricted": b0, "added": ["gap_x_K"], "oos_r2": r.oos_r2, "clark_west": r.clark_west,
+                "n_test": r.n_test,
+                "reading": "if this passes and the q terms do not, report 'price squeeze matters, distribution "
+                           "adds nothing' (card C2)"}
+    except Exception as exc:
+        return {"status": f"not computed: {exc}"}
+
+
+def evaluate_threshold(cfg, m, alpha) -> tuple[dict, float]:
+    kind = cfg.get("threshold", {}).get("kind")
+    wfm, co = m["walk_forward"], m["coefficients"]
+    cw_p = wfm["clark_west"]["p_value"]
+    cl = {}
+    cl["oos_r2_positive"] = {"pass": bool(wfm["oos_r2"] > 0), "value": wfm["oos_r2"], "rule": "OOS R2 > 0"}
+    cl["clark_west"] = {"pass": bool(np.isfinite(cw_p) and cw_p < alpha), "value": cw_p,
+                        "rule": f"one-sided Clark-West p < {alpha}"}
+    sign_ps = []
+    pers = co.get("persistence", {})
+    for tname, t in co["terms"].items():
+        test = t.get("test", "significance")
+        if test == "point_estimate":
+            est = t["methods"]["newey_west"]["estimate"]
+            good = est > 0 if t["direction"] == "positive" else est <= 0
+            cl[f"sign_{tname}"] = {"pass": bool(good), "value": est,
+                                   "rule": f"OLS point estimate of {'+'.join(t['columns'])} "
+                                           f"{'> 0' if t['direction'] == 'positive' else '<= 0'}"}
+            continue
+        ps = [v["p_one_sided"] for v in t["methods"].values()]
+        extra = {}
+        bt = (pers.get("by_term") or {}).get(tname, {})
+        if pers.get("required") or pers.get("ivx_always"):
+            iv = bt.get("ivx", {})
+            key = "p_sign_positive" if t["direction"] == "positive" else "p_sign_negative"
+            ps.append(iv.get(key, float("nan")))
+            extra["ivx_directional_p"] = iv.get(key)
+            if pers.get("required"):
+                stb = bt.get("stambaugh", {})
+                bc = stb.get("beta_corrected", float("nan"))
+                extra["stambaugh_beta_corrected"] = bc
+                ps.append(0.0 if (np.isfinite(bc) and (bc > 0) == (t["direction"] == "positive")) else 1.0)
+        pmax = float(max(ps)) if ps and all(np.isfinite(ps)) else float("nan")
+        sign_ps.append(pmax)
+        cl[f"sign_{tname}"] = {"pass": bool(np.isfinite(pmax) and pmax < alpha), "value": pmax, **extra,
+                               "rule": f"{t['direction']} at one-sided {alpha}: largest one-sided p across Newey-West, "
+                                       "Hodrick 1B, non-overlapping January" + (" and IVX (and Stambaugh-corrected "
+                                       "sign)" if pers.get("required") or pers.get("ivx_always") else "")}
+    if kind == "C1":
+        sp = [s for s in m["subperiods"] if s.get("has_data")]
+        cl["subperiod_signs"] = {"pass": bool(sp and all(s["positive"] for s in sp)),
+                                 "value": {s["name"]: s["beta"] for s in sp},
+                                 "rule": "point estimate > 0 on regime-0 dates of each subperiod that has data"}
+        t = list(co["terms"].values())[0]["most_conservative"]["t"]
+        cl["t_above_promotion"] = {"pass": bool(np.isfinite(t) and t > float(cfg["inference"].get("t_promotion", 3.0))),
+                                   "value": t, "rule": "most conservative t > 3.0 (spec promotion gate)"}
+    cl["loco"] = {"pass": m["loco"]["all_survive"], "value": {r["cycle"]: r["survives"] for r in m["loco"]["rows"]},
+                  "rule": m["loco"]["rule"]}
+    own = [cw_p] + sign_ps
+    own_p = float(max(own)) if cfg.get("holm", {}).get("pvalue", "iut_max") == "iut_max" else float(cw_p)
+    if not np.isfinite(own_p):
+        own_p = 1.0
+    return {"kind": kind, "alpha": alpha, "clauses": cl}, own_p
+
+
+def promotion_gate(cfg, m) -> dict:
+    ts = {k: v["most_conservative"]["t"] for k, v in m["coefficients"]["terms"].items()
+          if v.get("test", "significance") == "significance"}
+    sp = [s for s in m["subperiods"] if s.get("has_data")]
+    return {"t_above_3": {k: bool(np.isfinite(t) and t > 3.0) for k, t in ts.items()},
+            "subperiod_signs_stable": bool(sp and all(s["positive"] for s in sp)),
+            "deflated_sharpe": "not computed: no strategy returns before Gate 2",
+            "note": "informational; the card's threshold clauses decide pass or fail"}
+
+
+def availability_summary(store: pd.DataFrame, cfg) -> dict:
+    out = {}
+    for (sid, rule), n in store.groupby(["series_id", "available_at_rule"]).size().items():
+        out.setdefault(sid, {"rules": {}})["rules"][rule] = int(n)
+    for sid, g in store.groupby("series_id"):
+        out[sid]["vintage_mode"] = sorted(g["vintage_mode"].dropna().unique().tolist())
+        out[sid]["source"] = sorted(g["source"].dropna().unique().tolist())
+        out[sid]["source_series_id"] = sorted(g["source_series_id"].dropna().astype(str).unique().tolist())[:5]
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# reproduction
+# ---------------------------------------------------------------------------------------------------------------
+def _configs_for(ident: str, root: Path) -> list[Path]:
+    direct = root / "experiments" / ident / "config.yaml"
+    if direct.exists():
+        return [direct]
+    out = []
+    for p in sorted((root / "experiments").glob("*/config.yaml")):
+        c = yaml.safe_load(p.read_text())
+        if c.get("hypothesis_id") == ident:
+            out.append(p)
+    return out
+
+
+def _compare(a: dict, b: dict) -> dict:
+    def get(m, path):
+        for k in path:
+            if not isinstance(m, dict) or k not in m:
+                return None
+            m = m[k]
+        return m
+    paths = {"oos_r2": ["walk_forward", "oos_r2"], "cw_p": ["walk_forward", "clark_west", "p_value"]}
+    for t in (get(a, ["coefficients", "terms"]) or {}):
+        for meth in (get(a, ["coefficients", "terms", t, "methods"]) or {}):
+            for q in ("estimate", "se"):
+                paths[f"{t}.{meth}.{q}"] = ["coefficients", "terms", t, "methods", meth, q]
+    out = {}
+    for k, p in paths.items():
+        x, y = get(a, p), get(b, p)
+        d = None if (x is None or y is None) else float(y) - float(x)
+        out[k] = {"recorded": x, "reproduced": y, "delta": d}
+    return out
+
+
+def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1e-9) -> int:
+    from src.conductor.common import head_sha, tree_is_dirty
+    from src.ingestion import registry
+    from src.ingestion.common import Fetcher
+    cfgs = _configs_for(ident, root)
+    if not cfgs:
+        print(f"no experiment config for {ident}", file=sys.stderr)
+        return 2
+    if tree_is_dirty():
+        print("refusing to reproduce on a dirty git tree", file=sys.stderr)
+        return 1
+    status = 0
+    for cp in cfgs:
+        cfg = yaml.safe_load(cp.read_text())
+        h = _cfg_hash(cfg)
+        recorded = None
+        for mf in sorted((cp.parent / "runs").glob("*/metrics.json")):
+            mm = json.loads(mf.read_text())
+            if mm.get("config_sha256") == h and mm.get("status") in OK_STATUSES:
+                recorded = (mf.parent, mm)
+        if recorded is None:
+            print(f"{cp}: no counted run with this config hash; run python -m src.run first", file=sys.stderr)
+            status = 1
+            continue
+        out = cp.parent / "reproductions" / time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        out.mkdir(parents=True)
+        sources = cfg.get("sources", [])
+        if fetch:
+            f = Fetcher()
+            for s in sources:
+                registry.get(s, fetcher=f).fetch()
+        store_file = root / "data" / "store" / f"reproduce_{cp.parent.name}_{out.name}.parquet"   # gitignored
+        rows = registry.rebuild_store(sources, root=root, store_file=store_file)
+        store = pd.read_parquet(store_file)
+        meta = {"reproduction_of": str(recorded[0].relative_to(root)), "config": cfg, "config_sha256": h,
+                "git_sha": head_sha(), "store_rows": rows, "fetched": fetch,
+                "store_file": str(store_file.relative_to(root)), "store_sha256": _sha_file(store_file),
+                "recorded_store_sha256": json.loads((recorded[0] / "run_meta.json").read_text()).get(
+                    "inputs_sha256", {}).get(cfg.get("store")) if (recorded[0] / "run_meta.json").exists() else None}
+        _write_json(out / "reproduction_meta.json", meta)
+        mm = run_experiment(cfg, out, root, store=store, trial_number=None)
+        cmp = _compare(recorded[1], mm)
+        worst = max((abs(v["delta"]) for v in cmp.values() if v["delta"] is not None), default=0.0)
+        _write_json(out / "comparison.json", {"max_abs_delta": worst, "tolerance": tol, "deltas": cmp})
+        print(json.dumps({"config": str(cp.relative_to(root)), "reproduction": str(out.relative_to(root)),
+                          "max_abs_delta": worst}))
+        if worst > tol:
+            status = 1
+    return status
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# entry point
+# ---------------------------------------------------------------------------------------------------------------
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "--reproduce":
+        if len(argv) < 2:
+            print("usage: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch]", file=sys.stderr)
+            return 2
+        return reproduce(argv[1], fetch="--fetch" in argv[2:])
     if len(argv) != 1:
         print("usage: python -m src.run experiments/<id>/config.yaml", file=sys.stderr)
         return 2
@@ -31,6 +811,10 @@ def main(argv: list[str]) -> int:
         return 1
     cfg_path = ROOT / argv[0]
     cfg = yaml.safe_load(cfg_path.read_text())
+    problems = preflight(cfg)
+    if problems:
+        print("preflight refused (no trial counted): " + "; ".join(problems), file=sys.stderr)
+        return 1
     tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_leakage.py", "tests/test_known_answer.py"], cwd=ROOT)
     if tests.returncode != 0:
         print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
@@ -43,9 +827,23 @@ def main(argv: list[str]) -> int:
     inputs = {p: _sha_file(ROOT / p) for p in cfg.get("inputs", [])}
     lock = ROOT / "uv.lock"
     meta = {"config": cfg, "git_sha": head_sha(), "lockfile_sha256": _sha_file(lock) if lock.exists() else None,
-            "seed": cfg.get("seed"), "inputs_sha256": inputs, "trial_number": state["trial_count"]}
-    (run_dir / "run_meta.json").write_text(json.dumps(meta, indent=2))
-    raise NotImplementedError("experiment body is implemented in Wave 4 for approved hypotheses only")
+            "seed": cfg.get("seed"), "inputs_sha256": inputs, "trial_number": state["trial_count"],
+            "config_sha256": _cfg_hash(cfg)}
+    _write_json(run_dir / "run_meta.json", meta)
+    try:
+        metrics = run_experiment(cfg, run_dir, ROOT, trial_number=state["trial_count"])
+    except Exception as exc:
+        failure = {"experiment_id": cfg.get("experiment_id"), "hypothesis_id": cfg.get("hypothesis_id"),
+                   "confirmatory": bool(cfg.get("confirmatory")), "status": "failed",
+                   "error": f"{type(exc).__name__}: {exc}", "trial_number": state["trial_count"],
+                   "config_sha256": _cfg_hash(cfg)}
+        _write_json(run_dir / "metrics.json", failure)
+        with open(run_dir / "log.txt", "a") as f:
+            f.write(traceback.format_exc())
+        print(f"run failed and was kept: {run_dir}: {failure['error']}", file=sys.stderr)
+        return 1
+    print(json.dumps({"run_dir": str(run_dir.relative_to(ROOT)), "status": metrics["status"]}))
+    return 0 if metrics["status"] in OK_STATUSES else 1
 
 
 if __name__ == "__main__":
