@@ -1,0 +1,13 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml)
+gate: checkpoint_2b
+approver: director
+decision: approved
+decided_on: '2026-12-15'
+approved_sha: 66bd9ba1b1a861ffd30db792edbf0af2a1312147
+scope: Amended cards go to Wave 3 checkers
+evidence:
+- reports/CHECKPOINT_2b.md
+- 'lab validate: all cards valid'
+- 'lab check-paths: no writes outside role paths'
+- reports/platform_verification.yaml addendum
+reasoning: All live cards schema-valid; withdrawals reasoned; Wave 3 is checking only.
