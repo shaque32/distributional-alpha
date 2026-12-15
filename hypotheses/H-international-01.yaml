@@ -1,0 +1,201 @@
+id: H-international-01
+version: 1
+supersedes: null
+author_agent: "international (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  CONDITIONING EVIDENCE ONLY, not a US alpha claim and not a market claim. Design: inside the euro area every
+  country faces the same ECB policy rate, the same front-end pricing and the same reaction function (the ECB
+  responds to area-wide aggregates), but countries differ in how much of their mortgage lending is at floating
+  rates. So differences across countries in what happens to households after a policy move cannot come from the
+  aggregate-surprise or reaction-function channels at the front end; they isolate transmission strength.
+  The claim holds in cycles where the short policy rate moves by at least 100 basis points within 12 months.
+  Pre-declared cycles (dates from recollection, to be fixed from ECB key-rate data before any outcome data is
+  loaded): tightening from late 2005 to mid 2008, easing from late 2008 to mid 2009, tightening from mid 2022 to
+  late 2023, easing from mid 2024. The claim is silent when the policy rate is flat at its lower bound (roughly
+  2014 to 2021). Current US regime per research/regime/FACTS.yaml (policy rate raised to 4 to 4-1/4 percent on
+  2026-12-09) is a tightening regime, the case in which transmission strength matters most for US cards.
+sign_flip_conditions: >-
+  (1) Instrument: if tightening works mainly through longer yields (balance-sheet policy, term premium) and not
+  the short rate, new borrowers in fixed-rate countries are hit harder and the cross-country ranking can reverse
+  for new lending and house prices. A Bank of England paper on UK loan-level data says the choice of instrument
+  has "directionally opposing" implications. (2) Easing: where fixed-rate borrowers can refinance cheaply, rate
+  cuts also reach them, so the gap between floating and fixed countries should be smaller in easing than in
+  tightening. (3) Policy offsets: governments in floating-rate countries may cap or subsidise mortgage payments
+  in a tightening (recollection, not fetched: measures in Spain and Portugal in 2022 to 2023), which mutes the
+  consumption response while leaving the rate pass-through visible. (4) Composition: if the floating share is high
+  only because few households borrow, the aggregate effect is small; the debt level must interact with the share.
+transmission_channel: transmission_strength
+mechanism: >-
+  When mortgage debt reprices with the short rate, a policy move changes the interest payments of existing
+  borrowers within months (cash-flow channel). Borrowers with debt have high marginal propensities to consume, so
+  spending moves. Where debt is fixed for long periods, the same policy move reaches only new borrowers and
+  refinancers, so the household cash-flow response is slower and smaller. For the US, which is a long-fixed
+  mortgage market, this predicts that a tightening reaches household budgets mainly through debt that does
+  reprice (credit cards, new auto loans, home-equity lines). Speculation, to be checked by housing and
+  consumer_credit: that repricing debt is held more by lower-income and younger households, so in the US the
+  transmission-strength channel and the distributional stress flows of H1 are partly the same thing in a
+  tightening. That would support the rule in H-rates_front_end-04 that rising delinquency in a tightening is
+  partly intended transmission and not news about the policy path.
+causal_chain:
+  - "The ECB changes its policy rate; the front-end path is identical for all euro-area countries."
+  - "In countries with a high floating share, the average rate on OUTSTANDING housing loans follows the policy rate quickly; in fixed-rate countries it barely moves for years."
+  - "Household interest payments, and so disposable cash flow of indebted households, change more in floating-rate countries."
+  - "Consumption, and with a lag arrears, respond more in floating-rate countries, conditional on debt levels."
+  - "Conditioning step for US cards: the US sits at the fixed end, so household cash-flow transmission of a given hike is weak and slow in aggregate and is concentrated in repricing consumer debt."
+why_overlooked: >-
+  Not claimed to be overlooked. The cross-country result is published by the IMF, ECB and central-bank
+  researchers and is well known to markets. The card exists so that US cards using channel (iv) can point to a
+  pre-declared test with a common shock, and so that nobody treats the international evidence as a US pricing
+  claim.
+market_implied_expectation:
+  instrument: >-
+    None. This is a level 2 card about real outcomes. The euro front end (short-term rate futures and overnight
+    index swaps, paid data) is common to all the countries compared, which is what makes the design clean; it is
+    not an input.
+  source: "Not applicable; no market-implied expectation is used or claimed"
+  obtained: false
+baseline_set:
+  - "Not the spec market baseline, because the target is not a market error. Cross-sectional controls instead."
+  - "Household debt relative to income before the cycle (BIS credit to households, or BIS household debt service ratio where published)."
+  - "Pre-cycle unemployment rate and real GDP growth, so that cyclical position is not credited to mortgage structure."
+  - "Cycle fixed effects, so that only within-cycle differences across countries count."
+  - "For 2010 to 2012 only: change in the sovereign yield spread, because the debt crisis hit several floating-rate countries for unrelated reasons. For 2022 to 2023: a measure of energy-import exposure."
+alternative_forecast: >-
+  Per pre-declared cycle c and country i: T(i,c) = a(c) + b * S(i,c) + d * S(i,c) * D(i,c) + controls, where S is
+  the floating share averaged over the 36 months before the cycle starts and D is household debt to income.
+  Predicted: for the pass-through target T1, b is positive in every cycle. For the consumption target T2, b and d
+  are negative in tightenings (consumption falls more) and positive in easings, smaller in size in easings.
+predictors:
+  - name: "Floating share: share of new loans to households for house purchase with a floating rate or an initial rate fixation period of up to one year, 36-month average before each cycle"
+    source: "ECB Data Portal, dataset RAI based on MIR data, key pattern RAI.M.<country>.SVLHPHH.EUR.MIR.Z"
+    stock_or_flow: stock
+    frequency: monthly
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: aggregate
+  - name: "Household debt relative to income before the cycle (interaction term)"
+    source: "BIS credit to the non-financial sector statistics and BIS debt service ratio statistics"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: null
+    vintage_mode: none
+    split_unit: aggregate
+target: >-
+  Two country-level outcomes per cycle, measured over the 8 quarters from the first policy move. T1 (pass-through):
+  change in the MFI interest rate on OUTSTANDING loans to households for house purchase (ECB MIR statistics)
+  divided by the change in the ECB deposit facility rate. T2 (real effect): cumulative growth of real household
+  consumption minus the euro-area aggregate (national accounts; source terms not yet checked). Neither is a
+  price, a return or an expectation error. This card cannot produce an excess-return result and must not be
+  reported as one.
+horizon_months: 24
+n_eff_estimate: 10
+min_detectable_oos_r2: null
+tradable_instrument: "None. Conditioning evidence for US cards that name the transmission-strength channel. No position follows from this card."
+tradable_proxy_tracking_error: "Not applicable; there is no tradable instrument or proxy."
+evidence:
+  - type: observed
+    text: "Level 2. In a 33-economy panel the IMF finds that fixed-rate mortgages weaken the effect of policy on consumption."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "A high share of FRMs significantly dampens the transmission of monetary policy to consumption relative to when FRMs are rare"
+  - type: observed
+    text: "Level 1. Mortgage fixity differs widely across countries, which gives the cross-section its variation."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "FRMs are rare or nonexistent in some countries (for example, Finland and South Africa) and are the majority in others"
+  - type: observed
+    text: "Level 2. The same chapter finds debt levels matter, which is why the card interacts floating share with debt."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "Transmission is stronger where household debt is high."
+  - type: observed
+    text: "Level 2, same-shock design. With a common ECB shock, financial variables and output respond alike across euro-area countries; the differences are in consumption, prices, housing and labour markets."
+    citation_url: "https://econpapers.repec.org/RePEc:oup:jeurec:v:20:y:2022:i:1:p:513-548."
+    quote: "significant in consumption, consumer prices, and variables related to local housing and labour markets"
+  - type: observed
+    text: "Level 2. The same paper names mortgage structure among the country traits linked to the differences."
+    citation_url: "https://econpapers.repec.org/RePEc:oup:jeurec:v:20:y:2022:i:1:p:513-548."
+    quote: "the share of adjustable mortgage contracts, homeownership rates"
+  - type: observed
+    text: "Level 2, micro natural experiment. Swedish registry data, households with adjustable-rate mortgages: the cash-flow channel is large."
+    citation_url: "https://econpapers.repec.org/RePEc:hhs:rbnkwp:0342"
+    quote: "monetary policy has a stronger effect on real economic activity when households are highly indebted and have ARMs."
+  - type: observed
+    text: "Level 2. Size of the micro response in the Swedish data, for indebted homeowners with adjustable rates."
+    citation_url: "https://econpapers.repec.org/RePEc:hhs:rbnkwp:0342"
+    quote: "the estimated response is equivalent to a marginal propensity to consume of 0.5."
+  - type: observed
+    text: "Level 2. UK and US household survey data: households with mortgages drive the spending response, outright owners do not."
+    citation_url: "https://www.bankofengland.co.uk/working-paper/2016/monetary-policy-when-households-have-debt-new-evidence-on-the-transmission-mechanism"
+    quote: "mortgagors in the United Kingdom and United States adjust their spending significantly"
+  - type: observed
+    text: "Contradicting weight, level 2. The same paper finds the indirect income effect is larger than the direct cash-flow effect, so mortgage fixity may explain less of the consumption response than the cash-flow story suggests."
+    citation_url: "https://www.bankofengland.co.uk/working-paper/2016/monetary-policy-when-households-have-debt-new-evidence-on-the-transmission-mechanism"
+    quote: "the general equilibrium effect of monetary policy on income is quantitatively more important"
+  - type: observed
+    text: "Level 2, model-based. Earlier ECB work: responses of consumption and residential investment to policy are larger with lower down-payments (and, per the fetched summary, with variable-rate mortgages)."
+    citation_url: "https://ideas.repec.org/p/ecb/ecbwps/20091069.html"
+    quote: "the sensitivity of both variables to monetary policy shocks increases with lower values of the down-payment rate"
+  - type: observed
+    text: "Level 1, within-country change over time. In the UK the move to fixed rates lengthened the time before a policy change reaches mortgagors (Bank of England staff blog, staff views)."
+    citation_url: "https://bankunderground.co.uk/2019/09/27/bitesize-fixing-ideas-the-slowing-of-interest-rate-pass-through-to-mortgagors/"
+    quote: "Today, people wait almost three times as long."
+  - type: observed
+    text: "Sign-flip support. UK loan-level study: the policy instrument matters for the direction of effects on mortgage fixation."
+    citation_url: "https://www.bankofengland.co.uk/working-paper/2025/monetary-policy-and-mortgage-fixation-lengths"
+    quote: "the choice of monetary policy instrument has material – and directionally opposing – implications"
+  - type: observed
+    text: "Data fact. The ECB publishes the floating share by country as a monthly series."
+    citation_url: "https://data.ecb.europa.eu/data/datasets/RAI/RAI.M.PT.SVLHPHH.EUR.MIR.Z"
+    quote: "Share of new loans to households for house purchase with a floating rate"
+  - type: speculation
+    text: "Paraphrase from a fetch that returned no verbatim text (IMF working paper version of Corsetti, Duarte and Mann): in a calibrated model, differences in adjustable-rate shares and loan-to-value ratios account for up to about one-third of cross-country differences in output and consumption responses. If right, two-thirds is something else."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "Recollection, not fetched: which euro-area countries are floating (Finland, the Baltic states, Portugal; Spain and Italy before about 2015) and which are fixed (Germany, France, Belgium, the Netherlands). The classification must come from the ECB series, not from this list."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "The US mapping (repricing household debt is concentrated in cards, auto and home-equity lines, and held more by lower-income households) is the author's conjecture. No source was fetched for it."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Floating-rate euro-area countries were also the countries hit by the 2010 to 2012 sovereign crisis and had larger housing booms; the consumption gap reflects those, not mortgage structure."
+  - "Mortgage structure is chosen: households in countries with volatile inflation histories or weaker banks take floating loans, so the floating share proxies other institutions."
+  - "The indirect income effect dominates (Cloyne, Ferreira and Surico), and differences across countries come from labour markets, not from debt contracts."
+  - "Fixity shifted toward fixed in the low-rate decade (IMF: \"Fixed-rate mortgages have become more prevalent\"), so the 2022 to 2023 cross-section has less spread than earlier studies used."
+  - "Banks in floating-rate countries gain net interest income in a tightening and may lend more, offsetting the household cash-flow hit."
+falsification_rule: >-
+  The conditioning claim is rejected if, in the 2022 to 2023 tightening, (1) the rank correlation across
+  countries between the pre-cycle floating share and the pass-through target T1 is not positive at the one-sided
+  5 percent level, or (2) the slope of T2 on the floating share, with the debt interaction, has the wrong sign in
+  both the 2005 to 2008 and the 2022 to 2023 tightenings, or (3) the sign of the T2 slope changes when any one
+  country is left out. T1 failing would mean the predictor does not measure what it claims. T2 failing with T1
+  passing would mean rates pass through but spending does not respond, and US cards may then not cite
+  cross-country mortgage fixity as support for the transmission-strength channel. In no outcome does this card
+  support a claim above level 2.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: null
+  notes: >-
+    All inputs are free official statistics; no market data is needed. licensed=false means terms were read only
+    through the summarizing reader and are not yet confirmed by data_licensing. ECB reuse policy as fetched:
+    publicly available ESCB statistics may be reused free of charge if the source is quoted and the statistics
+    are not modified, for commercial or non-commercial use; third-party data are excluded. BIS terms as fetched:
+    use is unrestricted with citation, and most series rely on national sources. history_start is null because
+    the ECB page did not show the first observation; my recollection that MIR statistics start in January 2003
+    is unverified. The series page showed "5 April 2024" as last updated, so the RAI series may have stopped;
+    if so the floating share must be rebuilt from MIR new-business volumes by fixation period. Real consumption
+    by country needs a national-accounts source (Eurostat or OECD) whose terms were not verified this wave.
+    FRED mirrors of any of these series must not be used (excluded at Gate 0).
+priority_scores: {}
+open_risks:
+  - "n_eff_estimate 10 is a judgment: about 20 countries, but the floating share is close to a fixed country trait and countries cluster (Nordic and Baltic, southern, core), giving perhaps 4 or 5 independent groups, observed over 2 large tightenings. The published studies already used the cycles before 2017, so the only new evidence is one tightening (2022 to 2023) and one easing (2024 onward)."
+  - "min_detectable_oos_r2 is null because the test is a cross-section of country outcomes per cycle, not a time-series forecast; the engine's power calculation for predictive regressions does not apply. With about 20 points only large rank correlations (roughly 0.4 or more) are detectable."
+  - "Exact number of countries with a usable floating-share series, and each series' start, were not verified."
+  - "The RAI series may be discontinued (last-updated date of April 2024 on the page fetched)."
+  - "Cycle dates are recollected and must be set from ECB key-rate data before outcomes are loaded; choosing them after looking at outcomes is a forking path."
+  - "The author model knows how 2022 to 2025 turned out in broad terms, so the prediction is not blind."
+  - "T1 and T2 use final-vintage national statistics; that is acceptable for a level 2 mechanism test but would not be for any forecasting claim."
+  - "All quotes came through a summarizing reader and must pass the code citation check."

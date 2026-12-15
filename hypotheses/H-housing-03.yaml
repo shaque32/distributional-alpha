@@ -1,0 +1,182 @@
+id: H-housing-03
+version: 1
+supersedes: null
+author_agent: "housing (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  Housing-tenure version of the K-shape for spec H3. Holds when two things are true together: (1) rent is rising
+  faster than the pay of lower-wage workers (a renter squeeze, a FLOW), and (2) owners are insulated by fixed
+  mortgage rates below market (the locked-in state L = 1 of H-housing-01, a STOCK used only as a conditioning
+  variable). Then renters, who are concentrated at the bottom of the income distribution, cut non-housing
+  spending, while owners, concentrated at the top, do not, and can borrow against home equity. Predicted: the
+  revenue of low-income-exposed consumer companies falls short of a seasonal baseline relative to
+  high-income-exposed companies in the following quarter. When L = 0 (owners can refinance, or also face
+  payment resets) the squeeze is predicted to matter less for the relative outcome. Current regime: lock-in
+  assumed (see H-housing-01); home equity line balances have risen for 18 straight quarters per the NY Fed
+  report for 2026 Q3; the current value of the renter squeeze was not computed.
+sign_flip_conditions: >-
+  (1) Trading down: squeezed middle-income renters move spending toward low-price retailers, which can RAISE
+  revenue at companies classed as low-income-exposed; the sign then flips for that part of the basket. (2)
+  Transfers and forbearance: rental assistance, eviction moratoria or stimulus (2020 to 2022) let renters keep
+  spending despite rent arrears; those windows are pre-declared exclusions (dates asked of fiscal_inflation).
+  (3) Low-wage pay growing faster than rent (the squeeze is negative, as recollected for 2021 to 2022): the
+  relation is symmetric, not a flip, and predicts low-end outperformance. (4) Price pass-through: low-end
+  retailers' nominal revenue can rise with inflation while volumes fall; revenue surprise is nominal. (5) If
+  the relative return shows no lagged response to a public squeeze measure, the market prices it at once and
+  there is no error: the expected outcome.
+transmission_channel: not_applicable
+mechanism: >-
+  Tenure sorts households by income: a third of adults with income under 50,000 dollars own their home against
+  86 percent of those at 100,000 dollars or more, and rent of primary residence takes a far larger budget share
+  in the lowest income quintile. Rent is a contractual first claim on a renter's income, so when rent grows
+  faster than lower-wage pay the residual available for other spending shrinks; survey evidence shows rent
+  arrears concentrated among lower-income renters. Owners with fixed-rate mortgages have no comparable squeeze
+  and, with lock-in making cash-out refinancing costly, draw on home equity lines instead. The gap between the
+  two groups' discretionary spending should show up in the relative revenue of companies exposed to each. The
+  card adds a housing-specific flow to the income-exposure tests of equities_kshape; it claims a mechanism and
+  a predictable revenue outcome, not a pricing error.
+causal_chain:
+  - "CPI rent of primary residence grows faster than average hourly earnings of production and nonsupervisory workers (renter squeeze positive)."
+  - "Lower-income renter households' income after rent falls in real terms; some fall behind on rent."
+  - "Owners' housing costs are fixed by low contract rates (L = 1); home equity borrowing supports their spending."
+  - "Low-income-exposed consumer companies report revenue below a seasonal baseline relative to high-income-exposed companies next quarter."
+  - "If the squeeze is public and understood, relative returns adjust at once and show no lagged excess return (predicted null at level 4)."
+why_overlooked: >-
+  Speculation. Income-group spending data that markets watch are mostly private card panels; a rent-minus-wage
+  measure from two public monthly releases is simple and may be seen as too crude to matter, and the tenure
+  split is usually discussed for housing stocks, not for retailers. It is just as likely that it carries no
+  information beyond real wage growth and consumer sentiment, which are in the baseline.
+market_implied_expectation:
+  instrument: >-
+    Contemporaneous relative return of the low-income-exposed and high-income-exposed baskets defined in
+    H-equities_kshape-01, and analyst consensus revenue for the same companies.
+  source: "Single-name daily prices: no free source with usable terms (data/MARKET_DATA_GAP.md). Consensus revenue: paid, not obtained."
+  obtained: false
+baseline_set:
+  - "Seasonal random-walk revenue forecast per company (as in H-equities_kshape-01)."
+  - "Lagged relative revenue growth of the two baskets."
+  - "Aggregate real wage growth: 12-month growth of average hourly earnings of production and nonsupervisory workers minus 12-month headline CPI inflation, so that the rent term must add to an ordinary real-wage measure."
+  - "Lagged equity market excess return and lagged house-price return (FHFA purchase-only index with a three-month lag), per the stock-versus-flow rule and H-equities_kshape-04."
+  - "The predictors already registered in H-equities_kshape-01, so that the housing flow is tested as an increment and the registry does not count the same target twice."
+alternative_forecast: >-
+  Relative revenue surprise (low-exposure basket minus high-exposure basket) next quarter = baseline + d1*s +
+  d2*(s*L), where s is the renter squeeze (12-month growth of CPI rent of primary residence minus 12-month
+  growth of average hourly earnings of production and nonsupervisory workers) and L is the lock-in state of
+  H-housing-01. Predicted: d1 <= 0 and d2 < 0. Secondary, not part of the claim: the four-quarter change in
+  home equity line balances enters with a negative sign for the same relative outcome.
+predictors:
+  - name: "Renter squeeze s: 12-month growth of CPI-U rent of primary residence (not seasonally adjusted) minus 12-month growth of average hourly earnings of production and nonsupervisory employees, total private"
+    source: "BLS Consumer Price Index; BLS Current Employment Statistics"
+    stock_or_flow: flow
+    frequency: monthly
+    release_lag_days: 15
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Lock-in state L (conditioning only), as defined in H-housing-01"
+    source: "FHFA National Mortgage Database Aggregate Statistics; Federal Reserve H.15"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: 92
+    vintage_mode: none
+    split_unit: aggregate
+  - name: "Home equity line of credit balances, four-quarter change (secondary)"
+    source: "NY Fed Quarterly Report on Household Debt and Credit"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Company low-income versus high-income revenue exposure score, as defined and validated in H-equities_kshape-01 (not redefined here)"
+    source: "SEC EDGAR 10-K text and BLS Consumer Expenditure Survey shares, per equities_kshape"
+    stock_or_flow: stock
+    frequency: annual
+    release_lag_days: null
+    vintage_mode: reconstructed
+    split_unit: firm
+target: >-
+  The free primary target of H-equities_kshape-01, unchanged: relative revenue surprise, defined as
+  year-over-year revenue growth minus a seasonal random-walk forecast, equal-weighted low-exposure basket minus
+  high-exposure basket, for the fiscal quarter announced after the decision date (SEC Financial Statement Data
+  Sets as filed). This is a proxy for surprise against consensus, not a market error. A factor-adjusted
+  relative-return target stays blocked until a price source is approved. No homebuilder, REIT or
+  mortgage-lender return target is registered: the only free candidates are coarse industry portfolios from
+  the Kenneth French library (use allowed, redistribution not), whose group definitions were not read.
+horizon_months: 3
+n_eff_estimate: 2
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  None claimed at this level. If the mechanism holds and a price source is approved, the instrument would be a
+  beta-neutral pair of liquid large-cap consumer names or sector funds, as in H-equities_kshape-01.
+tradable_proxy_tracking_error: >-
+  Not applicable at claim level 2; no return series is available to estimate it.
+evidence:
+  - type: observed
+    text: "Level 1. Ownership by income (Federal Reserve survey of household economic well-being, 2025)."
+    citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+    quote: "compared with 86 percent of adults with an income of $100,000 or more."
+  - type: observed
+    text: "Level 1. Rent arrears are concentrated among lower-income renters (same survey)."
+    citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+    quote: "Nearly one-third of renters with less than $50,000 in income reported being behind on rent"
+  - type: observed
+    text: "Level 1. Budget share of rent by income quintile (BLS, 2024); the fetch summary also reports that 53 percent of first-quintile households rent against 17 percent of the fifth quintile."
+    citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm"
+    quote: "the first-quintile budget share is more than 10.9 percentage points greater than the fifth-quintile budget share."
+  - type: observed
+    text: "Level 1. Census quarterly data split home ownership by family income, which allows the tenure-income link to be tracked over time (Q2 2026: 77.9 percent at or above the median, 52.1 percent below, per the fetch summary)."
+    citation_url: "https://www.census.gov/housing/hvs/data/histtabs.html"
+    quote: "Table 17. Quarterly Homeownership Rates by Family Income: 1994 to Present"
+  - type: observed
+    text: "Level 1, current. Home equity line balances rose in 2026 Q3; the fetch summary says this was the 18th consecutive quarterly rise and the largest since 2005."
+    citation_url: "https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/pdf/hhdc_2026q3.pdf"
+    quote: "Balances on home equity lines of credit (HELOC) rose by $23 billion"
+  - type: observed
+    text: "Level 1. Owners' contract rates sat far below market in 2024 (Federal Reserve Vice Chair)."
+    citation_url: "https://www.federalreserve.gov/newsevents/speech/jefferson20240520a.htm"
+    quote: "the 30-year fixed mortgage rate is about 7 percent, while the average outstanding mortgage rate is about 4 percent."
+  - type: observed
+    text: "Level 1, current. FOMC participants noted strain on lower- and middle-income budgets from necessities prices in October 2026."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
+    quote: "A few noted that higher prices of necessities were straining the budgets of lower- and middle-income households,"
+  - type: speculation
+    text: "No source fetched in this wave shows that a rent-minus-wage measure leads retailer revenue by income exposure. The link from the renter squeeze to relative company revenue is this card's hypothesis."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "That rising home equity borrowing reflects lock-in (owners avoiding cash-out refinancing) is an inference; the NY Fed report read here does not state the cause."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "The squeeze is just real wage growth; once aggregate real wages are in the baseline the rent term adds nothing."
+  - "Relative revenue of low-end and high-end companies is driven by equity wealth effects at the top (H-equities_kshape-04), not by rent at the bottom."
+  - "Company exposure scores are noisy, and revenue differences reflect store growth, pricing and mix."
+  - "Trading down raises low-end retailers' revenue in a squeeze, which offsets or reverses the effect."
+  - "Average hourly earnings of production workers is not a low-income measure; composition shifts move it without any change in renters' pay."
+falsification_rule: >-
+  Rejected if, on development data with the pre-declared exclusion windows removed, d1 + d2 is not negative at
+  one-sided p below 0.05 (Newey-West and non-overlapping regressions, the more conservative), or if the sign
+  reverses when either squeeze episode is left out, or if the renter squeeze adds no out-of-sample R-squared
+  over the baseline that includes aggregate real wage growth (Clark-West one-sided p above 0.05). A pass
+  establishes a mechanism and a predictable revenue outcome only; it is not evidence of mispricing.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2009-04"
+  notes: >-
+    Predictors are BLS, FHFA, Federal Reserve and New York Fed releases, all in the usable set of
+    data/MARKET_DATA_GAP.md; licensed=false means catalog terms are still to be recorded. The CPI rent index and
+    production-worker earnings have long histories (start dates not checked this wave); the binding limit is the
+    target: SEC Financial Statement Data Sets begin with 2009 filings (per H-equities_kshape-01; not re-checked
+    here), and the lock-in variable begins in 2013 (H.15-based proxy before that). CPI not-seasonally-adjusted
+    indexes are, by recollection, not revised after release; production-worker earnings are revised in the two
+    following months and at annual benchmarks, so they enter with the lag rule of spec section 6. Returns are
+    blocked: no free single-name price source. Consensus revenue is paid.
+priority_scores: {}
+open_risks:
+  - "About two renter-squeeze episodes since 2009 (rent above lower-wage pay growth in the mid-2010s and from about 2022, both from recollection and to be recomputed), with the second overlapping lock-in and high inflation; hence n_eff_estimate 2 and min_detectable_oos_r2 null. The interaction with L rests on one episode."
+  - "split_unit is aggregate: the squeeze is not measured for low-income renter households. A tenure-by-income measure exists only at low frequency (Federal Reserve annual survey; BLS research CPI by income quintile, released yearly) and can validate but not replace it."
+  - "The target is revenue surprise against a mechanical forecast, not against consensus; a pass is at most claim level 3."
+  - "Depends on the exposure classification of equities_kshape; if that is not validated the card cannot run."
+  - "The author model knows 2022 to 2026 retail outcomes; only a forward test from a registered date is clean."
+  - "release_lag_days: 15 for CPI and 45 for the NY Fed report are copied from Wave 1 cards; 92 for the mortgage database is one observation."

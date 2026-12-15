@@ -1,0 +1,208 @@
+id: H-housing-01
+version: 1
+supersedes: null
+author_agent: "housing (claude-fable-5-2, Wave 2)"
+status: proposed
+claim_level: 2
+regime_conditions: >-
+  Transmission-strength card (spec channel iv) and a second ex-ante sign rule for spec H1, next to the inflation
+  rule in H-rates_front_end-04. Registered state variable: the mortgage lock-in gap G(t) = current market mortgage
+  rate minus the average contract rate on outstanding first-lien mortgages. L(t) = 1 (locked in) if G(t) exceeds
+  1.0 percentage point at the vintage available on the decision date; else L(t) = 0. The 1.0 threshold is a
+  proposal to be frozen before Gate 1. With L = 1 and a high fixed-rate share, a policy tightening reaches
+  households unevenly: existing owners keep their contract rate, while renters, new borrowers and holders of
+  floating-rate consumer debt bear it. The card predicts that in this state bottom-end credit stress is a weaker
+  signal about aggregate demand, so the H1 stress coefficient is attenuated toward zero. With L = 0 (a pool of
+  refinancing savings exists, as after 2008 and in 2020) rate changes pass through to owners and the H1 sign is
+  as stated in H-rates_front_end-01. Current regime: a Fed speech put the 30-year fixed rate near 7 percent and
+  the average outstanding rate near 4 percent in May 2024; the 2026 value of G was not read from the data file,
+  but the October 2026 FOMC minutes describe a sharp rise in mortgage rates, so L = 1 is assumed, not verified.
+sign_flip_conditions: >-
+  (1) Floating-rate or resetting mortgage debt concentrated among weaker borrowers (as recollected for 2004 to
+  2007, not fetched): hikes then reach bottom-end MORTGAGE borrowers directly, stress is collateral-linked and can
+  become systemic, and the H1 sign returns or strengthens even if G is positive. The card therefore keeps the
+  mortgage flow into early delinquency as a separate term that is not attenuated. (2) Duration: fixed-rate
+  insulation erodes as borrowers move, buy or refinance for other reasons (Fed staff find these inframarginal
+  borrowers carry over half of the pass-through and that the effect builds over time), so attenuation should
+  fade the longer rates stay high. (3) If lock-in raises house prices and so owner wealth, top-end demand is
+  supported while the bottom is squeezed: aggregate data then surprise UP and the stress coefficient can turn
+  negative, the inflationary sign of spec section 1. (4) L = 1 in the 2022 to 2026 data coincides with the
+  inflation-constrained state C = 1 of H-rates_front_end-04; a flip that either rule assigns in advance is a
+  predicted flip, but the two rules cannot be told apart on US time series alone.
+transmission_channel: transmission_strength
+mechanism: >-
+  Nearly all active US mortgages are fixed-rate, and after 2022 most carried rates far below market. Owners are
+  mostly higher-income (86 percent of adults with income of 100,000 dollars or more own, against 33 percent below
+  50,000 dollars), so the main household liability of the upper and middle groups does not reprice when policy
+  tightens. Renters and marginal borrowers are mostly lower-income and face the new rate on rent-setting, card,
+  auto and new mortgage credit at once. Two consequences. (a) Incidence: a given tightening produces more
+  bottom-end stress per unit of aggregate demand removed, so delinquency flows on card and auto debt rise without
+  the aggregate weakness that would lead the Fed to ease; distributional stress decouples from the policy path.
+  (b) Potency: research finds monetary policy is less effective when the pool of refinancing savings is small
+  and that fixed-rate shares dampen transmission to consumption, so the policy rate must move further or stay
+  longer for the same effect. The card claims (a) as a mechanism to be tested where there is cross-sectional
+  power, and registers the sign rule that follows from it for H1. It does not claim that front-end pricing
+  ignores (b).
+causal_chain:
+  - "Policy rate rises while most outstanding mortgages carry lower fixed rates: G turns positive and L = 1."
+  - "Owners' debt service is unchanged; renters, new borrowers and floating-rate consumer borrowers face higher costs at once."
+  - "Card and auto transitions into delinquency rise (bottom-end stress up) while aggregate consumption, dominated by owners, holds up."
+  - "Aggregate releases do not surprise down in proportion to the bottom-end stress, so the Fed has no reason to ease on it."
+  - "The H1 coefficient on bottom-end stress is smaller when L = 1 than when L = 0; mortgage-collateral stress, if it appears, keeps its sign."
+why_overlooked: >-
+  Speculation. The lock-in gap is widely discussed for housing turnover and prices, but its use here is
+  different: as a pre-registered switch on whether household stress data say anything about the policy path.
+  A reader of 2009 to 2015 data would expect stress to mean easier policy; lock-in gives an ex-ante reason, apart
+  from inflation, why that failed after 2022. It may equally be that nothing is overlooked: the Fed's own staff
+  and governors discuss fixed-rate dampening openly, so front-end pricing may already reflect it.
+market_implied_expectation:
+  instrument: >-
+    Fed funds futures and SOFR futures path over 12 months (paid, not obtained). Proxy as in
+    H-rates_front_end-01: forwards implied by H.15 bill yields and the Federal Reserve zero-coupon curve.
+  source: "CME (paid, not obtained); Federal Reserve H.15 and https://www.federalreserve.gov/data/nominal-yield-curve.htm for the proxy"
+  obtained: false
+baseline_set:
+  - "Everything in the baseline of H-rates_front_end-01 (lagged target, slope and forward-spread factor, SEP path gap from 2012, lagged aggregate releases, aggregate delinquency transition)."
+  - "L(t) as a regime intercept, so that a different average premium in locked-in periods is not credited to the predictors."
+  - "The inflation regime C(t) of H-rates_front_end-04 and its interaction with stress, so that lock-in must add to the inflation rule."
+  - "Change in the 10-year yield over the prior 12 months and its gap to a 60-month trailing mean, because the long-history proxy for G is a yield-trend variable that may predict returns by itself."
+  - "Share of adjustable-rate mortgages among outstanding loans (NMDB), as a level control from 2013."
+alternative_forecast: >-
+  Time series (sign rule, low power): rx12 = baseline + a*L + b1*x + b2*(x*L) + c*m, where x is the stress
+  composite of H-rates_front_end-01 (card and auto transitions, low-wage wage gap) and m is the four-quarter
+  change in the mortgage flow into early delinquency. Predicted when not inflation-constrained: b1 > 0, b2 < 0
+  with b1 + b2 near zero, c > 0 and not attenuated. Cross-section (mechanism test, where the power is): across
+  US states, a larger share of outstanding mortgages below 4 percent at the start of a tightening predicts a
+  smaller rise in mortgage delinquency transitions but no smaller rise in non-mortgage transitions over the next
+  eight quarters. Stated forward prediction: while L = 1, the fitted contribution of x to 12-month front-end
+  excess returns is not positive, whatever C is.
+predictors:
+  - name: "Lock-in gap G: market mortgage rate (10-year Treasury constant-maturity yield plus the recursive mean of the NMDB new-origination rate spread over it) minus NMDB average interest rate on outstanding mortgages"
+    source: "FHFA National Mortgage Database Aggregate Statistics, outstanding and new residential mortgage files, https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics; Federal Reserve H.15"
+    stock_or_flow: stock
+    frequency: quarterly
+    release_lag_days: 92
+    vintage_mode: none
+    split_unit: aggregate
+  - name: "Long-history proxy P for G: 10-year Treasury constant-maturity yield minus its trailing 60-month mean (a rate-path variable in the sense of the path-dependence literature; to be validated against G on 2013 onward)"
+    source: "Federal Reserve H.15"
+    stock_or_flow: stock
+    frequency: monthly
+    release_lag_days: 1
+    vintage_mode: reconstructed
+    split_unit: aggregate
+  - name: "Bottom-end stress composite x, exactly as defined in H-rates_front_end-01 (flow)"
+    source: "NY Fed Quarterly Report on Household Debt and Credit; Atlanta Fed Wage Growth Tracker (blocked under current data decisions; the delinquency leg alone is usable)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+  - name: "Mortgage flow into early delinquency (30+ days), four-quarter change, and the same by state for the cross-section"
+    source: "NY Fed Quarterly Report on Household Debt and Credit (chart: Flow into Early Delinquency (30+) by Loan Type; state charts of quarterly transition rates)"
+    stock_or_flow: flow
+    frequency: quarterly
+    release_lag_days: 45
+    vintage_mode: reconstructed
+    split_unit: other
+target: >-
+  Time-series leg: the same PROXY as H-rates_front_end-01, rx12 = 2*y2(t) - y1(t+12m) - y1(t) from the Federal
+  Reserve zero-coupon curve (a proxy for a 12-month fed funds or SOFR futures excess return; no new target is
+  created). Unconditional means by state of L are premium; only b2 and c are the claim. Mechanism leg (level 2,
+  not a market error): change over eight quarters in state-level transition rates into 30+ day delinquency,
+  mortgage versus non-mortgage, following the start of a tightening cycle.
+horizon_months: 12
+n_eff_estimate: 1
+min_detectable_oos_r2: null
+tradable_instrument: >-
+  As in H-rates_front_end-01 (fed funds, SOFR and 2-year Treasury note futures). This card implies no position:
+  it says a receiver position justified by household stress has no predicted edge while L = 1.
+tradable_proxy_tracking_error: >-
+  Not estimated (needs paid futures history). Same gap sources as H-rates_front_end-01: bill-to-overnight-index
+  spread, fitted-curve versus bill basis, futures financing.
+evidence:
+  - type: observed
+    text: "Level 1. After the 2022 hikes nearly all active mortgages were fixed-rate and most carried rates well below market (FHFA staff working paper, 2024)."
+    citation_url: "https://www.fhfa.gov/research/papers/wp2403"
+    quote: "nearly all 50 million active mortgages have fixed rates"
+  - type: observed
+    text: "Level 1. Size of the gap in May 2024, from a Federal Reserve Vice Chair speech."
+    citation_url: "https://www.federalreserve.gov/newsevents/speech/jefferson20240520a.htm"
+    quote: "the 30-year fixed mortgage rate is about 7 percent, while the average outstanding mortgage rate is about 4 percent."
+  - type: observed
+    text: "Level 2. The same speech states that fixed-rate mortgages dampen policy transmission, though by less than earlier thought; this cuts against a strong form of the card."
+    citation_url: "https://www.federalreserve.gov/newsevents/speech/jefferson20240520a.htm"
+    quote: "Fixed-rate mortgages do dampen the effect of monetary policy, but,"
+  - type: observed
+    text: "Level 2 (cross-country evidence). IMF staff find that a high fixed-rate mortgage share weakens transmission to consumption."
+    citation_url: "https://www.imf.org/-/media/files/publications/weo/2024/april/english/ch2.pdf.md"
+    quote: "A high share of FRMs significantly dampens the transmission of monetary policy to consumption"
+  - type: observed
+    text: "Level 2. The effect of policy depends on the pool of refinancing savings, so it is state dependent."
+    citation_url: "https://www.nber.org/papers/w25152"
+    quote: "varying in a systematic way with the pool of potential savings from refinancing."
+  - type: observed
+    text: "Level 2. With fixed-rate prepayable mortgages the effect of a rate change depends on the earlier path of rates; this is the basis for the long-history proxy P."
+    citation_url: "https://www.nber.org/papers/w25157"
+    quote: "depends not just on their current level but also on their previous path"
+  - type: observed
+    text: "Level 2, against a strong form of the card. Fed staff find pass-through to mortgage payments is large despite fixed rates and runs mainly through borrowers who would buy or refinance anyway; the fetch summary adds that the effect builds over time. This is sign-flip condition (2)."
+    citation_url: "https://www.federalreserve.gov/econres/feds/inframarginal-borrowers-and-the-mortgage-payment-channel-of-monetary-policy.htm"
+    quote: "are the most important conduit, explaining over half of the pass-through."
+  - type: observed
+    text: "Level 1 (incidence). Home ownership rises steeply with income, so fixed-rate insulation is concentrated in upper and middle income groups (Federal Reserve household survey for 2025)."
+    citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm"
+    quote: "Thirty-three percent of adults with less than $50,000 of income owned their home"
+  - type: observed
+    text: "Level 1, current regime. Mortgage rates rose sharply before the October 2026 meeting while a few participants noted strain on lower- and middle-income budgets; the Committee raised the rate in December per FACTS.yaml."
+    citation_url: "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm"
+    quote: "and residential mortgage activity declined further amid the sharp rise in mortgage rates."
+  - type: observed
+    text: "Data. The NMDB outstanding-mortgage statistics that define G start in 2013 Q1; the data dictionary lists an average interest rate and shares by rate band."
+    citation_url: "https://www.fhfa.gov/data/national-mortgage-database-aggregate-statistics"
+    quote: "Quarterly Data (2013 Q1 - 2026 Q2)"
+  - type: speculation
+    text: "Recollection, not fetched: positive values of the proxy P before 2022 (1994, 2000, 2006, 2018) were small next to 2022 to 2024, so the locked-in state at the proposed threshold is essentially one episode."
+    citation_url: null
+    quote: null
+  - type: speculation
+    text: "No source was found in this wave that tests whether household stress data lose predictive content for the policy path when mortgages are locked in. The attenuation claim is this card's own inference from incidence."
+    citation_url: null
+    quote: null
+competing_explanations:
+  - "Inflation regime: 2022 to 2026 is also the inflation-constrained state of H-rates_front_end-04; attenuation would be explained by the reaction function without any role for mortgages."
+  - "Pandemic savings and fiscal transfers, not fixed-rate debt, insulated household demand after 2022."
+  - "The proxy P is a yield-trend variable; any state dependence it shows may be a known trend or momentum effect in bond risk premia."
+  - "State cross-section: states with many low-rate mortgages have higher incomes and prices, so smaller mortgage stress there reflects borrower quality, not lock-in."
+  - "Bottom-end stress after 2022 reflects normalization from unusually low 2021 delinquency, not incidence of tightening."
+falsification_rule: >-
+  Mechanism leg: rejected if, across states, the share of outstanding mortgages below 4 percent at the start of
+  the 2022 tightening does not predict a smaller rise in mortgage delinquency transitions relative to
+  non-mortgage transitions (coefficient not negative at one-sided p below 0.05 with state-clustered errors and
+  controls for state income and house-price growth). Sign-rule leg: rejected if on development data b2 is
+  positive, or if in the holdout opened under Gate 3 periods with L = 1 show the stress composite predicting
+  positive front-end excess returns with one-sided Clark-West p below 0.05. If H1 changes sign in a period where
+  neither this rule nor the rule of H-rates_front_end-04 assigned a flip, spec section 3 applies.
+data_feasibility:
+  free: true
+  licensed: false
+  history_start: "2013-01"
+  notes: >-
+    Free federal and New York Fed data; licensed=false means terms are not yet recorded in the catalog. NMDB
+    outstanding statistics: quarterly from 2013 Q1, zipped CSV, 5 percent sample, no terms or revision statement
+    on the page read, no archive of past vintages seen (vintage_mode none; use with at least two quarters' lag).
+    One observed release lag: 2026 Q2 data on a page last updated 2026-09-30. NMDB new-origination statistics
+    run monthly from 1998 but only to December 2025 on the page read, so they lag too much to give the current
+    market rate; hence the H.15-based construction. A weekly survey mortgage rate would be better, but no
+    federal source for one was verified this wave (question sent to data_licensing). State detail in NMDB is
+    available only for selected series, and NY Fed state charts cover select states; which states overlap was
+    not checked. Market-implied path is paid; the target is the Treasury proxy of H-rates_front_end-01. The
+    Atlanta Fed leg of the stress composite is excluded under current data decisions.
+priority_scores: {}
+open_risks:
+  - "Untestable with power on US time series: the locked-in state is one episode (2022 onward) and overlaps the inflation-constrained state, hence n_eff_estimate 1 and min_detectable_oos_r2 null. The usable test is the state cross-section (one tightening cycle, at most a few dozen states) and, for transmission strength in general, a cross-country panel (asked of international)."
+  - "The threshold of 1.0 point, the 4 percent band, the 60-month window in P and the spread construction for G are forking paths; one of each must be frozen and every other counted as a trial."
+  - "G mixes a market rate built from Treasury yields with an NMDB average; the mortgage spread over Treasuries varies, so G is measured with error until a licensed survey rate is available."
+  - "The author model knows the 2022 to 2026 outcomes; the rule is not blind to them. Only forward paper testing from a registered date is clean."
+  - "release_lag_days values are single observations or copied from Wave 1 cards (45 days for the NY Fed report), not measured maxima."
+  - "The card is mainly a regime and sign rule; it should be merged with H-rates_front_end-04 in the amendment pass if the director wants a single regime definition for H1."
