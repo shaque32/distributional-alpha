@@ -1,0 +1,23 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/claude/distributional-alpha
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collected 129 items
+
+tests/test_conductor.py ...................                              [ 14%]
+tests/test_engine_inference.py ....................................      [ 42%]
+tests/test_engine_walkforward.py .........................               [ 62%]
+tests/test_known_answer.py .....s.                                       [ 67%]
+tests/test_leakage.py ......s                                            [ 72%]
+tests/test_pipeline_experiment.py ..........                             [ 80%]
+tests/test_pipeline_features.py .........                                [ 87%]
+tests/test_pipeline_ingestion.py ..............                          [ 98%]
+tests/test_pipeline_synthetic.py ..                                      [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_known_answer.py:78: needs published textbook Newey-West, Hodrick (1992) and Clark-West (2007) reference values, sourced and verified in Wave 4
+SKIPPED [1] tests/test_leakage.py:72: per-source schema contracts are written with each ingestor in Wave 4
+================== 127 passed, 2 skipped in 134.76s (0:02:14) ==================

@@ -10,13 +10,17 @@ Experiment body (builder, Wave 4), run_experiment():
   2. build every feature through src.asof.as_of at each decision date (src/features/design.py);
   3. preconditions (C1: decile history start and revision status; C2: CE tables with documented release dates give
      at least ten non-overlapping origins, else the test is downgraded to exploratory and stops here) -> preconditions.json;
-  4. the walk-forward design is fixed from dates and features only, and the minimum detectable OOS R-squared is
-     simulated for it (min_detectable_oos_r2_by_simulation) -> mde.json, before any target value is computed;
+  4. the walk-forward design is fixed from dates and features only (src.models.walkforward.design_from_dates: first
+     origin and every training window, with the explicit embargo rule target_end(s) + embargo_days < t, target_end
+     = the decision date horizon months later), and the minimum detectable effect is simulated for exactly that
+     design at the Holm first-step level alpha / (registry family size) (min_detectable_oos_r2_by_simulation) ->
+     mde.json, before any target value is computed;
   5. targets (rx12, r1q) from the curve with the holdout rule; expanding walk-forward OLS against the nested baseline
      with one-sided Clark-West; in-sample coefficient inference (Newey-West, Hodrick 1B on r1q, non-overlapping
-     January regression; Stambaugh and IVX where the card asks); subperiod signs; leave-one-cycle-out; Holm across
-     the registry; every threshold clause marked pass or fail -> metrics.json, predictions.parquet, features.parquet,
-     log.txt.
+     January regression; Stambaugh and IVX where the card asks); the most conservative inference per sign term is the
+     method with the largest one-sided p (each p from its own reference distribution; a registered method that
+     cannot be computed counts as p = 1); subperiod signs; leave-one-cycle-out; Holm across the registry; every
+     threshold clause marked pass or fail -> metrics.json, predictions.parquet, features.parquet, log.txt.
 
 Reproduction: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch] rebuilds the store from the raw
 files in data/MANIFEST.csv (sha256 verified; --fetch re-downloads first), reruns each matching config into
@@ -122,6 +126,12 @@ def _ar1(x: np.ndarray) -> float:
 def _contiguous(dates: pd.DatetimeIndex, step_months: int = 3) -> bool:
     from src.features.calendar import shift_decision_date
     return all(shift_decision_date(a, step_months) == b for a, b in zip(dates[:-1], dates[1:]))
+
+
+def _p_max(ps) -> float:
+    """Largest p-value; a missing or non-finite p counts as 1 (the conservative bound)."""
+    vals = [1.0 if (p is None or not np.isfinite(float(p))) else float(p) for p in ps]
+    return float(max(vals)) if vals else 1.0
 
 
 def _p_one_sided(t: float, dof: int | None = None) -> float:
@@ -268,7 +278,8 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
 
     # 3. preconditions -------------------------------------------------------------------------------------------
     real = realizable(pit, sample.index, cfg, hs)
-    pre = preconditions(cfg, sample, real, pit, root)
+    pre = preconditions(cfg, sample, real, pit, root,
+                        target_ends(sample.index, int(cfg.get("target", {}).get("horizon_months", 12))))
     _write_json(run_dir / "preconditions.json", pre)
     m["preconditions"] = pre
     if pre.get("downgrade"):
@@ -289,16 +300,23 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
     # 4. design and MDE, before any target value -----------------------------------------------------------------
     wc = cfg.get("walk_forward", {})
     emb, cwl = int(wc.get("embargo_days", 7)), int(wc.get("cw_lags", 6))
+    hm = int(cfg.get("target", {}).get("horizon_months", 12))
+    tend = target_ends(sample.index, hm)
     fo = wc.get("first_origin", {})
-    rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), 12,
-                                      condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)))
-    first_test = _first_origin_from_dates(sample, real, rule, emb)
+    rule = wf.min_nonoverlapping_rule(int(fo.get("n_min_nonoverlapping", 10)), hm,
+                                      condition=lambda tr: tr[regime] == float(fo.get("regime_value", 0)),
+                                      target_end=tend)
+    wfd = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend)
+    first_test = wfd["first_origin"]
     m["design"] = {"first_decision_date": sample.index.min(), "last_decision_date": sample.index.max(),
                    "n_decision_dates": len(sample), "n_realizable_targets": int(real.sum()),
                    "last_realizable_origin": real[real].index.max(), "incomplete_dates_dropped": list(dropped),
                    "first_forecast_origin_from_dates": first_test, "embargo_days": emb, "cw_lags": cwl,
-                   "holdout_start": hs, "regime_column": regime, "predictors": preds, "baseline": base}
-    mde = compute_mde(cfg, sample, real, first_test, preds, base, regime)
+                   "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; "
+                                   "target_end(s) = decision date horizon_months after s (shift_decision_date)",
+                   "horizon_months": hm, "holdout_start": hs, "regime_column": regime, "predictors": preds,
+                   "baseline": base}
+    mde = compute_mde(cfg, sample, real, wfd, preds, base, regime, root)
     _write_json(run_dir / "mde.json", mde)
     m["mde"] = mde
     log.info("MDE recorded before targets: %s", {k: mde.get(k) for k in ("mde_population_r2", "detectable")})
@@ -306,6 +324,9 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
     # 5. targets ---------------------------------------------------------------------------------------------------
     tg = build_targets(pit, sample.index, cfg, hs)
     data = sample.join(tg)
+    if "target_end" in data and not np.array_equal(pd.DatetimeIndex(data["target_end"]).as_unit("ns").asi8,
+                                                   pd.DatetimeIndex(tend.values).as_unit("ns").asi8):
+        raise ValueError("target windows of the built targets differ from the decision-calendar target ends")
     if cfg.get("target", {}).get("source", "gsw") == "gsw":
         m["curve_contract"] = _curve_contract(pit)
     realized = data["rx12"].notna()
@@ -316,7 +337,7 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
         m["design"]["realized_matches_design"] = True
     if use_cp:
         data["cp"] = full_sample_cp(data, fwd, aux)        # in-sample version; the walk-forward re-estimates it
-    m["effective_sample"] = effective_sample(data, regime, root)
+    m["effective_sample"] = effective_sample(data, regime, root, tend)
     m["unconditional_mean_rx12"] = _mean_with_nw(data.loc[realized, "rx12"].to_numpy(), cwl)
 
     # 6. walk-forward ---------------------------------------------------------------------------------------------
@@ -324,24 +345,29 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
     cols = list(dict.fromkeys(cols))
     wdata = data[cols]
     fn = make_cp_feature_fn("cp", fwd, aux) if use_cp else None
-    res = wf.walk_forward(wdata, "rx12", base, preds, 12, rule, embargo_days=emb, cw_lags=cwl, feature_fn=fn)
+    res = wf.walk_forward(wdata, "rx12", base, preds, hm, rule, embargo_days=emb, target_end=tend, cw_lags=cwl,
+                          feature_fn=fn)
     m["walk_forward"] = {"first_origin": res.first_origin, "n_test": res.n_test, "oos_r2": res.oos_r2,
                          "clark_west": res.clark_west, "cw_lags": res.cw_lags,
-                         "first_origin_matches_design": bool(res.first_origin == first_test)}
+                         "first_origin_matches_design": bool(res.first_origin == first_test),
+                         "settings": res.settings}
+    m["walk_forward"]["clark_west_size_check"] = clark_west_size_check(cfg, mde, res, alpha)
     log.info("walk-forward: first origin %s, n_test %d", res.first_origin.date(), res.n_test)
 
     # 7. in-sample coefficient inference ---------------------------------------------------------------------------
-    m["coefficients"] = coefficient_inference(cfg, data, base, preds, regime, alpha)
+    m["coefficients"] = coefficient_inference(cfg, data, base, preds, regime, alpha, tend)
 
     # 8. subperiods, LOCO, supplementary --------------------------------------------------------------------------
     m["subperiods"] = subperiod_signs(cfg, data, base, preds, regime)
     lc = cfg.get("loco", {})
     cycles = wf.load_policy_cycles(root / "governance" / "policy_cycles.yaml")
-    loco = wf.leave_one_cycle_out(wdata, "rx12", base, preds, 12, rule, cycles=cycles, drop=lc.get("drop", "window"),
-                                  embargo_days=emb, cw_lags=cwl, feature_fn=fn)
-    m["loco"] = loco_table(cfg, loco.table, preds, alpha)
+    loco = wf.leave_one_cycle_out(wdata, "rx12", base, preds, hm, rule, cycles=cycles, drop=lc.get("drop", "window"),
+                                  embargo_days=emb, target_end=tend, cw_lags=cwl, feature_fn=fn)
+    loco_p = loco_cw_size_checks(cfg, mde, sample, real, rule, emb, tend, cycles, lc.get("drop", "window"),
+                                 loco.table, alpha)
+    m["loco"] = loco_table(cfg, loco.table, preds, alpha, loco_p)
     if cfg.get("threshold", {}).get("kind") == "C2":
-        m["unweighted_mechanism"] = _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp)
+        m["unweighted_mechanism"] = _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp, tend)
 
     # 9. threshold, Holm --------------------------------------------------------------------------------------------
     m["threshold"], own_p = evaluate_threshold(cfg, m, alpha)
@@ -373,47 +399,103 @@ def run_experiment(cfg: dict, run_dir: Path, root: Path = ROOT, store: pd.DataFr
 # ---------------------------------------------------------------------------------------------------------------
 # pieces of the experiment
 # ---------------------------------------------------------------------------------------------------------------
-def _first_origin_from_dates(sample: pd.DataFrame, real: pd.Series, rule, emb: int):
-    """First forecast origin implied by dates, realizability and features (walk_forward's own loop, no targets)."""
-    idx = sample.index
-    ends = idx + pd.DateOffset(months=12) + pd.Timedelta(days=emb)
-    has = real.reindex(idx).fillna(False).to_numpy()
-    for i, d in enumerate(idx):
-        mask = has & (ends < d)
-        if mask.any() and rule(sample.loc[mask], d):
-            return d
-    return None
+def target_ends(dates: pd.DatetimeIndex, horizon_months: int) -> pd.Series:
+    """Realization date of the target opened at each decision date: the decision date horizon_months later on the
+    decision calendar (the date at which rx12's one-year yield is read; src/features/curve.targets). From dates only."""
+    from src.features.calendar import shift_decision_date
+    idx = pd.DatetimeIndex(dates)
+    return pd.Series(pd.DatetimeIndex([shift_decision_date(d, horizon_months) for d in idx]), index=idx)
 
 
-def compute_mde(cfg, sample, real, first_test, preds, base, regime) -> dict:
+def _family_size(root: Path, own_id: str) -> int:
+    reg = root / "hypotheses" / "registry.csv"
+    ids = list(pd.read_csv(reg)["id"]) if reg.exists() else [own_id]
+    return len(set(ids) | {own_id})
+
+
+def _r2_on(y: np.ndarray, X: np.ndarray) -> float:
+    ok = np.isfinite(y) & np.all(np.isfinite(X), axis=1)
+    y, X = y[ok], X[ok]
+    if len(y) <= X.shape[1] + 1 or np.var(y) == 0:
+        return float("nan")
+    _, u = _ols(y, np.column_stack([np.ones(len(y)), X]))
+    return float(1.0 - np.var(u) / np.var(y))
+
+
+def compute_mde(cfg, sample, real, wfd, preds, base, regime, root: Path = ROOT) -> dict:
+    """Minimum detectable effect of the walk-forward test for the design fixed from dates (no target values).
+
+    The simulated design takes the realized origins, the first scored origin and every training-window size from
+    design_from_dates (the walk-forward's own embargo rule), the horizon in origin periods and the Clark-West lags from
+    the config, the predictor and baseline persistence from the features, the R-squared of the predictor term on the
+    baseline features (the recursive CP factor is represented by its forward-rate inputs, which can only raise that
+    R-squared) and one zero-effect extra predictor per further predictor term. alpha is the config alpha divided by
+    the size of the Holm family (hypotheses/registry.csv): Holm's first, strictest step.
+    """
     from src.evaluation import inference as inf
     mc = cfg.get("mde", {})
     rows = sample.loc[real.reindex(sample.index).fillna(False).to_numpy()]
-    if first_test is None or first_test not in rows.index:
+    if wfd.get("first_test") is None:
         return {"status": "not computed: no forecast origin in the realizable sample", "mde_population_r2": None,
                 "detectable": False}
-    base_term = cfg.get("mde", {}).get("predictor_base", preds[0])
+    base_term = mc.get("predictor_base", preds[0])
     x = rows[base_term].to_numpy(dtype=float)
-    mask = cfg.get("mde", {}).get("active_mask_from_regime", False)
-    active = tuple((1.0 - rows[regime].to_numpy(dtype=float)).tolist()) if mask else None
+    mask = mc.get("active_mask_from_regime", False)
+    active = (1.0 - rows[regime].to_numpy(dtype=float)) if mask else None
+    xm = x * active if mask else x
     b_ar = [a for a in (_ar1(rows[c].to_numpy(dtype=float)) for c in base if c in rows.columns) if np.isfinite(a)]
-    design = {"n_origins": int(len(rows)), "first_test": int(rows.index.get_loc(first_test)), "horizon": 4,
+    cpc = cfg.get("features", {}).get("cp", {})
+    bcols = [c for c in base if c != "cp"] + (list(cpc.get("fwd", ["f1", "f2", "f3", "f4", "f5"])) if "cp" in base
+                                               else [])
+    bcols = [c for c in bcols if c in rows.columns]
+    r2b = _r2_on(xm, rows[bcols].to_numpy(dtype=float)) if bcols else 0.0
+    r2b = float(np.clip(r2b, 0.0, 0.95)) if np.isfinite(r2b) else 0.0
+    fam = _family_size(root, cfg["hypothesis_id"])
+    alpha_cfg = float(mc.get("alpha", 0.05))
+    design = {"n_origins": int(wfd["n_origins"]), "first_test": int(wfd["first_test"]),
+              "train_sizes": wfd["train_sizes"],
+              "horizon": int(cfg.get("target", {}).get("horizon_periods", 4)),
               "predictor_ar1": float(np.clip(_ar1(x), -0.99, 0.99)), "n_baseline": len(base),
-              "baseline_ar1": float(np.clip(np.median(b_ar), -0.99, 0.99)) if b_ar else 0.0, "embargo": 0,
+              "baseline_ar1": float(np.clip(np.median(b_ar), -0.99, 0.99)) if b_ar else 0.0,
+              "baseline_r2": r2b if len(base) else 0.0, "n_extra_predictors": max(len(preds) - 1, 0),
               "cw_lags": int(cfg.get("walk_forward", {}).get("cw_lags", 6)),
-              "innov_corr": float(mc.get("innov_corr", 0.0)), "active_mask": active,
-              "require_positive_oos_r2": True}
+              "innov_corr": float(mc.get("innov_corr", 0.0)),
+              "active_mask": tuple(active.tolist()) if mask else None, "require_positive_oos_r2": True}
     out = inf.min_detectable_oos_r2_by_simulation(design, power=float(mc.get("power", 0.8)),
-                                                  alpha=float(mc.get("alpha", 0.05)),
+                                                  alpha=alpha_cfg / fam,
                                                   n_sims=int(mc.get("n_sims", 2000)), seed=int(cfg.get("seed", 0)))
     out["predictor_term_simulated"] = base_term
-    out["note"] = ("design from dates and features only; predictor AR(1) at the decision-date frequency; baseline "
-                   "terms simulated as AR(1) with the median persistence of the real baseline columns; "
-                   "embargo 0 in origin periods equals embargo_days with quarterly origins")
+    out["alpha_config"] = alpha_cfg
+    out["holm_family_size"] = fam
+    out["alpha_rule"] = "config alpha / Holm family size (Holm's first step, the strictest level one hypothesis faces)"
+    out["baseline_r2_columns"] = bcols
+    out["first_origin"] = wfd["first_origin"]
+    out["note"] = ("design from dates and features only: realized origins, first scored origin and every training "
+                   "window from src.models.walkforward.design_from_dates (embargo_days and decision-calendar target "
+                   "ends as in the walk-forward); predictor AR(1) at the decision-date frequency; baseline terms "
+                   "simulated as AR(1) with the median persistence of the real baseline columns, the first one "
+                   "correlated with the predictor term to match baseline_r2")
     return out
 
 
-def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: Path) -> dict:
+def clark_west_size_check(cfg: dict, mde: dict, res, alpha: float) -> dict:
+    """Registered one-sided normal Clark-West p next to the p against this design's simulated null (same design,
+    seed and number of simulations as the MDE). The threshold uses p_conservative = the larger of the two, so a
+    finite-sample over-rejection of the normal test cannot make the clause anti-conservative."""
+    from src.evaluation import inference as inf
+    cw = res.clark_west
+    if not mde.get("design"):
+        return {"status": "not computed: no simulated design", "p_normal": cw["p_value"],
+                "p_conservative": cw["p_value"]}
+    null = inf.cw_null_t(mde["design"], int(cfg.get("mde", {}).get("n_sims", 2000)), int(cfg.get("seed", 0)))
+    out = inf.size_adjusted_cw_p(cw["t_stat"], null, alpha)
+    out["status"] = "ok"
+    out["scored_forecasts_match_design"] = bool(res.n_test == len(mde["design"].get("train_sizes") or ()))
+    return out
+
+
+def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: Path,
+                  tend: pd.Series | None = None) -> dict:
     from src.models.walkforward import count_nonoverlapping
     checks: dict = {}
     out = {"checks": checks, "downgrade": None}
@@ -438,7 +520,7 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
         n_min = int(cfg.get("preconditions", {}).get("ce_min_nonoverlapping", 10))
         ok = sample["ce_documented"].fillna(False).astype(bool) & sample["q_CE"].notna() & real.reindex(
             sample.index).fillna(False)
-        n = count_nonoverlapping(sample.index[ok.to_numpy()], 12)
+        n = count_nonoverlapping(sample.index[ok.to_numpy()], 12, target_end=tend)
         checks["ce_documented_origins"] = {"status": "pass" if n >= n_min else "fail_downgrade",
                                            "n_nonoverlapping_documented": n, "required": n_min,
                                            "first_documented_origin": sample.index[ok.to_numpy()].min()
@@ -456,14 +538,15 @@ def _curve_contract(pit) -> dict:
     return curve.check_svensson(p, y)
 
 
-def effective_sample(data: pd.DataFrame, regime: str, root: Path) -> dict:
+def effective_sample(data: pd.DataFrame, regime: str, root: Path, tend: pd.Series | None = None) -> dict:
     from src.models.walkforward import count_nonoverlapping, load_policy_cycles
     r = data.index[data["rx12"].notna().to_numpy()]
     r0 = data.index[(data["rx12"].notna() & (data[regime] == 0)).to_numpy()]
     cycles = load_policy_cycles(root / "governance" / "policy_cycles.yaml")
     covered = [c["name"] for c in cycles if ((r >= c["start"]) & (r <= c["end"])).any()]
-    return {"n_realized_origins": len(r), "T_over_h": len(r) / 4.0, "n_nonoverlapping": count_nonoverlapping(r, 12),
-            "n_nonoverlapping_regime0": count_nonoverlapping(r0, 12), "n_regime0_origins": len(r0),
+    return {"n_realized_origins": len(r), "T_over_h": len(r) / 4.0,
+            "n_nonoverlapping": count_nonoverlapping(r, 12, target_end=tend),
+            "n_nonoverlapping_regime0": count_nonoverlapping(r0, 12, target_end=tend), "n_regime0_origins": len(r0),
             "policy_cycles_covered": covered, "n_policy_cycles_covered": len(covered)}
 
 
@@ -479,7 +562,10 @@ def _mean_with_nw(y: np.ndarray, lags: int) -> dict:
             "note": "unconditional mean of rx12 over realized development origins: premium, not mispricing"}
 
 
-def coefficient_inference(cfg, data, base, preds, regime, alpha) -> dict:
+REGISTERED_METHODS = ("newey_west", "hodrick_1b", "nonoverlap_january")
+
+
+def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series | None = None) -> dict:
     from src.evaluation import inference as inf
     ic = cfg.get("inference", {})
     nw_lags = int(ic.get("nw_lags", 6))
@@ -502,17 +588,28 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha) -> dict:
         hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
         methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
         hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
-               "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12)"}
+               "null_resid": hr["null_resid"],
+               "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12); "
+                       "null_resid 'demean' is the joint null that nothing predicts (Hodrick 1992); the sign test "
+                       "never decides on Hodrick 1B alone (largest p across methods)"}
     elif len(blk):
         hod = {"status": "not computed: rows not contiguous or too few", "n_rows": len(blk)}
     out["hodrick_1b"] = hod
     try:
-        no = inf.nonoverlap_ols(y, X, ins.index, month=int(ic.get("nonoverlap_month", 1)))
+        no = inf.nonoverlap_ols(y, X, ins.index, month=int(ic.get("nonoverlap_month", 1)),
+                                horizon_months=int(cfg.get("target", {}).get("horizon_months", 12)), target_end=tend)
         methods["nonoverlap_january"] = {"beta": no["beta"], "cov": no["cov"], "dof": no["dof"]}
         out["nonoverlap_january"] = {"status": "ok", "n": no["n"], "dof": no["dof"], "month": no["month"]}
     except ValueError as exc:
         out["nonoverlap_january"] = {"status": f"not computed: {exc}"}
-    # per sign term: estimate, se, t and one-sided p in the registered direction, per method
+    # persistence, Stambaugh and IVX on the contiguous block
+    pers = _persistence(cfg, data, blk if len(blk) else data, preds, regime, terms, alpha)
+    out["persistence"] = pers
+    use_ivx = bool(pers.get("required") or pers.get("ivx_always"))
+    # per sign term: estimate, se, t and one-sided p in the registered direction, per method; the most conservative
+    # inference is the largest one-sided p, each p from its own reference distribution (Student t for the
+    # non-overlapping regression, normal for Newey-West and Hodrick 1B, the conservative directional IVX p); a
+    # registered method that could not be computed enters with p = 1
     out["terms"] = {}
     for tname, spec in terms.items():
         idx = [names.index(c) for c in spec["columns"]]
@@ -522,14 +619,25 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha) -> dict:
             est, se = _combo(np.asarray(d["beta"]), np.asarray(d["cov"]), idx)
             t = sgn * est / se if se > 0 else float("nan")
             per[meth] = {"estimate": est, "se": se, "t_registered_direction": t,
-                         "p_one_sided": _p_one_sided(t, d["dof"])}
-        mc_name, mc_t = inf.most_conservative({k: v["t_registered_direction"] for k, v in per.items()})
-        p_max = max((v["p_one_sided"] for v in per.values() if np.isfinite(v["p_one_sided"])), default=float("nan"))
+                         "p_one_sided": _p_one_sided(t, d["dof"]),
+                         "reference": f"Student t, {d['dof']} dof" if d["dof"] else "standard normal"}
+        pvals = {k: (per[k]["p_one_sided"] if k in per else float("nan")) for k in REGISTERED_METHODS}
+        if use_ivx:
+            iv = ((pers.get("by_term") or {}).get(tname) or {}).get("ivx") or {}
+            key = "p_sign_positive" if spec["direction"] == "positive" else "p_sign_negative"
+            pvals["ivx"] = iv.get(key, float("nan"))
+        mc_name, mc_p = inf.most_conservative(pvals)
         out["terms"][tname] = {"columns": spec["columns"], "direction": spec["direction"],
                                "test": spec.get("test", "significance"), "methods": per,
-                               "most_conservative": {"method": mc_name, "t": mc_t, "p_one_sided_max": p_max}}
-    # persistence, Stambaugh and IVX on the contiguous block
-    out["persistence"] = _persistence(cfg, data, blk if len(blk) else data, preds, regime, terms, alpha)
+                               "most_conservative": {
+                                   "method": mc_name, "p_one_sided": mc_p,
+                                   "t_normal_equivalent": inf.normal_equivalent_t(mc_p),
+                                   "t_method": per.get(mc_name, {}).get("t_registered_direction", float("nan")),
+                                   "p_by_method": pvals,
+                                   "missing_methods": [k for k, v in pvals.items() if not np.isfinite(v)],
+                                   "rule": "largest one-sided p across the registered methods"
+                                           + (" and IVX" if use_ivx else "")
+                                           + " (missing p = 1); t_normal_equivalent = Phi^-1(1 - p)"}}
     return out
 
 
@@ -599,10 +707,55 @@ def subperiod_signs(cfg, data, base, preds, regime) -> list[dict]:
     return rows
 
 
-def loco_table(cfg, table: pd.DataFrame, preds, alpha) -> dict:
+def loco_cw_size_checks(cfg, mde, sample, real, rule, emb, tend, cycles, drop, table, alpha) -> dict:
+    """Per deleted cycle: the Clark-West p against the simulated null of the reduced design: the MDE's dates-based
+    design with that cycle's origins excluded (they keep their place in time, so the gap is not treated as adjacent
+    periods). Returns {cycle: size_adjusted_cw_p result}; p_conservative is NaN where the null cannot be simulated."""
+    from src.evaluation import inference as inf
+    from src.models import walkforward as wf
+    out = {}
+    if not mde.get("design"):
+        return out
+    base = dict(mde["design"])
+    hm = int(cfg.get("target", {}).get("horizon_months", 12))
+    n_sims, seed = int(cfg.get("mde", {}).get("n_sims", 2000)), int(cfg.get("seed", 0))
+    idx = sample.index
+    ends = wf.target_end_dates(idx, hm, tend)
+    for r in table.to_dict("records"):
+        if r.get("status") != "ok":
+            continue
+        start, end = pd.Timestamp(r["start"]), pd.Timestamp(r["end"])
+        if drop == "origin":
+            gone = np.asarray((idx >= start) & (idx <= end))
+        else:
+            gone = np.asarray(idx <= end) & np.asarray(ends >= start)
+        try:
+            des = wf.design_from_dates(sample, real, hm, rule, embargo_days=emb, target_end=tend,
+                                       exclude=pd.Series(gone, index=idx))
+            if des.get("first_test") is None:
+                raise ValueError("no scored origin")
+            if des["n_origins"] != base["n_origins"]:
+                raise ValueError("origin grid differs from the MDE design")
+            d = {**base, "first_test": des["first_test"], "train_sizes": des["train_sizes"],
+                 "included": des["included"]}
+            res = inf.size_adjusted_cw_p(r["cw_t"], inf.cw_null_t(d, n_sims, seed), alpha)
+            res["status"] = "ok"
+            res["first_origin_matches"] = bool(des["first_origin"] == r["first_origin"])
+        except (ValueError, KeyError) as exc:
+            res = {"status": f"not computed: {exc}", "p_conservative": float("nan")}
+        out[r["cycle"]] = res
+    return out
+
+
+def loco_table(cfg, table: pd.DataFrame, preds, alpha, size_p: dict | None = None) -> dict:
     terms = _sign_terms(cfg, preds)
     rows = []
     for r in table.to_dict("records"):
+        if size_p is not None and r.get("status") == "ok":
+            chk = size_p.get(r["cycle"], {})
+            r["cw_p_normal"] = r["cw_p"]
+            r["cw_p_simulated_null"] = chk.get("p_simulated_null")
+            r["cw_p"] = _p_max([r["cw_p"], chk.get("p_conservative")])
         ok = r["status"] == "ok" and np.isfinite(r["oos_r2"]) and r["oos_r2"] > 0 and r["cw_p"] < alpha
         for tname, spec in terms.items():
             est = sum(r.get(f"beta_{c}", np.nan) for c in spec["columns"])
@@ -612,17 +765,19 @@ def loco_table(cfg, table: pd.DataFrame, preds, alpha) -> dict:
         rows.append(r)
     return {"drop": cfg.get("loco", {}).get("drop", "window"), "rows": rows,
             "all_survive": bool(rows and all(r["survives"] for r in rows)),
-            "rule": "each deletion keeps OOS R2 > 0, Clark-West p < alpha and every registered sign "
+            "rule": "each deletion keeps OOS R2 > 0, Clark-West p < alpha (p = max(normal p, p under the simulated "
+                    "null of the reduced design); a deletion whose null cannot be simulated counts as p = 1) and every "
+                    "registered sign "
                     "(full-sample OLS on the reduced data); a deletion that leaves no forecast counts as not surviving"}
 
 
-def _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp) -> dict:
+def _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp, tend=None) -> dict:
     from src.models import walkforward as wf
     b0 = [c for c in base if c != "gap_x_K"]
     cols = list(dict.fromkeys(["rx12"] + base + [regime] + (fwd + aux if use_cp else [])))
     try:
-        r = wf.walk_forward(data[cols], "rx12", b0, ["gap_x_K"], 12, rule, embargo_days=emb, cw_lags=cwl,
-                            feature_fn=fn)
+        r = wf.walk_forward(data[cols], "rx12", b0, ["gap_x_K"], 12, rule, embargo_days=emb, target_end=tend,
+                            cw_lags=cwl, feature_fn=fn)
         return {"restricted": b0, "added": ["gap_x_K"], "oos_r2": r.oos_r2, "clark_west": r.clark_west,
                 "n_test": r.n_test,
                 "reading": "if this passes and the q terms do not, report 'price squeeze matters, distribution "
@@ -634,11 +789,13 @@ def _unweighted(data, base, cfg, rule, emb, cwl, fn, regime, fwd, aux, use_cp) -
 def evaluate_threshold(cfg, m, alpha) -> tuple[dict, float]:
     kind = cfg.get("threshold", {}).get("kind")
     wfm, co = m["walk_forward"], m["coefficients"]
-    cw_p = wfm["clark_west"]["p_value"]
+    cw_p = (wfm.get("clark_west_size_check") or {}).get("p_conservative", wfm["clark_west"]["p_value"])
     cl = {}
     cl["oos_r2_positive"] = {"pass": bool(wfm["oos_r2"] > 0), "value": wfm["oos_r2"], "rule": "OOS R2 > 0"}
-    cl["clark_west"] = {"pass": bool(np.isfinite(cw_p) and cw_p < alpha), "value": cw_p,
-                        "rule": f"one-sided Clark-West p < {alpha}"}
+    cl["clark_west"] = {"pass": bool(cw_p is not None and np.isfinite(cw_p) and cw_p < alpha), "value": cw_p,
+                        "p_normal": wfm["clark_west"]["p_value"],
+                        "rule": f"one-sided Clark-West p < {alpha}, p = max(normal p, p under the simulated null of "
+                                "this design) (src.evaluation.inference.size_adjusted_cw_p)"}
     sign_ps = []
     pers = co.get("persistence", {})
     for tname, t in co["terms"].items():
@@ -650,22 +807,20 @@ def evaluate_threshold(cfg, m, alpha) -> tuple[dict, float]:
                                    "rule": f"OLS point estimate of {'+'.join(t['columns'])} "
                                            f"{'> 0' if t['direction'] == 'positive' else '<= 0'}"}
             continue
-        ps = [v["p_one_sided"] for v in t["methods"].values()]
-        extra = {}
+        mc = t["most_conservative"]
+        ps = [mc["p_one_sided"]]
+        extra = {"most_conservative_method": mc["method"]}
         bt = (pers.get("by_term") or {}).get(tname, {})
         if pers.get("required") or pers.get("ivx_always"):
-            iv = bt.get("ivx", {})
-            key = "p_sign_positive" if t["direction"] == "positive" else "p_sign_negative"
-            ps.append(iv.get(key, float("nan")))
-            extra["ivx_directional_p"] = iv.get(key)
+            extra["ivx_directional_p"] = mc["p_by_method"].get("ivx")
             if pers.get("required"):
                 stb = bt.get("stambaugh", {})
                 bc = stb.get("beta_corrected", float("nan"))
                 extra["stambaugh_beta_corrected"] = bc
                 ps.append(0.0 if (np.isfinite(bc) and (bc > 0) == (t["direction"] == "positive")) else 1.0)
-        pmax = float(max(ps)) if ps and all(np.isfinite(ps)) else float("nan")
+        pmax = _p_max(ps)
         sign_ps.append(pmax)
-        cl[f"sign_{tname}"] = {"pass": bool(np.isfinite(pmax) and pmax < alpha), "value": pmax, **extra,
+        cl[f"sign_{tname}"] = {"pass": bool(pmax < alpha), "value": pmax, **extra,
                                "rule": f"{t['direction']} at one-sided {alpha}: largest one-sided p across Newey-West, "
                                        "Hodrick 1B, non-overlapping January" + (" and IVX (and Stambaugh-corrected "
                                        "sign)" if pers.get("required") or pers.get("ivx_always") else "")}
@@ -674,20 +829,20 @@ def evaluate_threshold(cfg, m, alpha) -> tuple[dict, float]:
         cl["subperiod_signs"] = {"pass": bool(sp and all(s["positive"] for s in sp)),
                                  "value": {s["name"]: s["beta"] for s in sp},
                                  "rule": "point estimate > 0 on regime-0 dates of each subperiod that has data"}
-        t = list(co["terms"].values())[0]["most_conservative"]["t"]
-        cl["t_above_promotion"] = {"pass": bool(np.isfinite(t) and t > float(cfg["inference"].get("t_promotion", 3.0))),
-                                   "value": t, "rule": "most conservative t > 3.0 (spec promotion gate)"}
+        t = list(co["terms"].values())[0]["most_conservative"]["t_normal_equivalent"]
+        tp = float(cfg["inference"].get("t_promotion", 3.0))
+        cl["t_above_promotion"] = {"pass": bool(np.isfinite(t) and t > tp), "value": t,
+                                   "rule": f"normal-equivalent t of the most conservative one-sided p > {tp} (spec "
+                                           "promotion gate; never above any single method's t)"}
     cl["loco"] = {"pass": m["loco"]["all_survive"], "value": {r["cycle"]: r["survives"] for r in m["loco"]["rows"]},
                   "rule": m["loco"]["rule"]}
     own = [cw_p] + sign_ps
-    own_p = float(max(own)) if cfg.get("holm", {}).get("pvalue", "iut_max") == "iut_max" else float(cw_p)
-    if not np.isfinite(own_p):
-        own_p = 1.0
+    own_p = _p_max(own) if cfg.get("holm", {}).get("pvalue", "iut_max") == "iut_max" else _p_max([cw_p])
     return {"kind": kind, "alpha": alpha, "clauses": cl}, own_p
 
 
 def promotion_gate(cfg, m) -> dict:
-    ts = {k: v["most_conservative"]["t"] for k, v in m["coefficients"]["terms"].items()
+    ts = {k: v["most_conservative"]["t_normal_equivalent"] for k, v in m["coefficients"]["terms"].items()
           if v.get("test", "significance") == "significance"}
     sp = [s for s in m["subperiods"] if s.get("has_data")]
     return {"t_above_3": {k: bool(np.isfinite(t) and t > 3.0) for k, t in ts.items()},
