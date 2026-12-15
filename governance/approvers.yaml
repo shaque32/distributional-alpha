@@ -9,3 +9,8 @@ approvers:
       # GitHub's private commit email for this account follows the documented pattern
       # <id>+<login>@users.noreply.github.com. Add your public commit email here if you use one.
       - 7251261+arshNY@users.noreply.github.com
+  - github_login: shaque32
+    github_user_id: 196110499
+    # Added 2026-12-15 at Arsh's direction (Gate 0 decision card: "shaque32 is my account"). Repository owner.
+    emails:
+      - 196110499+shaque32@users.noreply.github.com
