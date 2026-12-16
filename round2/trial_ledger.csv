@@ -1,0 +1,5 @@
+trial,round,run_id,hypothesis_id,kind,confirmatory,reads_targets,git_sha,timestamp,run_dir,note
+1,1,C1,H-rates_front_end-01,confirmatory,True,True,,,experiments/C1/runs/20261216T033935Z,Round 1 (seeded)
+2,1,C2,H-fiscal_inflation-02,confirmatory,True,True,,,experiments/C2/runs/20261216T034055Z,Round 1 (seeded)
+3,1,C1x_h15,H-rates_front_end-01,exploratory,False,True,,,experiments/C1x_h15/runs/20261216T035133Z,Round 1 (seeded)
+4,1,C2x_residual_core,H-fiscal_inflation-02,exploratory,False,True,,,experiments/C2x_residual_core/runs/20261216T035223Z,Round 1 (seeded)
