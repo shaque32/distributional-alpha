@@ -16,7 +16,7 @@ from src.ingestion import bls_cps_earnings as E
 from src.ingestion import common as C
 from src.ingestion import release_calendar as RC
 from src.ingestion.registry import get
-from tests.test_pipeline_synthetic import (DATA_FILES, HOLDOUT, SITE, SYNTHETIC_LABEL, FakeTransport, World, fetcher,
+from tests.test_pipeline_synthetic import (CPI_ITEMS_R2, DATA_FILES, HOLDOUT, SITE, SYNTHETIC_LABEL, FakeTransport, World, fetcher,
                                            labstat_data, make_root)
 
 NOW = pd.Timestamp("2026-12-15 12:00")
@@ -160,7 +160,8 @@ def test_cpi_values_come_from_the_configured_files_and_every_series_must_be_foun
     rows = get("BLS_CPI", root=root, fetcher=fetcher(tr), now=NOW).ingest()
     fetched = {u.rsplit("/", 1)[-1] for u in tr.requests if ".data." in u}
     assert fetched == {k.split("/")[1] for k in DATA_FILES if k.startswith("cu/")}    # never cu.data.0.Current
-    assert set(rows["series_id"]) == {n for k, v in DATA_FILES.items() if k.startswith("cu/") for n in v}
+    assert set(rows["series_id"]) == {n for k, v in DATA_FILES.items() if k.startswith("cu/") for n in v
+                                      if n not in CPI_ITEMS_R2}     # Round 2 items belong to BLS_CPI_R2
     # a resolved series absent from every configured file stops the rebuild
     root = make_root(tmp_path / "missing")
     tr = FakeTransport(world)

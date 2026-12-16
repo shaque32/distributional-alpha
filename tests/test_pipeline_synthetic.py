@@ -53,6 +53,24 @@ CPI_ITEMS = {  # canonical -> (synthetic id, item_name)
     "CPI_U_NSA_RENT_PRIMARY": ("SYNTHCU0007", "Rent of primary residence"),
     "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY": ("SYNTHCU0008", "All items less food, shelter, and energy"),
 }
+# Round 2 (spec v4 Wave R2): extra CPI item and CES industry series, drawn from their own generator so that the
+# Round 1 fixtures keep their values
+CPI_ITEMS_R2 = {"CPI_U_NSA_SHELTER": ("SYNTHCU0009", "Shelter")}
+CES_R2 = {  # canonical -> (supersector, industry code, industry name, data type code, title stem)
+    "CES_PRIVATE_PNS_AHE_SA": ("05", "05000000", "Total private", "08",
+                               "Average hourly earnings of production and nonsupervisory employees"),
+    "CES_PRIVATE_PNS_EMP_SA": ("05", "05000000", "Total private", "06",
+                               "Production and nonsupervisory employees, thousands"),
+    "CES_RETAIL_PNS_AHE_SA": ("42", "42000000", "Retail trade", "08",
+                              "Average hourly earnings of production and nonsupervisory employees"),
+    "CES_RETAIL_PNS_EMP_SA": ("42", "42000000", "Retail trade", "06", "Production and nonsupervisory employees, thousands"),
+    "CES_LH_PNS_AHE_SA": ("70", "70000000", "Leisure and hospitality", "08",
+                          "Average hourly earnings of production and nonsupervisory employees"),
+    "CES_LH_PNS_EMP_SA": ("70", "70000000", "Leisure and hospitality", "06",
+                          "Production and nonsupervisory employees, thousands"),
+    "CES_LH_ALL_EMP_SA": ("70", "70000000", "Leisure and hospitality", "01", "All employees, thousands"),
+    "CES_RETAIL_ALL_EMP_SA": ("42", "42000000", "Retail trade", "01", "All employees, thousands"),
+}
 CE_ITEMS = {"TOTAL": "Average annual expenditures", "FOOD_HOME": "Food at home", "NATURAL_GAS": "Natural gas",
             "ELECTRICITY": "Electricity", "FUEL_OIL_OTHER": "Fuel oil and other fuels",
             "GASOLINE": "Gasoline, other fuels, and motor oil", "RENTED_DWELLINGS": "Rented dwellings"}
@@ -79,13 +97,19 @@ def labstat_data(rows: list[tuple[str, int, str, str]]) -> bytes:
 # LABSTAT data files served by the fake transport: path -> canonical series in it (decoys added in World.data_file).
 DATA_FILES = {
     "cu/cu.data.11.USFoodBeverage": ["CPI_U_NSA_FOOD_HOME"],
-    "cu/cu.data.12.USHousing": ["CPI_U_NSA_HH_ENERGY", "CPI_U_NSA_RENT_PRIMARY"],
+    "cu/cu.data.12.USHousing": ["CPI_U_NSA_HH_ENERGY", "CPI_U_NSA_RENT_PRIMARY", "CPI_U_NSA_SHELTER"],
     "cu/cu.data.14.USTransportation": ["CPI_U_NSA_MOTOR_FUEL"],
     "cu/cu.data.20.USCommoditiesServicesSpecial": ["CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_ENERGY",
                                                    "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY"],
     "le/le.data.1.AllData": ["LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"],
     "ce/ce.data.00a.TotalNonfarm.Employment": ["CES_TOTAL_NONFARM_SA"],
     "ln/ln.data.1.AllData": ["CPS_UNEMPLOYMENT_RATE_SA"],
+    "ce/ce.data.05a.TotalPrivate.Employment": ["CES_PRIVATE_PNS_EMP_SA"],
+    "ce/ce.data.05c.TotalPrivate.ProductionEmployeeHoursAndEarnings": ["CES_PRIVATE_PNS_AHE_SA"],
+    "ce/ce.data.42a.RetailTrade.Employment": ["CES_RETAIL_PNS_EMP_SA", "CES_RETAIL_ALL_EMP_SA"],
+    "ce/ce.data.42c.RetailTrade.ProductionEmployeeHoursAndEarnings": ["CES_RETAIL_PNS_AHE_SA"],
+    "ce/ce.data.70a.LeisureAndHospitality.Employment": ["CES_LH_PNS_EMP_SA", "CES_LH_ALL_EMP_SA"],
+    "ce/ce.data.70c.LeisureAndHospitality.ProductionEmployeeHoursAndEarnings": ["CES_LH_PNS_AHE_SA"],
 }
 # listed in the directories but not configured in sources.yaml (never fetched)
 UNUSED_DATA_FILES = ["cu/cu.data.0.Current", "le/le.data.0.Current", "ce/ce.data.0.AllCESSeries"]
@@ -150,6 +174,12 @@ class World:
             for it, sh in shares.items():
                 self._add(f"CE_{it}_{q}", pd.Series(tot * sh * np.exp(rng.normal(0, 0.03, len(a_idx))), a_idx), "A")
         self.rng = rng
+        r2 = np.random.default_rng(self.seed + 1000)
+        self._add("CPI_U_NSA_SHELTER", pd.Series(core * np.exp(np.cumsum(r2.normal(0, 0.003, len(m_idx)))), m_idx),
+                  "M")
+        for k, (_, _, _, dt, _) in CES_R2.items():
+            lvl = 10.0 if dt == "08" else 5000.0
+            self._add(k, pd.Series(lvl * np.exp(np.cumsum(r2.normal(0.002, 0.003, len(m_idx)))), m_idx), "M")
 
     def _add(self, name, s, f):
         if f == "Q" or name.startswith("CE_"):
@@ -158,17 +188,17 @@ class World:
             s = s.round(4) if name != "CPS_UNEMPLOYMENT_RATE_SA" else s.round(1)
         self.series[name] = s
         self.freq[name] = f
-        if name in CPI_ITEMS:
-            self.ids[name] = CPI_ITEMS[name][0]
+        if name in CPI_ITEMS or name in CPI_ITEMS_R2:
+            self.ids[name] = {**CPI_ITEMS, **CPI_ITEMS_R2}[name][0]
         else:
             self.ids[name] = "SYNTH" + "".join(ch for ch in name if ch.isalnum())[:20]
 
     # ---- BLS-like files -----------------------------------------------------------------------------------------
     def files(self) -> dict[str, bytes]:
         f = {}
-        cu_rows = [[CPI_ITEMS[k][0], "0000", f"I{i}", "U", "R", "S", "", f"{n} in U.S. city average, all urban "
+        cu_rows = [[sid, "0000", f"I{i}", "U", "R", "S", "", f"{n} in U.S. city average, all urban "
                     "consumers, not seasonally adjusted", "", self.start, "M01", self.end, "M12"]
-                   for i, (k, (sid, n)) in enumerate(CPI_ITEMS.items())]
+                   for i, (k, (sid, n)) in enumerate({**CPI_ITEMS, **CPI_ITEMS_R2}.items())]
         cu_rows += [["SYNTHCU9001", "0000", "I0", "S", "R", "S", "", "All items, seasonally adjusted (decoy)", "",
                      self.start, "M01", self.end, "M12"],
                     ["SYNTHCU9002", "0000", "I0", "U", "S", "S", "", "All items semiannual (decoy)", "",
@@ -179,7 +209,8 @@ class World:
                                  "base_period", "series_title", "footnote_codes", "begin_year", "begin_period",
                                  "end_year", "end_period"], cu_rows, trailing_tab=True)
         f["cu/cu.item"] = tsv(["item_code", "item_name", "display_level", "selectable", "sort_sequence"],
-                              [[f"I{i}", n, 0, "T", i] for i, (k, (sid, n)) in enumerate(CPI_ITEMS.items())])
+                              [[f"I{i}", n, 0, "T", i] for i, (k, (sid, n)) in
+                               enumerate({**CPI_ITEMS, **CPI_ITEMS_R2}.items())])
         f["cu/cu.area"] = tsv(["area_code", "area_name", "display_level", "selectable", "sort_sequence"],
                               [["0000", "U.S. city average", 0, "T", 1], ["A100", "Synthetic region", 1, "T", 2]])
         ft = "Employed full time, Wage and salary workers"
@@ -207,13 +238,21 @@ class World:
                                  ["SYNTHCE9003", "00", "00000000", "25", "S", "All employees, quarterly averages, "
                                   "thousands, total nonfarm, seasonally adjusted"],
                                  ["SYNTHCE9004", "00", "00000000", "26", "S", "All employees, 3-month average change, "
-                                  "thousands, total nonfarm, seasonally adjusted"]])
+                                  "thousands, total nonfarm, seasonally adjusted"]]
+                                + [[self.ids[k], sup, ind, dt, "S", f"{stem}, {nm.lower()}, seasonally adjusted"]
+                                   for k, (sup, ind, nm, dt, stem) in CES_R2.items()]
+                                + [[f"SYNTHCE8{j}", sup, ind, dt, "U", f"{stem}, {nm.lower()}, not seasonally adjusted"]
+                                   for j, (k, (sup, ind, nm, dt, stem)) in enumerate(CES_R2.items())])
         f["ce/ce.industry"] = tsv(["industry_code", "naics_code", "publishing_status", "industry_name",
                                    "display_level", "selectable", "sort_sequence"],
                                   [["00000000", "-", "A", "Total nonfarm", 0, "T", 1],
-                                   ["05000000", "-", "A", "Total private", 1, "T", 2]])
+                                   ["05000000", "-", "A", "Total private", 1, "T", 2],
+                                   ["42000000", "-", "A", "Retail trade", 2, "T", 3],
+                                   ["70000000", "-", "A", "Leisure and hospitality", 2, "T", 4]])
         f["ce/ce.datatype"] = tsv(["data_type_code", "data_type_text"],
                                   [["01", "ALL EMPLOYEES, THOUSANDS"],
+                                   ["06", "PRODUCTION AND NONSUPERVISORY EMPLOYEES, THOUSANDS"],
+                                   ["08", "AVERAGE HOURLY EARNINGS OF PRODUCTION AND NONSUPERVISORY EMPLOYEES"],
                                    ["25", "ALL EMPLOYEES, QUARTERLY AVERAGES, THOUSANDS"],
                                    ["26", "ALL EMPLOYEES, 3-MONTH AVERAGE CHANGE, THOUSANDS"]])
         f["ln/ln.series"] = tsv(["series_id", "lfst_code", "periodicity_code", "series_title", "ages_code",

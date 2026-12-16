@@ -1,0 +1,535 @@
+{
+ "card_id": "R2-credit-01",
+ "test_id": "R2-credit-01:stage_a",
+ "version": 1,
+ "version_for_test": 1,
+ "lever_changed": "initial design",
+ "design_file": "round2/designs/R2-credit-01__stage_a.json",
+ "design_provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1985-09-20..2023-09-20 (quarterly)",
+  "horizon_months": 3,
+  "first_test_rule": "40 quarters",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "d12u",
+   "real_pay"
+  ],
+  "spanning_terms_dropped": [
+   "lagged one-quarter charge-off change (series not loaded before Gate 1)"
+  ],
+  "spanning_obs": 153,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ },
+ "git_sha": "7dd285013b131f5eb7e9a139221ef05c416fda59",
+ "reads_targets": false,
+ "plausible_oos_r2": 0.03,
+ "plausible_justification": "No published study reports the out-of-sample increment of a rent-minus-pay measure for charge-off rates, so the figure is bounded from studies of what a whole macro information set achieves. (1) Kim and Son (2023, MPRA 116880, Table A4): for the average consumer-loan net charge-off rate of all U.S. bank holding companies, one quarter ahead, recursive out-of-sample forecasts from an autoregression augmented with latent factors from 237 macro series have root mean square prediction errors of 0.937 to 1.004 times the random walk's (0.954 with one partial-least-squares factor), while the plain aut",
+ "result": {
+  "design": {
+   "n_origins": 153,
+   "first_test": 40,
+   "horizon": 1,
+   "predictor_ar1": 0.9111,
+   "nonoverlap_step": 1,
+   "n_baseline": 3,
+   "baseline_ar1": 0.673,
+   "baseline_r2": 0.0931,
+   "cycles": [
+    [
+     40,
+     62
+    ],
+    [
+     62,
+     75
+    ],
+    [
+     75,
+     88
+    ],
+    [
+     88,
+     121
+    ],
+    [
+     121,
+     136
+    ],
+    [
+     136,
+     146
+    ],
+    [
+     146,
+     153
+    ]
+   ],
+   "subperiods": [
+    [
+     0,
+     51
+    ],
+    [
+     51,
+     102
+    ],
+    [
+     102,
+     153
+    ]
+   ],
+   "family_size": 5,
+   "n_full_extra": 0,
+   "full_extra_ar1": 0.9,
+   "full_extra_r2": 0.0,
+   "min_train": null,
+   "alpha": 0.05,
+   "t_promotion": 3.0,
+   "innov_corr": 0.0,
+   "nonoverlap_offset": 0,
+   "ivx": null,
+   "cycle_names": [
+    "mid_1995_2000",
+    "easing_2001_2003",
+    "tightening_2004_2006",
+    "easing_zlb_2007_2015",
+    "tightening_2015_2018",
+    "easing_2019_2021",
+    "tightening_2022_2023"
+   ],
+   "subperiod_names": [
+    "1985-09..1998-03",
+    "1998-06..2010-12",
+    "2011-03..2023-09"
+   ],
+   "notes": {}
+  },
+  "n_sims": 1000,
+  "seed": 20261216,
+  "power_target": 0.8,
+  "power_target_mc_adjusted": 0.8208059355150223,
+  "mc_confidence": 0.95,
+  "critical_values": {
+   "full": {
+    "alpha": 0.01,
+    "nominal": 2.3263478740408408,
+    "used": 2.3263478740408408,
+    "size_nominal": 0.006,
+    "size_used": 0.006,
+    "size_adjusted": false,
+    "holm_family_size": 5
+   },
+   "mid_1995_2000": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.042,
+    "size_used": 0.039,
+    "size_adjusted": false
+   },
+   "easing_2001_2003": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.031,
+    "size_used": 0.028,
+    "size_adjusted": false
+   },
+   "tightening_2004_2006": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.031,
+    "size_used": 0.029,
+    "size_adjusted": false
+   },
+   "easing_zlb_2007_2015": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.03,
+    "size_used": 0.028,
+    "size_adjusted": false
+   },
+   "tightening_2015_2018": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.03,
+    "size_used": 0.027,
+    "size_adjusted": false
+   },
+   "easing_2019_2021": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.033,
+    "size_used": 0.03,
+    "size_adjusted": false
+   },
+   "tightening_2022_2023": {
+    "alpha": 0.05,
+    "nominal": 1.6448536269514729,
+    "used": 1.6448536269514729,
+    "size_nominal": 0.032,
+    "size_used": 0.03,
+    "size_adjusted": false
+   }
+  },
+  "effect_map": {
+   "Vz": 5.9633618914466355,
+   "Ve": 0.9966532743004886,
+   "Cze": 0.0051618385631274554,
+   "qz_u": 5.963361891446634,
+   "qz_r": 0.5484067533946084,
+   "qze_u": 0.005161838563127641,
+   "qze_r": 0.0011712792609176858,
+   "qe_u": 1.1010424645467784e-05,
+   "qe_r": 8.06960539706572e-06,
+   "T": 200000,
+   "seed": 7
+  },
+  "plausible_oos_r2": 0.03,
+  "at_plausible": {
+   "incremental_population_r2": 0.059820556640625,
+   "beta": 0.1078389904840601,
+   "power_all": 0.177,
+   "power_wf_cw": 0.384,
+   "power_coef_t3": 0.301,
+   "power_subperiods": 0.675,
+   "power_loco": 0.303,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.030049959270566418,
+   "mean_oos_r2": 0.035063014302897356,
+   "loco_by_cycle": {
+    "mid_1995_2000": 0.53,
+    "easing_2001_2003": 0.578,
+    "tightening_2004_2006": 0.569,
+    "easing_zlb_2007_2015": 0.475,
+    "tightening_2015_2018": 0.552,
+    "easing_2019_2021": 0.584,
+    "tightening_2022_2023": 0.591
+   }
+  },
+  "power_at_plausible": 0.177,
+  "passes_power_gate": false,
+  "pass_rule": "power at the plausible effect >= power_target_mc_adjusted",
+  "power_at_population_r2_equal_to_plausible": 0.041,
+  "mde": {
+   "incremental_population_r2": 0.184375,
+   "beta": 0.20564776388605271,
+   "power_all": 0.823,
+   "power_wf_cw": 0.924,
+   "power_coef_t3": 0.927,
+   "power_subperiods": 0.954,
+   "power_loco": 0.871,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.15224258891514553,
+   "mean_oos_r2": 0.15760495392922882,
+   "loco_by_cycle": {
+    "mid_1995_2000": 0.933,
+    "easing_2001_2003": 0.965,
+    "tightening_2004_2006": 0.959,
+    "easing_zlb_2007_2015": 0.926,
+    "tightening_2015_2018": 0.954,
+    "easing_2019_2021": 0.963,
+    "tightening_2022_2023": 0.961
+   }
+  },
+  "mde_incremental_population_r2": 0.184375,
+  "mde_median_oos_r2": 0.15224258891514553,
+  "mde_reached": true,
+  "grid_top": 0.9,
+  "equivalence_bound_incremental_population_r2": 0.184375,
+  "equivalence_bound_median_oos_r2": 0.15224258891514553,
+  "size_full_threshold": 0.001,
+  "scanned": [
+   {
+    "incremental_population_r2": 0.0,
+    "beta": 0.0,
+    "power_all": 0.001,
+    "power_wf_cw": 0.006,
+    "power_coef_t3": 0.001,
+    "power_subperiods": 0.117,
+    "power_loco": 0.001,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.01925394101843847,
+    "mean_oos_r2": -0.021705819562226964,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.016,
+     "easing_2001_2003": 0.012,
+     "tightening_2004_2006": 0.01,
+     "easing_zlb_2007_2015": 0.011,
+     "tightening_2015_2018": 0.012,
+     "easing_2019_2021": 0.012,
+     "tightening_2022_2023": 0.01
+    }
+   },
+   {
+    "incremental_population_r2": 0.0025,
+    "beta": 0.020743802680976323,
+    "power_all": 0.002,
+    "power_wf_cw": 0.014,
+    "power_coef_t3": 0.002,
+    "power_subperiods": 0.198,
+    "power_loco": 0.007,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.018063771969172415,
+    "mean_oos_r2": -0.019639417344408706,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.036,
+     "easing_2001_2003": 0.042,
+     "tightening_2004_2006": 0.039,
+     "easing_zlb_2007_2015": 0.034,
+     "tightening_2015_2018": 0.039,
+     "easing_2019_2021": 0.044,
+     "tightening_2022_2023": 0.041
+    }
+   },
+   {
+    "incremental_population_r2": 0.005,
+    "beta": 0.029683652831661675,
+    "power_all": 0.002,
+    "power_wf_cw": 0.019,
+    "power_coef_t3": 0.003,
+    "power_subperiods": 0.244,
+    "power_loco": 0.01,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.01638755458862251,
+    "mean_oos_r2": -0.017358652665521987,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.059,
+     "easing_2001_2003": 0.062,
+     "tightening_2004_2006": 0.059,
+     "easing_zlb_2007_2015": 0.05,
+     "tightening_2015_2018": 0.05,
+     "easing_2019_2021": 0.059,
+     "tightening_2022_2023": 0.058
+    }
+   },
+   {
+    "incremental_population_r2": 0.01,
+    "beta": 0.042404300392670305,
+    "power_all": 0.008,
+    "power_wf_cw": 0.035,
+    "power_coef_t3": 0.015,
+    "power_subperiods": 0.311,
+    "power_loco": 0.027,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.013271385432410021,
+    "mean_oos_r2": -0.012700501711122105,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.093,
+     "easing_2001_2003": 0.109,
+     "tightening_2004_2006": 0.098,
+     "easing_zlb_2007_2015": 0.081,
+     "tightening_2015_2018": 0.095,
+     "easing_2019_2021": 0.105,
+     "tightening_2022_2023": 0.094
+    }
+   },
+   {
+    "incremental_population_r2": 0.015,
+    "beta": 0.05224818427513625,
+    "power_all": 0.013,
+    "power_wf_cw": 0.057,
+    "power_coef_t3": 0.025,
+    "power_subperiods": 0.373,
+    "power_loco": 0.043,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.010113145933398626,
+    "mean_oos_r2": -0.007985583386512769,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.137,
+     "easing_2001_2003": 0.147,
+     "tightening_2004_2006": 0.138,
+     "easing_zlb_2007_2015": 0.119,
+     "tightening_2015_2018": 0.139,
+     "easing_2019_2021": 0.15,
+     "tightening_2022_2023": 0.151
+    }
+   },
+   {
+    "incremental_population_r2": 0.02,
+    "beta": 0.06061740601157849,
+    "power_all": 0.022,
+    "power_wf_cw": 0.074,
+    "power_coef_t3": 0.04,
+    "power_subperiods": 0.429,
+    "power_loco": 0.057,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": -0.006788971121895138,
+    "mean_oos_r2": -0.0032394076219400673,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.175,
+     "easing_2001_2003": 0.191,
+     "tightening_2004_2006": 0.188,
+     "easing_zlb_2007_2015": 0.158,
+     "tightening_2015_2018": 0.181,
+     "easing_2019_2021": 0.191,
+     "tightening_2022_2023": 0.193
+    }
+   },
+   {
+    "incremental_population_r2": 0.03,
+    "beta": 0.07483400426652478,
+    "power_all": 0.041,
+    "power_wf_cw": 0.133,
+    "power_coef_t3": 0.08,
+    "power_subperiods": 0.502,
+    "power_loco": 0.103,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.0021195343795358257,
+    "mean_oos_r2": 0.006311713393384937,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.272,
+     "easing_2001_2003": 0.299,
+     "tightening_2004_2006": 0.292,
+     "easing_zlb_2007_2015": 0.235,
+     "tightening_2015_2018": 0.278,
+     "easing_2019_2021": 0.288,
+     "tightening_2022_2023": 0.302
+    }
+   },
+   {
+    "incremental_population_r2": 0.04,
+    "beta": 0.08702689466492283,
+    "power_all": 0.079,
+    "power_wf_cw": 0.21,
+    "power_coef_t3": 0.141,
+    "power_subperiods": 0.565,
+    "power_loco": 0.164,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.010602360561906277,
+    "mean_oos_r2": 0.015916373270322498,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.365,
+     "easing_2001_2003": 0.393,
+     "tightening_2004_2006": 0.394,
+     "easing_zlb_2007_2015": 0.321,
+     "tightening_2015_2018": 0.37,
+     "easing_2019_2021": 0.389,
+     "tightening_2022_2023": 0.399
+    }
+   },
+   {
+    "incremental_population_r2": 0.05,
+    "beta": 0.09795697260892275,
+    "power_all": 0.131,
+    "power_wf_cw": 0.292,
+    "power_coef_t3": 0.219,
+    "power_subperiods": 0.634,
+    "power_loco": 0.227,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.020212926644806395,
+    "mean_oos_r2": 0.025560470115814974,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.458,
+     "easing_2001_2003": 0.485,
+     "tightening_2004_2006": 0.48,
+     "easing_zlb_2007_2015": 0.399,
+     "tightening_2015_2018": 0.465,
+     "easing_2019_2021": 0.476,
+     "tightening_2022_2023": 0.497
+    }
+   },
+   {
+    "incremental_population_r2": 0.075,
+    "beta": 0.12194054994213058,
+    "power_all": 0.277,
+    "power_wf_cw": 0.498,
+    "power_coef_t3": 0.418,
+    "power_subperiods": 0.738,
+    "power_loco": 0.409,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.04555088510829253,
+    "mean_oos_r2": 0.049803806643035214,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.634,
+     "easing_2001_2003": 0.66,
+     "tightening_2004_2006": 0.666,
+     "easing_zlb_2007_2015": 0.587,
+     "tightening_2015_2018": 0.653,
+     "easing_2019_2021": 0.689,
+     "tightening_2022_2023": 0.695
+    }
+   },
+   {
+    "incremental_population_r2": 0.1,
+    "beta": 0.14309583034373052,
+    "power_all": 0.451,
+    "power_wf_cw": 0.657,
+    "power_coef_t3": 0.625,
+    "power_subperiods": 0.824,
+    "power_loco": 0.576,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.06831754903992959,
+    "mean_oos_r2": 0.07420512958605167,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.759,
+     "easing_2001_2003": 0.79,
+     "tightening_2004_2006": 0.783,
+     "easing_zlb_2007_2015": 0.721,
+     "tightening_2015_2018": 0.79,
+     "easing_2019_2021": 0.813,
+     "tightening_2022_2023": 0.805
+    }
+   },
+   {
+    "incremental_population_r2": 0.15,
+    "beta": 0.18114375863664245,
+    "power_all": 0.713,
+    "power_wf_cw": 0.86,
+    "power_coef_t3": 0.85,
+    "power_subperiods": 0.93,
+    "power_loco": 0.801,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.11786153770055996,
+    "mean_oos_r2": 0.12343249850031839,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.894,
+     "easing_2001_2003": 0.922,
+     "tightening_2004_2006": 0.924,
+     "easing_zlb_2007_2015": 0.876,
+     "tightening_2015_2018": 0.917,
+     "easing_2019_2021": 0.919,
+     "tightening_2022_2023": 0.924
+    }
+   },
+   {
+    "incremental_population_r2": 0.2,
+    "beta": 0.2165757291713899,
+    "power_all": 0.855,
+    "power_wf_cw": 0.939,
+    "power_coef_t3": 0.95,
+    "power_subperiods": 0.96,
+    "power_loco": 0.896,
+    "power_full_baseline": 1.0,
+    "median_oos_r2": 0.1685322847880315,
+    "mean_oos_r2": 0.17323053728312882,
+    "loco_by_cycle": {
+     "mid_1995_2000": 0.946,
+     "easing_2001_2003": 0.976,
+     "tightening_2004_2006": 0.972,
+     "easing_zlb_2007_2015": 0.947,
+     "tightening_2015_2018": 0.965,
+     "easing_2019_2021": 0.973,
+     "tightening_2022_2023": 0.968
+    }
+   }
+  ],
+  "labels": {
+   "incremental_population_r2": "R2(y | 1, core baseline, x) - R2(y | 1, core baseline) in the population",
+   "median_oos_r2": "median simulated walk-forward OOS R-squared against the nested core baseline",
+   "equivalence_bound": "the MDE: a fail rules out effects at or above it with probability >= 0.8"
+  },
+  "limitations": [
+   "Gaussian homoskedastic shocks",
+   "baseline terms have zero true coefficients",
+   "IVX enters for rho_x > 0.9 on the univariate one-period form (as in Round 1)"
+  ]
+ }
+}

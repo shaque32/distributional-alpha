@@ -22,29 +22,64 @@ HVS_ID = "CENSUS_HVS_RENTAL_VACANCY"
 HVS_LAG_DAYS = 45
 
 
+HVS_HEADER = ("Year and Quarter", "United States")
+HVS_FIRST_YEAR = 1956
+
+
+def _clean(v) -> str:
+    return re.sub(r"\d+$", "", str(v).strip()).strip() if pd.notna(v) else ""
+
+
 def parse_hvs(content: bytes) -> pd.DataFrame:
-    x = pd.read_excel(io.BytesIO(content), header=None)
+    """Parse Table 1 (national column only). Fails closed: a missing or moved header raises SchemaDriftError, and so
+    do quarter labels, years or values that do not follow the published layout; a quarter whose date cannot be built
+    raises HoldoutFilterError (the holdout filter must be able to date every row). Nothing is stored on a failure."""
+    try:
+        x = pd.read_excel(io.BytesIO(content), header=None)
+    except Exception as e:  # not a workbook, or an unreadable one
+        raise C.SchemaDriftError(f"{HVS_ID}: response is not a readable workbook ({type(e).__name__})") from e
+    head = [i for i in range(min(len(x), 20)) if x.shape[1] > 1 and
+            (_clean(x.iat[i, 0]), _clean(x.iat[i, 1])) == HVS_HEADER]
+    if len(head) != 1:
+        raise C.SchemaDriftError(f"{HVS_ID}: header row {HVS_HEADER} not found in the first 20 rows")
     rows, year, seen = [], None, {}
-    for _, r in x.iterrows():
-        a = str(r[0]).strip()
+    for i in range(head[0] + 1, len(x)):
+        a, b = str(x.iat[i, 0]).strip(), x.iat[i, 1]
+        if a in ("", "nan"):
+            continue
         m = re.match(r"^(\d{4})", a)
-        if m and (pd.isna(r[1]) or str(r[1]).strip() == ""):
+        if m and (pd.isna(b) or str(b).strip() == ""):
             year = int(m.group(1))
             seen[year] = seen.get(year, 0) + 1
             continue
         q = re.match(r"^([1-4])(st|nd|rd|th)", a)
-        if q and year is not None and pd.notna(r[1]):
+        if q and year is not None and pd.notna(b):
             try:
-                v = float(r[1])
-            except ValueError:
-                continue
+                v = float(b)
+            except ValueError as e:
+                raise C.SchemaDriftError(f"{HVS_ID}: non-numeric national value {b!r} in row {i + 1}") from e
+            if not 0.0 <= v <= 30.0:
+                raise C.SchemaDriftError(f"{HVS_ID}: national value {v} in row {i + 1} outside 0 to 30 percent")
             rows.append({"year": year, "quarter": int(q.group(1)), "block": seen[year], "value": v})
+        elif q or re.match(r"^q[1-4]", a, re.I):
+            raise C.SchemaDriftError(f"{HVS_ID}: quarter row {i + 1} before any year row")
+    if not rows:
+        raise C.SchemaDriftError(f"{HVS_ID}: no quarter rows parsed under the header")
     df = pd.DataFrame(rows)
+    if df.year.min() != HVS_FIRST_YEAR:
+        raise C.SchemaDriftError(f"{HVS_ID}: first year {df.year.min()} is not {HVS_FIRST_YEAR}")
     # a year printed twice is a methodology break (Census re-weighting); keep the last block, which is the series
     # as continued, and record the break
     last = df.groupby("year")["block"].transform("max")
     df = df[df.block == last].copy()
-    df["obs_date"] = pd.to_datetime(dict(year=df.year, month=3 * (df.quarter - 1) + 1, day=1))
+    for y, g in df.groupby("year"):
+        qs = list(g.quarter)
+        if qs != list(range(1, len(qs) + 1)):
+            raise C.SchemaDriftError(f"{HVS_ID}: quarters of {y} are {qs}, not consecutive from the first")
+    try:
+        df["obs_date"] = pd.to_datetime(dict(year=df.year, month=3 * (df.quarter - 1) + 1, day=1))
+    except Exception as e:
+        raise C.HoldoutFilterError(f"{HVS_ID}: quarter dates cannot be built; nothing stored") from e
     return df
 
 
