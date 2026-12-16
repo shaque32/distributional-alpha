@@ -107,9 +107,47 @@ def compare(hyp: str, spec: dict) -> dict:
     return out
 
 
+def curve_attribution(res: dict, spec: dict) -> dict:
+    """Recompute the original's curve features with its own formulas (src.features.curve) on the curve row dated on or
+    before the decision date itself, ignoring publication lag, and compare with the shadow. If these agree, the
+    original-vs-shadow curve deltas come from the original's as-of rule (the newest curve published by the decision
+    time), not from the formulas. Diagnostic only; nothing here enters a counted result."""
+    from src.features import curve as CV
+    from src.features.pit import PointInTime
+    run = ROOT / res["original_run"]
+    of = pd.read_parquet(run / "features.parquet")
+    of.index = pd.to_datetime(of.index).normalize()
+    sdir = ROOT / res["shadow"]
+    sp = pd.read_csv(sdir / spec["panel"])
+    sp.index = pd.to_datetime(sp[spec["date_col"]]).dt.normalize()
+    common = of.index.intersection(sp.index)
+    pit = PointInTime(pd.read_parquet(ROOT / "data" / "store" / "store.parquet"))
+    cf = CV.curve_frame(pit, None)
+    rows = []
+    for d in common:
+        sub = cf[cf.index <= d]
+        e = sub.index.max()
+        r = sub.loc[e]
+        slope = float(r[2]) - float(CV.svensson(r, 0.25))
+        prior = sub.index[sub.index <= e - pd.DateOffset(months=12)]
+        lag = (2 * float(sub.loc[prior.max(), 2]) - float(r[1]) - float(sub.loc[prior.max(), 1])) if len(prior) else np.nan
+        rows.append({"date": d, "slope_at_decision_date": slope, "lag_rx12_at_decision_date": lag,
+                     "original_curve_lag_days": int((d - pd.Timestamp(of.loc[d, "curve_date"]).normalize()).days)})
+    a = pd.DataFrame(rows).set_index("date")
+    out = {"rule": "original formulas (src.features.curve) on the curve row dated on or before the decision date, publication lag ignored"}
+    for col, sc in (("slope_at_decision_date", spec["features"]["slope_2y_3m"]),
+                    ("lag_rx12_at_decision_date", spec["features"]["lag_rx12"])):
+        dd = (a[col] - pd.to_numeric(sp.loc[a.index, sc], errors="coerce")).abs().dropna()
+        out[col + "_vs_shadow"] = {"n": int(len(dd)), "max_abs_diff": float(dd.max()), "n_diff_gt_1e-6": int((dd > 1e-6).sum())}
+    lagd = a["original_curve_lag_days"]
+    out["original_curve_age_days"] = {"min": int(lagd.min()), "median": float(lagd.median()), "max": int(lagd.max())}
+    return out
+
+
 def main() -> int:
     for hyp, spec in PAIRS.items():
         res = compare(hyp, spec)
+        res["curve_attribution"] = curve_attribution(res, spec)
         p = ROOT / "replication" / f"shadow_{hyp}" / "delta.json"
         p.write_text(json.dumps(res, indent=2, default=str))
         print(json.dumps({"hypothesis": hyp, "delta": str(p.relative_to(ROOT))}))

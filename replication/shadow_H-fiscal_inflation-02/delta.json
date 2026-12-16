@@ -158,5 +158,23 @@
     "last": "2022-10-31",
     "original_first": "2001-04-30",
     "shadow_first": "1994-01-31"
+  },
+  "curve_attribution": {
+    "rule": "Recompute the original's curve features with its own formulas (src",
+    "slope_at_decision_date_vs_shadow": {
+      "n": 87,
+      "max_abs_diff": 2.3283064365386963e-10,
+      "n_diff_gt_1e-6": 0
+    },
+    "lag_rx12_at_decision_date_vs_shadow": {
+      "n": 87,
+      "max_abs_diff": 0.17320000000000002,
+      "n_diff_gt_1e-6": 25
+    },
+    "original_curve_age_days": {
+      "min": 15,
+      "median": 15.0,
+      "max": 18
+    }
   }
 }
