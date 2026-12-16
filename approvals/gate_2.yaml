@@ -1,0 +1,31 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml). Arsh re-confirmed on 2026-12-16 17:45 UTC
+# (project chat): "u do everything and make ur own decisions".
+gate: '2'
+approver: director
+decision: approved
+decided_on: '2026-12-16'
+approved_sha: f7dff53e1a1b8ec9e2540afee019c7ed4082da65
+scope: >-
+  Close Wave 4. Neither confirmatory hypothesis (C1 H-rates_front_end-01, C2 H-fiscal_inflation-02) proceeds to
+  Wave 5 backtests or to a holdout look; their development-sample fails are the final results. Wave 5 runs with no
+  backtest candidates and records that; the sealed holdout stays sealed.
+evidence:
+- reports/CHECKPOINT_4.md
+- experiments/C1/runs/20261216T033935Z
+- experiments/C2/runs/20261216T034055Z
+- experiments/C1x_h15/runs/20261216T035133Z
+- experiments/C2x_residual_core/runs/20261216T035223Z
+- reviews/results_H-rates_front_end-01.fable.md
+- reviews/results_H-rates_front_end-01.opus.md
+- reviews/results_H-fiscal_inflation-02.fable.md
+- reviews/results_H-fiscal_inflation-02.opus.md
+- replication/shadow_H-rates_front_end-01/delta.json
+- replication/shadow_H-fiscal_inflation-02/delta.json
+- audit/wave4_live_ingestion.md
+- audit/wave4_known_answer.md
+- audit/wave4_known_answer_response.md
+- research/decisions/wave4.md
+reasoning: >-
+  Both counted tests fail every threshold clause, the independent shadows also fail, and all four results
+  adversaries recommend not proceeding. Backtesting a failed signal or spending the holdout on it would add trials
+  and look-ahead risk without any decision value.
