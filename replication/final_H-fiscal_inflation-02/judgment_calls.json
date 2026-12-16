@@ -1,0 +1,133 @@
+[
+ {
+  "id": "sample_as_C1",
+  "card_text": "sample: Development sample as C1.",
+  "reading_used": "A: the C1 sample RULE (all decision dates whose target is realised by 2023-12-31, origins through 2022-10) applied to C2's own inputs. The start is the first decision date at which every C2 regressor is available in real time; the binding input is the first CE annual release with a documented publication date.",
+  "alternative": "B: the same SET of decision dates as C1, i.e. only dates on which C1's predictor W exists (the first-decile weekly-earnings series in LABSTAT begins 2000Q1, so W starts with 2001Q1). Reported under sensitivity_sample_reading_B, not as the headline. C1 may additionally burn in observations for its recursive standardisation; that is not knowable without C1's code and is not applied.",
+  "impact": "high: changes n, the first OOS origin, the number of K=1 dates in training, and every coefficient."
+ },
+ {
+  "id": "ce_item_resolution",
+  "card_text": "mapping names FOOD_HOME, NATURAL_GAS, ELECTRICITY, FUEL_OIL_OTHER, GASOLINE, RENTED_DWELLINGS, TOTAL; 'the ingestor records which series it resolved'",
+  "reading_used": "LABSTAT cx items FOODHOME, NATRLGAS, ELECTRIC, OTHRFUEL, GASOIL, RNTDWELL, TOTALEXP by quintiles of income before taxes (LB01; lowest=02, highest=06). GASOLINE is resolved to GASOIL ('Gasoline, other fuels, and motor oil'), the only gasoline aggregate with quintile history before 2010; item 470111 ('Gasoline') starts in 2010.",
+  "alternative": "470111 from 2010 on. Not run: the card counts each alternative mapping as a trial.",
+  "impact": "medium for q in levels; unknown for the test."
+ },
+ {
+  "id": "ce_publication_dates",
+  "card_text": "latest BLS Consumer Expenditure Survey annual table published before t; precondition requires documented publication dates",
+  "reading_used": "Publication date = date of the annual CE news release (cesan) in the stored BLS archive index. Survey years with no archive entry (see preconditions[0].survey_years_without_documented_publication_date_not_used) are never used; the previous documented table stays in force. No conservative-lag substitute is used for CE because the card asks for documented dates. Values are the current LABSTAT vintage.",
+  "impact": "medium: fixes the sample start under reading A and makes the shares stale for some 1990s origins."
+ },
+ {
+  "id": "residual_share",
+  "card_text": "k in a frozen list ... (food at home, household energy, motor fuel, rent of primary residence, residual)",
+  "reading_used": "Residual expenditure share = 1 minus the four mapped shares, for each quintile, priced with CPI-U all items less food, shelter and energy (the mapping's residual series). Shares are item mean expenditure / average annual expenditures.",
+  "impact": "low to medium."
+ },
+ {
+  "id": "inflation_definition",
+  "card_text": "pi_k = latest published 12-month change before t",
+  "reading_used": "100*(I_m/I_{m-12}-1) from published NSA index levels for the latest reference month whose CPI release date (BLS archive index) is strictly before t; all CPI series share one release calendar. NSA CPI-U levels are not revised, so the current file equals first prints.",
+  "impact": "low."
+ },
+ {
+  "id": "K_rounding",
+  "card_text": "C(t) = 1 if the latest published 12-month NSA core CPI-U change before t exceeds 3.0 percent",
+  "reading_used": "Unrounded percent change computed from published index levels, compared with 3.0. The count of sample dates within 0.05 of the threshold (where rounding to the published one decimal could flip K) is reported as n_dates_core_within_0p05_of_threshold; the rounded variant was not run.",
+  "impact": "potentially high for the q*K coefficient because K=1 dates are few."
+ },
+ {
+  "id": "baseline_composition",
+  "card_text": "C1 baseline plus 12-month energy CPI change and the unweighted gap (...) times K",
+  "reading_used": "C1 baseline (constant, lagged non-overlapping rx12, 2y-3m slope, recursive forward-spread factor, 12m payroll growth, unemployment rate, 12m headline CPI, 12m core CPI, 4-quarter median weekly earnings growth, K dummy) plus two regressors: 12m energy CPI change (not interacted) and gap*K. The gap is not entered on its own.",
+  "alternative": "entering gap and gap*K, or interacting energy with K.",
+  "impact": "medium."
+ },
+ {
+  "id": "baseline_details",
+  "card_text": "C1 baseline definitions",
+  "reading_used": "Lagged rx12 = rx12 with origin 12 months before t (realised at t). 3-month yield from the GSW Svensson parameters at 0.25y; 1- to 5-year yields from the published SVENY columns. Forward-spread factor: fitted value of the mean 12m excess return on 2- to 5-year zeros regressed on a constant, y1 and the 1-year forwards f2..f5, estimated on the training window only at each origin (full sample for coefficient inference). Payroll growth = 100*log change of CES0000000001 (SA); unemployment = LNS14000000 (SA); median earnings = LEU0252881500 (NSA), 100*4-quarter log change.",
+  "limitation": "Payroll employment and the SA unemployment rate are current-vintage values aligned by real-time release dates; first-print vintages are not in the raw store.",
+  "impact": "low to medium."
+ },
+ {
+  "id": "release_dates",
+  "card_text": "brief: real-time availability; release-archive pages, otherwise a conservative lag",
+  "reading_used": "CPI and Employment Situation archive indexes cover reference months from 1994-01; Usual Weekly Earnings from 1996Q1; CE annual releases as listed. Where the index has no entry the value is treated as published 45 days after the end of its reference period, so the decision date one month after period end uses the previous period. 'Published before t' is strict (release date < t).",
+  "impact": "low; affects the earliest decision dates only (counts in real_time.publication_basis_counts_over_sample)."
+ },
+ {
+  "id": "decision_dates_and_target",
+  "card_text": "Last business day of January, April, July, October; rx12(t) = 2*y2(t) - y1(t+12m) - y1(t)",
+  "reading_used": "Last weekday of the month. t+12m is the decision date of the same month one year later. Yields in percent, continuously compounded. Where the GSW file has an NA row on a decision date, the previous business day's curve from the same file is used (dates listed in data_checks.gsw_na_decision_dates_previous_business_day_used); this is not a second source.",
+  "impact": "low: in the development sample it touches one lagged-return regressor value and no target."
+ },
+ {
+  "id": "first_oos_origin",
+  "card_text": "First forecast origin: the first decision date whose training window holds at least ten non-overlapping C = 0 origins with realized targets",
+  "reading_used": "Training window at origin t = sample origins s with s+12m <= t. Non-overlapping count = greedy count of K=0 training origins at least four quarters apart. Once started, every later origin is out of sample.",
+  "alternative": "counting January origins only.",
+  "impact": "medium: moves the first OOS origin by up to three quarters."
+ },
+ {
+  "id": "rank_deficiency",
+  "card_text": "OLS, no ridge",
+  "reading_used": "When a training window cannot identify a regressor (for example q*K with too few K=1 origins), regressors are scanned in the order baseline, q, q*K and any column that is linearly dependent on earlier ones gets a zero coefficient. The number of affected OOS windows is reported.",
+  "impact": "medium for K=1 origins; none for K=0 origins."
+ },
+ {
+  "id": "clark_west",
+  "card_text": "one-sided Clark-West with Newey-West HAC (lag at least 6 quarters)",
+  "reading_used": "Bartlett kernel with 6 lags, normal one-sided p.",
+  "impact": "low."
+ },
+ {
+  "id": "inference_methods",
+  "card_text": "most conservative HAC/Hodrick/non-overlapping inference, IVX for signs",
+  "reading_used": "(1) Newey-West, 6 quarterly lags, n/(n-k) scaling. (2) Hodrick (1992) 1B generalised to the ageing-bond decomposition: rx12(t) is the sum of four quarterly excess-return legs computed from the Svensson parameters, and the score for quarter s is sum_j x(s-j)*leg_j(s). (3) January-origin OLS with classical standard errors. All use Student-t p-values with n-k degrees of freedom. 'Most conservative' = largest one-sided p over the methods in which the coefficient is identified; methods that cannot identify it are listed in methods_not_identified and excluded. IVX: Kostakis-Magdalinos-Stamatogiannis instruments (rho_z = 1 - 1/n^0.95) for every stochastic regressor, interactions instrumented by the filtered variable times K, covariance by Newey-West because targets overlap. This is a simplified IVX, not the published long-horizon Wald statistic; it is used only to confirm signs. No Stambaugh correction is applied (C1 ties it to its own predictor W).",
+  "impact": "medium to high for p-values."
+ },
+ {
+  "id": "sign_conditions",
+  "card_text": "coefficient on q > 0; coefficient on q plus coefficient on q*K <= 0 ... both sign conditions",
+  "reading_used": "q > 0 passes if the point estimate is positive in every identified method, the most conservative one-sided p is below 0.05 and the IVX estimate is positive. q + q*K <= 0 passes on the point-estimate reading: the sum is <= 0 in every identified method and in IVX. The stricter reading (sum significantly below zero) is reported alongside.",
+  "impact": "medium."
+ },
+ {
+  "id": "loco",
+  "card_text": "survives deleting each policy cycle",
+  "reading_used": "For each cycle with sample origins, origins dated inside the cycle are removed from estimation, training and evaluation, the first-OOS rule is re-applied, and HAC lags respect the gap. 'Survives' (headline) = OOS R-squared > 0, coefficient on q > 0 and sum <= 0 after each deletion; a stricter flag also requires Clark-West p < 0.05 and q significant.",
+  "impact": "medium."
+ },
+ {
+  "id": "holm",
+  "card_text": "Holm across the registry",
+  "reading_used": "Family = rows of hypotheses/registry.csv (counted, other rows not read). Hypothesis-level p = max(Clark-West p, most conservative p for q > 0). The other hypothesis's p-value is not available to this replication, so the status is pass (p < alpha/m), fail (p >= alpha) or indeterminate.",
+  "impact": "low unless everything else passes."
+ },
+ {
+  "id": "holdout",
+  "card_text": "template: including the holdout window approved at Gate 3",
+  "reading_used": "The approved window is empty, so no holdout metric is computed. Yield lines after 2023-12-31 and predictor lines with reference periods after the last development origin are discarded before their values are parsed.",
+  "impact": "none on development metrics."
+ },
+ {
+  "id": "unweighted_mechanism",
+  "card_text": "A pass of only the unweighted mechanism is reported as 'price squeeze matters, distribution adds nothing'",
+  "reading_used": "Auxiliary walk-forward of C1 baseline + {energy, gap*K} against the C1 baseline, same rules. Used only to choose the wording of a fail.",
+  "impact": "wording only."
+ },
+ {
+  "id": "c1_preconditions_and_extras",
+  "card_text": "C1 preconditions (decile series history, minimum detectable OOS R-squared), C1 subperiod and t > 3.0 clauses",
+  "reading_used": "Not applied to C2: the C2 card inherits C1's target, decision dates, sample rule, baseline, model and test, and lists its own single precondition and its own threshold. W is not a C2 regressor.",
+  "impact": "none on the reported metrics."
+ },
+ {
+  "id": "p_value_reference_distribution",
+  "card_text": "(not specified)",
+  "reading_used": "Coefficient p-values use Student t with n-k degrees of freedom for every method; Clark-West uses the standard normal.",
+  "impact": "low."
+ }
+]
