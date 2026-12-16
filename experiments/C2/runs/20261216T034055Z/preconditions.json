@@ -1,0 +1,406 @@
+{
+  "checks": {
+    "decile_history_start": {
+      "status": "pass",
+      "history_start": {
+        "LE_D1_USUAL_WEEKLY_EARNINGS": "2000-01-01T00:00:00",
+        "LE_MEDIAN_USUAL_WEEKLY_EARNINGS": "1979-01-01T00:00:00"
+      },
+      "resolved_ids": {
+        "LE_D1_USUAL_WEEKLY_EARNINGS": {
+          "rule": "spec[0]",
+          "series_id": "LEU0252911200",
+          "title": "(unadj)- Usual weekly earnings (first decile), Employed full time, Wage and salary workers"
+        },
+        "LE_MEDIAN_USUAL_WEEKLY_EARNINGS": {
+          "rule": "spec[0]",
+          "series_id": "LEU0252881500",
+          "title": "(unadj)- Median usual weekly earnings (second quartile), Employed full time, Wage and salary workers"
+        }
+      }
+    },
+    "decile_not_revised_or_first_prints": {
+      "status": "pass",
+      "gate": "status revisions_found_first_prints_archived: 190 compared, 19 mismatches, each listed for hand review; first prints cover every calendar quarter; 19 documented_revision flag(s) re-verified against 1 window(s) of the current sources.yaml (quote found in the MANIFEST-listed page, sha256 verified)",
+      "report_store_match": {
+        "status": "pass",
+        "recorded_source_rows_sha256": "5c98273c8519f247c84849ed40b24bc33b9d3e481c2faaa00b75b6f219f8f6e2",
+        "store_source_rows_sha256": "5c98273c8519f247c84849ed40b24bc33b9d3e481c2faaa00b75b6f219f8f6e2",
+        "recorded_store_path": "data/store/store.parquet"
+      },
+      "store_first_print_rows": {
+        "status": "pass",
+        "archived_first_print_rows": 190,
+        "expected": 190
+      },
+      "documented_windows_current_sources_yaml": [
+        {
+          "from": "2000-01-01",
+          "through": "2002-10-01",
+          "release_key": "wkyeng_04172003",
+          "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey."
+        }
+      ],
+      "first_print_check": {
+        "compared": 190,
+        "coverage": {
+          "calendar_from": "2000-01-01",
+          "calendar_through": "2023-07-01",
+          "decile_history_start": "2000-01-01",
+          "missing": [],
+          "quarters_expected": 95,
+          "quarters_with_parsed_first_print": 95,
+          "series_quarters_expected": 190
+        },
+        "documented_revisions": 19,
+        "documented_windows": [
+          {
+            "applied": true,
+            "from": "2000-01-01",
+            "page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "page_sha256": "46456a27bf5eeb396e2e62f59a5cc29e8ef0f2b37e30335a348602a0006e1558",
+            "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.",
+            "quote_sha256": "06d0fc590f090b19baa18ae606b055b4114164759e8789b867e6fa8a3122c3d6",
+            "release_key": "wkyeng_04172003",
+            "through": "2002-10-01"
+          }
+        ],
+        "hand_review": {
+          "note": "each entry of mismatched (period, series, first print, current value, archived page) is listed for hand review against the archived release (director decision 12)",
+          "required": true
+        },
+        "matched": 171,
+        "max_mismatch_share": 0.1,
+        "min_compared": 10,
+        "mismatch_share": 0.1,
+        "mismatched": [
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04192000/20261216T010855317168Z__wkyeng_04192000.txt",
+            "current": 281.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 280.0,
+            "period": "2000-01-01",
+            "release_date": "2000-04-19",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04192000/20261216T010855317168Z__wkyeng_04192000.txt",
+            "current": 573.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 575.0,
+            "period": "2000-01-01",
+            "release_date": "2000-04-19",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07202000/20261216T010857481043Z__wkyeng_07202000.txt",
+            "current": 279.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 278.0,
+            "period": "2000-04-01",
+            "release_date": "2000-07-20",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07202000/20261216T010857481043Z__wkyeng_07202000.txt",
+            "current": 569.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 566.0,
+            "period": "2000-04-01",
+            "release_date": "2000-07-20",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10192000/20261216T010859530652Z__wkyeng_10192000.txt",
+            "current": 278.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 277.0,
+            "period": "2000-07-01",
+            "release_date": "2000-10-19",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10192000/20261216T010859530652Z__wkyeng_10192000.txt",
+            "current": 574.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 575.0,
+            "period": "2000-07-01",
+            "release_date": "2000-10-19",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01182001/20261216T010901481301Z__wkyeng_01182001.txt",
+            "current": 285.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 284.0,
+            "period": "2000-10-01",
+            "release_date": "2001-01-18",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04182001/20261216T010903411451Z__wkyeng_04182001.txt",
+            "current": 589.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 592.0,
+            "period": "2001-01-01",
+            "release_date": "2001-04-18",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07192001/20261216T010905603747Z__wkyeng_07192001.txt",
+            "current": 592.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 595.0,
+            "period": "2001-04-01",
+            "release_date": "2001-07-19",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10242001/20261216T010907622838Z__wkyeng_10242001.txt",
+            "current": 289.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 288.0,
+            "period": "2001-07-01",
+            "release_date": "2001-10-24",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10242001/20261216T010907622838Z__wkyeng_10242001.txt",
+            "current": 596.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 595.0,
+            "period": "2001-07-01",
+            "release_date": "2001-10-24",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172002/20261216T010909604313Z__wkyeng_01172002.txt",
+            "current": 606.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 605.0,
+            "period": "2001-10-01",
+            "release_date": "2002-01-17",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172002/20261216T010911461753Z__wkyeng_04172002.txt",
+            "current": 611.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 614.0,
+            "period": "2002-01-01",
+            "release_date": "2002-04-17",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07222002/20261216T010913569806Z__wkyeng_07222002.txt",
+            "current": 296.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 297.0,
+            "period": "2002-04-01",
+            "release_date": "2002-07-22",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07222002/20261216T010913569806Z__wkyeng_07222002.txt",
+            "current": 605.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 608.0,
+            "period": "2002-04-01",
+            "release_date": "2002-07-22",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10212002/20261216T010915392938Z__wkyeng_10212002.txt",
+            "current": 293.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 294.0,
+            "period": "2002-07-01",
+            "release_date": "2002-10-21",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10212002/20261216T010915392938Z__wkyeng_10212002.txt",
+            "current": 603.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 605.0,
+            "period": "2002-07-01",
+            "release_date": "2002-10-21",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172003/20261216T010917529519Z__wkyeng_01172003.txt",
+            "current": 298.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 299.0,
+            "period": "2002-10-01",
+            "release_date": "2003-01-17",
+            "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+          },
+          {
+            "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172003/20261216T010917529519Z__wkyeng_01172003.txt",
+            "current": 613.0,
+            "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+            "documented_revision": true,
+            "documented_window": {
+              "from": "2000-01-01",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            },
+            "first_print": 615.0,
+            "period": "2002-10-01",
+            "release_date": "2003-01-17",
+            "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+          }
+        ],
+        "pages_parsed": 95,
+        "pages_stored": 95,
+        "pages_unparsed": [],
+        "status": "revisions_found_first_prints_archived",
+        "undocumented_mismatch_share": 0.0
+      },
+      "snapshot_revisions_observed": 19,
+      "ingest_report": "data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json",
+      "ingest_report_sha256": "1fa13aed90cbd8bb8f38ec3b632aa5a008e358814eca6a93884199d352966ce5"
+    },
+    "ce_documented_origins": {
+      "status": "pass",
+      "n_nonoverlapping_documented": 22,
+      "required": 10,
+      "first_documented_origin": "2001-04-30T00:00:00"
+    },
+    "mde_recorded_before_targets": {
+      "status": "pass",
+      "rule": "MDE simulated for this design before any target value",
+      "mde_status": "computed",
+      "detectable": false
+    }
+  },
+  "card": [
+    {
+      "card_index": 0,
+      "text": "Code verifies that CE income-quintile tables with documented publication dates exist back far enough to give ten non-overlapping origins; if not, this test is downgraded to exploratory before any target data load, and the downgrade is logged.",
+      "text_sha256": "377e1f230807555c",
+      "binding": true,
+      "on_fail": "downgrade",
+      "checks": [
+        "ce_documented_origins"
+      ],
+      "check_status": {
+        "ce_documented_origins": "pass"
+      },
+      "status": "pass"
+    }
+  ],
+  "binding_all_pass": true,
+  "enforcement": "confirmatory: every card precondition must pass before any target value; otherwise the run stops, is recorded without a trial and reports no pass or fail",
+  "stop": null,
+  "stop_reason": null
+}

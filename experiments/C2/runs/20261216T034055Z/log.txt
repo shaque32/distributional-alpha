@@ -1,0 +1,6 @@
+2026-12-16 03:40:56,002Z INFO store rows 316309, series 47
+2026-12-16 03:41:30,458Z INFO sample 2001-04-30 to 2023-10-31, 91 dates, 0 incomplete dates dropped
+2026-12-16 03:41:31,931Z INFO MDE computed from dates and features only: {'mde_population_r2': None, 'detectable': False}
+2026-12-16 03:41:31,945Z INFO MDE recorded before targets: {'mde_population_r2': None, 'detectable': False}
+2026-12-16 03:41:36,277Z INFO walk-forward: first origin 2011-07-29, n_test 46
+2026-12-16 03:41:49,517Z INFO threshold pass: False

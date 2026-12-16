@@ -1,0 +1,11 @@
+{
+  "nw_se_q_diff": 1.1102230246251565e-14,
+  "nw_b_q_diff": 7.771561172376096e-16,
+  "jan_se_q_diff": 3.1508129438861943e-13,
+  "jan_p_q_diff": 4.6629367034256575e-15,
+  "cw_stat_diff": 2.220446049250313e-16,
+  "oos_r2_diff": 0.0,
+  "max_abs_piece_sum_minus_rx12": 0.00012613813987050193,
+  "holdout_guard_max_target_date": "2023-10-31",
+  "all_checks_pass": true
+}

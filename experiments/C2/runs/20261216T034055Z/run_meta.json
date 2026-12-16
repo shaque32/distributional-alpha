@@ -1,0 +1,273 @@
+{
+  "config": {
+    "experiment_id": "C2",
+    "hypothesis_id": "H-fiscal_inflation-02",
+    "frozen_card": "hypotheses/frozen/H-fiscal_inflation-02.yaml",
+    "confirmatory": true,
+    "seed": 20261215,
+    "store": "data/store/store.parquet",
+    "inputs": [
+      "hypotheses/frozen/H-fiscal_inflation-02.yaml",
+      "hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml",
+      "hypotheses/registry.csv",
+      "data/MANIFEST.csv",
+      "data/store/store.parquet",
+      "governance/holdout.lock",
+      "governance/policy_cycles.yaml"
+    ],
+    "sources": [
+      "FRB_GSW_NOMINAL_CURVE",
+      "BLS_CPI",
+      "BLS_CPS_WEEKLY_EARNINGS_DECILES",
+      "BLS_CES_PAYROLLS",
+      "BLS_CPS_UNEMPLOYMENT",
+      "BLS_CE_QUINTILE_SHARES"
+    ],
+    "mapping": {
+      "frozen_file": "hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml"
+    },
+    "mapping_proposal": {
+      "mapping_version": "proposal-1 (builder, Wave 4; not frozen)",
+      "quintiles": {
+        "low": "Q1",
+        "high": "Q5"
+      },
+      "total_item": "TOTAL",
+      "groups": {
+        "food_at_home": {
+          "ce_items": [
+            "FOOD_HOME"
+          ],
+          "cpi": "CPI_U_NSA_FOOD_HOME"
+        },
+        "household_energy": {
+          "ce_items": [
+            "NATURAL_GAS",
+            "ELECTRICITY",
+            "FUEL_OIL_OTHER"
+          ],
+          "cpi": "CPI_U_NSA_HH_ENERGY"
+        },
+        "motor_fuel": {
+          "ce_items": [
+            "GASOLINE"
+          ],
+          "cpi": "CPI_U_NSA_MOTOR_FUEL"
+        },
+        "rent_of_primary_residence": {
+          "ce_items": [
+            "RENTED_DWELLINGS"
+          ],
+          "cpi": "CPI_U_NSA_RENT_PRIMARY"
+        }
+      },
+      "residual": {
+        "cpi": "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY"
+      },
+      "unweighted_gap": {
+        "components": [
+          "CPI_U_NSA_FOOD_HOME",
+          "CPI_U_NSA_ENERGY",
+          "CPI_U_NSA_RENT_PRIMARY"
+        ],
+        "minus": "CPI_U_NSA_CORE"
+      },
+      "energy_baseline": "CPI_U_NSA_ENERGY",
+      "construct_notes": "Split unit is the CE consumer unit by quintile of income before taxes (household), not the wage decile of C1. Renters' rent only (CE rented dwellings); owners' implicit rent is in the residual. CE quintile tables before the income-imputation change cover complete income reporters; the ingestor records which series it resolved."
+    },
+    "decision": {
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "time_et": "16:00",
+      "sample_start": null
+    },
+    "target": {
+      "name": "rx12",
+      "source": "gsw",
+      "horizon_months": 12,
+      "horizon_periods": 4
+    },
+    "features": {
+      "W": {
+        "winsor_sd": 3.0,
+        "min_history_quarters": 8
+      },
+      "C": {
+        "threshold_pct": 3.0,
+        "rounding": "one_decimal"
+      },
+      "cp": {
+        "fwd": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5"
+        ],
+        "aux": [
+          "rx2",
+          "rx3",
+          "rx4",
+          "rx5"
+        ]
+      }
+    },
+    "regime_column": "K",
+    "predictors": [
+      "q_CE",
+      "q_x_K"
+    ],
+    "baseline": [
+      "lag_rx12",
+      "slope_2y_3m",
+      "cp",
+      "payroll_g12",
+      "ur",
+      "cpi_g12",
+      "core_g12",
+      "med_wage_g4",
+      "C",
+      "energy_g12",
+      "gap_x_K"
+    ],
+    "sign_terms": {
+      "q_CE": {
+        "columns": [
+          "q_CE"
+        ],
+        "direction": "positive",
+        "test": "significance",
+        "ivx_column": "q_x_1mK"
+      },
+      "q_plus_qK": {
+        "columns": [
+          "q_CE",
+          "q_x_K"
+        ],
+        "direction": "negative",
+        "test": "point_estimate",
+        "ivx_column": "q_x_K"
+      }
+    },
+    "persistence_variable": "q_CE",
+    "subperiod_term": "q_CE",
+    "walk_forward": {
+      "embargo_days": 7,
+      "cw_lags": 6,
+      "first_origin": {
+        "n_min_nonoverlapping": 10,
+        "regime_value": 0
+      }
+    },
+    "inference": {
+      "alpha": 0.05,
+      "nw_lags": 6,
+      "nonoverlap_month": 1,
+      "ar1_threshold": 0.9,
+      "ivx_horizon_periods": 4,
+      "ivx_always": true,
+      "t_promotion": 3.0
+    },
+    "subperiods": [
+      {
+        "name": "1990_2007",
+        "start": "1990-01-01",
+        "end": "2007-12-31"
+      },
+      {
+        "name": "2008_2015",
+        "start": "2008-01-01",
+        "end": "2015-12-31"
+      },
+      {
+        "name": "2016_2022",
+        "start": "2016-01-01",
+        "end": "2022-12-31"
+      }
+    ],
+    "loco": {
+      "drop": "window"
+    },
+    "mde": {
+      "power": 0.8,
+      "alpha": 0.05,
+      "n_sims": 2000,
+      "innov_corr": 0.0,
+      "predictor_base": "q_CE",
+      "active_mask_from_regime": false
+    },
+    "holm": {
+      "pvalue": "iut_max"
+    },
+    "preconditions": {
+      "checks": [
+        "ce_documented_origins",
+        "decile_history_and_revisions"
+      ],
+      "ce_min_nonoverlapping": 10,
+      "on_unverified": "refuse",
+      "card_map": [
+        {
+          "card_index": 0,
+          "text_sha256": "377e1f230807555c",
+          "checks": [
+            "ce_documented_origins"
+          ],
+          "on_fail": "downgrade"
+        }
+      ]
+    },
+    "interpretations": {
+      "c_rule_rounding": {
+        "setting": "features.C.rounding",
+        "value": "one_decimal",
+        "reading": "C uses the BLS published 12-month NSA core CPI-U change, rounded to one decimal half up, as the frozen card says (\"latest published\"). Director decision 7 in research/decisions/wave4.md, before any target data load. metrics.json counts decision dates the unrounded reading would classify differently (sensitivity only)."
+      },
+      "hodrick_series": {
+        "reading": "Hodrick (1992) 1B is computed on r1q, a constructed quarterly return whose four-quarter sum is a smoothed average of neighbouring rx12 trades, not rx12; null residual \"demean\". Its coefficient and p are for that dependent variable; the sign test takes the largest p across methods."
+      },
+      "subperiod_specification": {
+        "reading": "Subperiod signs are informational for C2 (not a card clause): OLS of rx12 on the baseline (without K) plus q_CE on the K = 0 dates, term only when too few dates; the specification used is recorded per subperiod."
+      },
+      "w_standardization": {
+        "reading": "W is not a C2 predictor. med_wage_g4 (baseline) is the 4-quarter log change of the median from the newest published quarter that has a year-earlier value."
+      },
+      "stambaugh_ivx": {
+        "reading": "Card \"IVX for signs\": the q_CE sign uses IVX on q_CE (1 - K) (sign_terms.q_CE.ivx_column), single-predictor on the quarterly series r1q, and its directional p always joins the largest-p rule (ivx_always). Stambaugh: rx12 on the same column alone, no controls, a sign condition only when the AR(1) of q_CE exceeds ar1_threshold. The second sign condition (q + qK <= 0) is a point-estimate condition (director decision 3) and uses no IVX."
+      },
+      "target_and_lag_tolerance": {
+        "reading": "As C1: curve row on the decision date or up to five calendar days earlier; lag_rx12 within ten days."
+      },
+      "undated_period_availability": {
+        "reading": "Periods without a documented release date are available at period end plus the lag plus one period. CE years without a documented release date enter q_CE through that rule; the card precondition counts documented origins only, the test then uses every year (audit finding 8)."
+      },
+      "curve_baseline_lag": {
+        "reading": "As C1: the assumed GSW lag makes the curve baseline stale by that lag plus one day; safe against look-ahead, weakens the baseline."
+      },
+      "revised_baseline_series": {
+        "reading": "Payrolls and the unemployment rate enter at their latest revision with first-release availability (director decision 4), listed in metrics.json limitations and flagged per series. That this makes C2 harder to pass is an assumption, not a result."
+      }
+    },
+    "threshold": {
+      "kind": "C2"
+    }
+  },
+  "git_sha": "9ff9d44d0ed0b0354bf57b4d53abbb9a64f886b1",
+  "lockfile_sha256": "fea611731d8208220ef1cc2ce34c90fd5216c2f54de6763b6ef3097e1db3498f",
+  "seed": 20261215,
+  "inputs_sha256": {
+    "hypotheses/frozen/H-fiscal_inflation-02.yaml": "61ac2820cf23bcc2af905bfaa62e4bac19a1569c99b720ddd0242b378761e81c",
+    "hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml": "2f666b9bee7ca3db00fcd877a9bbb18a23e2ad31108ad8eb4e6d5a0bfd0c1c3e",
+    "hypotheses/registry.csv": "0fedef08bad08e79c15fbe2de210bdb26743eeb55362a5d1fc742031515f6db6",
+    "data/MANIFEST.csv": "7e5006fc188a7f1344e03defa8723e8d941946327631a9a8675ec7fd6a2e2623",
+    "data/store/store.parquet": "0c27e66a09aa820d9a1591fd53434915d3a3573cd68c34f0ff545b4ffa48c0ec",
+    "governance/holdout.lock": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+    "governance/policy_cycles.yaml": "e8f7c8faffbeaa796e9d28af0d4f51eab01df96ffe9e6cc2c8ec85a358d7c1a4"
+  },
+  "trial_number": 2,
+  "config_sha256": "f750469a6709d8305f0b7997c2f9252352faf910f04e5cd923def877c620e9b3"
+}

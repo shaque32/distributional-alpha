@@ -1,0 +1,854 @@
+{
+  "hypothesis_id": "H-rates_front_end-01",
+  "sample": "development (origins through 2022-10, targets realized by 2023-12-31); no holdout date used",
+  "units": "yields and rx12 in percent; b_hat = percentage points of 12-month excess return per 1 SD of W",
+  "n_decision_dates": 80,
+  "first_decision_date": "2003-01-31",
+  "last_decision_date": "2022-10-31",
+  "first_oos_origin": "2013-01-31",
+  "n_oos": 40,
+  "oos_r2": -0.044881656824065974,
+  "clark_west_stat": -0.7071777409605643,
+  "clark_west_p": 0.7602719853111105,
+  "b_hat": -0.2102344010189777,
+  "p_b_one_sided_newey_west": 0.9596787689292869,
+  "p_b_one_sided_hodrick_1b": 0.9348940616800722,
+  "p_b_one_sided_january": 0.12354676526852287,
+  "p_b_one_sided_most_conservative": 0.9596787689292869,
+  "most_conservative_method": "newey_west",
+  "subperiod_point_estimates": {
+    "1990-2007": 0.07486148763023,
+    "2008-2015": -0.06107084044070148,
+    "2016-2022": -0.7186806701225535
+  },
+  "n_c0_dates": 74,
+  "n_c1_dates": 6,
+  "n_train_at_first_oos_origin": 37,
+  "oos_mse_baseline": 2.63608012514756,
+  "oos_mse_augmented": 2.7543917686851733,
+  "clark_west_mean_adj_loss_diff": -0.054450322856438145,
+  "n_oos_c0": 34,
+  "oos_r2_c0_dates_only": -0.0360734227484385,
+  "oos_r2_baseline_vs_expanding_mean": null,
+  "k_regressors_full_sample": 11,
+  "r2_full_sample": 0.649361921174998,
+  "se_b_newey_west": 0.1203422757927918,
+  "t_b_newey_west": -1.7469704609954717,
+  "se_b_hodrick_1b": 0.13892750901148,
+  "t_b_hodrick_1b": -1.5132669009533988,
+  "b_hat_january": 0.24475485140610242,
+  "n_january": 20,
+  "df_january": 9,
+  "se_b_january": 0.1977274505324154,
+  "t_b_january": 1.2378395146807266,
+  "t_b_most_conservative": -1.7469704609954717,
+  "january_p_is_nan": false,
+  "b_ci90_newey_west": [
+    -0.4081854104705409,
+    -0.012283391567414453
+  ],
+  "b_ci90_hodrick_1b": [
+    -0.43875626059196116,
+    0.018287458554005737
+  ],
+  "b_january_ci90": [
+    -0.11770189530601405,
+    0.6072115981182189
+  ],
+  "b_hat_bivariate_no_baseline": -0.24415175961001875,
+  "t_b_bivariate_newey_west": -2.0363250884739634,
+  "subperiods": {
+    "1990-2007": {
+      "n_c0_dates": 20,
+      "has_data": true,
+      "first_date": "2003-01-31",
+      "last_date": "2007-10-31",
+      "b_separate_regression_full_baseline": 0.07486148763023,
+      "k_separate_regression": 10,
+      "df_separate_regression": 10,
+      "b_bivariate_const_plus_W": -0.2190088267024695,
+      "b_pooled_baseline_subperiod_interaction": -0.19057925139821005
+    },
+    "2008-2015": {
+      "n_c0_dates": 32,
+      "has_data": true,
+      "first_date": "2008-01-31",
+      "last_date": "2015-10-30",
+      "b_separate_regression_full_baseline": -0.06107084044070148,
+      "k_separate_regression": 10,
+      "df_separate_regression": 22,
+      "b_bivariate_const_plus_W": -0.08572357781661379,
+      "b_pooled_baseline_subperiod_interaction": -0.053316431967197805
+    },
+    "2016-2022": {
+      "n_c0_dates": 22,
+      "has_data": true,
+      "first_date": "2016-01-29",
+      "last_date": "2021-04-30",
+      "b_separate_regression_full_baseline": -0.7186806701225535,
+      "k_separate_regression": 10,
+      "df_separate_regression": 12,
+      "b_bivariate_const_plus_W": -0.549546668484348,
+      "b_pooled_baseline_subperiod_interaction": -0.6276325206487006
+    }
+  },
+  "ar1_W_raw_quarterly_by_reference_quarter": 0.7475435865359578,
+  "ar1_W_standardized_on_decision_dates": 0.6454784573899949,
+  "ar1_predictor_W_times_1_minus_C": 0.5825955554812218,
+  "stambaugh_ivx_triggered": false,
+  "stambaugh_ivx": "not triggered: AR(1) of W <= 0.9",
+  "leave_one_cycle_out": {
+    "easing_1990_1993": {
+      "n_deleted": 0,
+      "note": "no development-sample origin in this cycle"
+    },
+    "tightening_1994_1995": {
+      "n_deleted": 0,
+      "note": "no development-sample origin in this cycle"
+    },
+    "mid_1995_2000": {
+      "n_deleted": 0,
+      "note": "no development-sample origin in this cycle"
+    },
+    "easing_2001_2003": {
+      "n_decision_dates": 74,
+      "first_decision_date": "2004-07-30",
+      "first_oos_origin": "2014-07-31",
+      "n_oos": 34,
+      "oos_r2": -0.017522939453494812,
+      "clark_west_stat": 0.01668739397756178,
+      "clark_west_p": 0.4933430019554636,
+      "b_hat": -0.21748447357545375,
+      "t_b_newey_west": -1.7034332730979074,
+      "p_b_one_sided_newey_west": 0.9557564923056017,
+      "t_b_hodrick_1b": -1.5237259193822106,
+      "p_b_one_sided_hodrick_1b": 0.93621140406007,
+      "b_hat_january": 0.23246209950734548,
+      "t_b_january": 0.9745100841067141,
+      "df_january": 7,
+      "p_b_one_sided_january": 0.1811342288895657,
+      "p_b_one_sided_most_conservative": 0.9557564923056017,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": -0.1491246017946396,
+        "2008-2015": -0.06084810197385412,
+        "2016-2022": -0.6990624392956148
+      },
+      "n_deleted": 6,
+      "t_b_most_conservative": -1.7034332730979074,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": false
+    },
+    "tightening_2004_2006": {
+      "n_decision_dates": 67,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2015-10-30",
+      "n_oos": 29,
+      "oos_r2": 0.030548509667388313,
+      "clark_west_stat": 1.762712990587712,
+      "clark_west_p": 0.03897445432866054,
+      "b_hat": -0.2156153430343464,
+      "t_b_newey_west": -1.733379038907544,
+      "p_b_one_sided_newey_west": 0.9584858396491855,
+      "t_b_hodrick_1b": -2.2481581319629824,
+      "p_b_one_sided_hodrick_1b": 0.9877169458248053,
+      "b_hat_january": 1.2966181347768366,
+      "t_b_january": 2.4993282162081147,
+      "df_january": 6,
+      "p_b_one_sided_january": 0.023285269857130128,
+      "p_b_one_sided_most_conservative": 0.9877169458248053,
+      "most_conservative_method": "hodrick_1b",
+      "subperiod_b_separate": {
+        "1990-2007": -0.06657336168421947,
+        "2008-2015": -0.05506334613514149,
+        "2016-2022": -0.7262398598890095
+      },
+      "n_deleted": 13,
+      "t_b_most_conservative": -2.2481581319629824,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": true
+    },
+    "easing_zlb_2007_2015": {
+      "n_decision_dates": 47,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2021-01-29",
+      "n_oos": 8,
+      "oos_r2": 0.05540579961965231,
+      "clark_west_stat": 2.875894215284405,
+      "clark_west_p": 0.002014423541787742,
+      "b_hat": -0.303312830163804,
+      "t_b_newey_west": -1.6659166345242558,
+      "p_b_one_sided_newey_west": 0.9521349900293141,
+      "t_b_hodrick_1b": -1.2317069375755956,
+      "p_b_one_sided_hodrick_1b": 0.8909707113202511,
+      "b_hat_january": 0.2351598489239573,
+      "t_b_january": 1225.5089465322346,
+      "df_january": 1,
+      "p_b_one_sided_january": 0.0002597368354079918,
+      "p_b_one_sided_most_conservative": 0.9521349900293141,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.18919864909008657,
+        "2008-2015": null,
+        "2016-2022": -0.2373434450634935
+      },
+      "n_deleted": 33,
+      "t_b_most_conservative": -1.6659166345242558,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": true
+    },
+    "tightening_2015_2018": {
+      "n_decision_dates": 66,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 26,
+      "oos_r2": -0.06423176596664804,
+      "clark_west_stat": -1.54345609961895,
+      "clark_west_p": 0.9386399243966472,
+      "b_hat": -0.14469005028809037,
+      "t_b_newey_west": -1.3749596156968213,
+      "p_b_one_sided_newey_west": 0.9154280174125324,
+      "t_b_hodrick_1b": -1.0412256568409493,
+      "p_b_one_sided_hodrick_1b": 0.8511145846262727,
+      "b_hat_january": 0.4496669445699657,
+      "t_b_january": 1.8313671623824441,
+      "df_january": 5,
+      "p_b_one_sided_january": 0.0632724585541078,
+      "p_b_one_sided_most_conservative": 0.9154280174125324,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.06243239142618433,
+        "2008-2015": -0.061758812767731326,
+        "2016-2022": -0.5153751132156383
+      },
+      "n_deleted": 14,
+      "t_b_most_conservative": -1.3749596156968213,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": false
+    },
+    "easing_2019_2021": {
+      "n_decision_dates": 69,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 29,
+      "oos_r2": -0.1132819706229109,
+      "clark_west_stat": -0.9562229419724456,
+      "clark_west_p": 0.8305201942358338,
+      "b_hat": -0.14813917186139489,
+      "t_b_newey_west": -1.2397856636291926,
+      "p_b_one_sided_newey_west": 0.8924726588720806,
+      "t_b_hodrick_1b": -1.0147915271251358,
+      "p_b_one_sided_hodrick_1b": 0.8448973932664591,
+      "b_hat_january": 0.33635532087403397,
+      "t_b_january": 1.8729818249733399,
+      "df_january": 7,
+      "p_b_one_sided_january": 0.051612365483848545,
+      "p_b_one_sided_most_conservative": 0.8924726588720806,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.06734348186040094,
+        "2008-2015": -0.06145733702505741,
+        "2016-2022": -0.27467225029599074
+      },
+      "n_deleted": 11,
+      "t_b_most_conservative": -1.2397856636291926,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": false
+    },
+    "tightening_2022_2023": {
+      "n_decision_dates": 77,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 37,
+      "oos_r2": -0.04079039278357377,
+      "clark_west_stat": -1.0211814366921634,
+      "clark_west_p": 0.8464157572155475,
+      "b_hat": -0.17537357596421427,
+      "t_b_newey_west": -1.4275996919469969,
+      "p_b_one_sided_newey_west": 0.9232964438287464,
+      "t_b_hodrick_1b": -1.3446944574079212,
+      "p_b_one_sided_hodrick_1b": 0.9106380373614364,
+      "b_hat_january": 0.24526663725374725,
+      "t_b_january": 1.251488488254818,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12115295064718623,
+      "p_b_one_sided_most_conservative": 0.9232964438287464,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.0783362807608391,
+        "2008-2015": -0.06023457199428516,
+        "2016-2022": -0.7595533679253508
+      },
+      "n_deleted": 3,
+      "t_b_most_conservative": -1.4275996919469969,
+      "survives_b_positive_and_conservative_p_below_0.05": false,
+      "survives_oos": false
+    }
+  },
+  "sensitivity_to_judgment_calls": {
+    "std_min_obs_2": {
+      "n_decision_dates": 86,
+      "first_decision_date": "2001-07-31",
+      "first_oos_origin": "2011-07-29",
+      "n_oos": 46,
+      "oos_r2": 0.028935289297116862,
+      "clark_west_stat": 1.8315951892624174,
+      "clark_west_p": 0.0335058770427923,
+      "b_hat": -0.2527272404116341,
+      "t_b_newey_west": -2.3509051902894402,
+      "p_b_one_sided_newey_west": 0.9906360974879684,
+      "t_b_hodrick_1b": -1.999080355315468,
+      "p_b_one_sided_hodrick_1b": 0.9772001698627916,
+      "b_hat_january": 0.0026065821292350355,
+      "t_b_january": 0.012235614603797424,
+      "df_january": 10,
+      "p_b_one_sided_january": 0.4952391504449261,
+      "p_b_one_sided_most_conservative": 0.9906360974879684,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": -0.006637963010989065,
+        "2008-2015": -0.05932162810633846,
+        "2016-2022": -0.7562837784727274
+      }
+    },
+    "std_min_obs_4": {
+      "n_decision_dates": 84,
+      "first_decision_date": "2002-01-31",
+      "first_oos_origin": "2012-01-31",
+      "n_oos": 44,
+      "oos_r2": 0.02489355314120767,
+      "clark_west_stat": 1.7931455767880973,
+      "clark_west_p": 0.03647482479786172,
+      "b_hat": -0.25325659632716374,
+      "t_b_newey_west": -2.2454291437139435,
+      "p_b_one_sided_newey_west": 0.9876297018840126,
+      "t_b_hodrick_1b": -1.9972179398531582,
+      "p_b_one_sided_hodrick_1b": 0.977099243471589,
+      "b_hat_january": 0.023503496654108665,
+      "t_b_january": 0.11027999890601613,
+      "df_january": 10,
+      "p_b_one_sided_january": 0.457184577275545,
+      "p_b_one_sided_most_conservative": 0.9876297018840126,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": -0.06784552502521958,
+        "2008-2015": -0.05960564588738474,
+        "2016-2022": -0.7526584548645784
+      }
+    },
+    "std_min_obs_12": {
+      "n_decision_dates": 76,
+      "first_decision_date": "2004-01-30",
+      "first_oos_origin": "2014-01-31",
+      "n_oos": 36,
+      "oos_r2": -0.04146983585623487,
+      "clark_west_stat": -0.8326381472867002,
+      "clark_west_p": 0.7974755810709381,
+      "b_hat": -0.21072810077520757,
+      "t_b_newey_west": -1.6986219849480135,
+      "p_b_one_sided_newey_west": 0.9553047843163252,
+      "t_b_hodrick_1b": -1.5125428616392336,
+      "p_b_one_sided_hodrick_1b": 0.9348020912974437,
+      "b_hat_january": 0.2508712728265565,
+      "t_b_january": 1.134957374367958,
+      "df_january": 8,
+      "p_b_one_sided_january": 0.14462583626888736,
+      "p_b_one_sided_most_conservative": 0.9553047843163252,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": -0.32428082579838413,
+        "2008-2015": -0.06094147786922605,
+        "2016-2022": -0.7059652775967347
+      }
+    },
+    "core_cpi_unrounded_threshold": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.044881656824065974,
+      "clark_west_stat": -0.7071777409605643,
+      "clark_west_p": 0.7602719853111105,
+      "b_hat": -0.2102344010189777,
+      "t_b_newey_west": -1.7469704609954717,
+      "p_b_one_sided_newey_west": 0.9596787689292869,
+      "t_b_hodrick_1b": -1.5132669009533988,
+      "p_b_one_sided_hodrick_1b": 0.9348940616800722,
+      "b_hat_january": 0.24475485140610242,
+      "t_b_january": 1.2378395146807266,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12354676526852287,
+      "p_b_one_sided_most_conservative": 0.9596787689292869,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.07486148763023,
+        "2008-2015": -0.06107084044070148,
+        "2016-2022": -0.7186806701225535
+      }
+    },
+    "nw_lag_8": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.044881656824065974,
+      "clark_west_stat": -0.6772105247994606,
+      "clark_west_p": 0.7508638045210879,
+      "b_hat": -0.2102344010189777,
+      "t_b_newey_west": -1.6909403391844364,
+      "p_b_one_sided_newey_west": 0.9545759010638124,
+      "t_b_hodrick_1b": -1.5132669009533988,
+      "p_b_one_sided_hodrick_1b": 0.9348940616800722,
+      "b_hat_january": 0.24475485140610242,
+      "t_b_january": 1.2378395146807266,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12354676526852287,
+      "p_b_one_sided_most_conservative": 0.9545759010638124,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.07486148763023,
+        "2008-2015": -0.06107084044070148,
+        "2016-2022": -0.7186806701225535
+      }
+    },
+    "nw_lag_12": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.044881656824065974,
+      "clark_west_stat": -0.8222960371789513,
+      "clark_west_p": 0.7945457842160172,
+      "b_hat": -0.2102344010189777,
+      "t_b_newey_west": -1.696179845226157,
+      "p_b_one_sided_newey_west": 0.9550740869220642,
+      "t_b_hodrick_1b": -1.5132669009533988,
+      "p_b_one_sided_hodrick_1b": 0.9348940616800722,
+      "b_hat_january": 0.24475485140610242,
+      "t_b_january": 1.2378395146807266,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12354676526852287,
+      "p_b_one_sided_most_conservative": 0.9550740869220642,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.07486148763023,
+        "2008-2015": -0.06107084044070148,
+        "2016-2022": -0.7186806701225535
+      }
+    },
+    "cp_forward_spreads_only": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.032103855460116515,
+      "clark_west_stat": -0.7045745628096708,
+      "clark_west_p": 0.7594624834295343,
+      "b_hat": -0.19419892173126826,
+      "t_b_newey_west": -1.5313408916860918,
+      "p_b_one_sided_newey_west": 0.9371574178671325,
+      "t_b_hodrick_1b": -1.3547386641402104,
+      "p_b_one_sided_hodrick_1b": 0.9122495826859306,
+      "b_hat_january": 0.4841358575885872,
+      "t_b_january": 1.4420153675753236,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.09158827618487991,
+      "p_b_one_sided_most_conservative": 0.9371574178671325,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.0393267765385065,
+        "2008-2015": -0.0698525302541793,
+        "2016-2022": -0.3357429556359882
+      }
+    },
+    "cp_estimated_on_all_decision_dates_since_1990": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.026831726348930385,
+      "clark_west_stat": -0.0799809506489768,
+      "clark_west_p": 0.5318737966965028,
+      "b_hat": -0.22492616161614587,
+      "t_b_newey_west": -1.8960687063757355,
+      "p_b_one_sided_newey_west": 0.971024520022617,
+      "t_b_hodrick_1b": -1.6553920103181434,
+      "p_b_one_sided_hodrick_1b": 0.9510774971862036,
+      "b_hat_january": 0.19257934599878088,
+      "t_b_january": 1.0070816612734625,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.17010131451435306,
+      "p_b_one_sided_most_conservative": 0.971024520022617,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.0685051362327549,
+        "2008-2015": -0.06086856052192519,
+        "2016-2022": -0.660798179066939
+      }
+    },
+    "target_exact_calendar_12m": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.04592788707267559,
+      "clark_west_stat": -0.7449636728498006,
+      "clark_west_p": 0.7718531594819463,
+      "b_hat": -0.20855772764514918,
+      "t_b_newey_west": -1.7372853680803086,
+      "p_b_one_sided_newey_west": 0.9588315935314149,
+      "t_b_hodrick_1b": -1.5047278715977699,
+      "p_b_one_sided_hodrick_1b": 0.93380297283994,
+      "b_hat_january": 0.24443145466182012,
+      "t_b_january": 1.2342049161647988,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12419072980726703,
+      "p_b_one_sided_most_conservative": 0.9588315935314149,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.0755837572560985,
+        "2008-2015": -0.05900207076772092,
+        "2016-2022": -0.7115282710703856
+      }
+    },
+    "same_day_release_counts_as_published": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.044881656824065974,
+      "clark_west_stat": -0.7071777409605643,
+      "clark_west_p": 0.7602719853111105,
+      "b_hat": -0.2102344010189777,
+      "t_b_newey_west": -1.7469704609954717,
+      "p_b_one_sided_newey_west": 0.9596787689292869,
+      "t_b_hodrick_1b": -1.5132669009533988,
+      "p_b_one_sided_hodrick_1b": 0.9348940616800722,
+      "b_hat_january": 0.24475485140610242,
+      "t_b_january": 1.2378395146807266,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12354676526852287,
+      "p_b_one_sided_most_conservative": 0.9596787689292869,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.07486148763023,
+        "2008-2015": -0.06107084044070148,
+        "2016-2022": -0.7186806701225535
+      }
+    },
+    "earnings_first_print_levels_both_legs_always": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.04269261383197143,
+      "clark_west_stat": -0.72288189866479,
+      "clark_west_p": 0.7651237773160197,
+      "b_hat": -0.2179713205084179,
+      "t_b_newey_west": -1.6889060385844663,
+      "p_b_one_sided_newey_west": 0.9543812810621526,
+      "t_b_hodrick_1b": -1.4957220154072148,
+      "p_b_one_sided_hodrick_1b": 0.9326369446009685,
+      "b_hat_january": 0.24298611760143687,
+      "t_b_january": 1.1717797221698947,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.1356852370119661,
+      "p_b_one_sided_most_conservative": 0.9543812810621526,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.04824100769221557,
+        "2008-2015": -0.062075014547082884,
+        "2016-2022": -0.7275093486762688
+      }
+    },
+    "earnings_current_labstat_vintage_levels": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.043159465645574935,
+      "clark_west_stat": -0.6740885507425964,
+      "clark_west_p": 0.749872490964621,
+      "b_hat": -0.2109368473531967,
+      "t_b_newey_west": -1.7389548667480625,
+      "p_b_one_sided_newey_west": 0.9589786489615749,
+      "t_b_hodrick_1b": -1.5153232528216083,
+      "p_b_one_sided_hodrick_1b": 0.9351547187561708,
+      "b_hat_january": 0.24701038100723977,
+      "t_b_january": 1.2393021482023554,
+      "df_january": 9,
+      "p_b_one_sided_january": 0.12328839625325766,
+      "p_b_one_sided_most_conservative": 0.9589786489615749,
+      "most_conservative_method": "newey_west",
+      "subperiod_b_separate": {
+        "1990-2007": 0.0892644427660769,
+        "2008-2015": -0.06107084044070148,
+        "2016-2022": -0.7186806701225535
+      }
+    }
+  },
+  "pass_components": {
+    "oos_r2_positive": false,
+    "clark_west_p_below_0.05": false,
+    "b_positive": false,
+    "b_one_sided_p_most_conservative_below_0.05": false,
+    "subperiod_point_estimates_all_positive": false,
+    "loco_b_survives_every_cycle": false,
+    "loco_oos_survives_every_cycle": false,
+    "t_stat_above_3_most_conservative": false,
+    "holm_across_registry": "not evaluated here (needs the whole registry)"
+  },
+  "shadow_verdict_excluding_holm": "fail",
+  "data_notes": {
+    "decision_dates_where_last_weekday_has_no_gsw_row": [
+      [
+        "1993-04-30",
+        "1993-04-29"
+      ]
+    ],
+    "svensson_formula_max_abs_error_vs_SVENY_pct": 4.995734889634562e-05,
+    "hodrick_pieces_max_abs_sum_error": 4.440892098500626e-16,
+    "empsit_archives_identical_in_both_source_folders": true,
+    "cpi_reference_months_using_fallback_lag": [],
+    "cpi_fallback_lag_days_after_month_end": 45,
+    "empsit_reference_months_using_fallback_lag": [],
+    "empsit_fallback_lag_days_after_month_end": 45,
+    "wkyeng_archived_release_dates_all_listed_on_index_page": true,
+    "wkyeng_index_release_dates_2000Q1_to_2023Q3_not_archived": [],
+    "decile_series_first_quarter_in_labstat": "2000Q1",
+    "first_print_quarters": 95,
+    "first_print_vs_labstat_mismatches": [
+      {
+        "quarter": "2000Q1",
+        "p10_first": 280.0,
+        "p10_labstat": 281.0,
+        "p50_first": 575.0,
+        "p50_labstat": 573.0
+      },
+      {
+        "quarter": "2000Q2",
+        "p10_first": 278.0,
+        "p10_labstat": 279.0,
+        "p50_first": 566.0,
+        "p50_labstat": 569.0
+      },
+      {
+        "quarter": "2000Q3",
+        "p10_first": 277.0,
+        "p10_labstat": 278.0,
+        "p50_first": 575.0,
+        "p50_labstat": 574.0
+      },
+      {
+        "quarter": "2000Q4",
+        "p10_first": 284.0,
+        "p10_labstat": 285.0,
+        "p50_first": 585.0,
+        "p50_labstat": 585.0
+      },
+      {
+        "quarter": "2001Q1",
+        "p10_first": 287.0,
+        "p10_labstat": 287.0,
+        "p50_first": 592.0,
+        "p50_labstat": 589.0
+      },
+      {
+        "quarter": "2001Q2",
+        "p10_first": 288.0,
+        "p10_labstat": 288.0,
+        "p50_first": 595.0,
+        "p50_labstat": 592.0
+      },
+      {
+        "quarter": "2001Q3",
+        "p10_first": 288.0,
+        "p10_labstat": 289.0,
+        "p50_first": 595.0,
+        "p50_labstat": 596.0
+      },
+      {
+        "quarter": "2001Q4",
+        "p10_first": 295.0,
+        "p10_labstat": 295.0,
+        "p50_first": 605.0,
+        "p50_labstat": 606.0
+      },
+      {
+        "quarter": "2002Q1",
+        "p10_first": 295.0,
+        "p10_labstat": 295.0,
+        "p50_first": 614.0,
+        "p50_labstat": 611.0
+      },
+      {
+        "quarter": "2002Q2",
+        "p10_first": 297.0,
+        "p10_labstat": 296.0,
+        "p50_first": 608.0,
+        "p50_labstat": 605.0
+      },
+      {
+        "quarter": "2002Q3",
+        "p10_first": 294.0,
+        "p10_labstat": 293.0,
+        "p50_first": 605.0,
+        "p50_labstat": 603.0
+      },
+      {
+        "quarter": "2002Q4",
+        "p10_first": 299.0,
+        "p10_labstat": 298.0,
+        "p50_first": 615.0,
+        "p50_labstat": 613.0
+      }
+    ],
+    "first_release_stating_revision_back_to_2000": "2003-04-17",
+    "winsorized_origins": [
+      {
+        "date": "2013-07-31",
+        "z_unwinsorized": -3.056051083520482
+      },
+      {
+        "date": "2013-10-31",
+        "z_unwinsorized": -3.056051083520482
+      }
+    ]
+  },
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "note": "no scipy/statsmodels: OLS, Newey-West, Hodrick 1B and Student-t are implemented in the script"
+  },
+  "raw_inputs": {
+    "n_files": 104,
+    "all_sha256_match_manifest": true,
+    "n_first_print_release_pages": 95,
+    "files": [
+      {
+        "path": "data/raw/BLS_CES_PAYROLLS/ce_data_00a_TotalNonfarm_Employment/20261216T010720065879Z__ce.data.00a.TotalNonfarm.Employment",
+        "sha256": "c40e56cdcc858d03bdce020dd0f571661c35043379ef147bb95b7ad6d1b11c8a",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://download.bls.gov/pub/time.series/ce/ce.data.00a.TotalNonfarm.Employment",
+        "fetched_at": "2026-12-16T01:07:20.065879Z"
+      },
+      {
+        "path": "data/raw/BLS_CES_PAYROLLS/release_archive_empsit/20261216T010719774604Z__empsit.htm",
+        "sha256": "9d0d07e9d76121e5f88b97afa72692ad8c123202a533d23d89267300578420ec",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://www.bls.gov/bls/news-release/empsit.htm",
+        "fetched_at": "2026-12-16T01:07:19.774604Z"
+      },
+      {
+        "path": "data/raw/BLS_CPI/cu_data_0_Current/20261216T010728057835Z__cu.data.0.Current",
+        "sha256": "b2fa9a3458339f2c638f385bc46b53604fc910af4a791fed000ec2f4f4f2eebd",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://download.bls.gov/pub/time.series/cu/cu.data.0.Current",
+        "fetched_at": "2026-12-16T01:07:28.057835Z"
+      },
+      {
+        "path": "data/raw/BLS_CPI/release_archive_cpi/20261216T005252810103Z__cpi.htm",
+        "sha256": "80c17c5ee8a521783c96825cb57c5bf15f024f4187e6d0563507163962a5b325",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://www.bls.gov/bls/news-release/cpi.htm",
+        "fetched_at": "2026-12-16T00:52:52.810103Z"
+      },
+      {
+        "path": "data/raw/BLS_CPS_UNEMPLOYMENT/ln_data_1_AllData/20261216T011317558226Z__ln.data.1.AllData",
+        "sha256": "399b7c8e558546d1e51ec09794f695d2d05a641888edb6e8f60c5ba351e4171d",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://download.bls.gov/pub/time.series/ln/ln.data.1.AllData",
+        "fetched_at": "2026-12-16T01:13:17.558226Z"
+      },
+      {
+        "path": "data/raw/BLS_CPS_UNEMPLOYMENT/release_archive_empsit/20261216T011312315387Z__empsit.htm",
+        "sha256": "9d0d07e9d76121e5f88b97afa72692ad8c123202a533d23d89267300578420ec",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://www.bls.gov/bls/news-release/empsit.htm",
+        "fetched_at": "2026-12-16T01:13:12.315387Z"
+      },
+      {
+        "path": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/le_data_1_AllData/20261216T010854677354Z__le.data.1.AllData",
+        "sha256": "6490f2e49bfb8b6cef55b44cccdbc1621688f8d4c736df924e6eedae47666ee5",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://download.bls.gov/pub/time.series/le/le.data.1.AllData",
+        "fetched_at": "2026-12-16T01:08:54.677354Z"
+      },
+      {
+        "path": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/release_archive_wkyeng/20261216T010853180662Z__wkyeng.htm",
+        "sha256": "ccf8e0266701c59fd867f250963f3113415d3d59106a0ef1662bdfaf16cf3c58",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://www.bls.gov/bls/news-release/wkyeng.htm",
+        "fetched_at": "2026-12-16T01:08:53.180662Z"
+      },
+      {
+        "path": "data/raw/FRB_GSW_NOMINAL_CURVE/feds200628/20261216T005301332849Z__feds200628.csv",
+        "sha256": "fe2ed0cf263d97a59ab6ada375e37934fd7777d094d83211192265c58baf420f",
+        "in_manifest": true,
+        "sha256_matches_manifest": true,
+        "source_url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv",
+        "fetched_at": "2026-12-16T00:53:01.332849Z"
+      }
+    ]
+  },
+  "holdout_guard": {
+    "holdout_start": "2024-01-01",
+    "last_origin_used": "2022-10-31",
+    "last_target_date_used": "2023-10-31",
+    "latest_release_date_used": "2022-10-18",
+    "note": "readers raise on any holdout-dated data line of the series used; release-index entries dated 2024+ exist on the stored archive pages (dates only) and are never selected"
+  },
+  "config": {
+    "min_obs_std": 8,
+    "cpi_round": true,
+    "nw_lag": 6,
+    "cp_variant": "levels",
+    "target_conv": "decision_date",
+    "winsor": 3.0,
+    "same_day_release_ok": false,
+    "earn_levels": "realtime"
+  },
+  "judgment_calls": [
+    "J01 decision date: last weekday of Jan/Apr/Jul/Oct, taken as the last row of feds200628 in that month (every sample date has a GSW row on the last weekday).",
+    "J02 t+12m: the decision date four quarters later (last business day of the same month next year), so targets sit on the decision-date grid and the lagged target is realized exactly at t. Variant target_exact_calendar_12m uses the last GSW row on or before the same calendar day one year later.",
+    "J03 'published before t': release date strictly earlier than the decision date (no same-day use, although BLS releases precede the end-of-day curve). No release in the sample falls on a decision date, so the variant is identical.",
+    "J04 the first-decile series LEU0252911200 starts in 2000Q1 and the stored first-print pages start with the 2000Q1 release, so W exists from 2001Q1; nothing is backcast. Subperiod 1990-2007 therefore holds 2003-2007 only.",
+    "J05 earnings levels: first prints parsed from each archived release (table 'Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers', numbered 4 in older releases and 5 in newer ones, row 'Total, 16 years and over', NSA). First prints differ from the current LABSTAT file only for 2000Q1-2002Q4; the release of 2003-04-17 states that all data were revised back to January 2000 (Census 2000 population controls). Primary rule: at each decision date use first prints, except that for decision dates after 2003-04-17 the 2000Q1-2002Q4 levels are the revised ones (current LABSTAT values, assumed equal to the 2003 revision). Variants: first prints on both legs always; current LABSTAT vintage throughout.",
+    "J06 W for a quarter uses the level of the same quarter one year earlier under the same vintage rule; integer dollar levels as published (no smoothing).",
+    "J07 recursive standardization: expanding mean and sample SD (ddof=1) over every quarterly W value published before t under the vintage known at t, including the current value; computed on unwinsorized W; the z-score is then clipped at +/-3 (the origins where the clip binds are listed in data_notes.winsorized_origins).",
+    "J08 burn-in: a z-score is formed only once 8 quarterly W values (two years) are public, so the first decision date is 2003-01-31 (80 dates). The card gives no minimum. Variants with 2, 4 and 12 are reported; the sign of the OOS R-squared depends on this choice (positive with 2 or 4, negative with 8 or 12) while b_hat is negative in all of them.",
+    "J09 when no new quarter was published since the previous decision date (2013-10-31: the 2013Q3 release came on 2013-11-01) the previous quarter's W and median growth are carried.",
+    "J10 C(t): the published 12-month NSA core CPI-U rate is the index ratio of CUUR0000SA0L1E rounded half-up to one decimal, C = 1 if that exceeds 3.0. The unrounded variant gives the same C on every date. C = 1 on the six origins 2021-07 to 2022-10.",
+    "J11 CPI: current LABSTAT index values (NSA indexes are treated as unrevised), timed by the release dates on the stored CPI release-archive page; headline is NSA CUUR0000SA0; 12-month percent changes, unrounded, as regressors.",
+    "J12 payrolls and unemployment: no first-print archive is stored for them, so current-vintage values of CES0000000001 (12-month percent change) and LNS14000000 are used, timed by the Employment Situation release dates on the stored archive page (latest reference month released before t). This is real-time in timing but not in vintage (benchmark and seasonal revisions are included).",
+    "J13 no conservative-lag fallback was needed: every reference month 1999-2023 has a release date on the stored archive pages (a 45-day-after-month-end fallback is coded but unused).",
+    "J14 lagged non-overlapping rx12 is rx12 of the origin four quarters earlier (realized at t).",
+    "J15 the 3-month zero-coupon yield is not a published column; it is computed from the stored Svensson parameters (the formula reproduces SVENY01/02/05 to 5e-5); slope = SVENY02 minus that 3-month yield.",
+    "J16 forward-spread factor: Cochrane-Piazzesi regression of the average 12-month excess return on 2- to 5-year zeros on a constant, y1 and the 1-year forwards f2..f5 (from SVENY01-05), estimated on the origins of each training window only (minimum-norm least squares because GSW forwards are nearly collinear); the fitted value is the regressor. Variants: forward spreads f_n - y1 only; estimation on all decision dates since 1990.",
+    "J17 'C intercept' is a 0/1 dummy; when it is all zero in a training window it is dropped (coefficient 0).",
+    "J18 4-quarter growth of the median: 100 * 4-quarter log change of the median level under the J05 vintage rule.",
+    "J19 training window at origin t: all origins s with s + 4 quarters <= t (target realized on or before t).",
+    "J20 first forecast origin: the first t whose training window contains at least ten C = 0 origins that are mutually at least four quarters apart (greedy count from the earliest) -> 2013-01-31, 40 OOS origins.",
+    "J21 OOS R-squared and Clark-West use every OOS origin, including the six C = 1 origins where the added term is zero (the C = 0-only R-squared is also reported).",
+    "J22 Clark-West: mean of the MSPE-adjusted loss difference, Newey-West Bartlett kernel with 6 quarterly lags (the card's minimum), n/(n-k) correction, one-sided normal p.",
+    "J23 b_hat: coefficient on W(1-C) in the full development-sample quarterly OLS with the whole baseline (11 parameters, 80 observations); the forward-spread factor is estimated on the same sample and treated as a given regressor (no generated-regressor correction).",
+    "J24 Newey-West for b: Bartlett, 6 lags, n/(n-k) correction, normal reference distribution.",
+    "J25 Hodrick (1992) 1B: rx12 of a maturing bond is not a sum of one-period returns of one series, so it is decomposed exactly into four one-quarter excess returns (long the 2-year zero rolling down, short the 1-year zero rolling down, intermediate maturities from the Svensson parameters); the covariance is the outer product of sum_j x(t-j+1)*e_j(t), with the pieces demeaned, i.e. under the null of no predictability; normal p.",
+    "J26 January regression: the same 11-parameter regression on the 20 January origins (9 degrees of freedom), classical OLS standard error, Student-t p; the forward-spread factor comes from the full quarterly sample. Its p-value refers to the January estimate (reported separately as b_hat_january), not to b_hat.",
+    "J27 'most conservative' is the largest of the three one-sided p-values.",
+    "J28 AR(1) of W is below 0.9 on both the raw quarterly and the standardized series, so the Stambaugh correction and IVX are not triggered (code exists, not run).",
+    "J29 subperiod point estimates: separate OLS on the C = 0 origins of each subperiod with the full baseline (no C dummy), forward-spread factor from the full sample; 10 parameters on 20/32/22 observations. A pooled regression with subperiod-specific b and a constant-plus-W regression are reported alongside.",
+    "J30 leave-one-cycle-out: origins dated inside the cycle are removed from training and evaluation, the first-origin rule is re-applied, HAC lags use true calendar distance. Cycles before 2001 hold no sample origin. Some January regressions then have 1-7 degrees of freedom and are not meaningful.",
+    "J31 not done here: Holm correction (needs the other registry rows, which this replicator may not read) and the minimum-detectable-effect simulation named in the card's preconditions.",
+    "J32 units: yields and returns in percent, so b_hat is percentage points of 12-month excess return per one recursive standard deviation of W."
+  ]
+}
