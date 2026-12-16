@@ -1,0 +1,180 @@
+{
+  "hypothesis_id": "H-rates_front_end-01",
+  "original_run": "experiments/C1/runs/20261216T033935Z",
+  "shadow": "replication/shadow_H-rates_front_end-01",
+  "metrics": {
+    "n_decision_dates": {
+      "original": 84,
+      "shadow": 80,
+      "delta": -4.0,
+      "same_sign": true
+    },
+    "first_oos_origin": {
+      "original": "2013-04-30T00:00:00",
+      "shadow": "2013-01-31"
+    },
+    "n_oos": {
+      "original": 39,
+      "shadow": 40,
+      "delta": 1.0,
+      "same_sign": true
+    },
+    "oos_r2": {
+      "original": -0.05917152798021319,
+      "shadow": -0.044881656824065974,
+      "delta": 0.014289871156147216,
+      "same_sign": true
+    },
+    "clark_west_p": {
+      "original": 0.8877293885560762,
+      "shadow": 0.7602719853111105,
+      "delta": -0.12745740324496568,
+      "same_sign": true
+    },
+    "b_registered_term": {
+      "original": -0.2360249604415428,
+      "shadow": -0.2102344010189777,
+      "delta": 0.025790559422565112,
+      "same_sign": true
+    },
+    "most_conservative_p": {
+      "original": 0.9725809513115529,
+      "shadow": 0.9596787689292869,
+      "delta": -0.012902182382265925,
+      "same_sign": true
+    }
+  },
+  "features": {
+    "lag_rx12": {
+      "n": 80,
+      "max_abs_diff": 0.7492000000000005,
+      "mean_abs_diff": 0.1537012352180486,
+      "n_diff_gt_1e-6": 80,
+      "corr": 0.9827839961582681,
+      "first_dates_differing": [
+        "2003-01-31",
+        "2003-04-30",
+        "2003-07-31",
+        "2003-10-31",
+        "2004-01-30"
+      ]
+    },
+    "slope_2y_3m": {
+      "n": 80,
+      "max_abs_diff": 1.12994456340633,
+      "mean_abs_diff": 0.12172791485222889,
+      "n_diff_gt_1e-6": 80,
+      "corr": 0.877405062101036,
+      "first_dates_differing": [
+        "2003-01-31",
+        "2003-04-30",
+        "2003-07-31",
+        "2003-10-31",
+        "2004-01-30"
+      ]
+    },
+    "payroll_g12": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    },
+    "ur": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    },
+    "cpi_g12": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    },
+    "core_g12": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    },
+    "core_g12_published": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    },
+    "C": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 0.9999999999999998,
+      "first_dates_differing": []
+    },
+    "med_wage_g4": {
+      "n": 80,
+      "max_abs_diff": 0.4946423935325406,
+      "mean_abs_diff": 0.020516232606042628,
+      "n_diff_gt_1e-6": 4,
+      "corr": 0.9986012469879052,
+      "first_dates_differing": [
+        "2003-04-30",
+        "2003-07-31",
+        "2003-10-31",
+        "2004-01-30"
+      ]
+    },
+    "W_raw": {
+      "n": 80,
+      "max_abs_diff": 0.4897968975546618,
+      "mean_abs_diff": 0.008325450581457838,
+      "n_diff_gt_1e-6": 4,
+      "corr": 0.9992920954037917,
+      "first_dates_differing": [
+        "2003-04-30",
+        "2003-07-31",
+        "2003-10-31",
+        "2004-01-30"
+      ]
+    },
+    "W": {
+      "n": 80,
+      "max_abs_diff": 0.39148011322868514,
+      "mean_abs_diff": 0.0629511786536014,
+      "n_diff_gt_1e-6": 79,
+      "corr": 0.9979852295322148,
+      "first_dates_differing": [
+        "2003-04-30",
+        "2003-07-31",
+        "2003-10-31",
+        "2004-01-30",
+        "2004-04-30"
+      ]
+    },
+    "rx12": {
+      "n": 80,
+      "max_abs_diff": 0.0,
+      "mean_abs_diff": 0.0,
+      "n_diff_gt_1e-6": 0,
+      "corr": 1.0,
+      "first_dates_differing": []
+    }
+  },
+  "common_dates": {
+    "n": 80,
+    "first": "2003-01-31",
+    "last": "2022-10-31",
+    "original_first": "2003-01-31",
+    "shadow_first": "2003-01-31"
+  }
+}

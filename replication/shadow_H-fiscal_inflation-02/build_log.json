@@ -1,0 +1,130 @@
+{
+  "hypothesis": "H-fiscal_inflation-02",
+  "holdout_start": "2024-01-01",
+  "fallback_lag_days": 45,
+  "cpi_series": {
+    "CPI_U_NSA_ALL": "CUUR0000SA0",
+    "CPI_U_NSA_CORE": "CUUR0000SA0L1E",
+    "CPI_U_NSA_FOOD_HOME": "CUUR0000SAF11",
+    "CPI_U_NSA_HH_ENERGY": "CUUR0000SAH21",
+    "CPI_U_NSA_MOTOR_FUEL": "CUUR0000SETB",
+    "CPI_U_NSA_RENT_PRIMARY": "CUUR0000SEHA",
+    "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY": "CUUR0000SA0L12E",
+    "CPI_U_NSA_ENERGY": "CUUR0000SA0E"
+  },
+  "ce_items": {
+    "TOTAL": "TOTALEXP",
+    "FOOD_HOME": "FOODHOME",
+    "NATURAL_GAS": "NATRLGAS",
+    "ELECTRICITY": "ELECTRIC",
+    "FUEL_OIL_OTHER": "OTHRFUEL",
+    "GASOLINE": "GASOIL",
+    "RENTED_DWELLINGS": "RNTDWELL"
+  },
+  "cpi_documented_release_months": [
+    "1994-01",
+    "2023-11",
+    359
+  ],
+  "empsit_documented_release_months": [
+    "1994-01",
+    "2023-11",
+    357
+  ],
+  "wkyeng_documented_release_quarters": [
+    "1996Q1",
+    "2023Q3",
+    111
+  ],
+  "ce_documented_release_dates": {
+    "1992": "1993-11-08",
+    "1993": "1994-11-07",
+    "1996": "1998-10-09",
+    "1997": "1999-03-24",
+    "1998": "1999-11-16",
+    "1999": "2000-12-21",
+    "2000": "2001-12-27",
+    "2001": "2002-12-03",
+    "2002": "2003-11-21",
+    "2003": "2004-11-30",
+    "2004": "2005-11-29",
+    "2005": "2006-11-08",
+    "2006": "2007-10-26",
+    "2007": "2008-11-25",
+    "2008": "2009-10-06",
+    "2009": "2010-10-05",
+    "2010": "2011-09-27",
+    "2011": "2012-09-25",
+    "2012": "2013-09-10",
+    "2013": "2014-09-09",
+    "2014": "2015-09-03",
+    "2015": "2016-08-30",
+    "2016": "2017-08-29",
+    "2017": "2018-09-11",
+    "2018": "2019-09-10",
+    "2019": "2020-09-09",
+    "2020": "2021-09-09",
+    "2021": "2022-09-08",
+    "2022": "2023-09-08"
+  },
+  "ce_reference_years_in_flat_file": [
+    1984,
+    2022
+  ],
+  "ce_reference_years_without_documented_date": [
+    1994,
+    1995
+  ],
+  "gsw_last_date_loaded": "2023-12-29",
+  "decision_dates_without_curve_row": [
+    "1993-04-30"
+  ],
+  "n_decision_dates": 116,
+  "lag_origin_substitutions": {
+    "1994-04-29": [
+      "1993-04-30",
+      "1993-04-29"
+    ]
+  },
+  "first_decision_date": "1994-01-31",
+  "last_decision_date": "2022-10-31",
+  "max_abs_piece_check": 0.00012613813987050193,
+  "svensson_formula_check_max_abs_err_y1_y2": 9.566555988183012e-05,
+  "n_K1": 10,
+  "K1_dates": [
+    "1994-01-31",
+    "1994-10-31",
+    "1995-07-31",
+    "1996-01-31",
+    "2021-07-30",
+    "2021-10-29",
+    "2022-01-31",
+    "2022-04-29",
+    "2022-07-29",
+    "2022-10-31"
+  ],
+  "K_differs_if_rounded": [
+    "1994-10-31",
+    "1995-07-31",
+    "1996-01-31"
+  ],
+  "undocumented_release_fallbacks": {
+    "cpi": [
+      "1994-01-31"
+    ],
+    "empsit": [
+      "1994-01-31"
+    ],
+    "wkyeng": [
+      "1994-01-31",
+      "1994-04-29",
+      "1994-07-29",
+      "1994-10-31",
+      "1995-01-31",
+      "1995-04-28",
+      "1995-07-31",
+      "1995-10-31",
+      "1996-01-31"
+    ]
+  }
+}
