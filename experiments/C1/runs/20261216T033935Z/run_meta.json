@@ -1,0 +1,215 @@
+{
+  "config": {
+    "experiment_id": "C1",
+    "hypothesis_id": "H-rates_front_end-01",
+    "frozen_card": "hypotheses/frozen/H-rates_front_end-01.yaml",
+    "confirmatory": true,
+    "seed": 20261215,
+    "store": "data/store/store.parquet",
+    "inputs": [
+      "hypotheses/frozen/H-rates_front_end-01.yaml",
+      "hypotheses/registry.csv",
+      "data/MANIFEST.csv",
+      "data/store/store.parquet",
+      "data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json",
+      "governance/holdout.lock",
+      "governance/policy_cycles.yaml"
+    ],
+    "sources": [
+      "FRB_GSW_NOMINAL_CURVE",
+      "BLS_CPI",
+      "BLS_CPS_WEEKLY_EARNINGS_DECILES",
+      "BLS_CES_PAYROLLS",
+      "BLS_CPS_UNEMPLOYMENT"
+    ],
+    "decision": {
+      "months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "time_et": "16:00",
+      "sample_start": null
+    },
+    "target": {
+      "name": "rx12",
+      "source": "gsw",
+      "horizon_months": 12,
+      "horizon_periods": 4
+    },
+    "features": {
+      "W": {
+        "winsor_sd": 3.0,
+        "min_history_quarters": 8
+      },
+      "C": {
+        "threshold_pct": 3.0,
+        "rounding": "one_decimal"
+      },
+      "cp": {
+        "fwd": [
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5"
+        ],
+        "aux": [
+          "rx2",
+          "rx3",
+          "rx4",
+          "rx5"
+        ]
+      }
+    },
+    "regime_column": "C",
+    "predictors": [
+      "W_1mC"
+    ],
+    "baseline": [
+      "lag_rx12",
+      "slope_2y_3m",
+      "cp",
+      "payroll_g12",
+      "ur",
+      "cpi_g12",
+      "core_g12",
+      "med_wage_g4",
+      "C"
+    ],
+    "sign_terms": {
+      "W_1mC": {
+        "columns": [
+          "W_1mC"
+        ],
+        "direction": "positive",
+        "test": "significance"
+      }
+    },
+    "persistence_variable": "W",
+    "subperiod_term": "W_1mC",
+    "walk_forward": {
+      "embargo_days": 7,
+      "cw_lags": 6,
+      "first_origin": {
+        "n_min_nonoverlapping": 10,
+        "regime_value": 0
+      }
+    },
+    "inference": {
+      "alpha": 0.05,
+      "nw_lags": 6,
+      "nonoverlap_month": 1,
+      "ar1_threshold": 0.9,
+      "ivx_horizon_periods": 4,
+      "ivx_always": false,
+      "t_promotion": 3.0
+    },
+    "subperiods": [
+      {
+        "name": "1990_2007",
+        "start": "1990-01-01",
+        "end": "2007-12-31"
+      },
+      {
+        "name": "2008_2015",
+        "start": "2008-01-01",
+        "end": "2015-12-31"
+      },
+      {
+        "name": "2016_2022",
+        "start": "2016-01-01",
+        "end": "2022-12-31"
+      }
+    ],
+    "loco": {
+      "drop": "window"
+    },
+    "mde": {
+      "power": 0.8,
+      "alpha": 0.05,
+      "n_sims": 2000,
+      "innov_corr": 0.0,
+      "predictor_base": "W",
+      "active_mask_from_regime": true
+    },
+    "holm": {
+      "pvalue": "iut_max"
+    },
+    "preconditions": {
+      "checks": [
+        "decile_history_and_revisions"
+      ],
+      "on_unverified": "refuse",
+      "card_map": [
+        {
+          "card_index": 0,
+          "text_sha256": "0be4c03a99eaabd6",
+          "checks": [
+            "decile_history_start",
+            "decile_not_revised_or_first_prints"
+          ]
+        },
+        {
+          "card_index": 1,
+          "text_sha256": "2f24ead6fd0f64d0",
+          "checks": [
+            "mde_recorded_before_targets"
+          ]
+        }
+      ]
+    },
+    "interpretations": {
+      "c_rule_rounding": {
+        "setting": "features.C.rounding",
+        "value": "one_decimal",
+        "reading": "C uses the BLS published 12-month NSA core CPI-U change, rounded to one decimal half up, as the frozen card says (\"latest published\"). Director decision 7 in research/decisions/wave4.md, before any target data load. metrics.json counts decision dates the unrounded reading would classify differently (sensitivity only)."
+      },
+      "hodrick_series": {
+        "reading": "Hodrick (1992) 1B is computed on r1q, a constructed quarterly return (src/features/curve.py r1q_from_params): the four pieces of one rx12 trade sum to rx12, so the four-quarter sum of r1q is a smoothed average of neighbouring rx12 trades, not rx12 itself. Null residual \"demean\" (the joint null that nothing predicts). The Hodrick coefficient and p are therefore for that dependent variable; the sign test takes the largest p across methods, so Hodrick alone cannot create a pass."
+      },
+      "subperiod_specification": {
+        "reading": "Subperiod sign: OLS of rx12 on the baseline (without C) plus W_1mC on the C = 0 decision dates of the subperiod; when the subperiod has too few C = 0 dates for the baseline (no more than the number of baseline terms plus three), W_1mC alone; with fewer than three dates the subperiod has no data. The specification used is recorded per subperiod (subperiods[].spec)."
+      },
+      "w_standardization": {
+        "reading": "W is the z-score of W_raw with the expanding mean and standard deviation (ddof 1) of every W_raw known at the decision date, the current quarter included; clipped at the winsor_sd setting; missing until min_history_quarters quarters of W_raw exist. If the newest published quarter has no year-earlier value, the newest quarter that has one is used."
+      },
+      "stambaugh_ivx": {
+        "reading": "Stambaugh bias correction: rx12 on the term column alone (no baseline controls); it enters the sign clause as a sign condition (corrected coefficient in the registered direction) only when the AR(1) of W exceeds the ar1_threshold setting. IVX: single-predictor Wald test on the quarterly series r1q, horizon ivx_horizon_periods; its directional p joins the largest-p rule under the same condition (or always if ivx_always)."
+      },
+      "target_and_lag_tolerance": {
+        "reading": "rx12 uses the curve row on the decision date or, if none, the latest row up to five calendar days earlier (same at the target end); lag_rx12 needs a curve row within ten days of twelve months before the newest available curve row."
+      },
+      "undated_period_availability": {
+        "reading": "Periods without a documented release date (mostly the early sample of the BLS archives) are available at period end plus the lag (catalog, else the largest lag observed in the release calendar, else the labelled assumption) plus one period. This is later than \"by historical release dates\" would give, so W and C use a staler period in the early sample; it cannot create look-ahead."
+      },
+      "curve_baseline_lag": {
+        "reading": "The assumed GSW publication lag (sources.yaml, director decision 1 placeholder) makes the curve baseline terms (slope_2y_3m, forwards, lag_rx12) stale at each decision date by that lag plus one day, while the target is entered at the decision date's close. Safe against look-ahead; it weakens the nested baseline, which makes the incremental test easier, not harder. Before 2006 the Board curve did not exist in real time; its availability there is a convention."
+      },
+      "revised_baseline_series": {
+        "reading": "Payrolls and the unemployment rate enter at their latest revision with first-release availability (director decision 4). Each run lists them in metrics.json limitations and flags them per series (availability.<series>.revised_values_at_latest_vintage). That this makes C1 harder to pass is an assumption, not a result."
+      },
+      "decile_revision_window": {
+        "reading": "First-decile and median quarters inside a documented revision window (src/ingestion/sources.yaml first_print_check.documented_revisions, director decision 16) are stored as the archived first print, available from its release date, and as the current, revised value, available only from the ingest time (rule observed_revision). The revised values are not backdated to the release that documents the revision: current values may fold in later revisions, so backdating could add look-ahead. Hence, at every decision date before the holdout, the window's quarters enter at their first print on the pre-revision population-control basis while later quarters are on the revised basis, and W_raw and med_wage_g4 for the quarters whose year-earlier quarter lies in the window compare the two bases. Each run lists this in metrics.json limitations (kind first_print_then_revised_at_ingest_time), per decile series, with the quarters, their availability times, the documenting release, quote and page, and the mixed-basis quarters, all computed by src.run from the store rows and the ingest report (audit wave4_live_ingestion finding 3). Recorded before any target data load; changing this reading after target data are loaded is a new trial."
+      }
+    },
+    "threshold": {
+      "kind": "C1"
+    }
+  },
+  "git_sha": "a87c5dc952dc919fff23879b727f70cb120c42d4",
+  "lockfile_sha256": "fea611731d8208220ef1cc2ce34c90fd5216c2f54de6763b6ef3097e1db3498f",
+  "seed": 20261215,
+  "inputs_sha256": {
+    "hypotheses/frozen/H-rates_front_end-01.yaml": "b85461baf8477f4c232015436987f52eea4ca642c8c489e001b0de7a478ccdd6",
+    "hypotheses/registry.csv": "0fedef08bad08e79c15fbe2de210bdb26743eeb55362a5d1fc742031515f6db6",
+    "data/MANIFEST.csv": "7e5006fc188a7f1344e03defa8723e8d941946327631a9a8675ec7fd6a2e2623",
+    "data/store/store.parquet": "0c27e66a09aa820d9a1591fd53434915d3a3573cd68c34f0ff545b4ffa48c0ec",
+    "data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json": "1fa13aed90cbd8bb8f38ec3b632aa5a008e358814eca6a93884199d352966ce5",
+    "governance/holdout.lock": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+    "governance/policy_cycles.yaml": "e8f7c8faffbeaa796e9d28af0d4f51eab01df96ffe9e6cc2c8ec85a358d7c1a4"
+  },
+  "trial_number": 1,
+  "config_sha256": "1f8070dfc54141372e6f8071626a821c0a5279bd787d0cf265d8f764aeb5de0d"
+}
