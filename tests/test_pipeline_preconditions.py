@@ -379,7 +379,7 @@ def _main(world_fixture, tmp_path, monkeypatch, first_print_status=None):
     monkeypatch.setattr(cc, "save_state", lambda s: calls.append(("save_state", dict(s))))
     monkeypatch.setattr(R, "ROOT", sub)
     monkeypatch.setattr(R, "preflight", lambda c, root=None: [])
-    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0))
+    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0, stdout="1 passed in 0.01s"))
     store = C.read_store(root)
     orig = R.prepare
 

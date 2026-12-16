@@ -1,0 +1,119 @@
+# command: uv run pytest -q -rs -o addopts=   (commit de9dead)
+........................................................................ [ 28%]
+......................s...........s..................................... [ 56%]
+....................................................FF.................. [ 85%]
+.....................................                                    [100%]
+=================================== FAILURES ===================================
+________ test_main_counts_no_trial_when_a_card_precondition_is_not_met _________
+
+synthetic_world = (PosixPath('/tmp/pytest-of-root/pytest-42/synthetic_world0'), World(seed=7, start=1975, end=2025, archive_from=1994, e...rides={}, page_notes={}, midyear_code='cesmy'), <tests.test_pipeline_synthetic.FakeTransport object at 0x7fc9f651aad0>)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_main_counts_no_trial_when0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9f43f9040>
+
+    def test_main_counts_no_trial_when_a_card_precondition_is_not_met(synthetic_world, tmp_path, monkeypatch):
+>       rc, calls, sub = _main(synthetic_world, tmp_path, monkeypatch, first_print_status="unverified")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline_preconditions.py:341: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline_preconditions.py:390: in _main
+    rc = R.main(["experiments/C1/config.yaml"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['experiments/C1/config.yaml']
+
+    def main(argv: list[str]) -> int:
+        if argv and argv[0] == "--reproduce":
+            if len(argv) < 2:
+                print("usage: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch]", file=sys.stderr)
+                return 2
+            return reproduce(argv[1], fetch="--fetch" in argv[2:])
+        if len(argv) != 1:
+            print("usage: python -m src.run experiments/<id>/config.yaml", file=sys.stderr)
+            return 2
+        from src.conductor.common import head_sha, load_state, save_state, tree_is_dirty
+        if tree_is_dirty():
+            print("refusing to run on a dirty git tree", file=sys.stderr)
+            return 1
+        cfg_path = ROOT / argv[0]
+        cfg = yaml.safe_load(cfg_path.read_text())
+        problems = preflight(cfg)
+        if problems:
+            print("preflight refused (no trial counted): " + "; ".join(problems), file=sys.stderr)
+            return 1
+        tests = subprocess.run([sys.executable, "-m", "pytest", "-q", *PRE_RUN_TESTS], cwd=ROOT)
+        if tests.returncode != 0:
+            print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
+            return 1
+        # director decision 18: the filled-in published-value and schema-contract tests may not skip
+        env = {k: v for k, v in os.environ.items() if k != "PYTEST_ADDOPTS"}
+        strict = subprocess.run([sys.executable, "-m", "pytest", "-rs", "-o", "addopts=", *STRICT_PRE_RUN_TESTS],
+                                cwd=ROOT, capture_output=True, text=True, env=env)
+>       if not strict_tests_ok(strict.returncode, strict.stdout):
+                                                  ^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'stdout'
+
+src/run.py:1402: AttributeError
+___________ test_main_counts_the_trial_only_after_preconditions_pass ___________
+
+synthetic_world = (PosixPath('/tmp/pytest-of-root/pytest-42/synthetic_world0'), World(seed=7, start=1975, end=2025, archive_from=1994, e...rides={}, page_notes={}, midyear_code='cesmy'), <tests.test_pipeline_synthetic.FakeTransport object at 0x7fc9f651aad0>)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-42/test_main_counts_the_trial_onl0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9f43f8aa0>
+
+    def test_main_counts_the_trial_only_after_preconditions_pass(synthetic_world, tmp_path, monkeypatch):
+>       rc, calls, sub = _main(synthetic_world, tmp_path, monkeypatch)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline_preconditions.py:353: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_pipeline_preconditions.py:390: in _main
+    rc = R.main(["experiments/C1/config.yaml"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['experiments/C1/config.yaml']
+
+    def main(argv: list[str]) -> int:
+        if argv and argv[0] == "--reproduce":
+            if len(argv) < 2:
+                print("usage: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch]", file=sys.stderr)
+                return 2
+            return reproduce(argv[1], fetch="--fetch" in argv[2:])
+        if len(argv) != 1:
+            print("usage: python -m src.run experiments/<id>/config.yaml", file=sys.stderr)
+            return 2
+        from src.conductor.common import head_sha, load_state, save_state, tree_is_dirty
+        if tree_is_dirty():
+            print("refusing to run on a dirty git tree", file=sys.stderr)
+            return 1
+        cfg_path = ROOT / argv[0]
+        cfg = yaml.safe_load(cfg_path.read_text())
+        problems = preflight(cfg)
+        if problems:
+            print("preflight refused (no trial counted): " + "; ".join(problems), file=sys.stderr)
+            return 1
+        tests = subprocess.run([sys.executable, "-m", "pytest", "-q", *PRE_RUN_TESTS], cwd=ROOT)
+        if tests.returncode != 0:
+            print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
+            return 1
+        # director decision 18: the filled-in published-value and schema-contract tests may not skip
+        env = {k: v for k, v in os.environ.items() if k != "PYTEST_ADDOPTS"}
+        strict = subprocess.run([sys.executable, "-m", "pytest", "-rs", "-o", "addopts=", *STRICT_PRE_RUN_TESTS],
+                                cwd=ROOT, capture_output=True, text=True, env=env)
+>       if not strict_tests_ok(strict.returncode, strict.stdout):
+                                                  ^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'stdout'
+
+src/run.py:1402: AttributeError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_known_answer.py:78: needs published textbook Newey-West, Hodrick (1992) and Clark-West (2007) reference values, sourced and verified in Wave 4
+SKIPPED [1] tests/test_leakage.py:72: per-source schema contracts are written with each ingestor in Wave 4
+2 failed, 249 passed, 2 skipped in 286.81s (0:04:46)
+# exit status: 1
+
+# fix: tests/test_pipeline_preconditions.py:382 stub gains stdout for the strict gate; re-run of the 2 failed tests:
+====================== 2 passed, 14 deselected in 48.77s =======================
+# strict pre-run command (src.run): 
+exit 0 | ============================= 57 passed in 24.02s ============================== | strict_tests_ok = True
+# lab check-paths --base 48a1de6: 0 violations; protected tests byte-identical to 48a1de6
