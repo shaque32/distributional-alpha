@@ -1,10 +1,10 @@
-# Known-answer reference data (tests/test_known_answer.py)
+# Known-answer reference data (tests/test_known_answer_published.py)
 
 Data for `test_published_reference_values` (spec section 7: "textbook Newey-West, Hodrick, and Clark-West cases with
 published answers"). Each file is stored byte for byte as distributed upstream (R `save()` format); the test checks its
 sha256 before use and decodes it with a small reader of R's serialization format written in the test (no R needed).
 The published values the test reproduces are quoted, with their exact location, in comments next to each case in
-`tests/test_known_answer.py`. Nothing here is lab data; these files are used by tests only.
+`tests/test_known_answer_published.py`. Nothing here is lab data; these files are used by tests only.
 
 Retrieved 2026-12-16 by the Wave 4 builder with `git clone --depth 1` of CRAN's read-only GitHub mirrors
 (github.com is on governance/fetch_allowlist.yaml; the CRAN and JSS hosts are not).
@@ -31,3 +31,8 @@ Published outputs used (fetched in the same clones; sha256 of the documents as r
 
 Hodrick (1992) estimator 1B: no published numeric example on freely obtainable data was found (see the docstring of
 `test_hodrick_1b_known_answers`), so no data file is stored for it.
+
+The two cited documents are stored in `sources/` byte for byte as fetched from the pinned commit URLs on 2026-12-16
+(raw.githubusercontent.com); their sha256 match the hashes cited above, and every expected constant in
+tests/test_known_answer_published.py was checked by the director against the stored text (sandwich.pdf section 4.1
+and 4.2 output; rz2013-cw-macro.html table under "Macro predictors").

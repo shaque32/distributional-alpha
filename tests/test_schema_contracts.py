@@ -1,7 +1,7 @@
 """Filled-in versions of the placeholder in tests/test_leakage.py (director decision 18). The protected file keeps its
 skipped placeholder; src/run.py runs this file with it before every counted run and refuses on any skip here.
 """
-"""Leakage tests (spec section 7). Must pass before any run is recorded. Protected file."""
+"""Leakage tests (spec section 7). Must pass, without skips, before any run is recorded (decision 18)."""
 import json
 
 import numpy as np
@@ -312,3 +312,19 @@ def test_run_contract_runs_the_filled_in_tests_strictly():
     import src.run as R
     assert set(R.STRICT_PRE_RUN_TESTS) == {"tests/test_known_answer_published.py", "tests/test_schema_contracts.py"}
     assert set(R.PRE_RUN_TESTS) == {"tests/test_leakage.py", "tests/test_known_answer.py"}
+
+
+@pytest.mark.parametrize("rc,out,ok", [
+    (0, "....\n============ 59 passed in 28.81s ============\n", True),
+    (0, "59 passed, 1 warning in 3.00s", True),
+    (0, "58 passed, 1 skipped in 3.00s", False),
+    (0, "SKIPPED [1] x.py:1: r\n58 passed in 3.00s", False),
+    (0, "57 passed, 1 xfailed in 3.00s", False),
+    (0, "57 passed, 2 deselected in 3.00s", False),
+    (1, "1 failed, 58 passed in 3.00s", False),
+    (0, "no tests ran in 0.01s", False),
+    (0, "", False),
+])
+def test_strict_pre_run_predicate(rc, out, ok):
+    import src.run as R
+    assert R.strict_tests_ok(rc, out) is ok

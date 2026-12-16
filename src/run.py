@@ -53,6 +53,8 @@ import hashlib
 import json
 import logging
 import math
+import os
+import re
 import subprocess
 import sys
 import time
@@ -1282,6 +1284,16 @@ PRE_RUN_TESTS = ("tests/test_leakage.py", "tests/test_known_answer.py")
 STRICT_PRE_RUN_TESTS = ("tests/test_known_answer_published.py", "tests/test_schema_contracts.py")
 
 
+def strict_tests_ok(returncode: int, stdout: str) -> bool:
+    """Decision 18: exit 0 and a final summary that reads exactly "N passed" (no skipped, xfailed, deselected,
+    warnings-as-errors or errors); anything else refuses."""
+    if returncode != 0 or "SKIPPED" in stdout:
+        return False
+    lines = [l.strip("= ").strip() for l in stdout.strip().splitlines() if l.strip()]
+    return bool(lines) and re.fullmatch(r"\d+ passed(, \d+ warnings?)?( in [\d.]+s( \(\d+:\d\d:\d\d\))?)?", lines[-1]) is not None \
+        and int(lines[-1].split()[0]) > 0
+
+
 def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1e-9) -> int:
     from src.conductor.common import head_sha, tree_is_dirty
     from src.ingestion import registry
@@ -1384,9 +1396,11 @@ def main(argv: list[str]) -> int:
         print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
         return 1
     # director decision 18: the filled-in published-value and schema-contract tests may not skip
-    strict = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rs", "-o", "addopts=", *STRICT_PRE_RUN_TESTS],
-                            cwd=ROOT, capture_output=True, text=True)
-    if strict.returncode != 0 or "SKIPPED" in strict.stdout or " skipped" in strict.stdout:
+    env = {k: v for k, v in os.environ.items() if k != "PYTEST_ADDOPTS"}
+    strict = subprocess.run([sys.executable, "-m", "pytest", "-rs", "-o", "addopts=", *STRICT_PRE_RUN_TESTS],
+                            cwd=ROOT, capture_output=True, text=True, env=env)
+    if not strict_tests_ok(strict.returncode, strict.stdout):
+        print(strict.stdout[-4000:], file=sys.stderr)
         print("published known-answer or schema-contract tests failed or skipped; run not recorded", file=sys.stderr)
         return 1
     # steps 1 to 4 (features, preconditions, design, MDE; no target value) run before the trial counter moves
