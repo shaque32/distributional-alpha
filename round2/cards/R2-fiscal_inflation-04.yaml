@@ -1,0 +1,146 @@
+id: R2-fiscal_inflation-04
+version: 1
+author_agent: "Fiscal and inflation domain agent (claude-fable-5-2), Wave R3"
+title: "Low-wage sector payroll flow (leisure and hospitality relative to total private) and rent-of-primary-residence inflation: bottom income growth as inflationary"
+lineage: "new. Same Stage A target as R2-fiscal_inflation-01 (seed 4 lineage); income-flow counterpart to that card's price pipeline. Uses the CES sector series proposed for seed 1 but as a wage bill and with a shelter target."
+claim_level: 3
+mechanism: >-
+  Renters are concentrated at the bottom of the income distribution (33 percent of adults with income under
+  50,000 dollars own their home against 86 percent at 100,000 dollars or more), and leisure and hospitality is
+  the lowest-paid major industry sector. Kansas City Fed staff state that "Growth in employment and wages ... are
+  key determinants of demand for shelter" and that rent inflation responds more to labour-market tightness than
+  other core components, because rental supply adjusts slowly (about 18 months to build after a permit). So when
+  the payroll flow to low-wage workers grows faster than total private payrolls, demand for rental housing rises
+  against a fixed short-run stock, landlords raise rents, and measured CPI rent inflation rises with the lease
+  and six-month-collection lag. This is the inflationary direction of bottom-end income: gains at the bottom are
+  spent on shelter, and the same gains are then partly taken back through rent, the price squeeze of
+  R2-fiscal_inflation-01. Regime and sign flip: the sign is predicted positive in every regime. It could be zero
+  or negative (1) if relative low-wage payroll growth only restates the aggregate cycle already in the baseline;
+  (2) in a deep recession concentrated in low-wage services (2020), when the relative payroll collapse is
+  followed by a rent surge for unrelated reasons (household formation, transfers): the winsorising rule limits
+  but does not remove this; (3) if low-wage income gains let renters buy homes instead (easy credit, as in the
+  mid-2000s by recollection), which lowers rental demand.
+inflation_direction: "inflationary (faster relative growth of low-wage payrolls predicts rising rent inflation). Registered rule: coefficient > 0; no regime interaction."
+predictor:
+  name: "Relative low-wage payroll growth"
+  construction: >-
+    Payroll proxy W_LH = CES_LH_PNS_EMP_SA * CES_LH_PNS_AHE_SA and W_P = CES_PRIVATE_PNS_EMP_SA *
+    CES_PRIVATE_PNS_AHE_SA (production and nonsupervisory employment times average hourly earnings; average
+    weekly hours are not in the store, so this is an hourly-pay bill, stated as a limitation).
+    g(t) = 100 * {[ln W_LH(k) - ln W_LH(k-12)] - [ln W_P(k) - ln W_P(k-12)]}, k the latest reference month
+    published at decision date t (as-of rule on store available_at). Winsorised at plus or minus 3
+    expanding-window standard deviations around the expanding mean, both from decision dates before t (no
+    clipping for the first 24 origins), so that the 2020 to 2021 swing in leisure and hospitality employment
+    cannot dominate through leverage. No other transformation. Revised series, no first-print archive (the
+    store's stated limitation; benchmark revisions can change 12-month growth after the fact).
+  store_series: [CES_LH_PNS_EMP_SA, CES_LH_PNS_AHE_SA, CES_PRIVATE_PNS_EMP_SA, CES_PRIVATE_PNS_AHE_SA]
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: >-
+    Yes, by the alternative spec 5.3 names: an aggregate wage bill for a fixed industry rather than a per-worker
+    level for those still employed. When low-paid workers are laid off, sector average hourly earnings rise
+    mechanically but employment falls, and the product moves with the income actually paid. It is therefore
+    cyclical by design; the composition check will show a correlation with low-wage employment change, which is
+    the intended content, and the unemployment term in the core baseline is the control.
+  residualisation_rule: >-
+    If the spanning gate finds the R-squared of g on the full baseline's non-target terms above 0.5, the
+    registered predictor becomes the recursive residual (expanding-window OLS on those terms over earlier
+    decision dates, at least 120 months; residual at t). Why it should not be spanned by ordinary inflation: it
+    contains no price series at all. The open question is spanning by the labour cycle (unemployment change,
+    payroll growth), which the gate measures; the author did not compute it.
+decision_dates:
+  frequency: monthly
+  rule: "Last business day of each month. Every input is the latest value whose store available_at is on or before that day."
+  sample_start: "1965-03"   # the four CES series start 1964-01, so 12-month growth starts 1965-01; the store's conservative historical lag is up to 53 days; code verifies
+  sample_end: "2023-09"     # last origin whose 3-month-ahead CPI reference month (2023-11) is published before 2024-01-01; code verifies
+stage_a:
+  target: >-
+    Identical to R2-fiscal_inflation-01 Stage A. P = CPI_U_NSA_RENT_PRIMARY_R2, pi12(m) = 100 * (ln P(m) -
+    ln P(m-12)), m(t) the latest CPI reference month available at t; y(t) = pi12(m(t)+3) - pi12(m(t)), the change
+    in 12-month CPI rent inflation over the next 3 months.
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+    - "lag_target: pi12(m(t)) - pi12(m(t)-3) of rent"
+    - "catch_up_gap: 12-month log change of CPI_U_NSA_ALL_R2 at m(t) minus pi12(m(t)) of rent"
+    - "d12_unemployment: CPS_UNEMPLOYMENT_RATE_SA_R2 latest published month minus 12 months earlier"
+  full_baseline:
+    - "the three core terms"
+    - "pi12 of rent at m(t) (level); 12-month log change of CPI_U_NSA_CORE_R2 and of CPI_U_NSA_SHELTER_R2"
+    - "unemployment rate level; 12-month log change of CES_TOTAL_NONFARM_SA"
+    - "12-month log change of W_P (aggregate private production-worker payroll proxy), so that the relative term must add to the aggregate wage bill"
+    - "GSW slope: GSW_SVENY05 minus GSW_SVENY01"
+  plausible_oos_r2: 0.02
+  plausible_justification: >-
+    No published out-of-sample test of a low-wage payroll measure for rent inflation was found. The published
+    support is for the aggregate channel only: the Kansas City Fed bulletin (univariate regressions, 2000 to
+    2022, no coefficients printed) and Stock and Watson's finding that housing is among the most cyclically
+    sensitive price components (bandpass correlation with activity 0.62). The aggregate cycle is already in the
+    core baseline (12-month unemployment change), so the card's increment is only the DISTRIBUTIONAL part: the
+    extra information in low-wage payrolls relative to all payrolls. For scale, Stock and Watson (NBER w14322)
+    find activity-based forecasts of aggregate inflation "sometimes better than and sometimes worse than a good
+    (not naive) univariate benchmark", and Kishor's market-rent indicator, a direct measure of the rent pipeline,
+    implies an incremental out-of-sample R-squared over AR(1) of about 0.07 at 3 months in 2018-2023 and about
+    -0.05 before the pandemic (author's arithmetic on the published RMSE ratios 1.060 against 1.098 and 0.810
+    against 0.790). An indirect demand proxy should sit below the direct one and below this lab's vacancy card
+    (0.03); 0.02 is the upper end the author can defend. Author's expectation, stated before the gate runs:
+    the card FAILS the power gate (3-month minimum detectable effect near 0.08 in the Round 1 diagnosis for a
+    monthly 1972-2023 design); its use is the equivalence bound and the comparison with card 01.
+  consensus_note: "Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid."
+timing_table:
+  - {series: CES_LH_PNS_EMP_SA, typical_release_lag_days: 5, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Published earlier than the CPI for the same month (Employment Situation, about 5 days after month end against about 15). It is part of the Employment Situation itself, so no speed advantage over payrolls is claimed; the content claimed is the sector split inside that release."}
+  - {series: CES_LH_PNS_AHE_SA, typical_release_lag_days: 5, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "As above."}
+  - {series: CES_PRIVATE_PNS_EMP_SA, typical_release_lag_days: 5, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "As above."}
+  - {series: CES_PRIVATE_PNS_AHE_SA, typical_release_lag_days: 5, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "As above."}
+  - {series: CPI_U_NSA_RENT_PRIMARY_R2, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Baseline input; the CPI release itself."}
+  - {series: CPS_UNEMPLOYMENT_RATE_SA_R2, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Baseline input; the Employment Situation itself (latest vintage)."}
+why_not_priced: >-
+  No pricing claim: Stage A only, claim level 3, no Stage B. The inputs are in the most closely read release of
+  the month, and Reserve Bank staff have published the labour-market-to-rent link, so nothing here is hidden. A
+  pass would show that the sector split of payrolls helps forecast rent inflation, a predictable outcome; whether
+  rates markets use it is not tested by this card.
+regime: "none. Subperiods are reported, not interacted."
+subperiods: [["1965-03", "1983-12"], ["1984-01", "2003-12"], ["2004-01", "2023-09"]]
+round2:
+  predictor_concept: low_wage_sector_payroll_share_growth
+  target_concept: cpi_rent_primary_residence_inflation_change
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C1 or C1x_h15, but it belongs to the low-wage income family those tests flagged
+    (related concepts low_wage_earnings_growth_gap and low_wage_wage_growth_gap), so adversaries should rule on
+    it. Differences: (1) the target is CPI rent inflation at 3 months, not a 12-month Treasury excess return, and
+    the card has no Treasury leg at all; (2) the measure is a CES industry wage bill (employment times hourly
+    earnings), not the CPS first-decile usual weekly earnings of the employed, which removes the employed-only
+    composition question; (3) the sign is not a reversal of C1's: C1 predicted that slow low-wage earnings lead
+    to higher bond returns, this card predicts that fast low-wage payroll growth leads to higher rent inflation,
+    a different outcome with its own mechanism; (4) monthly from 1965, not quarterly from 2001. No C1 estimate
+    is cited as evidence. Overlap inside Round 2: seed 1 (rates domain) uses the low-wage minus total hourly
+    earnings GROWTH GAP for core CPI, unemployment and Treasury returns; this card uses the payroll bill and a
+    rent target. The director should treat the two as one family when counting tests.
+exploratory_runs:
+  - "Low-wage sector widened to leisure and hospitality plus retail trade (CES_RETAIL_PNS_EMP_SA, CES_RETAIL_PNS_AHE_SA), sample start 1973-03."
+  - "Absolute rather than relative growth: 12-month log change of W_LH alone."
+  - "Target swapped to the 3-month change in 12-month core CPI inflation (CPI_U_NSA_CORE_R2)."
+open_risks:
+  - "The distributional increment may be nil once the aggregate cycle is controlled; the published evidence is for the aggregate channel."
+  - "CES series are revised (annual benchmarks, seasonal factors); 12-month growth as first published may differ. No free first-print archive is cleared."
+  - "No hours series in the store: a fall in hours with unchanged employment and hourly pay is missed."
+  - "CPI rent before 1978 under-recorded turnover rent increases, which attenuates the first subperiod."
+  - "Leisure and hospitality is an industry, not an income group; some of its workers are not low-income renters."
+  - "Same Stage A target as card 01: if both were frozen they would be two of the three confirmatory tests on one outcome. The author would not freeze both."
+evidence:
+  - {claim: "Growth in employment and wages are key determinants of demand for shelter; rent responds more to labour-market tightness than core goods or non-housing services; about 18 months to build after a permit (Bundick, Smith and Van der Meer, 2023-03-01).", citation_url: "https://www.kansascityfed.org/documents/9384/EconomicBulletin23BundickSmithVanderMeer0301.pdf", type: published_result}
+  - {claim: "Leisure and hospitality has the lowest average hourly earnings of production and nonsupervisory employees among major industry sectors (21.51 dollars against 32.86 total private, November 2026 preliminary).", citation_url: "https://www.bls.gov/news.release/empsit.t24.htm?mod=article_inline", type: data_documentation}
+  - {claim: "33 percent of adults with income under 50,000 dollars own their home; 86 percent at 100,000 dollars or more.", citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm", type: published_result}
+  - {claim: "Housing excluding gas and electric utilities: bandpass correlation with the activity index 0.62 (1984-2019q1); about half the weight of the cyclically sensitive inflation index.", citation_url: "https://www.nber.org/papers/w25987.pdf", type: published_result}
+  - {claim: "Activity-based inflation forecasts are sometimes better and sometimes worse than a good univariate benchmark.", citation_url: "https://www.nber.org/papers/w14322.pdf", type: published_result}
+  - {claim: "CPI rent inflation forecast RMSE ratios to a random walk at 3 months: AR(1) 1.098, AR(1)+Zillow 1.060 (Table 3, 2018-03 to 2023-10); pre-pandemic 0.790 and 0.810 (Table 5).", citation_url: "https://mpra.ub.uni-muenchen.de/120818/1/MPRA_paper_120818.pdf", type: published_result}
+  - {claim: "CPI collects rent from each sampled unit every 6 months.", citation_url: "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm", type: data_documentation}
+  - {claim: "Before the end of 1977 the CPI rent index tended to omit rent increases at tenant turnover.", citation_url: "https://www.philadelphiafed.org/the-economy/macroeconomics/rents-have-been-rising-not-falling-in-the-postwar-period", type: published_result}

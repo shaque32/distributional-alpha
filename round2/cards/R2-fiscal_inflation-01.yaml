@@ -1,0 +1,194 @@
+id: R2-fiscal_inflation-01
+version: 1
+author_agent: "Fiscal and inflation domain agent (claude-fable-5-2), Wave R3"
+title: "Rental vacancy tightness leads rent-of-primary-residence inflation (the bottom-weighted shelter pipeline), with a conditional front-end rates leg"
+lineage: "Seed 4 (spec v4 section 6); Round 1 card H-housing-02 (never tested). Re-specified: monthly decision dates, 3-month horizon, vacancy only (asking rents are not in the store), no regime interaction, three-term core baseline."
+claim_level: 3            # Stage A is level 3 (predictable outcome). Stage B would be level 4 and runs only if Stage A passes AND Stage B passes its own power gate.
+mechanism: >-
+  Rent is the largest bottom-weighted item in the CPI: the lowest income quintile's budget share for rent of
+  primary residence exceeds the highest quintile's by more than 10.9 points (BLS, 2021 shares), and 33 percent of
+  adults with income under 50,000 dollars own their home against 86 percent at 100,000 dollars or more. So the
+  rental pipeline is a forward measure of the price squeeze on low-income renters. When the rental vacancy rate
+  falls below its slow-moving normal level, landlords raise rents on new and renewing leases (the
+  natural-vacancy-rate rent-adjustment mechanism of Rosen and Smith 1983 and Gabriel and Nothaft 2001). The CPI
+  rent index follows all leases, each sampled unit is priced only every six months, and the stock of leases turns
+  over slowly, so measured rent inflation moves after the market tightens. A tight rental market therefore
+  predicts a RISE in 12-month CPI rent inflation over the following months. This is the inflationary direction of
+  bottom-end stress: the same pipeline that squeezes low-income renters raises measured shelter and core
+  inflation, the hawkish sign, opposite to the Stevenson trade. Regime and sign flip: the sign is predicted
+  positive in every regime; it could be zero or flip (1) when a surge of completions breaks the
+  vacancy-to-rent link inside the horizon, (2) under rent controls (1971 to 1973 federal controls, by
+  recollection, not fetched), (3) before 1978, when the CPI rent index tended to omit rent increases at tenant
+  turnover (Crone, Nakamura and Voith), which attenuates exactly the channel through which tightness reaches the
+  index, and (4) if rental tightness merely proxies the labour-market cycle, in which case the coefficient is
+  zero once the unemployment term of the core baseline is included.
+inflation_direction: "inflationary. Registered rule: coefficient on vacancy tightness > 0 for the change in 12-month CPI rent inflation; no regime interaction."
+predictor:
+  name: "Rental vacancy tightness (trailing five-year mean minus latest published rate)"
+  construction: >-
+    Let V(q) be HVS_RENTAL_VACANCY_US (percent, quarterly). At decision date t let q0 be the latest quarter whose
+    store available_at is on or before t (as-of rule; the store applies a conservative 45-day lag after quarter
+    end to every observation, vintage mode as_published_not_revised). tight(t) = mean of V(q0-20 .. q0-1) minus
+    V(q0), in percentage points; positive means vacancy below its trailing five-year mean. The trailing mean is
+    the point-in-time stand-in for the natural vacancy rate and removes the secular drift in the level. No
+    standardisation (walk-forward OLS is scale-free) and no winsorising (bounded survey rate). The predictor
+    changes once a quarter and is held constant between releases, so on monthly decision dates it is a step
+    function; the power gate must use its measured monthly AR(1) (expected above 0.9, so IVX applies). The
+    author did not compute it.
+  store_series: [HVS_RENTAL_VACANCY_US]
+  frequency: "quarterly release, used as-of on monthly decision dates (no monthly rental-tightness series exists in the store or in cleared free sources)"
+  stock_or_flow: "flow (a market-clearing rate relative to its own recent norm; changes with quarterly absorption and completions, not an accumulated balance)"
+  composition_robust: "not applicable: not a wage or income measure. It is a housing-unit rate from the CPS/HVS sample of about 72,000 housing units."
+  residualisation_rule: >-
+    If the spanning gate finds the R-squared of tight on the full baseline's non-target terms above 0.5, the
+    registered predictor becomes the recursive residual: at each decision date, OLS of tight on those terms over
+    all earlier decision dates (expanding window, at least 120 months), residual at t used as the predictor.
+    Otherwise none. Reason it should not be spanned: the series is a Census survey of housing units, not a
+    function of any CPI or labour series; but it may correlate with rent inflation and unemployment, so the gate
+    decides.
+decision_dates:
+  frequency: monthly
+  rule: "Last business day of each month. Every input is the latest value whose store available_at is on or before that day."
+  sample_start: "1961-05"   # first month in which 21 published quarters of the vacancy rate exist (1956 Q1 to 1961 Q1 under the 45-day rule); code verifies
+  sample_end: "2023-09"     # last origin whose 3-month-ahead CPI reference month (2023-11) is published before 2024-01-01; code verifies
+stage_a:
+  target: >-
+    Change in 12-month CPI rent-of-primary-residence inflation over the next 3 months. Let P = CPI_U_NSA_RENT_PRIMARY_R2,
+    pi12(m) = 100 * (ln P(m) - ln P(m-12)), and m(t) the latest CPI reference month available at t. Target
+    y(t) = pi12(m(t)+3) - pi12(m(t)). The 12-month rate is used because the store's CPI is not seasonally
+    adjusted; the target equals the coming 3-month log change minus the 3-month log change of the same calendar
+    months a year earlier, which is known at t. Rent of primary residence, not the shelter aggregate, because it
+    is the item low-income renters pay and its concept is the same over the whole sample; CPI shelter before
+    January 1983 measured owner costs by the asset-price approach (home purchase and mortgage interest costs),
+    so it is not a rent series before then.
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+    - "lag_target: pi12(m(t)) - pi12(m(t)-3), the change in 12-month rent inflation over the last 3 published months"
+    - "catch_up_gap: 12-month log change of CPI_U_NSA_ALL_R2 at m(t) minus pi12(m(t)) of rent (rents adjusting to general inflation with a lag)"
+    - "d12_unemployment: CPS_UNEMPLOYMENT_RATE_SA_R2 latest published month minus the same series 12 months earlier (the labour-market cycle; housing is among the most cyclically sensitive price components)"
+  full_baseline:
+    - "the three core terms"
+    - "pi12 of rent at m(t) (level)"
+    - "12-month log change of CPI_U_NSA_CORE_R2 and of CPI_U_NSA_SHELTER_R2 at m(t)"
+    - "unemployment rate level; 12-month log change of CES_TOTAL_NONFARM_SA"
+    - "GSW slope: GSW_SVENY05 minus GSW_SVENY01 on the decision date (available from 1961-06; the full-baseline sample starts there)"
+  plausible_oos_r2: 0.03
+  plausible_justification: >-
+    No published out-of-sample test of the Census rental vacancy rate as a predictor of CPI rent inflation was
+    found in this wave; that is stated as a gap, not papered over. The value is bracketed from comparable
+    published predictors. Lower bracket, about zero: Stock and Watson (NBER w14322) find activity-based
+    inflation forecasts "sometimes better than and sometimes worse than a good (not naive) univariate
+    benchmark"; their building-permits forecast of CPI inflation has relative RMSE against the UC-SV benchmark of
+    0.79 (1977-84), 1.12 (1985-92), 1.14 (1993-2000) and 1.75 (2001-07) (Table 1, recursive, level, AIC), that
+    is, worse than the benchmark after 1984. Upper bracket: Kishor (2024, MPRA 120818) forecasts CPI rent
+    inflation recursively over 2018-03 to 2023-10; RMSE ratios to a random walk at the 3-month horizon are 1.098
+    for AR(1) and 1.060 for AR(1) plus the Zillow new-lease rent index (Table 3), which implies an incremental
+    out-of-sample R-squared of the market-rent indicator over AR(1) of 1 - (1.060/1.098)^2 = 0.07; in the
+    pre-pandemic subsample the same ratio is 0.810 against 0.790 (Table 5), an implied -0.05, and the paper says
+    the pre-pandemic differences are typically not statistically significant. At 1 month the Zillow-only model is
+    worse than AR(1) in the full sample (1.106 against 0.996). Gains from pipeline indicators in that paper
+    appear mainly at 6 to 12 months (6-month ratio 0.860 against 1.151). The implied R-squared figures are the
+    card author's arithmetic on published ratios, not numbers printed in the paper, and the paper's target (the
+    level of monthly rent inflation h months ahead) differs from this card's. A vacancy rate is a noisier and
+    slower indicator than a new-lease rent index (quarterly, sampling standard error 0.143 point on a 6.0 percent
+    rate in 2022 Q3), and the pre-1978 CPI rent index under-recorded turnover rent increases, so 0.03 at 3 months,
+    under half the upper bracket, is the largest value the author can defend. It is below the 0.05 line. Author's
+    expectation, stated before the gate runs: at this value the card probably FAILS the power gate (the Round 1
+    diagnosis puts the 3-month minimum detectable effect near a median out-of-sample R-squared of 0.08 for a
+    monthly 1972-2023 design); a fail is a reportable result with its equivalence bound.
+  consensus_note: "Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid."
+stage_b:
+  target: >-
+    3-month log excess return of the 2-year Treasury zero over the 3-month zero yield from the GSW curve:
+    rx(t) = 2.00*y(2.00y, t) - 1.75*y(1.75y, t+3m) - 0.25*y(0.25y, t), continuously compounded yields in percent
+    computed from the Svensson parameters (GSW_BETA0..3, GSW_TAU1..2) on the last business day of months t and
+    t+3. The 3-month point is at the short edge of the fitted curve; if the rates-domain cards register a
+    different financing leg for the same horizon, the director should harmonise before freezing (flagged, not
+    decided here). Unconditional mean is premium; only the conditional coefficient is the claim.
+  horizon_months: 3
+  sign: negative
+  core_baseline:
+    - "lag_target: the realized 3-month excess return of the same construction over t-3 to t"
+    - "slope: GSW 2-year minus 3-month zero yield on the decision date"
+    - "macro summary: lagged Stage A outcome, pi12(m(t)) - pi12(m(t)-3) of CPI rent"
+  full_baseline:
+    - "the three core terms"
+    - "forward-spread factor (Cochrane-Piazzesi type from 1- to 5-year GSW forwards, estimated in each training window)"
+    - "12-month log change of CPI_U_NSA_ALL_R2 and CPI_U_NSA_CORE_R2; unemployment rate; 12-month log change of CES_TOTAL_NONFARM_SA"
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    Gargano, Pettenuzzo and Timmermann (Management Science 2019; working-paper Table 3, Panel A, 2-year bond,
+    one-month returns over the one-month bill, evaluation 1990-01 to 2011-12) report linear-model out-of-sample
+    R-squared of 0.81 percent for the Fama-Bliss spread, 0.36 percent for the Cochrane-Piazzesi factor and 4.59
+    percent for the Ludvigson-Ng macro factor. The macro factor is extracted from a large panel of revised
+    series, and Ghysels, Horan and Moench find such predictability "significantly diminished when real-time as
+    opposed to revised macroeconomic data are used". A single housing-tightness variable cannot be expected to
+    match the best large-panel factor; 0.01 at 3 months is about a third of a percent in one-month terms, the
+    size published for single yield-curve predictors. There is also a specific reason to expect zero: the Fed
+    Chair has said the market rate on new leases is the timelier indicator, so the pipeline is public doctrine.
+    Author's expectation: Stage B FAILS the power gate and is labelled untestable with free public data; per
+    seed 4 the card is then Stage A only.
+  untouched_segment: >-
+    Decision dates 1961-06 to 1983-09 (target windows ending before 1984-01-31), a registered subsample whose sign
+    must match. Per ruling R0-1 this span is "untouched by any Round 1 estimate", not "unseen": Round 1 code
+    computed (but never used) 12-month returns there, and every model's training data includes the post-war rate
+    history in general.
+timing_table:
+  - {series: HVS_RENTAL_VACANCY_US, typical_release_lag_days: 30, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Published later than the CPI for the quarter's last month (Census: generally the last week of the month after the quarter; the store uses 45 days). The advantage claimed is not speed but lead: each CPI rent unit is priced every 6 months and leases turn over slowly, so tightness in quarter q is predicted to move measured rent inflation in the months after the release. If the lead is shorter than the release lag the card fails, which is the test."}
+  - {series: CPI_U_NSA_RENT_PRIMARY_R2, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Baseline input; it is part of the CPI release itself."}
+  - {series: CPI_U_NSA_ALL_R2, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Baseline input; the CPI release itself."}
+  - {series: CPS_UNEMPLOYMENT_RATE_SA_R2, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Baseline input; the Employment Situation itself. Latest vintage (seasonal factors revised), the Round 1 limitation carried over."}
+why_not_priced: >-
+  Stage A makes no pricing claim. For Stage B the honest prior is that it IS priced: the Fed Chair said in November
+  2022 that "The market rate on new leases is a timelier indicator" of housing inflation, Reserve Bank staff publish
+  shelter forecasts from private new-lease indexes (San Francisco, Dallas, Boston, Cleveland), and those indexes are
+  faster and cleaner than a quarterly survey vacancy rate. The only argument for a residual error is that before
+  private rent indexes existed (they start in the 2010s; Zillow's in 2015) the Census vacancy rate was the main
+  free tightness measure and shelter was treated as a lagging item; that argument covers the untouched segment
+  better than the recent sample. "The series is obscure" is not claimed.
+regime: "none. The inflation-constrained state of H-housing-02 is not used: it would be one episode in the recent sample (Round 1 diagnosis D5). Subperiods are reported, not interacted."
+subperiods: [["1961-05", "1977-12"], ["1978-01", "1999-12"], ["2000-01", "2023-09"]]
+round2:
+  predictor_concept: rental_vacancy_tightness
+  target_concept: cpi_rent_primary_residence_inflation_change
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C1, C2 or their variants. The predictor is a Census housing-unit vacancy rate,
+    not a wage decile gap (C1) and not an income-weighted CPI basket (C2); it contains no CPI component at all.
+    The Stage A target is a CPI rent outcome, not a Treasury return. Stage B uses a 3-month return on a 2-year
+    zero over the 3-month yield, monthly from 1961, not the closed 12-month 2-year-over-1-year return. No C1 or C2
+    estimate is cited as evidence.
+exploratory_runs:
+  - "Horizon 6 months for Stage A (the spec's permitted secondary horizon; published pipeline gains are larger at 6 to 12 months)."
+  - "Stage A target swapped to CPI_U_NSA_SHELTER_R2 with sample start 1984-01 (after the January 1983 move to rental equivalence)."
+  - "Stage A sample start 1978-01 (after the CPI rent index began to capture rent changes at tenant turnover)."
+open_risks:
+  - "The pre-1978 subperiod may show a zero or wrong sign because of rent-index measurement, which fails the sign-stability clause; the 1978 start is registered only as exploratory because shortening the sample to pass is not a permitted lever after the fact."
+  - "Vacancy data for 2020 Q2 to Q4 were collected under pandemic conditions (recollection of Census caveats; not found on the pages opened in this wave)."
+  - "Monthly origins with a quarterly predictor: successive origins inside a quarter repeat the same predictor value. Non-overlapping and Hodrick inference handle target overlap, not this; the power simulation should use the measured step-function persistence."
+  - "The trailing five-year window is a choice made without data; the author did not inspect the series."
+  - "The author model knows the 2021 to 2023 rent path; only forward data are clean."
+evidence:
+  - {claim: "Budget share of rent of primary residence: first quintile more than 10.9 points above fifth quintile (2021 shares).", citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm", type: published_result}
+  - {claim: "33 percent of adults with income under 50,000 dollars own their home; 86 percent at 100,000 dollars or more.", citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm", type: published_result}
+  - {claim: "Rent adjustment depends on vacancy relative to a natural vacancy rate (Rosen and Smith, AER 1983; only the citation page was opened, full text is paywalled).", citation_url: "https://econpapers.repec.org/RePEc:aea:aecrev:v:73:y:1983:i:4:p:779-86", type: published_result}
+  - {claim: "Real rent change reflects deviations of vacancy incidence and duration from equilibrium levels; BLS metropolitan data 1987-1996 (Gabriel and Nothaft, JUE 2001; abstract page opened).", citation_url: "https://ideas.repec.org/a/eee/juecon/v49y2001i1p121-149.html", type: published_result}
+  - {claim: "CPI collects rent from each sampled unit every 6 months; the one-month change is the sixth root of the six-month relative; OER is built from the same rental sample.", citation_url: "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm", type: data_documentation}
+  - {claim: "Before 1983 CPI homeowner shelter costs used the asset-price approach (home purchase, mortgage interest costs, property taxes, insurance, maintenance); CPI-U moved to rental equivalence in January 1983.", citation_url: "https://www.bls.gov/cpi/additional-resources/treatment-owner-occupied-housing.htm", type: data_documentation}
+  - {claim: "Before the end of 1977 the CPI rent index tended to omit rent increases when units changed tenants or were vacant; estimated true growth 5.0 percent a year against 3.6 percent measured, 1940 to 1985 (Crone, Nakamura and Voith).", citation_url: "https://www.philadelphiafed.org/the-economy/macroeconomics/rents-have-been-rising-not-falling-in-the-postwar-period", type: published_result}
+  - {claim: "CPI rent inflation forecast RMSE ratios to a random walk, 2018-03 to 2023-10: 3-month AR(1) 1.098, AR(1)+Zillow 1.060; 1-month 0.996 and 1.106; 6-month 1.151 and 0.860 (Table 3); pre-pandemic 3-month 0.790 and 0.810 (Table 5); pre-pandemic differences typically not significant.", citation_url: "https://mpra.ub.uni-muenchen.de/120818/1/MPRA_paper_120818.pdf", type: published_result}
+  - {claim: "Phillips-curve and activity-based inflation forecasts are episodic against a good univariate benchmark; building-permits relative RMSE 0.79, 1.12, 1.14, 1.75 by period (Table 1, CPI-all, recursive level AIC).", citation_url: "https://www.nber.org/papers/w14322.pdf", type: published_result}
+  - {claim: "Housing excluding gas and electric utilities is among the most cyclically sensitive PCE components (bandpass correlation with activity 0.62, 1984-2019q1) and carries about half the weight of the cyclically sensitive inflation index.", citation_url: "https://www.nber.org/papers/w25987.pdf", type: published_result}
+  - {claim: "CPI rent lags market rents by around a year; one-year-ahead forecast RMSE 0.34 point for 2012 to 2023 Q1 with a single-family rent index (Dallas Fed, 2023).", citation_url: "https://www.dallasfed.org/research/economics/2023/0620", type: published_result}
+  - {claim: "Rent measurement determines 32 percent of the CPI; new-tenant rent inflation provides information about future all-tenant rent inflation.", citation_url: "https://www.clevelandfed.org/publications/working-paper/2023/wp-2238r-disentangling-rent-index-differences", type: published_result}
+  - {claim: "Housing inflation lags because of the slow rate at which the stock of rental leases turns over; the market rate on new leases is a timelier indicator (Fed Chair, 2022-11-30).", citation_url: "https://www.federalreserve.gov/newsevents/speech/powell20221130a.htm", type: policy_statement}
+  - {claim: "HVS quarterly releases are generally issued during the last week of the month following the quarter; about 72,000 housing units in the sample; non-revised historical tables receive no revisions.", citation_url: "https://www.census.gov/housing/hvs/data/faq.html", type: data_documentation}
+  - {claim: "2022 Q3 release dated 2022-11-02; standard error of the 6.0 percent rental vacancy rate is 0.143 percentage points.", citation_url: "https://www.census.gov/housing/hvs/files/qtr322/Q322press.pdf", type: data_documentation}
+  - {claim: "One-month out-of-sample R-squared for the 2-year bond, linear model: Fama-Bliss 0.81 percent, Cochrane-Piazzesi 0.36 percent, Ludvigson-Ng 4.59 percent (Table 3, Panel A; evaluation 1990-01 to 2011-12).", citation_url: "https://www.brandeis.edu/economics/RePEc/brd/doc/Brandeis_WP75.pdf", type: published_result}
+  - {claim: "Bond return predictability from macro variables is significantly diminished with real-time rather than revised data.", citation_url: "https://ideas.repec.org/p/fip/fednsr/581.html", type: published_result}

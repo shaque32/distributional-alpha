@@ -1,0 +1,207 @@
+id: R2-credit-01
+version: 1
+author_agent: "Consumer credit domain agent (claude-fable-5-2), Round 2 Wave R3"
+title: "Renter squeeze (rent inflation minus fixed-weight low-wage hourly pay growth) and the next published change in the bank credit card charge-off rate"
+lineage: >-
+  Seed 3 of spec v4 section 6; Round 1 card H-consumer_credit-05, predictor s only (the renter squeeze first defined in
+  H-housing-03). Changes from the Round 1 card: the pay leg is rebuilt from fixed-industry-weight hourly earnings in
+  low-wage industries (spec 5.3) instead of total private hourly earnings; the K and S regime interactions are dropped
+  (spec 5.3 and diagnosis D5); the horizon is cut from 12 months to one quarterly step (spec 5.2); the baseline is cut
+  to three core terms (spec 5.4); the transfer-cash leg m is rejected (see the author's report: about 68 quarterly
+  origins from 2006, one dominant episode). Sibling of R2-credit-02, which measures the same idea as an earnings flow;
+  at most one of the two should be frozen as confirmatory.
+claim_level: 3
+mechanism: >-
+  Charge-off is the end of a cash-flow problem that starts months earlier. Rent is a first claim on a renter's income
+  and renters are concentrated in the lower part of the income distribution. When rent rises faster than pay in
+  low-wage industries, the cash left for card payments shrinks; some households miss payments within one or two
+  quarters, and an open-end account that stays past due is charged off 180 days after the contractual due date. The
+  squeeze over the 12 months to the decision date therefore covers the period in which accounts charged off in the
+  target quarter first fell behind. The claim is a predictable OUTCOME (level 3): the squeeze adds to lagged
+  charge-offs, the change in unemployment and aggregate real pay growth in predicting the next published change in
+  the bank credit card charge-off rate. No price, spread or consensus forecast is used, so nothing here is a claim
+  about mispricing. Regime: the claim is stated for all states of the cycle and of inflation, with no interaction
+  term. Why the sign could flip. (1) Late-cycle rents: measured CPI rent lags market rents and peaks late in
+  expansions, when jobs are plentiful and losses are low, so a high squeeze can mark a strong economy (negative
+  sign). (2) Pay-side composition: when the lowest-paid workers in an industry are laid off, average hourly earnings
+  in that industry rise, the squeeze falls and losses rise (negative sign); fixed industry weights remove the shift
+  between industries but not this shift within them (April 2020 is the extreme case, author recollection). (3)
+  Borrowing to cope: squeezed renters may first draw on cards, which raises balances (the denominator of the rate)
+  and delays losses beyond one quarter. (4) Transfers and lender forbearance in 2020 to 2021 lowered charge-offs
+  whatever the squeeze did. (5) Rule changes unrelated to household cash flow move the measured rate: the 2005
+  bankruptcy law and the 2010 accounting change that brought securitised card receivables onto bank balance sheets
+  (both author recollection, not verified; the builder must confirm the dates before any target is loaded). (6)
+  Supply: losses follow earlier loosening of underwriting, which a cash-flow measure does not see. A negative
+  full-sample coefficient, or a negative sign in any registered subperiod, fails the card.
+inflation_direction: >-
+  regime-dependent; no rule is registered because the card makes no rates or inflation claim. For the record: a
+  rent-led squeeze coincides with shelter inflation (the hawkish reading of H-housing-02), a pay-led squeeze with weak
+  low-wage demand (the disinflationary reading). The registered sign for the loss outcome is positive in both cases.
+predictor:
+  name: "s_fw: renter squeeze with fixed-weight low-wage hourly pay"
+  construction: >-
+    Monthly, in percentage points. s_fw(m) = 100 * [ln R(m) - ln R(m-12)] - 100 * {w_LH * [ln A_LH(m) - ln A_LH(m-12)]
+    + w_RT * [ln A_RT(m) - ln A_RT(m-12)]}, where R = CPI_U_NSA_RENT_PRIMARY_R2, A_LH = CES_LH_PNS_AHE_SA,
+    A_RT = CES_RETAIL_PNS_AHE_SA. The weights are fixed for all dates: w_LH = E_LH / (E_LH + E_RT) and w_RT = 1 - w_LH,
+    with E_LH and E_RT the 1984 calendar-year averages of CES_LH_PNS_EMP_SA and CES_RETAIL_PNS_EMP_SA (the last full
+    year before the charge-off series begins). As-of rule: at each decision date every input takes its latest monthly
+    value published on or before that date (each input uses its own latest month and the value 12 months earlier).
+    No standardisation. Winsorising: the value used at a decision date is clipped to the 2.5th and 97.5th percentiles
+    of the monthly history of s_fw from 1973-01 to the latest month published at that date (expanding window, no
+    future data). Vintage: CPI is not revised; the CES series are the revised latest vintage (no first-print archive)
+    and enter with the lab's conservative lag rule.
+  store_series: [CPI_U_NSA_RENT_PRIMARY_R2, CES_LH_PNS_AHE_SA, CES_RETAIL_PNS_AHE_SA, CES_LH_PNS_EMP_SA, CES_RETAIL_PNS_EMP_SA]
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: >-
+    Yes for shifts between industries: the pay leg is the spec 5.3 example, average hourly earnings of production and
+    nonsupervisory workers in two low-wage industries at fixed industry weights. Not for shifts within an industry:
+    hourly earnings cover only the employed, so layoffs of the lowest-paid raise the measure. The code composition
+    check (correlation with low-wage employment change and with unemployment) decides. If it flags a mechanical cycle
+    effect, this card is withdrawn in favour of R2-credit-02, whose pay leg is a wage bill; no other repair is
+    allowed.
+  residualisation_rule: >-
+    Applied only if the spanning gate fires (full-baseline R-squared above 0.5). The predictor is then replaced by the
+    residual from an expanding-window OLS of s_fw on a constant and the target-free full-baseline terms (12-month
+    change in the unemployment rate, aggregate real hourly pay growth, 12-month change in the 1-year Treasury yield,
+    12-month core CPI inflation, rental vacancy rate), sampled on the quarterly decision-date calendar from 1973-03
+    and estimated only on dates up to and including the current decision date. The registered sign applies to the
+    residual.
+decision_dates:
+  frequency: quarterly
+  rule: >-
+    The 20th calendar day of March, June, September and December, or the next business day. Quarterly because no
+    monthly charge-off outcome exists in a cleared free source (the Board release is quarterly; monthly card-trust
+    performance data are paid or uncleared). At that date the Board release for the previous quarter is available
+    under a conservative lag rule of quarter end plus 75 days (the Board states about 60 days; no archive of release
+    dates or vintages exists, so the series is snapshot vintage), and the CPI and Employment Situation releases for
+    the second month of the current quarter are normally published. Walk-forward with an expanding window; the first
+    scored origin is the 41st (1995-09), after ten years of training origins.
+  sample_start: "1985-09"
+  sample_end: "2023-09"
+stage_a:
+  target: >-
+    y(q) = c(q) - c(q-1), in percentage points, where c(q) is the charge-off rate on credit card loans, all commercial
+    banks, seasonally adjusted (Federal Reserve Board, Charge-Off and Delinquency Rates on Loans and Leases at
+    Commercial Banks; net of recoveries, annualised) for the calendar quarter q that contains the decision date, and
+    c(q-1) is the last value published at the decision date. This is one quarterly step ahead of the last published
+    value. It is partly a nowcast: the target quarter ends about 11 days after the decision date, and its value is
+    published about 70 days after the decision date. First origin 1985-09 (target 1985 Q3, lagged target from 1985 Q1
+    and Q2); last origin 2023-09 (target 2023 Q3, published before 2024-01-01); 153 origins. Not yet in the store:
+    the series is cleared and must be loaded on demand from the Board's XML package (ids to be assigned by the
+    ingestor; label mapping to be checked in the package's structure file). A loss outcome against a statistical
+    baseline: not a return, not a spread, not a market error.
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+    - "Lagged target: c(q-1) - c(q-2), the last published one-quarter change in the same charge-off rate"
+    - "Labour market: 12-month change in CPS_UNEMPLOYMENT_RATE_SA_R2, latest month published at the decision date"
+    - "Aggregate real hourly pay growth: 12-month log change of CES_PRIVATE_PNS_AHE_SA minus 12-month log change of CPI_U_NSA_ALL_R2, latest months published (so that the squeeze must add to an ordinary real-wage measure)"
+  full_baseline:
+    - "The three core terms"
+    - "Level of the charge-off rate c(q-1), last published"
+    - "Board delinquency rate on credit card loans (30 days or more past due or nonaccrual), all commercial banks, seasonally adjusted: last published level and one-quarter change. The series starts in 1991 Q1, so the full-baseline clause is evaluated on origins from 1991-09"
+    - "12-month change in H15_CMT_1Y (card rates float with short rates)"
+    - "12-month log change of CPI_U_NSA_CORE_R2"
+    - "HVS_RENTAL_VACANCY_US, latest quarter published"
+    - "Missing and stated: revolving credit growth (G.19, in the catalog but not cleared or loaded), bank lending standards (not in the catalog), the nonprime share of card balances (not public as a series), consensus loss forecasts (paid)"
+  plausible_oos_r2: 0.03
+  plausible_justification: >-
+    No published study reports the out-of-sample increment of a rent-minus-pay measure for charge-off rates, so the
+    figure is bounded from studies of what a whole macro information set achieves. (1) Kim and Son (2023, MPRA 116880,
+    Table A4): for the average consumer-loan net charge-off rate of all U.S. bank holding companies, one quarter
+    ahead, recursive out-of-sample forecasts from an autoregression augmented with latent factors from 237 macro
+    series have root mean square prediction errors of 0.937 to 1.004 times the random walk's (0.954 with one
+    partial-least-squares factor), while the plain autoregression has 1.012; for the top-10 average the range is 0.971
+    to 1.006 (0.979 with one factor) against 1.036. Squaring, the whole macro panel earns an out-of-sample R-squared
+    of about 0.09 against a no-change forecast (1 - 0.954^2), 0.04 for the largest banks (1 - 0.979^2), and at most
+    0.12 in the best cell chosen after the fact (1 - 0.937^2). The authors conclude that consumer-loan charge-offs are
+    the hard case at short horizons. (2) Guerrieri and Welch (2012, FEDS 2012-49, figure data): for total net
+    charge-offs of the 25 largest bank holding companies, one step ahead, assessment window 1996 to 2011, a
+    combination of forecasts from the change in unemployment, GDP growth and house prices has RMSE 0.0421 against
+    0.0459 for the random walk (out-of-sample R-squared about 0.16); with unemployment and GDP only, 0.0448 (about
+    0.04); and in the sample ending 2007 Q4 the same best model does worse than the random walk at one step (0.0382
+    against 0.0366). The gain is therefore mostly one crisis and one variable, and it is for all loans, not consumer
+    loans. The core baseline here already holds the unemployment change and real pay growth, so one further variable
+    is assumed to earn about a third of the panel's 0.09: 0.03. The share is the author's assumption, not a published
+    number; a defensible range is 0.01 to 0.04, and 0.12 is a hard ceiling. Honest power expectation: the lab's own
+    lever table (reports/ROUND1_DIAGNOSIS.md) puts the minimum detectable effect of a monthly 2001 to 2023 one-month
+    design with 275 origins at 0.109; this card has 153 non-overlapping origins, so its minimum detectable effect
+    will be larger still and well above 0.03. The author expects this card to fail the power gate and to be labelled
+    untestable with free public data; it is written so that the gate records its minimum detectable effect.
+  consensus_note: "Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid."
+timing_table:
+  - {series: CPI_U_NSA_RENT_PRIMARY_R2, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Same release as headline CPI, same minute: no timing advantage over the aggregate (lag from reports/ROUND1_DIAGNOSIS.md, D7). The lead is over the outcome only: the Board publishes the charge-off rate about 60 days after quarter end, and charge-off follows the first missed payment by about 180 days. CPI rent is itself slow: each sampled unit is priced every six months."}
+  - {series: CES_LH_PNS_AHE_SA, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Published inside the Employment Situation release: no timing advantage over payrolls and unemployment. Any information is in the re-weighting toward low-wage industries, not in timing."}
+  - {series: CES_RETAIL_PNS_AHE_SA, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "As for leisure and hospitality."}
+  - {series: CES_LH_PNS_EMP_SA, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Used only for the fixed 1984 weight; a constant, so timing does not matter."}
+  - {series: CES_RETAIL_PNS_EMP_SA, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Used only for the fixed 1984 weight; a constant, so timing does not matter."}
+why_not_priced: >-
+  No price is tested, so this paragraph is about why loss forecasters might not already use the signal, and the claim
+  stays at level 3. Standard top-down loss models use aggregate variables. The Federal Reserve's stress-test scenarios
+  hold 28 variables, and the domestic activity and price measures are GDP, disposable income, headline CPI and the
+  unemployment rate; none is a rent or a low-wage pay series
+  (https://www.federalreserve.gov/publications/2025-stress-test-scenarios.htm). A Board staff model of card
+  delinquency uses the prime rate, unemployment, real revolving credit, lending standards and the nonprime share
+  (https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html).
+  Reasons to doubt any advantage are at least as strong. Both inputs are published in the CPI and Employment Situation
+  releases themselves, so there is no timing edge over the aggregates. Lenders see their own accounts' payment
+  behaviour and delinquency pipeline long before any macro series, and the Board publishes the banks' delinquency
+  rate, which mechanically leads charge-offs. The same Board note finds that borrower mix closes much of its
+  post-pandemic gap, and New York Fed staff trace recent card distress to looser pandemic-era issuance as well as to
+  prices, which points to supply rather than cash flow. A pass would say that charge-offs are predictable from public
+  distributional data beyond a small baseline; it would say nothing about whether lender shares or credit spreads
+  misprice that.
+regime: "none (no interaction term; the K and S states of the Round 1 card are dropped)"
+subperiods: [["1985-09", "1998-03"], ["1998-06", "2010-12"], ["2011-03", "2023-09"]]
+round2:
+  predictor_concept: renter_squeeze_rent_minus_low_wage_hourly_pay_growth
+  target_concept: bank_credit_card_charge_off_rate_change
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C1, C2 or their variants. Target: a bank loss rate from the Board's charge-off
+    release, never loaded by the lab, against Treasury excess returns in every closed test. Horizon: one quarterly
+    step against 12 months. Predictor: rent inflation minus fixed-weight hourly pay in low-wage industries. Its pay
+    leg belongs to the same family as C1's related concepts (low-wage wage growth), although C1 used the CPS first
+    decile of weekly earnings relative to the median and no rent term; the card adversaries are asked to rule on
+    this explicitly even though the concept names do not match in code. It is unlike C2: no CE expenditure weights
+    and no income-weighted CPI. Nothing from the C1 or C2 results is cited as evidence. Author-informed: the author
+    model knows the broad history of rents, low-wage pay and card losses through 2026, including the fall in losses
+    in 2020 to 2021 and the rise after 2022; and while checking the Board release page it saw a few published
+    charge-off values for 2024 to 2026 (holdout period), which were not used for any design choice. The three
+    subperiods are equal thirds of the origins, set by count and not by outcomes.
+exploratory_runs:
+  - "Target category: charge-off rate on other consumer loans (all commercial banks, seasonally adjusted) in place of credit card loans"
+  - "Horizon: two quarterly steps (6 months), target c(q+1) - c(q-1), a quarter that has not begun at the decision date, with overlap-robust inference"
+  - "Seasonal treatment: the not seasonally adjusted credit card charge-off rate with quarter-of-year intercepts in both nested models, in place of the Board's seasonally adjusted series"
+evidence:
+  - {claim: "Mechanism, level 2. In credit-bureau data, card delinquency rose more for renters than for owners in 2021 to 2023, and more where rents rose most: 'a 1 standard deviation increase in rent growth is associated with an additional increase in credit card delinquency of 0.2 percentage points among renters relative to homeowners'. One episode, cross-county, not a forecast.",
+     citation_url: "https://www.philadelphiafed.org/-/media/frbp/assets/consumer-finance/briefs/cfiresearchbrief-bhutta-nov-2023.pdf", type: published_result}
+  - {claim: "Mechanism, level 2, pay side. Higher state minimum wages lower delinquency among lower-income borrowers: 'delinquency rates fall and credit scores rise in both the short run and one year later'.",
+     citation_url: "https://www.federalreserve.gov/econres/feds/minimum-wages-and-consumer-credit-impacts-on-access-to-credit-and-traditional-and-high-cost-borrowing.htm", type: published_result}
+  - {claim: "Mechanism and its rival, level 2. New York Fed staff attribute the post-2022 rise in card delinquency in lower-income areas partly to a squeeze ('high inflation and rising borrowing costs —have squeezed consumers, with inflation outpacing wage growth for low-income brackets') and partly to looser pandemic-era card issuance; they attribute the 2020 to 2021 fall to 'forbearances, stimulus payments, and reduced consumption'.",
+     citation_url: "https://libertystreeteconomics.newyorkfed.org/2026/11/a-look-at-the-wider-divide-in-credit-card-delinquency-by-income/", type: published_result}
+  - {claim: "Effect size, level 3. Consumer-loan charge-off rates one quarter ahead: factor-augmented autoregressions from 237 macro series have relative root mean square prediction errors of 0.937 to 1.004 against the random walk for all banks (Table A4; plain autoregression 1.012) and 0.971 to 1.006 for the top 10 (plain autoregression 1.036); the abstract states that 'enhancing predictive contents for consumer loan CORs is difficult especially at short horizons'. The split point of the recursive scheme was not found in the text.",
+     citation_url: "https://mpra.ub.uni-muenchen.de/116880/1/MPRA_paper_116880.pdf", type: published_result}
+  - {claim: "Effect size, level 3. Total net charge-offs of the 25 largest bank holding companies, one step ahead, 1996 to 2011: RMSE 0.0458738 for the random walk, 0.0420787 for the combination with the change in unemployment, GDP and house prices (model 5), 0.0448381 with unemployment and GDP (model 6); in the sample ending 2007 Q4, 0.0366087 for the random walk against 0.03816 for model 5.",
+     citation_url: "https://www.federalreserve.gov/pubs/feds/2012/201249/figure_data.html", type: published_result}
+  - {claim: "Same study, text: macro variables help most for charge-offs, but before the financial crisis 'Even the best forecast combination model - still model 5 - fails to beat a random walk'.",
+     citation_url: "https://www.federalreserve.gov/pubs/feds/2012/201249/index.html", type: published_result}
+  - {claim: "Target definition and timing: 'Charge-off rates for any category of loan are defined as the flow of a bank's net charge-offs (gross charge-offs minus recoveries) during a quarter divided by the average level of its loans outstanding over that quarter' and 'Data for each calendar quarter become available approximately sixty days after the end of the quarter.'",
+     citation_url: "https://www.federalreserve.gov/releases/chargeoff/about.htm", type: data_documentation}
+  - {claim: "Target units: 'Charge-off rates are annualized, net of recoveries.' The release offers seasonally adjusted and not seasonally adjusted tables for all banks, the 100 largest and other banks.",
+     citation_url: "https://www.federalreserve.gov/releases/chargeoff/", type: data_documentation}
+  - {claim: "Charge-off clock: 'Closed-end retail loans that become past due 120 cumulative days and open-end retail loans that become past due 180 cumulative days from the contractual due date should be classified loss and charged off.'",
+     citation_url: "https://www.federalreserve.gov/frrs/guidance/uniform-retail-credit-classification-and-account-management-policy.htm", type: policy_statement}
+  - {claim: "CPI rent is slow: 'The CPI program collects rent data from each sampled unit every 6 months.' (quote obtained through a summarising reader; the citation verifier should confirm it on the raw page).",
+     citation_url: "https://www.bls.gov/cpi/factsheets/owners-equivalent-rent-and-rent.htm", type: data_documentation}
+  - {claim: "Standard loss-model inputs: 'Each scenario includes 28 variables'; the domestic activity and price measures are 'real and nominal gross domestic product (GDP), real and nominal disposable personal income, the Consumer Price Index for All Urban Consumers (CPI), and the unemployment rate'.",
+     citation_url: "https://www.federalreserve.gov/publications/2025-stress-test-scenarios.htm", type: policy_statement}
+  - {claim: "Standard predictors and the supply rival: a Board staff model of card delinquency 'uses the prime rate, the unemployment rate, revolving credit balances adjusted for inflation', lending standards and 'the share of nonprime credit card balances'; fixing the credit score distribution 'considerably reduces the difference between the predicted and actual delinquency rates'.",
+     citation_url: "https://www.federalreserve.gov/econres/notes/feds-notes/predicting-credit-card-delinquency-rates-20250228.html", type: published_result}

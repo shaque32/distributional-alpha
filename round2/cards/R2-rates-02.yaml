@@ -1,0 +1,280 @@
+id: R2-rates-02
+version: 1
+author_agent: rates_front_end domain agent (claude-fable-5-2, Wave R3)
+title: >-
+  The nominal part of real-earnings stress (lower-paid workers' pay growth below its own trend) predicts lower core CPI
+  inflation (Stage A) and positive one-month excess returns on the 2-year Treasury zero (Stage B); the price part is given
+  no such sign
+lineage: >-
+  Spec v4 section 6 seed 2; H-automation_history-01 (never tested in Round 1), re-specified to monthly decision dates, short
+  horizons, a three-term baseline and no regime interaction.
+claim_level: 4
+mechanism: >-
+  Real earnings of lower-paid workers can fall for two reasons with opposite meaning for policy. If nominal pay growth weakens
+  (N above zero), demand and cost pressure fall and policy ends easier than priced. If prices accelerate past pay (P above
+  zero), the same fall in real earnings is itself the inflation the Fed tightens against. The Fed's reaction function has
+  aggregate inflation and employment as arguments and gives the bottom of the distribution no weight of its own. A trader
+  who reads 'real incomes are falling' as one signal is right in the first case and wrong in the second. Round 1 tested
+  the split with a regime interaction identified by one or two episodes. Here only the nominal part is the registered predictor,
+  with one unconditional sign; the price part is 12-month CPI inflation against its own trend, which the baselines already
+  hold, and the unsplit measure R = N + P is a pre-listed exploratory run that the card predicts has no stable sign. Regime:
+  unconditional, 1970 to 2023. Why the sign could flip or vanish: (1) pay growth lags the cycle, so N is high after slack
+  has peaked and may only restate lagged unemployment; (2) pre-emptive tightening with pay and prices both quiet; (3) fiscal
+  transfers that offset weak pay; (4) total private earnings are not fixed-weight, so job losses among the lowest paid raise
+  the average and N understates stress in recessions; (5) the published evidence is that average hourly earnings do not
+  help forecast inflation out of sample, so the most likely Stage A outcome is a fail.
+inflation_direction: >-
+  disinflationary for the nominal part (N above zero predicts lower core inflation; registered rule: one unconditional negative
+  sign in Stage A). The price part P is inflationary by construction and is not a predictor here.
+predictor:
+  name: >-
+    N: shortfall of 12-month nominal hourly earnings growth of production and nonsupervisory workers against its own trailing
+    60-month mean
+  construction: >-
+    g(tau) = 100 * [ln A(tau) - ln A(tau-12)], A = CES_PRIVATE_PNS_AHE_SA. N(t) = mean of g over months tau-60 to tau-1,
+    minus g(tau); higher means nominal pay growth is below its recent trend. For the exploratory runs only: h(tau) = 100
+    * [ln Q(tau) - ln Q(tau-12)], Q = CPI_U_NSA_ALL_R2 (CPI-U replaces the CPI-W of the Round 1 card, which is not in the
+    store), P(t) = h(tau) minus the mean of h over months tau-60 to tau-1, and R = N + P. No standardisation (OLS is scale-invariant).
+    Winsorised at the expanding-window mean plus or minus 3 expanding-window standard deviations, both computed only from
+    values available at the decision date (applied once 36 values exist). As-of rule: every input is the latest value whose
+    store available_at is on or before the decision date (documented release date where stored, otherwise the conservative
+    lag rule; CES and CPS series are latest-vintage values with reconstructed availability, store vintage_mode snapshot+reconstructed;
+    the NSA CPI indexes are not revised). tau denotes the latest reference month available at the decision date, normally
+    the month before the decision month for the Employment Situation and for the CPI.
+  store_series:
+  - CES_PRIVATE_PNS_AHE_SA
+  - CPI_U_NSA_ALL_R2
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: >-
+    No, and stated: total private hourly earnings of production and nonsupervisory workers is an establishment-survey average
+    over all jobs in that class (not an employed-only decile), but it is not fixed-weight across industries, so the loss
+    of low-paid jobs raises it. The spec 5.3 composition check must be run; the store has no fixed-weight total, so if the
+    check flags a mechanical cycle effect the card cannot be repaired within the store and should be dropped or run as exploratory.
+  residualisation_rule: >-
+    If the spanning gate fires (R-squared of the predictor on the non-target full-baseline terms above 0.5), the predictor
+    is replaced by the residual of an expanding-window OLS regression of the predictor on those terms, re-estimated at each
+    decision date on data available at that date (first window 120 months). Rule fixed here, before any target load; the
+    residualised series then becomes the registered predictor for both stages.
+decision_dates:
+  frequency: monthly
+  rule: >-
+    last business day of each month; by then the Employment Situation and the CPI for the previous month are normally published
+    (the as-of rule decides in every case). The last origin is 2023-10: its Stage A target uses reference month 2023-12,
+    the last month in the store under the holdout lock; Stage B, where registered, uses the same last origin
+  sample_start: 1970-02
+  sample_end: 2023-10
+stage_a:
+  target: >-
+    pi3(tau) = 400 * { [ln P(tau+3) - ln P(tau)] - s(tau) }, annualised percent, where P is CPI_U_NSA_CORE_R2 and tau is
+    the latest CPI reference month available at the decision date. s(tau) is a one-sided seasonal term known at the decision
+    date: the mean over k = 1..5 of { [ln P(tau+3-12k) - ln P(tau-12k)] - 0.25 * [ln P(tau+3-12k) - ln P(tau-9-12k)] },
+    i.e. the average amount by which the same calendar three-month window exceeded one quarter of the 12-month change ending
+    in the same month, over the previous five years (the store holds only the NSA index; this replaces the BLS seasonal
+    factors, which are revised). One observation per monthly decision date, overlapping at h = 3; the non-overlapping regression
+    uses every third origin. The target is realized when the CPI for tau+3 is published.
+  horizon_months: 3
+  sign: negative
+  core_baseline:
+  - >-
+    Lagged target: 400 * { [ln P(tau) - ln P(tau-3)] - s(tau-3) } (the latest published three-month core inflation, same
+    seasonal rule).
+  - 'Second own lag: 400 * { [ln P(tau-3) - ln P(tau-6)] - s(tau-6) }.'
+  - '12-month core inflation: 100 * [ln P(tau) - ln P(tau-12)], P = CPI_U_NSA_CORE_R2.'
+  full_baseline:
+  - The three core terms.
+  - >-
+    Unemployment rate CPS_UNEMPLOYMENT_RATE_SA_R2 at its latest available month, and its 12-month change.
+  - 12-month log growth of CES_TOTAL_NONFARM_SA.
+  - 12-month log change of CPI_U_NSA_ALL_R2 (headline) and of CPI_U_NSA_ENERGY.
+  - 'Yield-curve slope: GSW_SVENY05 minus GSW_SVENY01 on the decision date.'
+  - >-
+    No separate wage term: N is itself the aggregate wage measure. The headline CPI term spans the price part P.
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    Direct published evidence exists and it is unfavourable. Stock and Watson (Table 2, CPI-core, four-quarter-ahead, relative
+    to a univariate benchmark): every average-hourly-earnings forecast has relative RMSE of 1.03 or more in each sub-period
+    from 1977 to 2007 (AHE(Dif)_AIC_rec: 1.12, 1.08, 1.03, 1.06), that is, an out-of-sample R2 at or below zero. Knotek
+    and Zaman (real-time, 1994-2013): RMSEs are 'essentially the same' with and without average hourly earnings; the employment
+    cost index lowers a 0.7-point RMSE by 0.02 to 0.03 point, not significantly. Peneva and Rudd find little pass-through
+    of labour costs to prices in recent years. The verified point estimate is therefore zero or below. 0.01 is the most
+    that can be defended if the mechanism is real (a trend-deviation form and a sample that includes 1970 to 1976, which
+    those studies' evaluation windows do not); it is a judgment, not a measured effect, and nothing above 0.05 is claimed.
+  consensus_note: >-
+    Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid.
+stage_b:
+  target: >-
+    rx(t) = 2 * y24(t) - (23/12) * y23(t+1) - (1/12) * y1(t), in percent: the one-month log holding-period return of the
+    2-year Treasury zero in excess of the one-month rate. y_n(t) is the continuously compounded zero-coupon yield at n months
+    to maturity computed from the stored GSW Svensson parameters (GSW_BETA0, GSW_BETA1, GSW_BETA2, GSW_BETA3, GSW_TAU1,
+    GSW_TAU2; the second hump term is absent where GSW_TAU2 is missing, before 1980) on the decision date t (last business
+    day of the month); t+1 is the last business day of the next month. Stated limitation: the GSW curve is fitted without
+    Treasury bills and without securities under three months to maturity, so y1 is an extrapolation of the coupon curve,
+    not a bill rate; the error is known at t and enters the monthly return divided by 12. Reported with the test but not
+    tested: the same return for the 12-month and 6-month zeros, and the unconditional mean (premium), which is not the claim.
+    Monthly origins, non-overlapping at h = 1. Proxy for 2-year Treasury futures; futures settlement history is paid.
+  horizon_months: 1
+  sign: positive
+  core_baseline:
+  - >-
+    Lagged target: rx(t-1), the excess return realized over the month ending on the decision date.
+  - 'Slope: y24(t) - y3(t), Svensson 2-year minus 3-month zero yields on the decision date.'
+  - >-
+    Macro summary (lagged aggregate of the Stage A outcome): 12-month core CPI inflation, 100 * [ln P(tau) - ln P(tau-12)],
+    P = CPI_U_NSA_CORE_R2.
+  full_baseline:
+  - The three core terms.
+  - >-
+    Forward spread: mean of the GSW one-year forward rates beginning 1, 2, 3 and 4 years ahead (from GSW_SVENY01 to GSW_SVENY05)
+    minus GSW_SVENY01 (target-free; no return regression is used to build it).
+  - >-
+    Unemployment rate level and 12-month log growth of CES_TOTAL_NONFARM_SA at their latest available months.
+  - 12-month log change of CPI_U_NSA_ALL_R2 and of CPI_U_NSA_CORE_R2.
+  - 'No separate wage term: N is itself the aggregate wage measure.'
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    Published out-of-sample evidence for one-month excess returns on the 2-year Treasury, built from the same GSW curve:
+    Gargano, Pettenuzzo and Timmermann (working-paper version, Table 3 Panel A, evaluation 1990-2011, benchmark with a recursive
+    intercept only) report R2 of 0.09 percent (forward spread), -1.72 percent (Cochrane-Piazzesi) and -0.40 percent (Ludvigson-Ng
+    macro factor) for OLS, and 0.81, 0.36 and 4.59 percent for their Bayesian linear model. Ghysels, Horan and Moench (Table
+    6, 12-month returns on the 2-year note, 1995-2006) find a mean-squared-error ratio of 0.95 against a constant and 0.87
+    against yield spreads for a macro factor from revised data, but 1.01 and 0.98 for the factor extracted from real-time
+    data. This card adds ONE macro predictor by OLS to a baseline that already holds the slope and a macro summary, and
+    its CES inputs are latest-vintage, which the second paper shows flatters predictability. 0.01 sits between the OLS single-predictor
+    values (about zero) and the Bayesian macro-factor value (a factor from a large panel of revised series); nothing above
+    0.05 is claimed. No published out-of-sample estimate exists for this predictor, so 0.01 is a judgment bounded by those
+    results, not a measured effect.
+  untouched_segment: >-
+    Decision dates 1970-02 to 1983-11: every one-month target window ends on or before the last business day of 1983-12,
+    before the earliest Round 1 estimation-touched Treasury window (1984-01-31, reports/ROUND1_DIAGNOSIS.md D9). Registered
+    subsample; the coefficient's sign there must match the registered sign. Wording of ruling R0-1: this span is untouched
+    by any Round 1 estimate, not unseen. Round 1 code computed 12-month returns there in memory (never estimated on or saved),
+    and every model's training data includes the post-war rate history. Only forward paper trading is fully clean.
+timing_table:
+- series: CES_PRIVATE_PNS_AHE_SA
+  typical_release_lag_days: 5
+  aggregate: CPI (Stage A outcome); same release as payrolls and unemployment
+  aggregate_release_lag_days: 15
+  advantage_explanation: >-
+    Lags are the Wave R1 medians (reports/ROUND1_DIAGNOSIS.md D7). A headline-table number of the Employment Situation:
+    no lead over payrolls and unemployment, about ten days ahead of the CPI for the same month, and no obscurity. There
+    is no timing advantage; the only claim is that the split by source is not used.
+- series: CPI_U_NSA_ALL_R2
+  typical_release_lag_days: 15
+  aggregate: CPI (the same release)
+  aggregate_release_lag_days: 15
+  advantage_explanation: >-
+    Used only in the exploratory runs (P and R). It is the CPI release itself: no advantage of any kind.
+why_not_priced: >-
+  Probably priced. Rates desks watch wages and prices separately, the predictor is a headline number, and the forecasting
+  literature says wages add nothing for inflation (Stock and Watson; Knotek and Zaman), while aggregate employment growth
+  is a known predictor of front-end excess returns (Piazzesi and Swanson). What could be left is narrow: the specific error
+  of carrying a distress-means-lower-rates view from a weak-pay regime into a price-squeeze regime, which the Round 1 card
+  reports for one manager in 2022 (its source was not re-fetched here). That is an argument about the unsplit measure R,
+  tested here only as an exploratory run. The card is the fair test of seed 2, not a claim that an edge is likely.
+regime: >-
+  none. The sign of P (price part above or below its trend) and the Round 1 inflation-constraint flag are reported subsamples
+  only; neither enters a test.
+subperiods:
+- - 1970-02
+  - 1983-12
+- - 1984-01
+  - 2003-12
+- - 2004-01
+  - 2023-10
+round2:
+  predictor_concept: nominal_earnings_growth_shortfall_vs_trend
+  target_concept: treasury_zero_excess_return_2y_over_1m
+  horizon_months: 1
+  sign: positive
+  stage_a_target_concept: core_cpi_inflation_3m
+  stage_a_horizon_months: 3
+  stage_a_sign: negative
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C1 or C2. Against C1: the predictor is the aggregate nominal pay growth of production and
+    nonsupervisory workers against its own trend, not a gap between the bottom and the middle of the earnings distribution;
+    the targets are core CPI at three months and the 2-year zero over the one-month rate at one month, not the 2-year over
+    the 1-year at 12 months; monthly, not quarterly; no regime interaction. Against C2: the predictor contains no income-weighted
+    price index; the price part P, the only piece that resembles ordinary inflation, is kept out of the registered predictor
+    because C2's measure was mostly re-weighted inflation (diagnosis D4). The card comes from H-automation_history-01, which
+    was never run. Neither closed result is cited as evidence.
+exploratory_runs:
+- >-
+  Unsplit measure: predictor R = N + P in both stages (the card predicts no stable Stage B sign).
+- 'Price part alone: predictor P in Stage B (predicted coefficient zero or negative).'
+- >-
+  Stage B horizon 3 months: 3-month excess return of the 2-year zero over the Svensson 3-month yield, monthly overlapping
+  origins.
+evidence:
+- claim: >-
+    Four-quarter-ahead CPI-core forecasts that add average hourly earnings to an autoregression are WORSE than the univariate
+    UC-SV benchmark in every sub-period shown: relative RMSE of AHE(Dif)_AIC_rec is 1.12 (1977-1984), 1.08 (1985-1992),
+    1.03 (1993-2000), 1.06 (2001-2007); no AHE row is below 1.03 (Table 2). Activity-variable forecasts help only episodically:
+    mean-combined activity forecasts 0.86, 0.89, 1.02, 1.02; UR(Dif)_AIC_rec 0.95, 0.91, 1.43, 1.01. 'the performance of
+    Phillips curve forecasts is episodic'.
+  citation_url: https://www.nber.org/papers/w14322.pdf
+  type: published_result
+- claim: >-
+    Real-time out-of-sample forecasts of core PCE inflation, 1994-2013: RMSE without any wage measure is 0.7 percentage
+    point at four quarters; 'The RMSEs are essentially the same when we include AHE'; with the ECI the reduction is 0.02
+    to 0.03 percentage point and not significant. 'the ability of wages to help predict future inflation is limited'.
+  citation_url: >-
+    https://www.clevelandfed.org/publications/economic-commentary/2014/ec-201414-on-the-relationships-between-wages-prices-and-economic-activity
+  type: published_result
+- claim: >-
+    'We find little evidence that changes in labor costs have had a material effect on price inflation in recent years'
+    (time-varying-parameter VAR).
+  citation_url: >-
+    https://www.federalreserve.gov/econres/feds/the-passthrough-of-labor-costs-to-price-inflation.htm
+  type: published_result
+- claim: >-
+    One-month excess returns on the 2-year Treasury: out-of-sample R2 against an intercept-only benchmark, 1990-2011, is
+    0.09 percent (FB), -1.72 percent (CP), -0.40 percent (LN) by OLS and 0.81, 0.36, 4.59 percent by the Bayesian linear
+    model (Table 3, Panel A; read from the text extraction of the working paper, the published Management Science 2019 version
+    may differ and should be checked by the citation verifier).
+  citation_url: https://www.brandeis.edu/economics/RePEc/brd/doc/Brandeis_WP75.pdf
+  type: published_result
+- claim: >-
+    Real-time macro data predict Treasury returns far less than revised data: for 12-month excess returns on the 2-year
+    note, the out-of-sample MSE ratio is 0.95 (constant benchmark) and 0.87 (yield-spread benchmark) for a factor from final
+    revised data, and 1.01 and 0.98 for the factor from real-time data (Table 6, 1995-2006). 'there is at best weak out-of-sample
+    evidence for predictive information in real-time macroeconomic data'.
+  citation_url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr581.pdf
+  type: published_result
+- claim: >-
+    Front-end excess returns are predictable by aggregate cycle variables, so any distributional predictor must add to an
+    aggregate baseline: 'excess returns are surprisingly well predicted by macroeconomic indicators such as employment growth'.
+  citation_url: >-
+    https://www.frbsf.org/research-and-insights/publications/working-papers/2006/09/futures-prices-as-risk-adjusted-forecasts-of-monetary-policy/
+  type: published_result
+- claim: >-
+    The GSW curve excludes bills and securities under three months: 'We exclude all securities with less than three months
+    to maturity' and 'We also exclude all Treasury bills out of concern about segmented markets'; yields are continuously
+    compounded.
+  citation_url: https://www.federalreserve.gov/PUBS/feds/2006/200628/200628pap.pdf
+  type: data_documentation
+- claim: >-
+    The earnings series is a headline line of the Employment Situation earnings table for production and nonsupervisory
+    employees (Table B-8, total private).
+  citation_url: https://www.bls.gov/news.release/empsit.t24.htm
+  type: data_documentation
+competing_explanations:
+- >-
+  N is a lagging cycle indicator; anything it predicts is in lagged unemployment and payroll growth (full baseline).
+- >-
+  Time-varying term premium: front-end premia are countercyclical and N is a cycle proxy; a Stage B pass may be priced compensation.
+- Industry-mix effect in average hourly earnings.
+- A few episodes (1979-1982, 2009-2012, 2021-2023) carry most of the variation in N.
+open_risks:
+- >-
+  The 60-month trend window is inherited from the Round 1 card; it costs five years of sample and is an author choice.
+- >-
+  The author model knows the episodes that motivated the split (2009-2013 and 2021-2023); only forward data are clean.
+- >-
+  Heteroskedasticity: 1979-1982 dominates the variance of both targets; the power simulation assumes homoskedastic shocks.
+power_expectation_note: >-
+  Author's expectation, to be replaced by the code's power record: the Wave R1 design-lever table gives a minimum detectable
+  incremental population R2 of 0.035 (median OOS R2 0.028) for a monthly 1972-2023 one-month design and 0.092 (0.082) for
+  the three-month design. This card's plausible effects are below those values, and the longer history here lowers the MDE
+  only modestly, so the card is expected to FAIL the power gate at its plausible effect and to be labelled untestable with
+  free public data, with its MDE reported. The plausible effects were not raised to change that.

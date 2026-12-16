@@ -1106,3 +1106,33 @@ entries:
   status: cleared-round2
   evidence: null
   gate1_use: round2
+- series_id: CENSUS_HVS_RENTAL_VACANCY
+  source: Census Bureau CPS/HVS historical Table 1, quarterly rental vacancy rate
+  url: https://www.census.gov/housing/hvs/data/histtab1.xlsx
+  license: US Government work, no copyright (17 U.S.C. 105); Census open-data policy; no restrictive terms on the route
+  tos_url: https://www.census.gov/about/policies/open-gov/open-data.html
+  redistribution_allowed: yes (federal work; cite the Census Bureau)
+  ai_processing_allowed: ''
+  cost: free
+  api_key_env: null
+  rate_limit: null
+  frequency: null
+  units: null
+  seasonal_adj: null
+  vintage_mode: null
+  first_snapshot_date: null
+  typical_release_lag_days: null
+  max_release_lag_days: null
+  revision_policy: null
+  benchmark_source: null
+  split_unit: household
+  owner_agent: null
+  ingestor_path: null
+  schema_hash: null
+  last_ingested_at: null
+  known_issues: 'Round 2 (Wave R2). Evidence research/data_licensing/ROUND2_SOURCES.md section 1. Quarterly from 1956; tables
+    as published are not revised (FAQ); release about 27-33 days after quarter end; conservative availability quarter end
+    + 45 days. Workbook includes holdout rows: parsed in memory, only pre-holdout rows stored.'
+  status: cleared-round2
+  evidence: null
+  gate1_use: round2

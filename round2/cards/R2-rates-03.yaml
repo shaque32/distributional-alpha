@@ -1,0 +1,301 @@
+id: R2-rates-03
+version: 1
+author_agent: rates_front_end domain agent (claude-fable-5-2, Wave R3)
+title: >-
+  The low-wage earnings flow (leisure-and-hospitality wage bill) falling behind the total private wage bill predicts a rising
+  unemployment rate (Stage A) and positive one-month excess returns on the 2-year Treasury zero (Stage B)
+lineage: >-
+  New. Mechanism of H-rates_front_end-01 (earnings at the bottom weaken before the aggregates), measured as an aggregate
+  wage bill as spec v4 section 5.3 suggests; the low-wage earnings-flow reading of seed 1.
+claim_level: 4
+mechanism: >-
+  The flow of pay to the lowest-paid sector is jobs times hourly pay. It falls when low-wage jobs are cut and when low-wage
+  pay slows, so unlike an average wage it counts job loss as stress. Leisure and hospitality sells discretionary consumer
+  services and employs workers who spend most of what they earn. If household demand weakens from the bottom, this wage
+  bill should slow relative to the total private wage bill before the unemployment rate moves, and the unemployment rate
+  should then rise by more than its own recent changes imply (Stage A). The Fed responds to the aggregate; if front-end
+  pricing is formed from aggregate releases, the path ends below the priced one and short zeros earn a positive excess return
+  (Stage B). Regime: registered unconditionally, 1964 to 2023. Why the sign could flip or vanish: (1) sector cyclicality:
+  goods-producing employment falls more in recessions than consumer services, so the relative flow can RISE as a recession
+  starts, the opposite sign; (2) sector-specific shocks with no aggregate demand content (travel shocks, the 2020 closures,
+  wage-floor steps); (3) the flow is coincident with payrolls, published the same day, and adds nothing to them; (4) under
+  an inflation-constrained Fed rising unemployment may not lower the path (reported subsample, not a test term).
+inflation_direction: >-
+  disinflationary through demand: a lagging low-wage earnings flow predicts rising unemployment. Registered rule: one unconditional
+  sign, positive coefficient of the stress measure on the unemployment change. No inflation outcome is tested in this card.
+predictor:
+  name: >-
+    S_flow: total private minus leisure-and-hospitality 6-month growth of the hourly wage bill (jobs times hourly earnings),
+    production and nonsupervisory workers
+  construction: >-
+    B_lh = CES_LH_PNS_EMP_SA * CES_LH_PNS_AHE_SA; B_priv = CES_PRIVATE_PNS_EMP_SA * CES_PRIVATE_PNS_AHE_SA. S_flow(t) =
+    200 * [ln B_priv(tau) - ln B_priv(tau-6)] - 200 * [ln B_lh(tau) - ln B_lh(tau-6)], annualised percent; higher means
+    the low-wage earnings flow is lagging. Weekly hours are not in the store, so this is jobs times hourly pay, not the
+    full payroll; stated limitation. A common deflator cancels in the gap, so no price index is needed. No standardisation
+    (OLS is scale-invariant). Winsorised at the expanding-window mean plus or minus 3 expanding-window standard deviations,
+    both computed only from values available at the decision date (applied once 36 values exist). As-of rule: every input
+    is the latest value whose store available_at is on or before the decision date (documented release date where stored,
+    otherwise the conservative lag rule; CES and CPS series are latest-vintage values with reconstructed availability, store
+    vintage_mode snapshot+reconstructed; the NSA CPI indexes are not revised). tau denotes the latest reference month available
+    at the decision date, normally the month before the decision month for the Employment Situation and for the CPI.
+  store_series:
+  - CES_LH_PNS_EMP_SA
+  - CES_LH_PNS_AHE_SA
+  - CES_PRIVATE_PNS_EMP_SA
+  - CES_PRIVATE_PNS_AHE_SA
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: >-
+    Yes in the sense of spec 5.3: an aggregate wage bill, not a per-worker level. A lost low-wage job lowers the flow instead
+    of raising an average, and the total private wage bill is a sum, so industry-mix shifts do not move it mechanically.
+    It is an establishment-survey measure, not an employed-only decile. The composition check should still be run and reported;
+    a large correlation with low-wage employment change is expected here by construction and is the intended content, not
+    an artefact.
+  residualisation_rule: >-
+    If the spanning gate fires (R-squared of the predictor on the non-target full-baseline terms above 0.5), the predictor
+    is replaced by the residual of an expanding-window OLS regression of the predictor on those terms, re-estimated at each
+    decision date on data available at that date (first window 120 months). Rule fixed here, before any target load; the
+    residualised series then becomes the registered predictor for both stages.
+decision_dates:
+  frequency: monthly
+  rule: >-
+    last business day of each month; by then the Employment Situation for the previous month is published (the as-of rule
+    decides in every case). The last origin is 2023-10: its Stage A target uses reference month 2023-12, the last month
+    in the store under the holdout lock; Stage B uses the same last origin
+  sample_start: 1964-08
+  sample_end: 2023-10
+stage_a:
+  target: >-
+    du3(tau) = U(tau+3) - U(tau), percentage points, where U is CPS_UNEMPLOYMENT_RATE_SA_R2 and tau is the latest Employment
+    Situation reference month available at the decision date. One observation per monthly decision date, overlapping at
+    h = 3; the non-overlapping regression uses every third origin. The unemployment rate comes from the household survey
+    (CPS), the predictor's earnings and employment inputs from the establishment survey (CES), so the target is not a re-aggregation
+    of the predictor's inputs and shares no benchmark revision with them. Latest-vintage seasonally adjusted values (limitation
+    as in Round 1: no free first-print archive).
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+  - 'Lagged target: U(tau) - U(tau-3).'
+  - 'Second own lag: U(tau-3) - U(tau-6).'
+  - 'Unemployment rate gap: U(tau) minus the mean of U over months tau-60 to tau-1.'
+  full_baseline:
+  - The three core terms.
+  - 3-month and 12-month log growth of CES_TOTAL_NONFARM_SA.
+  - 12-month log change of CPI_U_NSA_CORE_R2 and of CPI_U_NSA_ALL_R2.
+  - 'Yield-curve slope: GSW_SVENY05 minus GSW_SVENY01 on the decision date.'
+  - >-
+    Aggregate counterpart of the predictor: 6-month annualised log growth of the total private wage bill B_priv.
+  plausible_oos_r2: 0.03
+  plausible_justification: >-
+    No published out-of-sample estimate exists for a low-wage wage-bill predictor of unemployment. The verified ceiling
+    is Barnichon and Nekarda: with direct labour-force flow data the next-quarter RMSE of the unemployment rate is 0.38
+    point against 0.52 for an ARIMA and 0.47 for a VAR (1976-2011), an MSE reduction of about 47 and 35 percent by hand
+    arithmetic, and the gain fades at longer horizons. That shows three-month unemployment changes are forecastable beyond
+    their own lags by labour-market information. A sectoral wage-bill gap is a far less direct measure than job-finding
+    and separation rates and is published with the payroll data that time-series benchmarks can already use, so only a small
+    part of that ceiling is plausible: 0.03, under a tenth of it. This is a judgment bounded by the published result, not
+    a measured effect; nothing above 0.05 is claimed.
+  consensus_note: >-
+    Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid.
+stage_b:
+  target: >-
+    rx(t) = 2 * y24(t) - (23/12) * y23(t+1) - (1/12) * y1(t), in percent: the one-month log holding-period return of the
+    2-year Treasury zero in excess of the one-month rate. y_n(t) is the continuously compounded zero-coupon yield at n months
+    to maturity computed from the stored GSW Svensson parameters (GSW_BETA0, GSW_BETA1, GSW_BETA2, GSW_BETA3, GSW_TAU1,
+    GSW_TAU2; the second hump term is absent where GSW_TAU2 is missing, before 1980) on the decision date t (last business
+    day of the month); t+1 is the last business day of the next month. Stated limitation: the GSW curve is fitted without
+    Treasury bills and without securities under three months to maturity, so y1 is an extrapolation of the coupon curve,
+    not a bill rate; the error is known at t and enters the monthly return divided by 12. Reported with the test but not
+    tested: the same return for the 12-month and 6-month zeros, and the unconditional mean (premium), which is not the claim.
+    Monthly origins, non-overlapping at h = 1. Proxy for 2-year Treasury futures; futures settlement history is paid.
+  horizon_months: 1
+  sign: positive
+  core_baseline:
+  - >-
+    Lagged target: rx(t-1), the excess return realized over the month ending on the decision date.
+  - 'Slope: y24(t) - y3(t), Svensson 2-year minus 3-month zero yields on the decision date.'
+  - >-
+    Macro summary (lagged aggregate of the Stage A outcome): 12-month change in the unemployment rate, U(tau) - U(tau-12),
+    U = CPS_UNEMPLOYMENT_RATE_SA_R2.
+  full_baseline:
+  - The three core terms.
+  - >-
+    Forward spread: mean of the GSW one-year forward rates beginning 1, 2, 3 and 4 years ahead (from GSW_SVENY01 to GSW_SVENY05)
+    minus GSW_SVENY01 (target-free; no return regression is used to build it).
+  - >-
+    Unemployment rate level and 12-month log growth of CES_TOTAL_NONFARM_SA at their latest available months.
+  - 12-month log change of CPI_U_NSA_ALL_R2 and of CPI_U_NSA_CORE_R2.
+  - >-
+    Aggregate counterpart of the predictor: 6-month annualised log growth of the total private wage bill B_priv.
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    Published out-of-sample evidence for one-month excess returns on the 2-year Treasury, built from the same GSW curve:
+    Gargano, Pettenuzzo and Timmermann (working-paper version, Table 3 Panel A, evaluation 1990-2011, benchmark with a recursive
+    intercept only) report R2 of 0.09 percent (forward spread), -1.72 percent (Cochrane-Piazzesi) and -0.40 percent (Ludvigson-Ng
+    macro factor) for OLS, and 0.81, 0.36 and 4.59 percent for their Bayesian linear model. Ghysels, Horan and Moench (Table
+    6, 12-month returns on the 2-year note, 1995-2006) find a mean-squared-error ratio of 0.95 against a constant and 0.87
+    against yield spreads for a macro factor from revised data, but 1.01 and 0.98 for the factor extracted from real-time
+    data. This card adds ONE macro predictor by OLS to a baseline that already holds the slope and a macro summary, and
+    its CES inputs are latest-vintage, which the second paper shows flatters predictability. 0.01 sits between the OLS single-predictor
+    values (about zero) and the Bayesian macro-factor value (a factor from a large panel of revised series); nothing above
+    0.05 is claimed. No published out-of-sample estimate exists for this predictor, so 0.01 is a judgment bounded by those
+    results, not a measured effect.
+  untouched_segment: >-
+    Decision dates 1964-08 to 1983-11: every one-month target window ends on or before the last business day of 1983-12,
+    before the earliest Round 1 estimation-touched Treasury window (1984-01-31, reports/ROUND1_DIAGNOSIS.md D9). Registered
+    subsample; the coefficient's sign there must match the registered sign. Wording of ruling R0-1: this span is untouched
+    by any Round 1 estimate, not unseen. Round 1 code computed 12-month returns there in memory (never estimated on or saved),
+    and every model's training data includes the post-war rate history. Only forward paper trading is fully clean.
+timing_table:
+- series: CES_LH_PNS_EMP_SA
+  typical_release_lag_days: 5
+  aggregate: Employment Situation (unemployment rate, the Stage A outcome, and payrolls)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Lag is the Wave R1 median (reports/ROUND1_DIAGNOSIS.md D7). Published in the Employment Situation itself, on the same
+    day as the unemployment rate and payrolls for the same month: no timing advantage at all, and the data are two to four
+    weeks old at the month-end decision date. The claim rests on content: the product of two industry lines of the establishment
+    tables is not a published or headline number.
+- series: CES_LH_PNS_AHE_SA
+  typical_release_lag_days: 5
+  aggregate: Employment Situation (unemployment rate, the Stage A outcome, and payrolls)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Lag is the Wave R1 median (reports/ROUND1_DIAGNOSIS.md D7). Published in the Employment Situation itself, on the same
+    day as the unemployment rate and payrolls for the same month: no timing advantage at all, and the data are two to four
+    weeks old at the month-end decision date. The claim rests on content: the product of two industry lines of the establishment
+    tables is not a published or headline number.
+- series: CES_PRIVATE_PNS_EMP_SA
+  typical_release_lag_days: 5
+  aggregate: Employment Situation (unemployment rate, the Stage A outcome, and payrolls)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Lag is the Wave R1 median (reports/ROUND1_DIAGNOSIS.md D7). Published in the Employment Situation itself, on the same
+    day as the unemployment rate and payrolls for the same month: no timing advantage at all, and the data are two to four
+    weeks old at the month-end decision date. The claim rests on content: the product of two industry lines of the establishment
+    tables is not a published or headline number.
+- series: CES_PRIVATE_PNS_AHE_SA
+  typical_release_lag_days: 5
+  aggregate: Employment Situation (unemployment rate, the Stage A outcome, and payrolls)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Lag is the Wave R1 median (reports/ROUND1_DIAGNOSIS.md D7). Published in the Employment Situation itself, on the same
+    day as the unemployment rate and payrolls for the same month: no timing advantage at all, and the data are two to four
+    weeks old at the month-end decision date. The claim rests on content: the product of two industry lines of the establishment
+    tables is not a published or headline number.
+why_not_priced: >-
+  Probably priced. The inputs are free, arrive with payrolls and concern a large, closely watched sector; front-end excess
+  returns are known to load on aggregate employment growth (Piazzesi and Swanson), and labour-flow data already forecast
+  unemployment well (Barnichon and Nekarda). In favour of a gap: the relative wage bill is not a published series, the leisure
+  and hospitality series did not exist in this form before the June 2003 NAICS conversion, and the forecasting literature
+  read for this card does not test sectoral earnings flows. It is at least as likely that the measure is coincident with
+  payrolls and adds nothing.
+regime: >-
+  none. The Round 1 inflation-constraint flag (12-month core CPI above 3.0 percent) is a reported subsample, not a term
+  in either test.
+subperiods:
+- - 1964-08
+  - 1983-12
+- - 1984-01
+  - 2003-12
+- - 2004-01
+  - 2023-10
+round2:
+  predictor_concept: low_wage_earnings_growth_gap
+  target_concept: treasury_zero_excess_return_2y_over_1m
+  horizon_months: 1
+  sign: positive
+  stage_a_target_concept: unemployment_rate_change_3m
+  stage_a_horizon_months: 3
+  stage_a_sign: positive
+  reparameterisation_statement: >-
+    This card shares C1's predictor concept family (earnings growth at the bottom relative to the aggregate) and declares
+    it, so the code check will flag it and the adversaries must rule. It is not the same predictor, target and horizon with
+    changed details: (1) measure: an establishment-survey wage bill (jobs times hourly pay) of the lowest-paid sector, which
+    falls when low-wage jobs are lost, against C1's first decile of weekly earnings of those still employed full-time, which
+    can rise when they are lost; (2) frequency and horizon: monthly origins with a three-month macro outcome and a one-month
+    return, not quarterly origins with a 12-month return; (3) targets: Stage A is the unemployment-rate change, which C1
+    never tested, and Stage B is the 2-year zero over the one-month rate, not the 2-year over the 1-year; (4) no regime
+    interaction; (5) sample 1964 to 2023 with a registered untouched segment; (6) Stage B runs only if Stage A passes. Same
+    sign orientation as C1, so not a reversed-sign card; C1's estimate is not cited as evidence in either direction. It
+    also differs from R2-rates-01 (hourly pay gap, core CPI): the two share the leisure-and-hospitality earnings series
+    and should be treated as one family when trials are counted.
+exploratory_runs:
+- >-
+  Jobs-only predictor with the longest history: S_jobs = 6-month annualised log growth of CES_TOTAL_NONFARM_SA minus that
+  of (CES_LH_ALL_EMP_SA + CES_RETAIL_ALL_EMP_SA), Stage A only, sample from 1953-02, the first origin the unemployment-rate
+  baseline terms allow (the rate starts in 1948-01 and the gap term needs 60 months).
+- >-
+  Stage A target payroll growth: 3-month annualised log growth of CES_TOTAL_NONFARM_SA from tau to tau+3 (predicted sign
+  negative), with its own two lags and 12-month growth as core baseline; same-survey revision coupling stated.
+- >-
+  Stage B horizon 3 months: 3-month excess return of the 2-year zero over the Svensson 3-month yield, monthly overlapping
+  origins.
+evidence:
+- claim: >-
+    Average hourly earnings of production and nonsupervisory employees by industry are published in the Employment Situation
+    itself (Table B-8); in the latest table leisure and hospitality has the lowest hourly earnings of the sectors shown
+    and retail trade the second lowest.
+  citation_url: https://www.bls.gov/news.release/empsit.t24.htm
+  type: data_documentation
+- claim: >-
+    The CES converted to NAICS with the release of 6 June 2003; NAICS history was reconstructed from SIC component series;
+    the leisure and hospitality supersector 'takes over eating and drinking places from retail trade'. Before June 2003
+    the leisure and hospitality series used here was therefore not published in this form; its SIC components were.
+  citation_url: https://www.bls.gov/opub/mlr/2003/06/art1full.pdf
+  type: data_documentation
+- claim: >-
+    Unemployment-rate changes at one to two quarters are forecastable beyond time-series models when labour-market flow
+    data are used: next-quarter RMSE 0.38 percentage point for the flows model against 0.52 (ARIMA) and 0.47 (VAR), 1976-2011
+    (Table 2); 'a root-mean-squared error about 30 percent below that of the next-best forecast in the near term'; 'At longer
+    horizons the improvement over the SPF and the Greenbook disappears'.
+  citation_url: https://www.brookings.edu/wp-content/uploads/2012/09/2012b_Barnichon.pdf
+  type: published_result
+- claim: >-
+    One-month excess returns on the 2-year Treasury: out-of-sample R2 against an intercept-only benchmark, 1990-2011, is
+    0.09 percent (FB), -1.72 percent (CP), -0.40 percent (LN) by OLS and 0.81, 0.36, 4.59 percent by the Bayesian linear
+    model (Table 3, Panel A; read from the text extraction of the working paper, the published Management Science 2019 version
+    may differ and should be checked by the citation verifier).
+  citation_url: https://www.brandeis.edu/economics/RePEc/brd/doc/Brandeis_WP75.pdf
+  type: published_result
+- claim: >-
+    Real-time macro data predict Treasury returns far less than revised data: for 12-month excess returns on the 2-year
+    note, the out-of-sample MSE ratio is 0.95 (constant benchmark) and 0.87 (yield-spread benchmark) for a factor from final
+    revised data, and 1.01 and 0.98 for the factor from real-time data (Table 6, 1995-2006). 'there is at best weak out-of-sample
+    evidence for predictive information in real-time macroeconomic data'.
+  citation_url: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr581.pdf
+  type: published_result
+- claim: >-
+    Front-end excess returns are predictable by aggregate cycle variables, so any distributional predictor must add to an
+    aggregate baseline: 'excess returns are surprisingly well predicted by macroeconomic indicators such as employment growth'.
+  citation_url: >-
+    https://www.frbsf.org/research-and-insights/publications/working-papers/2006/09/futures-prices-as-risk-adjusted-forecasts-of-monetary-policy/
+  type: published_result
+- claim: >-
+    The GSW curve excludes bills and securities under three months: 'We exclude all securities with less than three months
+    to maturity' and 'We also exclude all Treasury bills out of concern about segmented markets'; yields are continuously
+    compounded.
+  citation_url: https://www.federalreserve.gov/PUBS/feds/2006/200628/200628pap.pdf
+  type: data_documentation
+competing_explanations:
+- >-
+  Sector cyclicality (Abraham-Katz type objection, recalled, not fetched): relative sectoral employment moves with aggregate
+  demand because sectors differ in cyclical sensitivity; the measure may be the business cycle seen through one sector.
+- 'Coincident, not leading: the flow is released with payrolls and the unemployment rate.'
+- 'Time-varying term premium: a Stage B pass may be priced countercyclical compensation.'
+- >-
+  Revised data: latest-vintage CES employment after benchmark revisions, with reconstructed NAICS history, overstates what
+  was known in real time (the Ghysels-Horan-Moench point).
+open_risks:
+- >-
+  April 2020 to 2021 produces values many standard deviations from the mean; winsorising limits but does not remove the
+  leverage of that episode, and leave-one-cycle-out will show it.
+- >-
+  The 6-month window and the single industry are author choices; each alternative is a counted trial.
+- The author model knows the post-war business-cycle history; only forward data are clean.
+power_expectation_note: >-
+  Author's expectation, to be replaced by the code's power record: the Wave R1 design-lever table gives a minimum detectable
+  incremental population R2 of 0.035 (median OOS R2 0.028) for a monthly 1972-2023 one-month design and 0.092 (0.082) for
+  the three-month design. This card's plausible effects are below those values, and the longer history here lowers the MDE
+  only modestly, so the card is expected to FAIL the power gate at its plausible effect and to be labelled untestable with
+  free public data, with its MDE reported. The plausible effects were not raised to change that.
