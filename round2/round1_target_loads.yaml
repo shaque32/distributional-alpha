@@ -1,0 +1,19 @@
+# Hand-verified register of Treasury target loads by Round 1 code that saved files do not show (audit R0 finding 3).
+# Each entry: the script, the lines, what it computed, and the earliest target-window start it implies. The
+# untouched-segment check takes the minimum over this register and the scan of saved files.
+loads:
+  - file: replication/final_H-rates_front_end-01/features.py
+    lines: "34-36 (decision_dates first_year=1985), 100-119 (rx12, rxbar, lag_rx12)"
+    computed: 12-month excess returns of 2- to 5-year GSW zeros for every quarterly decision date from 1985-01; lagged
+      target reaches back one year; saved panel later cut to 2003+ by dropna
+    earliest_window_start: "1984-01-31"
+  - file: replication/shadow_H-rates_front_end-01/shadow_replication.py
+    lines: "358-371, 402-430 (rx12, arx_2to5, lag_rx12 from 1990), 616-618, 652-665, 938 (long_history CP regression)"
+    computed: 12-month excess returns from 1990-Q1 decision dates; CP factor regressed on forwards from 1990
+    earliest_window_start: "1989-01-31"
+  - file: replication/shadow_H-fiscal_inflation-02/panel.csv
+    lines: "saved panel"
+    computed: rx12 and lag_rx12 from 1994-01 decision dates
+    earliest_window_start: "1993-01-31"
+# Also treated as target-revealing: GSW yields and forwards at decision dates in the same spans (a Round 2 h-month
+# excess return on those maturities is a function of them). The spans above already cover them.

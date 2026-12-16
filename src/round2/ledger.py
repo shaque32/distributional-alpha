@@ -72,7 +72,13 @@ def add_trial(run_id: str, hypothesis_id: str, kind: str, confirmatory: bool, ru
               path: Path = LEDGER) -> int:
     """Append a counted trial BEFORE its result is computed; returns the new trial number. Enforces the exploratory
     caps (three per card, twelve in total)."""
+    if kind not in ("confirmatory", "exploratory", "diagnostic"):
+        raise ValueError("kind must be confirmatory, exploratory or diagnostic")
+    if kind == "confirmatory" and not confirmatory:
+        raise ValueError("a confirmatory trial must have confirmatory=True")
     rows = read_ledger(path)
+    if kind == "diagnostic" and sum(r["round"] == "2" and r["kind"] == "diagnostic" for r in rows) >= 3:
+        raise RuntimeError("Wave R1 target-reading diagnostics are capped at three")
     if kind == "exploratory":
         r2 = [r for r in rows if r["round"] == "2" and r["kind"] == "exploratory"]
         if len(r2) >= MAX_EXPLORATORY_TOTAL:
@@ -101,8 +107,8 @@ def register(row: dict, path: Path = REGISTRY) -> None:
     rows = read_registry(path)
     if any(r["test_id"] == row["test_id"] for r in rows):
         raise RuntimeError(f"{row['test_id']} is already registered")
-    conf_cards = {r["id"] for r in rows if r["confirmatory"] == "True"}
-    if str(row["confirmatory"]) == "True" and row["id"] not in conf_cards and len(conf_cards) >= MAX_CONFIRMATORY_R2:
+    conf_cards = {r["id"] for r in rows if str(r["confirmatory"]).lower() == "true"}
+    if str(row["confirmatory"]).lower() == "true" and row["id"] not in conf_cards and len(conf_cards) >= MAX_CONFIRMATORY_R2:
         raise RuntimeError("at most three Round 2 confirmatory hypotheses")
     new = not path.exists()
     with open(path, "a", newline="") as f:

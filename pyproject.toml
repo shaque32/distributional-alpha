@@ -22,6 +22,7 @@ dev = ["pytest>=8.3"]
 
 [project.scripts]
 lab = "src.conductor.cli:main"
+lab2 = "src.round2.cli:main"
 
 [build-system]
 requires = ["hatchling"]
