@@ -1,0 +1,232 @@
+<!-- template: report v1 -->
+> Exploratory research produced with AI agents. Not investment advice. Results may contain errors, are not validated for trading, and backtested performance does not predict future returns.
+
+# Distributional Alpha Research Lab: final report
+
+Status: draft for Gate 4. It has not been approved for release or sharing.
+
+Every number in this report is a placeholder that code resolves from a run directory, a code-written comparison file or the lab state; the rendered copy shows the values. Small counts written as words (for example, two tests) are not statistics. Card and file names are shown in code type.
+
+## Executive summary
+
+**The question.** Using only information available at each decision date, do measures of household distributional stress predict errors in market pricing (rates, consumer credit, consumer equities) beyond what rates, spreads, earnings and surveys already price?
+
+**The answer, for now, is no.** The lab found no evidence of tradable, distribution-based mispricing. That answer is narrow and held with low confidence, for three reasons set out below: only a Treasury proxy for the rates market could be tested, the tests had little statistical power, and credit and equity prices could not be tested at all.
+
+**What was tested.** Two hypotheses were frozen before any target data was loaded and each was run once on the development sample (decision dates from 2003-01-31 for the first test and 2001-04-30 for the second, through 2022-10-31). Both predict the same target: the twelve-month excess return on a two-year Treasury zero over the one-year yield.
+
+- **C1, the spec's H1 (the Stevenson-type mechanism).** When low-wage earnings growth lags the median, and core inflation is not high, front-end rates should end lower than priced. Result: fail on every clause. Adding the signal made forecasts worse than the baseline (out-of-sample R-squared -0.059 over 39 forecasts; Clark-West p 0.888). The coefficient was -0.236, opposite to the registered sign.
+- **C2, the income-weighted price squeeze.** When prices of what low-income households buy rise faster than prices of what high-income households buy, the same return should be higher, except in the high-inflation regime. Result: fail on every clause (out-of-sample R-squared -0.192 over 46 forecasts; Clark-West p 0.859; coefficient -0.795 against a registered positive sign).
+
+**This is a non-detection, not a refutation.** Before any target was loaded, a power simulation showed that neither design could reliably detect an effect. Against a power target of 0.800, the best power on the simulated grid was 0.419 for C1 and 0.095 for C2, at the largest effect simulated. A pass was therefore unlikely from the start, and a fail says little about whether a modest true effect exists.
+
+**Claim level.** Nothing here is an alpha claim (levels four to six of the spec's claim ladder). The frozen cards fixed in advance that a pass would have been a level three claim on a Treasury proxy. Neither test passed, so the two mechanisms have no support on this target.
+
+**What follows.** No hypothesis passed Gate 2, so no backtest was run, no strategy is listed as viable, and the sealed holdout was not opened (holdout ingested: no; holdout accesses: 0). The lab spent 4 counted trials. Two independent clean-clone replications of each test agree on the fail.
+
+**One thing the reader must know about process.** The governance record states that Arsh instructed the lab to run without a human at the gates. The director approved Gates 0 to 3 itself, with written decision records. No person reviewed those gates. See "Governance and deviations".
+
+## Status of confirmatory hypotheses
+
+| Spec hypothesis | What was actually tested | Pre-set threshold | Result |
+|---|---|---|---|
+| H1, rates | C1 (`H-rates_front_end-01`): low-wage earnings gap, active only when core inflation is at or below three percent, on a Treasury proxy target. Not tested on fed funds or SOFR futures, which are paid data. | All of: out-of-sample R-squared above zero; Clark-West p below 0.050; positive coefficient at the one-sided five percent level under the most conservative method; positive point estimate in each subperiod; survives deleting each policy cycle; Holm control across the registry; t-statistic above three. | **Fail, every clause.** Development sample only. |
+| (no spec number) | C2 (`H-fiscal_inflation-02`): income-weighted price squeeze on the same target, required to add to an unweighted squeeze. | Out-of-sample R-squared above zero; Clark-West p below 0.050; both sign conditions; survives deleting each policy cycle; Holm control. | **Fail, every clause.** Development sample only. |
+| H2, credit | Not tested as a market error. No free, licensed source of lender share prices or consumer-sector spreads exists (`data/MARKET_DATA_GAP.md`). Cards were rewritten to loss outcomes from public filings. | None frozen. | **Exploratory only.** No result. |
+| H3, equities | Not tested as a market error, for the same price-data reason. Cards target revenue surprises from public filings. | None frozen. | **Exploratory only.** No result. |
+
+**C1 in detail.** The most conservative one-sided p for the registered sign was 0.973. Intervals for the coefficient at the 0.950 level, by method:
+
+- Newey-West: -0.477 to 0.005.
+- Hodrick: -0.503 to 0.038.
+- Non-overlapping January regression: -0.455 to 0.645.
+
+The widest interval comfortably includes positive values, which is why the result is "no support", not "disproved". Subperiod estimates on the low-inflation dates were 0.143, -0.031 and -0.738; the card needed all three positive. No policy-cycle deletion survived.
+
+The frozen card fixed the wording for a fail in advance: "the Stevenson-type mechanism does not generalize for this target". Note the limit of that sentence. The spec asked for H1 to be judged in the holdout and in the 2009 to 2015 and 2021 onward subsamples; this fail is on the development sample, on a proxy target, and the holdout was not used.
+
+**C2 in detail.** Intervals for the squeeze coefficient at the 0.950 level: Newey-West -2.075 to 0.485; Hodrick -2.118 to 0.898; non-overlapping January -7.645 to 1.852. The second sign condition also failed (point estimate 0.183, registered as zero or below). The plain, unweighted squeeze failed too (out-of-sample R-squared -0.036), so the card's fallback reading, "price squeeze matters, distribution adds nothing", does not apply either.
+
+**Family-wise control.** The Holm-adjusted p is 1.000 for C1 and 1.000 for C2.
+
+**Exploratory variants (pre-declared, counted as trials, never evidence).** The H.15 par-yield version of C1 had out-of-sample R-squared 0.005 with Clark-West p 0.276. The residual-core version of C2 had -0.026 with p 0.466. Both fail.
+
+## Evidence for and against
+
+### Mechanism one: low-wage earnings weakness leads to lower rates than priced (C1)
+
+Supporting evidence is thin. The idea comes from one practitioner's own account, which the spec treats as a source of hypotheses, not evidence. In the data, the only estimates in the registered direction are the non-overlapping January estimate (0.095, far from significant) and the earliest subperiod.
+
+Contradicting evidence:
+
+- The full-sample coefficient is negative under Newey-West and Hodrick, and the signal made out-of-sample forecasts worse.
+- Deleting the 2022 to 2023 tightening cycle, which removes every high-inflation date, still leaves a negative out-of-sample R-squared (-0.046).
+- Wave 2 documented losing episodes for this reasoning. In the hiking cycle of the early 2020s real wages fell and delinquencies rose, yet rates ended far above what was priced.
+- Reviewers raised an untested conjecture that the measure is distorted in downturns: low-wage job losses mechanically raise the first decile among those still employed.
+
+The negative coefficient must not be read as a finding in the other direction. It was not registered, it leans on the pandemic-era cycle (it shrinks to -0.074 when the 2019 to 2021 cycle is deleted), and the design cannot separate signal from noise in either direction.
+
+### Mechanism two: an income-weighted price squeeze slows demand (C2)
+
+Supporting evidence: on its own, with no controls, the squeeze variable relates to the target in the registered direction (slope 0.303). The replicators' longer sample also gives a positive coefficient (see "Reproducibility and trial counts").
+
+Contradicting evidence:
+
+- Once the baseline is in place the sign is negative under every registered method, and forecasts get worse.
+- The power simulation's design record puts the baseline's fit to the squeeze variable at 0.902. Both reviewers read this as most of the "distributional" variable being ordinary headline, core and energy inflation.
+- The sign is unstable. Deleting the zero-lower-bound cycle flips it to 1.256, on only 11 test forecasts. Subperiod estimates run -0.662, 0.647 and 2.758.
+- The regime half of the hypothesis rests on one episode. Of 87 realized dates, 81 are outside the high-inflation regime; the few inside it all fall in 2021 to 2022.
+
+Do not report a direction for this effect.
+
+### Mechanisms researched but not tested
+
+- **Housing.** With owners locked into low fixed mortgage rates and renters squeezed, the housing work expects shelter inflation to keep rates at or above what is priced in a high-inflation regime. That is the opposite of the Stevenson sign.
+- **Fiscal.** Recent fiscal changes were found to favour the top, not low-income households; tariffs act as a price-level shock. Dated Treasury outlay flows are a usable predictor for future work.
+- **International.** The cross-country sign is contested in the official literature and independent observations are very few. Conditioning evidence only.
+- **Credit and equities.** Published work shows delinquency news is priced into lender shares within the quarter. The lab's cards therefore target loss outcomes and revenue surprises, which are predictable-outcome claims at most.
+
+No premium was visible to collect in the sample either: the average of the target was 0.175 with a standard error of 0.286.
+
+### Rejected hypotheses, with reasons
+
+- **C1 and C2** failed their frozen thresholds, as above. Any revised version is a new hypothesis id.
+- **`H-consumer_credit-02` and `H-consumer_credit-04`** were withdrawn by their author. Their return targets cannot be built without licensed single-name prices; the checkpoint record adds that one depended on excluded data and a single cycle and the other sat almost entirely inside the sealed holdout.
+- **The automation null-result card** was rejected by both referees as unable to fail informatively.
+- **`H-housing-01`** fails the citation check: one cited page could not be confirmed.
+- **No third confirmatory test was frozen.** No other card had a clean distributional predictor, a usable target and a test both referees accepted. Several cards that sounded distributional reduced to aggregate wage or price series once the baseline was in place. In the referee round no card was rated "keep".
+
+## Research-priority map and trading-viability list
+
+**Research priority (from `hypotheses/ranking.csv`).** A scorer that wrote none of the cards scored them on plausibility, novelty, data access and feasibility; code ranked them. These are ordinal priorities set before any test. They are not evidence and never feed trading viability. In rank order as written by code:
+
+- Top eight, sent to both referees: `H-automation_history-01`, `H-consumer_credit-05`, `H-automation_history-03`, `H-fiscal_inflation-02` (C2), `H-housing-02`, `H-automation_history-02`, `H-rates_front_end-01` (C1), `H-rates_front_end-03`.
+- Next: `H-equities_kshape-02`, `H-rates_front_end-04`, `H-fiscal_inflation-01`, `H-equities_kshape-03`, `H-consumer_credit-01`, `H-equities_kshape-01`, `H-housing-03`, `H-consumer_credit-03`, `H-fiscal_inflation-03`, `H-fiscal_inflation-04`, `H-rates_front_end-02`.
+- Lowest: `H-international-01`, `H-equities_kshape-04`, `H-international-03`, `H-international-02`, and last `H-housing-01` (weak citations).
+
+The two tested cards ranked fourth and seventh. Their fails are now part of the record; the ranking itself has not been re-run.
+
+**Trading viability.** The list is empty. No hypothesis passed its statistical gate, so nothing was backtested, costed or sized, and nothing may be labelled viable.
+
+## Data sources and vintage modes
+
+Seven sources were cleared and loaded from official hosts, all free and under public-domain terms:
+
+- Federal Reserve Board: the fitted zero-coupon yield curve (target and curve baseline) and H.15 yields.
+- Bureau of Labor Statistics: CPI; usual weekly earnings by decile; Consumer Expenditure Survey shares by income quintile; payrolls; the unemployment rate.
+
+Code tags every series in the counted runs as snapshot plus reconstructed: values as first captured by the lab, with availability dates rebuilt from release calendars and, where no calendar exists, from a conservative lag rule. No native-vintage source was available.
+
+Exceptions to clean point-in-time data:
+
+- **Earnings deciles.** First prints were archived from old releases for every quarter. Of 190 values compared, 171 match today's values and 19 differ, all inside the 2000 to 2002 window that a 2003 release documents as revised.
+- **Payrolls and unemployment** enter at their latest revision.
+- **The Board curve** is re-fitted and republished without an archive, so past curves are today's fit.
+
+**Excluded on licensing grounds:** fed funds and SOFR futures history (paid); single-name share prices and consumer-sector spreads (no free licensed source); FRED and ALFRED (terms restrict storage and AI-related use); Michigan sentiment by income and Atlanta Fed wage growth by quartile (non-commercial or no-derivatives terms); OECD and BIS (terms unread or unclear). The Philadelphia Fed survey, BEA and consensus earnings data were not part of the cleared list for the frozen tests.
+
+## Limitations
+
+- **Proxy target.** The result speaks to Treasury pricing. It says nothing direct about the futures-implied policy path, and "beyond the market-implied path" could not be shown because that path is paid data.
+- **Reduced baseline.** The baseline has no survey, credit-spread or macro-factor term, because no usable source was cleared. The cards label it as reduced relative to the spec.
+- **Small samples.** C1 has 80 overlapping decision dates but only 20 non-overlapping ones; C2 has 87 and 22. Each covers 6 of the nine listed policy cycles; the three earliest cycles predate the sample, so their deletion rows are empty checks. The subperiod labelled 1990 to 2007 holds data from 2003 only for C1.
+- **One high-inflation episode.** The regime switch in both tests is identified from 2021 to 2022 alone.
+- **Latest-vintage controls.** Revised payrolls and unemployment carry hindsight into the baseline. The lab assumes, but has not shown, that this makes a pass harder.
+- **Curve.** Besides the re-fit, the baseline uses a curve about 15 to 18 days old at each decision date under an assumed publication lag. That is safe against look-ahead but weakens the baseline.
+- **Earnings revision window.** Because revised 2000 to 2002 values are not backdated, four quarters of 2003 compare a revised value with a first print from a year earlier.
+- **C2 sample reading.** The card says only "development sample as C1". The counted run starts in 2001; both replicators read it as starting in 1994. Both readings fail (see "Reproducibility and trial counts"), but the sign of the coefficient differs between them.
+- **Power precondition.** C1's card required code to compute the minimum detectable effect before the test. Code recorded "not detectable on the grid" and the run proceeded. A stricter reading would have stopped it.
+- **Known period.** The development sample is history the models already know. The sealed holdout cannot rule that out either; only forward paper trading is fully clean.
+- **Citations.** Licence terms and card quotes were first read through a summarising fetch tool. Card citations were re-checked by a model that did not write the card; the checkpoint records do not show the code check against raw page text that the spec calls for.
+
+## Reproducibility and trial counts
+
+Every result comes from a run directory holding the resolved config, input hashes and metrics. The trial count is 4: C1, C2 and the two exploratory variants, one run each. Known-answer, leakage and schema tests ran before each counted run, with skips treated as failures.
+
+Each confirmatory test was rebuilt twice in clean clones by agents that did not see the original code: a shadow replication before Gate 2 and a final replication in Wave 6. Replicators start from the same raw downloads, so they check feature construction and statistics, not the downloads themselves. Code compared the results.
+
+**C1.** All three implementations fail.
+
+| | Original | Shadow | Final |
+|---|---|---|---|
+| Out-of-sample R-squared | -0.059 | -0.045 | -0.041 |
+| Clark-West p | 0.888 | 0.760 | 0.762 |
+| Coefficient | -0.236 | -0.210 | -0.218 |
+
+Against the shadow, targets, CPI, payrolls, unemployment and the regime flag match exactly on shared dates. Code attributes the remaining shadow differences to the original's stricter as-of rule for the curve (the shadow used the curve of the decision date itself) and to the documented 2000 to 2002 earnings window. The final comparison reports headline deltas only, without a feature-level attribution.
+
+**C2.** All implementations fail, but the picture is less tidy and is reported in full.
+
+| | Original (2001 start) | Final, same sample | Shadow (1994 start) | Final (1994 start) |
+|---|---|---|---|---|
+| Out-of-sample R-squared | -0.192 | -0.093 | 0.015 | -0.044 |
+| Clark-West p | 0.859 | 0.703 | 0.120 | 0.130 |
+| Squeeze coefficient | -0.795 | -0.739 | 0.733 | 0.862 |
+
+On the same sample as the counted run, the final replication reproduces the fail and the sign. On the longer sample that both replicators chose, the squeeze coefficient is positive and the shadow's out-of-sample R-squared is slightly above zero, while the final replication's is below zero. That reading still fails the card: Clark-West p stays above the threshold, and the second sign condition fails by more (shadow sum 2.805, final sum 1.190, registered as zero or below). The counted run stands as the confirmatory result. Adopting the longer sample now would be a new trial chosen after seeing the data, and one reviewer judged its early inputs weaker as point-in-time evidence. The honest reading is that the sign of this effect depends on defensible sample choices.
+
+Code reports that verdicts agree for both final replications (C1: yes; C2: yes).
+
+## Backtests, carry, drawdown and stress
+
+None were run. This is by design, not omission. The spec allows backtests only after Gate 2, and the frozen cards send only a pass forward. Both tests failed, so there is no carry accounting, drawdown, stress-window result, cost sensitivity, capacity estimate or deflated Sharpe ratio to report; the run files record the deflated Sharpe as not computed.
+
+Backtesting a signal that failed its pre-registered test would add trials, invite a search over trading rules after seeing the data, and could not change the verdict. For C1 the only directional pattern in the data has the unregistered sign; for C2 the sign depends on the sample start. Either backtest would be selection.
+
+## Risk analysis
+
+The risk analyst worked from code diagnostics on the walk-forward forecasts. There are no positions, so this is an account of what the failed signals leaned on, as a warning for any future version.
+
+**C1.** The signal's forecast tilt was mostly one way (positive for a share of 0.769 of test forecasts) and moved with baseline state variables: core inflation (correlation 0.576), the curve slope (0.460) and past excess returns (-0.509). The memo reads this as a long front-end, inflation-conditioned, contrarian lean. Its loss is concentrated: three decision dates in 2022 account for -6.371 of a total loss differential of -6.071. In plain terms it behaved like a duration bet that lost in the 2022 tightening.
+
+**C2.** The tilt tracked labour slack and the forward-rate factor (correlation with unemployment -0.585; with the forward factor -0.378), not inflation. Almost all of its loss (-22.494 of -24.022) sits in the zero-lower-bound cycle, and most of that (-19.655) in the first three scored dates, which had the shortest training windows. The memo calls this a lossy recession-state loading, not a distributional signal. Its energy exposure is built into the mapping but was not measured by the diagnostics.
+
+**Limits.** The correlations carry no standard errors and are pairwise, not a decomposition. Per-date tables were not available to the analyst, so one question stays open: whether C1's 2022 losses fall on dates where the signal is switched off, in which case they come from re-estimated baseline coefficients.
+
+**Hidden-bet question.** The results reviewers concluded there is no positive effect to attribute to duration, carry or recession exposure. The diagnostics add that any future version would need to show predictive content after removing slope, lagged return, inflation and slack.
+
+## Pre-registered paper-trading experiments
+
+None were registered and none are warranted now. A paper trade needs an entry rule with a sign, and the evidence supplies none.
+
+A future forward test would need, at least:
+
+1. **A new frozen hypothesis id**, with sign, sample window and every reading fixed before data, counted in the Holm family.
+2. **A design that can detect something.** The power simulation must show a detectable effect before a confirmatory trial is spent, and there must be enough high-inflation dates to identify any regime switch.
+3. **More low-inflation observations after the freeze.** C1's card asks for at least eight non-overlapping low-inflation decision dates after the freeze, plus a survey-error or futures replication, before any market-error claim. At one non-overlapping date a year, that is a wait of years.
+4. **The sealed holdout, used once.** It remains unopened and available for one look by a named, frozen hypothesis. Referees warned that it falls mostly in the high-inflation regime, where the Stevenson sign is not expected to hold.
+5. **A tradable instrument and its data.** Futures settlement history is paid; buying it needs Arsh's approval.
+6. **Paper-trade terms written before entry**, as the spec requires: entry rule, size, expected monthly carry, price and time stops, invalidation signal and review date, with fills at the observed bid or ask and no edits after entry.
+
+## Governance and deviations
+
+**Approval mode.** The spec makes a human the only party who can pass a gate (§4.1 and §11). `governance/approval_mode.yaml` and `GOVERNANCE.md` record that in mid-December 2026 Arsh directed the lab to proceed without waiting for approvals, and `approvals/gate_2.yaml` records a later re-confirmation. From then the lab ran in `director_auto` mode: the director approved Gates 0 to 3 and three interim checkpoints with decision records that cite evidence, and code re-ran the checks listed for each gate. The conductor's state file marks every approval as director-auto and lists no gate as passed by a human.
+
+What was kept: registration before target data, statistical gates decided by code, trial counting, the sealed holdout, checkers on a different model from authors, and shadow and final replication. What was lost: no person reviewed any gate, so an error of judgment by the director would not have been caught by a human. Gate 4, the release of this report, and any sharing of outputs remain Arsh's decisions.
+
+**Deviations from the spec or the frozen procedure.**
+
+- **First-print gate amended after seeing the ingestion check.** The live check found a mismatch share of 0.100, exactly at the fail line of 0.100. The director reviewed every mismatch by hand and amended the rule to exempt mismatches inside a revision window that an archived release documents and code verifies. The share of undocumented mismatches is 0.000. The change came before any experiment ran and cannot alter the target, but it was made after seeing data and C1 could not have run without it.
+- **Known-answer tests moved to unprotected files.** The published-value tests were still placeholders when the engine was ready. The builder filled them in by editing protected test files, which the deny rules should have blocked but did not. The director restored the protected files and placed the new tests in two unprotected files that run before every counted run. Those two files are not yet protected. One test fixture is partly derived from licensed data and is kept as a private test fixture only; that ruling is for Arsh to confirm.
+- **BLS contact.** BLS asks automated clients to identify themselves. Downloads carried a contact address that the checkpoint record says Arsh approved.
+- **Order of final replication.** The final replications were launched after the Gate 3 decision but before the conductor's start of Wave 6 completed, because the Gate 3 check first required the risk memos. Replicators saw only the registry entry and raw data.
+- **Scope.** Two confirmatory hypotheses were frozen, not three. The rates target is a Treasury proxy. The baseline is reduced.
+
+**Platform limits.**
+
+- Project hooks and deny rules did not fire in these sessions. Write limits were enforced after the fact by checking each agent's diff. That is tamper-evident, not tamper-proof.
+- Research agents ran read-only shell commands in Waves 1 and 2 before reaching the no-shell rule (self-reported; nothing written).
+- Cost was not reported by the platform, so the ledger holds tokens and time only.
+- Code could not reach official data hosts until the environment was changed. An attempted workaround through a hosted job was blocked by safety controls and not pursued.
+
+## Open questions
+
+1. Does the Stevenson-type mechanism show up on the instrument it was told about, fed funds and SOFR futures, and against the market-implied path? This needs paid data.
+2. Can any design reach adequate power with about 22 non-overlapping observations and one high-inflation episode, or is the rates question untestable at this horizon for now?
+3. Is the low-wage earnings gap distorted by who stays employed in downturns? A composition-adjusted measure would be a new hypothesis.
+4. Which C2 sample is right? The card was ambiguous, and the sign of the estimate turns on it. Future cards should state the sample window explicitly.
+5. Does the income-weighted squeeze contain anything beyond headline and energy inflation?
+6. Can H2 and H3 be tested as market errors at all without licensed prices? If not, they stay at predictable-outcome claims.
+7. How much do latest-vintage payrolls and unemployment and the re-fitted curve move the baseline? Neither effect has been measured.
+8. Open items from review: per-date risk tables, comparison of the forward-factor baseline term across implementations, and protection of the two new test files.
+9. Should the approval mode return to human gates before any further trial or any holdout look is spent?

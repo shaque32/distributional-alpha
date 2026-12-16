@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_wave": "5",
+  "current_wave": "6",
   "wave_status": {
     "0": "awaiting_gate_0",
     "1": "done",
@@ -8,7 +8,8 @@
     "2b": "done",
     "3": "done",
     "4": "done",
-    "5": "done"
+    "5": "done",
+    "6": "running"
   },
   "gates_passed": [],
   "trial_count": 4,
@@ -41,6 +42,10 @@
     },
     "approvals/gate_2.yaml": {
       "commit": "10eec654325d1b93993230c58c5a88d7b6902af9",
+      "strength": "director-auto"
+    },
+    "approvals/gate_3.yaml": {
+      "commit": "580d2cacbabf0e27888be69a6ad5f46f01b716fc",
       "strength": "director-auto"
     }
   }
