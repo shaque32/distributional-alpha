@@ -107,9 +107,11 @@ def register(row: dict, path: Path = REGISTRY) -> None:
     rows = read_registry(path)
     if any(r["test_id"] == row["test_id"] for r in rows):
         raise RuntimeError(f"{row['test_id']} is already registered")
-    conf_cards = {r["id"] for r in rows if str(r["confirmatory"]).lower() == "true"}
-    if str(row["confirmatory"]).lower() == "true" and row["id"] not in conf_cards and len(conf_cards) >= MAX_CONFIRMATORY_R2:
-        raise RuntimeError("at most three Round 2 confirmatory hypotheses")
+    conf_tests = [r for r in rows if str(r["confirmatory"]).lower() == "true"]
+    if str(row["confirmatory"]).lower() == "true" and len(conf_tests) >= MAX_CONFIRMATORY_R2:
+        # director ruling R0-2: the cap counts confirmatory TESTS (Stage A and Stage B each count), so the Holm
+        # family never exceeds C1 + C2 + 3 = 5, the family the power gate simulates
+        raise RuntimeError("at most three Round 2 confirmatory tests (Holm family of five)")
     new = not path.exists()
     with open(path, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=REGISTRY_FIELDS)

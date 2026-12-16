@@ -289,3 +289,256 @@ Missing tests:
 - **The MDE search** (grid, then bisection, with the MC-adjusted target) is correct given the clauses.
 - **No target reads in power.py:** it does no file I/O. checks.py reads Round 1 target columns only to find their
   non-missing dates in author-known files.
+
+## Re-audit (R0, commit 98396bd)
+
+Auditor: code and leakage auditor (independent). Date: 2026-12-16. Scope: `git diff 195770f 98396bd -- src/round2 tests
+round2`, plus `src/run.py`, `src/features/{design,curve}.py`, `src/models/walkforward.py`, `src/evaluation/inference.py`
+and the Round 1 replication scripts, read to check the register. I did not edit code. Probes are in `/tmp/aud2/` (q1 to q4).
+I computed no target values. In particular, I did not rebuild any pre-1984 curve feature.
+
+Test run: `.venv/bin/python -m pytest -p no:cacheprovider tests/test_round2_power.py tests/test_round2_checks.py`.
+All 23 tests pass.
+
+### Verdict: FAIL (4 blocking findings; the power simulator itself now passes)
+
+The power-gate fixes are correct. Six things were checked and hold:
+- the registered non-overlap step;
+- the full-baseline clause;
+- the critical value. It matches `size_adjusted_cw_p` exactly (probe q1).
+- the Stambaugh sign;
+- the Holm family default of 5 for a design with three tests;
+- the Monte Carlo margin on the pass decision.
+
+Four problems remain blocking. Each is in the governance code, or in a default that the governance code contradicts:
+- **R-B1.** The untouched-segment register misses the Round 1 main pipeline.
+- **R-B2.** The reversed-sign exemption lets a sign flip of C2 through.
+- **R-B3.** The Holm family default does not match what the registry allows.
+- **R-B4.** The cap on design versions can be evaded.
+
+### Status of the prior findings
+
+| # | Prior finding | Status | Evidence |
+|---|---|---|---|
+| 1 | non-overlap rule | RESOLVED in the simulator; the runner still owes it | `nonoverlap_step` is a required field (power.py:49), validated `>= horizon` (73-74), and used at 230. The Round 2 runner does not exist yet, so the requested equivalence test against the runner's function cannot exist yet. `inference.nonoverlap_ols` only does one origin per year. See R-N1. |
+| 2 | full-baseline clause | RESOLVED, but off by default | power.py:139-151, 278-279, 331-337. OOS R2 >= 0 and the full-sample sign with core + extra terms are included in `all`, and the test shows the clause binds. But `n_full_extra` defaults to 0, which silently turns the clause off (R-N3). |
+| 3 | missed Treasury target loads | PARTLY RESOLVED; new gap | The register now has final C1 (1985) and shadow C1 (1990), and the test asserts <= 1984-01-31. The Round 1 main pipeline is missing (R-B1). Columns are still matched by prefix: `r1q`, `d1..d4`, `e1..e4`, `piece1..4` and `y` are not matched. Those fall inside spans already covered, so they do not change the minimum. |
+| 4 | spanning read the lagged target | RESOLVED for listed names | checks.py:80-91 refuses columns whose names start with `lag_target`, `lag_rx`, `rx` or `lag_y`. This is a deny-list: a CP-type factor fitted on realized returns passes (R-N6). |
+| 5 | related-concept re-parameterisation not refused | RESOLVED; new hole | checks.py:47-53. Related concepts now count as the same concept. The new reversed-sign exemption admits a sign flip of C2 and never checks that the sign is reversed (R-B2). |
+| 6 | Holm family default 3 | RESOLVED as specified, but see R-B3 | power.py:57 defaults to 5 and validates >= 2. `src/run.py:_family_size` still counts only `hypotheses/registry.csv`; the Round 2 runner must count `registry_r2.csv`. |
+| 7 | size adjustment conditional, off by one | RESOLVED | power.py:341-354. Probe q1: for n in {99, 400, 800, 999, 1000, 1500} and alpha in {0.05, 0.01}, the simulated critical value equals the smallest t that `size_adjusted_cw_p` rejects, with no null draw between them. With n = 50 at alpha = 0.01 it gives inf, which is correct: (1 + 0)/(51) > 0.01. One residual difference: non-finite null t's count in n here but are dropped by the real p. That is lenient, and only matters if `_cw_t` returns NaN. |
+| 8 | Stambaugh sign | RESOLVED | power.py:239-241: corrected slope of the h-period target on x alone, p = 0 if > 0, else 1. This is the same univariate form and sign convention as run.py:953-961. Probe q4: share passing is 1.0 at b = 0.5, 0.0 at b = -0.5, and 0.60 at b = 0 (OLS: 0.65). Not covered by any test (every test sets `ivx=False`). |
+| 9 | LOCO by origin, first_test kept | PARTLY RESOLVED | Window deletion and the re-applied first-origin rule now exist. The deletion is still one origin short of run.py (R-N2). The first-origin rule counts raw included origins, not the registered rule (R-N2). |
+| 10 | Monte Carlo margin on pass | RESOLVED | power.py:476. |
+| 11 | plausible-effect mapping | PARTLY RESOLVED | The conservative bound (power at population R2 = plausible OOS R2) is reported (477, 486). The gate does not use it, and no field records which reading the card's source supports. Bisection still returns the upper end. |
+| 12 | other section 5.1 items | MOSTLY OPEN | See the list below the table. |
+| 13 | checks.py small issues | OPEN | `untouched_segment_ok` still compares the segment END date, not its last target end (checks.py:195-199). `regime_support` and `timing_check` are unchanged. |
+| 14 | ledger | PARTLY RESOLVED | See the list below the table. |
+| 15 | tautological tests | PARTLY RESOLVED | See the list below the table. |
+
+Detail for 12:
+- **Design versions:** now logged by `lab2 power`, but see R-B4.
+- **Newey-West and Clark-West lags:** still fixed at ceil(1.5 h) (power.py:95-97).
+- **Plausible effect above 0.05 at h <= 3:** not flagged.
+- **Untouched-segment subperiod:** not a required field.
+- **`grid_stop_reason`:** not added.
+- **Two-stage power (per stage or joint):** not stated.
+
+Detail for 14:
+- **Resolved:** `kind` is checked against an enum (ledger.py:75-78). `confirmatory` is lower-cased on read (110-111).
+- **Still open:**
+  - "1" is not read as true.
+  - `kind="exploratory"` with `confirmatory=True` is accepted.
+  - `add_trial` still does not check `registry_r2.csv`.
+  - There is still no per-card exploratory pre-list.
+  - Diagnostics have their own cap of 3. Spec section 6 calls them exploratory, so whether they also count toward the total of 12 should be ruled.
+
+Detail for 15:
+- **Fixed:** null size is now tested on fresh draws. There is a real-p critical-value test and an MDE crossing test.
+- **Still missing:** tests for the IVX and Stambaugh path, `coef_t3` on fresh draws, the plausible-effect mapping, and grid extension.
+- **Encodes the off-by-one:** `test_loco_deletes_target_windows...` asserts `m[a - h]` is kept, which is the off-by-one of R-N2.
+
+### Judgment on the design choice: non-overlapping regression on every h-th origin
+
+**Acceptable under v3 section 7.** v3 section 7 requires "a non-overlapping regression" next to Newey-West and Hodrick,
+and reporting the most conservative. Sampling every h-th origin is the textbook non-overlapping regression:
+- consecutive targets (t, t+h] and (t+h, t+2h] are disjoint;
+- the classic OLS standard error and Student-t reference are valid under the null in that sample.
+
+The Round 1 annual-January rule was a C1/C2 design choice, not a requirement of v3. Round 2 cards are new tests, so
+changing the rule re-opens no closed test. The step also gives about N/h observations rather than N/12. That is a gain
+in honest power, not a loophole, because the max over NW, Hodrick 1B and IVX still applies.
+
+Conditions:
+- **(a)** `nonoverlap_offset` is a researcher degree of freedom (h choices). It must be registered in the card and the
+  registry row before any target load. Today it silently defaults to 0 (power.py:66) and is not a registry field
+  (ledger.py:22-25).
+- **(b)** The runner must check non-overlap on calendar target ends, as `nonoverlap_ols` does. It must also have the
+  equivalence test the prior audit asked for: one simulated replication with monthly dates, the same p from the
+  simulator and from the runner's function.
+- **(c)** `nonoverlap_step` > h must be refused unless registered, so that the step cannot be tuned.
+
+### Findings
+
+#### R-B1. BLOCKING: the register misses the Round 1 main pipeline, which computed realized 12-month excess returns from about 1961
+
+Files: round2/round1_target_loads.yaml:4-19; checks.py:187-189. Evidence (static reading):
+
+- **Every Round 1 run built features from 1960.** All four counted runs (C1, C2, C1x_h15, C2x_residual_core) have
+  `sample_start: null`. So `src/run.py:469-471` builds features for every quarterly decision date from `1960-01-01`
+  through `build_features` (src/features/design.py:38-43).
+- **That includes the lagged target.** For GSW runs, `curve.features_at` (src/features/curve.py:112-128) computes
+  `lag_rx12 = 2 y2(s) - y1(e) - y1(s)`, the REALIZED 12-month excess return ending at the decision date, whenever a curve
+  row exists 12 months earlier. C1x_h15 does the same from H.15 (src/features/curve_h15.py:38).
+- **Pre-1960s history is available as of the decision date.** GSW history is reconstructed with
+  available_at = obs date + 14 days + 1 (src/ingestion/frb_gsw.py:11, sources.yaml:222). So the point-in-time series
+  returns 1961 data at 1962 decision dates.
+- **The span.** `lag_rx12` was therefore computed for decision dates from about 1962-07. Its windows start at about
+  1961-07, the start of GSW, and (for H.15) at the first 2-year CMT date.
+- **The trim.** The values were discarded when the sample was cut to the first complete date (2003-01 or 2001-04;
+  run.py:479-485, log.txt "sample 2003-01-31 to ...").
+
+By the register's own convention, this counts:
+- it counts the final C1 replication's computed-then-dropna'd rx12 from 1985;
+- it counts lagged-target columns;
+- its footnote treats GSW yields at decision dates as target-revealing, while claiming "the spans above already cover
+  them". That claim is false: the main pipeline read GSW yields at every decision date from 1961.
+
+Under that convention the earliest touched window is about 1961, and no GSW-based untouched segment exists.
+`touched_target_windows` reports 1984-01-31, and `test_round1_touched_windows_found` asserts that
+`untouched_segment_ok("1960-12-31")` passes.
+
+Fix:
+- **The director rules on one standard, in writing.** Either:
+  - **(i)** "computed in memory" counts. Then add the main pipeline to the register (run.py `prepare` ->
+    `build_features` -> `curve.features_at` / `curve_h15.features_at`; span from the first GSW or H.15 row), and record
+    that no GSW-era untouched segment exists for 2-year-over-1-year returns. Or:
+  - **(ii)** only values that entered an estimation, a saved file or a log count. Then re-derive every register entry
+    under that rule. Shadow C1's long-history CP regression from 1990 stays. Final C1's 1985 rx12 probably drops out.
+    Check whether its CP or MDE code used pre-2003 rows.
+- **Either way, make the register complete** for every Round 1 code path, including `src/run.py` and every
+  `prepare()` caller (preflight and MDE runs).
+- **Fix the test.** Change the assertion that 1960-12-31 is untouched to follow the ruling.
+
+Smaller register points:
+- The final C1 entry says 1984-01-31 "lagged target reaches back one year". In fact `lag_rx` at 1985-01 is NaN, because
+  rx12 exists only from 1985-01-31 (features.py:100-119), so the true start is 1985-01-31.
+- Shadow C1's `lag_rx12` at 1990 is also NaN, so 1990-01-31, not 1989-01-31.
+- Both are conservative but mislabelled.
+- The shadow C2 (1994-01 onward, lag from 1993-01) and final C2 entries check out: build_panel.py:345-362 keeps only
+  t > first CE date, and the saved panels hold every computed row.
+
+#### R-B2. BLOCKING: the reversed-sign exemption admits a sign flip of C2 and never checks that the sign is reversed (checks.py:49-50, 62-68)
+
+**Spec section 4:** no sign flip of any closed test. A reversed-sign version is allowed for C1 ONLY.
+
+**Code:** exempts the refusal triple for any closed id named in `reversed_sign_of`, and nothing compares the card's sign
+with the closed test's sign (`closed_hypotheses.yaml` has no `sign` field).
+
+Evidence (`/tmp/aud2/q2.py`):
+- **C2 flip:** C2's exact triple with `reversed_sign_of: H-fiscal_inflation-02` and `author_informed: True` gives
+  `refused: False`.
+- **C1 same sign:** C1's exact triple, same sign, labelled `reversed_sign_of: H-rates_front_end-01`,
+  `confirmatory_candidate: True` and `tested_on_unseen_data_only: True` (self-declared) gives `refused: False`.
+
+Fix:
+- **Limit the exemption to C1:** allow it only for the C1 entries (`H-rates_front_end-01` and its C1x_h15 row).
+- **Check the sign:** add `sign` to each closed entry, and require `round2.sign` to be the opposite.
+- **Check unseen-only in code:** derive `tested_on_unseen_data_only` from the card's registered sample end against
+  `touched_target_windows` (after R-B1), not from a self-declared flag.
+- **Tests:** add a test for each case above.
+
+#### R-B3. BLOCKING (one line or a ruling): the Holm family default of 5 contradicts the registry, which allows several confirmatory tests per card (power.py:57; ledger.py:110-111)
+
+- **Registry:** `register` caps distinct confirmatory CARD ids at 3, and the registry has a `stage` column.
+- **Two-stage design:** spec section 5.2 makes the rates design two-stage, with both stages registered.
+- **Holm family:** spec section 5.5 counts every confirmatory TEST.
+- **So:** three two-stage cards give a family of 2 + 6 = 8, not 5. The default makes the gate's Holm level alpha/5 =
+  0.010 where the runner would face 0.00625.
+
+Fix, one of:
+- **(a)** Cap registered confirmatory TESTS at 3 in `register`.
+- **(b)** Make `family_size` required and compute it as 2 + the confirmatory tests the frozen plan allows (up to 8).
+- **(c)** The director rules a documented gatekeeping procedure for Stage A -> Stage B with its own FWER argument.
+  Record which rule applies in the power record.
+
+#### R-B4. BLOCKING (small): the design-version cap is per test id, not per card, and can be evaded (cli.py:36-42)
+
+- **Spec section 5.1:** caps design versions "per card" at five.
+- **`run_power`:** counts versions by `test_id` within the card directory. A new `test_id` string restarts the count and
+  skips the `--lever` requirement.
+- **Records:** they are plain files. Deleting one lowers the count, and `v{n}` with n = len(prior) + 1 can then
+  overwrite an existing record.
+
+Fix:
+- Count all versions under the card, or 5 per registered stage if the director so rules, with stage ids from a fixed
+  list.
+- Require `--lever` for every version after the first of the card.
+- Refuse to overwrite an existing file.
+- Append each record's hash to an append-only log, such as the ledger or a committed index.
+
+#### R-N1. NON-BLOCKING: the runner must share the non-overlap rule, and the offset must be registered (power.py:49, 66; ledger.py:22-25)
+
+See the judgment above. When the Round 2 runner is written:
+- implement the every-h-th-origin regression with calendar non-overlap checks;
+- add the simulator-runner equivalence test;
+- make `nonoverlap_offset` (and `nonoverlap_step`) registry columns.
+
+The power.py comment refers to `src/round2/engine.py`, and cli.py:5 to `src/round2/design.py`. Neither file exists.
+Until `design.py` exists, `predictor_ar1`, `baseline_ar1`, `baseline_r2` and the cycle positions are hand-entered JSON
+with self-declared provenance. Spec section 5.1 says "computed by code".
+
+#### R-N2. NON-BLOCKING: the window deletion is one origin short of run.py, and the first-origin rule is approximated (power.py:155-163, 264)
+
+- **run.py's rule:** deletes t with `idx <= end and target_end(t) >= start`, i.e. positions [a - h, b - 1].
+- **The simulator:** deletes [a - h + 1, b). Origin a - h ends its target exactly at date a, inside the cycle, and is
+  kept.
+- **Probe q3:** monthly h = 3, cycle 2005-01-01 to 2005-12-31. Real: 15 origins deleted from position 57. Simulator: 14,
+  from 58.
+- **The test encodes it:** `test_loco_deletes_target_windows...` asserts `m[a - h]` is kept.
+
+Fix:
+- `m[max(0, a - h):b] = False`;
+- better, take cycles as dates and apply `wf.target_end_dates` exactly as `leave_one_cycle_out` does.
+
+`first_scored` uses a raw count of included training origins. The registered rule (e.g. `min_nonoverlapping_rule`)
+counts non-overlapping origins, and possibly conditional ones. Compute the reduced designs' first scored origins with
+`wf.design_from_dates(exclude=...)`, as `run.py:loco_cw_size_checks` does, and pass them in.
+
+#### R-N3. NON-BLOCKING: the full-baseline clause is off unless asked for, and validation ignores its size (power.py:58, 81-82)
+
+- **Default:** `n_full_extra = 0` silently drops the clause.
+- **Fix for the default:** make it required, like `nonoverlap_step`, or refuse 0 unless the card states that it has no
+  full baseline.
+- **Validation:** `validate` checks training size only against the core (`n_baseline + 3`). Probe q4 passes validation
+  with 7 training origins and 12 full-baseline regressors (the solve is regularised only by 1e-10).
+- **Fix for validation:** add `n_full_extra` to the minimum-training check.
+
+#### R-N4. NON-BLOCKING: the gate's null comes from a different simulator than the runner's
+
+The real `size_adjusted_cw_p` will use `inference.cw_null_t(WalkForwardDesign)`. The gate's critical values come from
+the R2 DGP. The Round 2 runner should draw its simulated null from `FullThresholdSim` at b = 0 with the registered
+design and seed (or show the two agree), so that the gate and the test use one null.
+
+#### R-N5. NON-BLOCKING: the conservative bound is reported but not gated (power.py:474-486)
+
+Finding 11's fix asked to gate on the smaller of the mapped and conservative power, or to record which reading the
+source supports. Add a `plausible_reading` field and gate on it.
+
+#### R-N6. NON-BLOCKING: the spanning refusal is a name deny-list (checks.py:80-91)
+
+- **What it misses:** a Cochrane-Piazzesi-type factor whose loadings are fitted on realized excess returns. That factor
+  is in the Round 1 control set (`cp`) and is a default core-baseline term.
+- **Name collisions:** names like `rx` prefixes collide with any non-target column of that name.
+- **Fix:** require the caller to pass each baseline column with a declared provenance (target-free, or fixed-loading
+  CP), and refuse anything else.
+- **Record the reduced set:** when the full baseline is checked with `lag_rx12` and `cp` removed, record the set of terms
+  actually used in the card record.
+
+#### R-N7. NON-BLOCKING: ledger edge cases (ledger.py:75-81, 110)
+
+- `kind="exploratory"` or `"diagnostic"` with `confirmatory=True` is accepted.
+- `confirmatory` values such as "1" escape the cap.
+- Diagnostics are not counted toward the exploratory total of 12. Rule on it, since spec section 6 calls them
+  exploratory.
+- There is still no file lock (acceptable with one runner).

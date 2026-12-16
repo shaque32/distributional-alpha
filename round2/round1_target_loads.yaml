@@ -6,14 +6,21 @@ loads:
     lines: "34-36 (decision_dates first_year=1985), 100-119 (rx12, rxbar, lag_rx12)"
     computed: 12-month excess returns of 2- to 5-year GSW zeros for every quarterly decision date from 1985-01; lagged
       target reaches back one year; saved panel later cut to 2003+ by dropna
-    earliest_window_start: "1984-01-31"
+    earliest_window_start: "1984-01-31"   # conservative: first decision date 1985-01-31 minus the lagged target year
+    level: computed_then_dropped_before_estimation (counted as estimation-touched, conservatively)
   - file: replication/shadow_H-rates_front_end-01/shadow_replication.py
     lines: "358-371, 402-430 (rx12, arx_2to5, lag_rx12 from 1990), 616-618, 652-665, 938 (long_history CP regression)"
     computed: 12-month excess returns from 1990-Q1 decision dates; CP factor regressed on forwards from 1990
-    earliest_window_start: "1989-01-31"
+    earliest_window_start: "1989-01-31"   # conservative: decision dates from 1990-01-31, lagged target one year back
+    level: estimated (long_history CP regression)
   - file: replication/shadow_H-fiscal_inflation-02/panel.csv
     lines: "saved panel"
     computed: rx12 and lag_rx12 from 1994-01 decision dates
     earliest_window_start: "1993-01-31"
-# Also treated as target-revealing: GSW yields and forwards at decision dates in the same spans (a Round 2 h-month
-# excess return on those maturities is a function of them). The spans above already cover them.
+  - file: src/run.py (lines 468-470) with src/features/curve.py (112-128), all four Round 1 counted runs
+    lines: "sample_start null -> decision dates from 1960-01-01; lag_rx12 computed in memory, trimmed before estimation"
+    computed: quarterly lag_rx12 and curve levels from 1960, never estimated on or saved
+    earliest_window_start: "1959-01-31"
+    level: computed_in_memory_only (NOT counted as a target load; see round2/decisions/R0_untouched_segment_ruling.md)
+# GSW yields and forwards at Round 1 decision dates were computed in memory from 1960 (curve features) and entered
+# estimates from the first saved origin of each run; the estimation-touched spans above cover those.

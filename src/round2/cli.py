@@ -18,6 +18,7 @@ from src.conductor.common import ROOT, head_sha
 from src.round2 import ledger
 
 POWER_DIR = ROOT / "round2/power"
+POWER_LOG = ROOT / "round2/power_log.tsv"     # append-only: card, test, version, sha256 of the record, git sha
 MAX_DESIGN_VERSIONS = 5
 
 
@@ -35,11 +36,16 @@ def run_power(design_file: Path, n_sims: int, lever: str, seed: int = 20261216) 
     card_id, test_id = spec["card_id"], spec["test_id"]
     key = f"{card_id}"
     prior = power_versions(key)
+    logged = [l for l in (POWER_LOG.read_text().splitlines() if POWER_LOG.exists() else []) if l.split("\t")[0] == card_id]
+    if len(logged) != len(prior):
+        raise RuntimeError(f"{card_id}: power records and the append-only log disagree (deleted or added records)")
     same_test = [p for p in prior if json.loads(p.read_text())["test_id"] == test_id]
+    if len(prior) >= MAX_DESIGN_VERSIONS * 2:
+        raise RuntimeError(f"{card_id}: design-version cap reached (five per test, two stages per card)")
     if len(same_test) >= MAX_DESIGN_VERSIONS:
         raise RuntimeError(f"{test_id}: five design versions already tried (spec v4 section 5.1)")
-    if same_test and not lever:
-        raise RuntimeError("a new design version must name the section 5.2 lever it changes (--lever)")
+    if prior and not lever:
+        raise RuntimeError("a further design version of a card must name the section 5.2 lever it changes (--lever)")
     d = R2Design(**{k: tuple(tuple(x) for x in v) if k in ("cycles", "subperiods") else
                     (tuple(v) if k in ("cycle_names", "subperiod_names") else v)
                     for k, v in spec["design"].items()})
@@ -47,12 +53,17 @@ def run_power(design_file: Path, n_sims: int, lever: str, seed: int = 20261216) 
     n = len(prior) + 1
     out = POWER_DIR / key / f"v{n}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        raise RuntimeError(f"{out} exists: power records are never overwritten")
     rec = {"card_id": card_id, "test_id": test_id, "version": n, "version_for_test": len(same_test) + 1,
            "lever_changed": lever or "initial design", "design_file": str(Path(design_file).relative_to(ROOT)),
            "design_provenance": spec.get("provenance"), "git_sha": head_sha(), "reads_targets": False,
            "plausible_oos_r2": spec.get("plausible_oos_r2"),
            "plausible_justification": spec.get("plausible_justification"), "result": res}
-    out.write_text(json.dumps(rec, indent=1, default=float))
+    body = json.dumps(rec, indent=1, default=float)
+    out.write_text(body)
+    with open(POWER_LOG, "a") as f:
+        f.write(f"{card_id}\t{test_id}\tv{n}\t{hashlib.sha256(body.encode()).hexdigest()}\t{head_sha()}\n")
     return out
 
 
