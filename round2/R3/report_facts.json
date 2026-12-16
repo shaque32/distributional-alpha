@@ -1,0 +1,18 @@
+{
+ "trial_count_total": 4,
+ "trial_count_round1": 4,
+ "trial_count_round2": 0,
+ "round2_registry_rows": 0,
+ "round2_confirmatory_frozen": 0,
+ "holdout_lock_sha256": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+ "untouched_segment_end": "1984-01-31",
+ "power_tests": 14,
+ "power_cards": 10,
+ "power_pass": 0,
+ "max_power_at_plausible": 0.465,
+ "min_mde_median_oos_r2": 0.023453205129955856,
+ "max_plausible_oos_r2": 0.03,
+ "design_versions_max_per_card": 2,
+ "gate_required_power": 0.8208059355150223,
+ "n_sims_per_test": 1000
+}
