@@ -1,7 +1,7 @@
 """Filled-in versions of the placeholder in tests/test_known_answer.py (director decision 18). The protected file keeps its
 skipped placeholder; src/run.py runs this file with it before every counted run and refuses on any skip here.
 """
-"""Known-answer tests (spec section 7). Must pass before any run is recorded. Protected file.
+"""Known-answer tests (spec section 7). Must pass, without skips, before any run is recorded (decision 18).
 
 The quant engine (src/evaluation/inference.py) is written by the builder in Wave 4. Until it exists, the
 engine tests are skipped, not passed. Published reference values (never typed from memory) are reproduced from
