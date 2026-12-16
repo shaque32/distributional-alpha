@@ -2,10 +2,15 @@
 exploratory H.15 par-yield variant of C1 only).
 
 The DDP CSV layout has label rows ("Series Description", "Unit:", "Multiplier:", "Currency:", "Unique Identifier:")
-followed by a "Time Period" header row and one row per date; "ND"/"NC" mark missing values. The package URL is set
-in sources.yaml (FRB_H15.package_url) with {from} and {to} placeholders (MM/DD/YYYY), so the request itself ends before
-the holdout and the response is stored unmodified. Columns are resolved by their Series Description (patterns in
-sources.yaml); exactly one column must match each pattern.
+followed by a "Time Period" header row and one row per date; "ND"/"NC" (or an empty cell) mark missing values. The
+package URL is set in sources.yaml (FRB_H15.package_url). With {from} and {to} placeholders (MM/DD/YYYY) the request
+itself ends before the holdout and the response is stored unmodified. Without them (the preformatted "All Observations"
+package, the only form the DDP still serves since its Build Your Package function was retired) the response runs to
+the present and is cut at the holdout before anything is stored, as feds200628.csv is (frb_gsw): every line before the
+"Time Period" header must be one of the DDP label rows, every line after it must start with a YYYY-MM-DD or YYYY-MM
+date, at least one line must be dropped while the holdout is sealed, and the stored bytes are re-read
+(common.holdout_cut_lines); the MANIFEST note records the full-response sha256 and the number of lines dropped. Columns
+are resolved by their Series Description (patterns in sources.yaml); exactly one column must match each pattern.
 
 Date filter (fails closed, audit wave4_pipeline finding 1): every data row after "Time Period" must carry a
 YYYY-MM-DD (daily) or YYYY-MM (monthly) date; a row whose date cannot be parsed stops ingestion before anything is
@@ -51,6 +56,49 @@ def _ddp_dates(col: pd.Series) -> pd.Series:
     return out
 
 
+DDP_LABELS = ("series description", "unit:", "multiplier:", "currency:", "unique identifier:")
+
+
+def _first_csv_field(line: str) -> str:
+    row = next(csv.reader([line]), [])
+    return row[0].strip() if row else ""
+
+
+def ddp_line_dates(lines: list[str]) -> list:
+    """Line classifier of the DDP holdout cut (common.holdout_cut_lines): DDP label rows and blank lines before the
+    "Time Period" header (anything else there fails closed), then one date per data line, YYYY-MM-DD or YYYY-MM (dated
+    by the end of its month, so a month touching the holdout is dropped). A data line without such a date raises
+    HoldoutFilterError: nothing is stored."""
+    out, seen = [], False
+    for i, ln in enumerate(lines):
+        first = _first_csv_field(ln) if ln.strip() else ""
+        if not seen:
+            if first.lower() == "time period":
+                seen = True
+            elif ln.strip() and first.lower() not in DDP_LABELS:
+                raise C.HoldoutFilterError(f"{CATALOG_ID}: line {i + 1} comes before the 'Time Period' header and is "
+                                           "not a DDP label row; nothing stored")
+            out.append(None)
+            continue
+        if not ln.strip():
+            out.append(None)
+            continue
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", first):
+            d = pd.to_datetime(first, format="%Y-%m-%d", errors="coerce")
+        elif re.fullmatch(r"\d{4}-\d{2}", first):
+            d = pd.to_datetime(first, format="%Y-%m", errors="coerce")
+            d = d + pd.offsets.MonthEnd(0) if pd.notna(d) else d
+        else:
+            d = pd.NaT
+        if pd.isna(d):
+            raise C.HoldoutFilterError(f"{CATALOG_ID}: line {i + 1}: date {first[:40]!r} not recognised; holdout "
+                                       "filter cannot be verified, nothing stored")
+        out.append(pd.Timestamp(d))
+    if not seen:
+        raise C.HoldoutFilterError(f"{CATALOG_ID}: no 'Time Period' header row; nothing stored")
+    return out
+
+
 def parse_ddp_csv(content: bytes) -> tuple[pd.DataFrame, dict[str, str], dict[str, str]]:
     """Return (data with a Date column and one column per series identifier, id -> description, id -> unit)."""
     rows = list(csv.reader(io.StringIO(content.decode("utf-8-sig", errors="replace"))))
@@ -91,14 +139,17 @@ class H15Ingestor:
     def fetch(self, end_date: dt.date | None = None, start: dt.date = dt.date(1962, 1, 1)) -> list[C.RawFile]:
         entry, end = C.begin(self.catalog_id, end_date, self.catalog_path, self.root)
         tmpl = self.s.get("package_url")
-        if not tmpl or "{from}" not in tmpl or "{to}" not in tmpl:
-            raise C.IngestionError(f"{self.catalog_id}: set package_url with {{from}} and {{to}} in sources.yaml")
+        if not tmpl or ("{from}" in tmpl) != ("{to}" in tmpl):
+            raise C.IngestionError(f"{self.catalog_id}: set package_url in sources.yaml (with both {{from}} and "
+                                   "{to}, or neither for an all-observations package)")
         within = float(self.s["defaults"].get("resume_within_hours", 20))
         rec = self.raw.recent(self.catalog_id, "ddp_package", within, self.now)
         if rec is not None:
             return [rec]
         if self.fetcher is None:
             raise C.FetchError(f"{self.catalog_id}: offline and nothing stored")
+        if "{from}" not in tmpl:
+            return [self._fetch_package(tmpl, end)]
         url = tmpl.replace("{from}", start.strftime("%m/%d/%Y")).replace("{to}", end.strftime("%m/%d/%Y"))
         resp = self.fetcher.request_full(url)
         fetched_at = self.now or C.utcnow()
@@ -117,6 +168,27 @@ class H15Ingestor:
         rf, _ = self.raw.save(source=self.catalog_id, logical="ddp_package", filename="h15.csv", content=content,
                               url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
         return [rf]
+
+    def _fetch_package(self, url: str, end: dt.date) -> C.RawFile:
+        """All-observations package: cut at min(end + 1 day, holdout start) before storage (fails closed, see the module
+        docstring); the note's `to` is the last day kept, so build_rows treats the file as complete before the cut."""
+        resp = self.fetcher.request_full(url)
+        fetched_at = self.now or C.utcnow()
+        cut = pd.Timestamp(end) + pd.Timedelta(days=1)
+        sealed = not C.holdout_open()
+        if sealed:
+            cut = min(cut, C.holdout_start(self.root))
+        stored, note = C.holdout_cut_lines(resp.body, ddp_line_dates, cut, require_drop=sealed, what=self.catalog_id)
+        data, _, _ = parse_ddp_csv(stored)
+        if data.empty:
+            raise C.HoldoutFilterError(f"{self.catalog_id}: no dated data row in the response; not stored")
+        if data["Date"].max() >= cut:
+            raise C.HoldoutFilterError(f"{self.catalog_id}: parsed dates reach the cut {cut.date()}; nothing stored")
+        note.update({"from": None, "to": str((cut - pd.Timedelta(days=1)).date())})
+        note.update(C.publication_info(resp.headers, fetched_at))
+        rf, _ = self.raw.save(source=self.catalog_id, logical="ddp_package", filename="h15.csv", content=stored,
+                              url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
+        return rf
 
     def resolve(self, desc: dict[str, str]) -> dict[str, str]:
         out, bad = {}, {}

@@ -2,8 +2,14 @@
 
 Every value is drawn from a seeded random generator; every series ID starts with "SYNTH"; every file carries the label
 SYNTHETIC_LABEL. The fixtures mimic the layouts the ingestors expect (LABSTAT tab-delimited files, BLS API JSON, BLS
-news-release archive pages, the Board's feds200628.csv) so that the code paths can be tested offline; whether those
-layouts match the live sources is verified only on the first live run. Fixtures are generated into pytest tmp
+news-release archive pages, the Board's feds200628.csv) so that the code paths can be tested offline. After the first
+live run (2026-12-16) the layouts follow the live files: LABSTAT data files (padded series IDs, right-aligned values,
+CRLF lines, annual-average codes, several files per directory, the CPI history split over expenditure-category files),
+real-style series titles and code columns (le.series with le.ages, ln.series with periodicity_code, ce.series with the
+quarterly-average and 3-month-change data types as decoys), archive pages that link older releases only as
+/news.release/history/ text copies (six-digit dates before 1999), the CE annual release list in the CESAN section of
+the archive home page (cesan.htm answers 404), and the deciles table as an HTML table, as preformatted text inside an
+.htm copy, or as a plain .txt copy. Labels and values remain synthetic. Fixtures are generated into pytest tmp
 directories (the builder may write only tests/test_*.py), and a fake HTTP transport serves them: no test reaches the
 network. Dates are calendar dates only; synthetic series extend past the holdout start so the holdout filters are
 exercised.
@@ -30,6 +36,8 @@ HOLDOUT = pd.Timestamp("2024-01-01")
 BLS_BASE = "https://download.bls.gov/pub/time.series/"
 API_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 ARCH_INDEX = "https://www.bls.gov/bls/news-release/{code}.htm"
+ARCH_HOME = "https://www.bls.gov/bls/news-release/"          # CESAN section (sources.yaml release_archive_url)
+SITE = "https://www.bls.gov"
 GSW_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
@@ -58,6 +66,29 @@ def tsv(header: list[str], rows: list[list], trailing_tab: bool = False) -> byte
     end = "\t\n" if trailing_tab else "\n"
     lines = ["\t".join(header) + end] + ["\t".join(str(c) for c in r) + end for r in rows]
     return "".join(lines).encode()
+
+
+def labstat_data(rows: list[tuple[str, int, str, str]]) -> bytes:
+    """LABSTAT data file as served: header, then series_id padded to 17 characters, year, period, value right-aligned
+    in 12 characters, empty footnote; CRLF line ends."""
+    lines = ["series_id        \tyear\tperiod\t       value\tfootnote_codes\r\n"]
+    lines += [f"{sid:<17}\t{y}\t{per}\t{val:>12}\t\r\n" for sid, y, per, val in rows]
+    return "".join(lines).encode()
+
+
+# LABSTAT data files served by the fake transport: path -> canonical series in it (decoys added in World.data_file).
+DATA_FILES = {
+    "cu/cu.data.11.USFoodBeverage": ["CPI_U_NSA_FOOD_HOME"],
+    "cu/cu.data.12.USHousing": ["CPI_U_NSA_HH_ENERGY", "CPI_U_NSA_RENT_PRIMARY"],
+    "cu/cu.data.14.USTransportation": ["CPI_U_NSA_MOTOR_FUEL"],
+    "cu/cu.data.20.USCommoditiesServicesSpecial": ["CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_ENERGY",
+                                                   "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY"],
+    "le/le.data.1.AllData": ["LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"],
+    "ce/ce.data.00a.TotalNonfarm.Employment": ["CES_TOTAL_NONFARM_SA"],
+    "ln/ln.data.1.AllData": ["CPS_UNEMPLOYMENT_RATE_SA"],
+}
+# listed in the directories but not configured in sources.yaml (never fetched)
+UNUSED_DATA_FILES = ["cu/cu.data.0.Current", "le/le.data.0.Current", "ce/ce.data.0.AllCESSeries"]
 
 
 def listing(prefix: str, names: list[str]) -> bytes:
@@ -149,28 +180,47 @@ class World:
                               [[f"I{i}", n, 0, "T", i] for i, (k, (sid, n)) in enumerate(CPI_ITEMS.items())])
         f["cu/cu.area"] = tsv(["area_code", "area_name", "display_level", "selectable", "sort_sequence"],
                               [["0000", "U.S. city average", 0, "T", 1], ["A100", "Synthetic region", 1, "T", 2]])
-        t = "Usual weekly earnings, Employed full time, Wage and salary workers, 16 years and over"
-        le_rows = [[self.ids["LE_D1_USUAL_WEEKLY_EARNINGS"], f"(Unadj)- {t}, first decile, current dollars", "U"],
-                   [self.ids["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"], f"(Unadj)- {t}, median, current dollars", "U"],
-                   ["SYNTHLE9001", f"(Seas)- {t}, median, current dollars", "S"],
-                   ["SYNTHLE9002", f"(Unadj)- {t}, Women, first decile, current dollars", "U"],
-                   ["SYNTHLE9003", f"(Unadj)- {t}, first decile, constant 1982-84 dollars", "U"]]
-        f["le/le.series"] = tsv(["series_id", "series_title", "seasonal"], le_rows)
+        ft = "Employed full time, Wage and salary workers"
+        le_rows = [[self.ids["LE_D1_USUAL_WEEKLY_EARNINGS"], "25",
+                    f"(unadj)- Usual weekly earnings (first decile), {ft}", "03", "00", "U"],
+                   [self.ids["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"], "25",
+                    f"(unadj)- Median usual weekly earnings (second quartile), {ft}", "01", "00", "U"],
+                   ["SYNTHLE9001", "25", f"(Seas)- Median usual weekly earnings (second quartile), {ft}", "01", "00",
+                    "S"],
+                   ["SYNTHLE9002", "25", f"(unadj)- Usual weekly earnings (first decile), {ft}, Women", "03", "00",
+                    "U"],
+                   ["SYNTHLE9003", "25", f"(unadj)- Constant (1982-84) dollar adjusted to CPI-U- Median usual weekly "
+                    f"earnings, {ft}", "02", "00", "U"],
+                   ["SYNTHLE9004", "25", f"(unadj)- Usual weekly earnings (first decile), {ft}", "03", "28", "U"],
+                   ["SYNTHLE9005", "25", f"(unadj)- Usual weekly earnings (ninth decile), {ft}", "06", "00", "U"]]
+        f["le/le.series"] = tsv(["series_id", "lfst_code", "series_title", "earn_code", "ages_code", "seasonal"],
+                                le_rows, trailing_tab=True)
+        f["le/le.ages"] = tsv(["ages_code", "ages_text"], [["00", "16 years and over"], ["28", "25 years and over"]])
         f["ce/ce.series"] = tsv(["series_id", "supersector_code", "industry_code", "data_type_code", "seasonal",
                                  "series_title"],
                                 [[self.ids["CES_TOTAL_NONFARM_SA"], "00", "00000000", "01", "S",
                                   "All employees, thousands, total nonfarm, seasonally adjusted"],
                                  ["SYNTHCE9001", "00", "00000000", "01", "U", "All employees, total nonfarm, NSA"],
-                                 ["SYNTHCE9002", "05", "05000000", "01", "S", "All employees, total private, SA"]])
+                                 ["SYNTHCE9002", "05", "05000000", "01", "S", "All employees, total private, SA"],
+                                 ["SYNTHCE9003", "00", "00000000", "25", "S", "All employees, quarterly averages, "
+                                  "thousands, total nonfarm, seasonally adjusted"],
+                                 ["SYNTHCE9004", "00", "00000000", "26", "S", "All employees, 3-month average change, "
+                                  "thousands, total nonfarm, seasonally adjusted"]])
         f["ce/ce.industry"] = tsv(["industry_code", "naics_code", "publishing_status", "industry_name",
                                    "display_level", "selectable", "sort_sequence"],
                                   [["00000000", "-", "A", "Total nonfarm", 0, "T", 1],
                                    ["05000000", "-", "A", "Total private", 1, "T", 2]])
-        f["ce/ce.datatype"] = tsv(["data_type_code", "data_type_text"], [["01", "ALL EMPLOYEES, THOUSANDS"]])
-        f["ln/ln.series"] = tsv(["series_id", "series_title", "seasonal"],
-                                [[self.ids["CPS_UNEMPLOYMENT_RATE_SA"], "(Seas) Unemployment Rate", "S"],
-                                 ["SYNTHLN9001", "(Unadj) Unemployment Rate", "U"],
-                                 ["SYNTHLN9002", "(Seas) Unemployment Rate - 20 Yrs. & over", "S"]])
+        f["ce/ce.datatype"] = tsv(["data_type_code", "data_type_text"],
+                                  [["01", "ALL EMPLOYEES, THOUSANDS"],
+                                   ["25", "ALL EMPLOYEES, QUARTERLY AVERAGES, THOUSANDS"],
+                                   ["26", "ALL EMPLOYEES, 3-MONTH AVERAGE CHANGE, THOUSANDS"]])
+        f["ln/ln.series"] = tsv(["series_id", "lfst_code", "periodicity_code", "series_title", "ages_code",
+                                 "seasonal"],
+                                [[self.ids["CPS_UNEMPLOYMENT_RATE_SA"], "40", "M", "(Seas) Unemployment Rate", "00",
+                                  "S"],
+                                 ["SYNTHLN9001", "40", "M", "(Unadj) Unemployment Rate", "00", "U"],
+                                 ["SYNTHLN9002", "40", "M", "(Seas) Unemployment Rate - 20 Yrs. & over", "24", "S"],
+                                 ["SYNTHLN9003", "40", "Q", "(Seas) Unemployment Rate", "00", "S"]])
         cx_rows, items = [], list(CE_ITEMS)
         for it in items:
             for q in ("Q1", "Q5"):
@@ -188,9 +238,39 @@ class World:
                                           ["LB01", "05", "Highest 20 percent"]])
         f["cx/cx.process"] = tsv(["process_code", "process_text"], [["M", "Mean"], ["S", "Share"]])
         for p in ("cu", "le", "ce", "ln", "cx"):
-            names = sorted(k.split("/")[1] for k in f if k.startswith(p + "/"))
+            names = sorted(k.split("/")[1] for k in list(f) + list(DATA_FILES) + UNUSED_DATA_FILES + [
+                "cx/cx.data.1.AllData"] if k.startswith(p + "/"))
             f[f"{p}/"] = listing(p, names)
         return f
+
+    def _periods(self, name: str) -> list[tuple[int, str, str]]:
+        """(year, period code, value) of a canonical series as LABSTAT publishes it, with annual averages (M13) for
+        monthly series."""
+        s, f = self.series[name], self.freq[name]
+        out = []
+        for d, v in s.items():
+            per = {"M": f"M{d.month:02d}", "Q": f"Q0{(d.month - 1) // 3 + 1}", "A": "A01"}[f]
+            out.append((d.year, per, f"{v}"))
+        if f == "M":
+            for y, g in s.groupby(s.index.year):
+                out.append((int(y), "M13", f"{round(float(g.mean()), 3)}"))
+        return sorted(out)
+
+    def data_file(self, key: str) -> bytes | None:
+        """LABSTAT data file built from the current series (so a test that edits a series sees the edit on the next
+        fetch). Each file also holds a decoy series that the ingestor must not read."""
+        if key == "cx/cx.data.1.AllData":
+            names = sorted(k for k in self.series if k.startswith("CE_"))
+        elif key in DATA_FILES:
+            names = DATA_FILES[key]
+        else:
+            return None
+        rows = []
+        for n in names:
+            rows += [(self.ids[n], y, per, v) for y, per, v in self._periods(n)]
+        decoy = "SYNTH" + key.split("/")[0].upper() + "9001"
+        rows += [(decoy, y, per, "1.0") for y, per, _ in self._periods(names[0])]
+        return labstat_data(rows)
 
     def api_response(self, body: dict) -> bytes:
         y0, y1 = int(body["startyear"]), int(body["endyear"])
@@ -221,44 +301,95 @@ class World:
             idx = pd.date_range("1990-01-01", f"{self.end - 1}-01-01", freq="YS")
         return [(p, C.period_end(p, f) + lag) for p in idx]
 
+    @staticmethod
+    def archived_copies(code: str, r: pd.Timestamp) -> list[str]:
+        """Archived copies of a release as the live archive pages link them: HTML and PDF from 2008, PDF and a text
+        copy under /news.release/history/ from 2002, a text copy only before that, with a six-digit date before
+        1999."""
+        if r.year >= 2008:
+            ds = r.strftime("%m%d%Y")
+            return [f"/news.release/archives/{code}_{ds}.htm", f"/news.release/archives/{code}_{ds}.pdf"]
+        if r.year >= 2002:
+            ds = r.strftime("%m%d%Y")
+            return [f"/news.release/history/{code}_{ds}.txt", f"/news.release/archives/{code}_{ds}.pdf"]
+        return [f"/news.release/history/{code}_{r.strftime('%m%d%Y' if r.year >= 1999 else '%m%d%y')}.txt"]
+
     def archive_index(self, code: str) -> bytes:
         items = []
         for p, r in self.releases(code):
-            ds = r.strftime("%m%d%Y")
             if code == "cpi":
-                txt = f"Consumer Price Index for {MONTHS[p.month - 1]} {p.year}"
+                txt = f"{MONTHS[p.month - 1]} {p.year} Consumer Price Index"
             elif code == "empsit":
                 txt = f"The Employment Situation - {MONTHS[p.month - 1]} {p.year}"
             elif code == "wkyeng":
-                txt = f"Usual Weekly Earnings of Wage and Salary Workers {QWORDS[(p.month - 1) // 3]} Quarter {p.year}"
+                txt = f"{QWORDS[(p.month - 1) // 3]} Quarter"            # the year is a heading (live page)
             else:
-                txt = f"Consumer Expenditures--{p.year}"
-            items.append(f'<li>{txt} <a href="/news.release/archives/{code}_{ds}.htm">(HTML)</a> '
-                         f'<a href="/news.release/archives/{code}_{ds}.pdf">(PDF)</a></li>')
-            if code == "cesan":   # a midyear release that must be skipped
+                txt = f"{p.year} Consumer Expenditures Surveys"
+            links = " ".join(f'(<a aria-label="{txt} {u.rsplit(".", 1)[1].upper()}" href="{u}">'
+                             f'{u.rsplit(".", 1)[1].upper()}</a>)' for u in self.archived_copies(code, r))
+            items.append(f"<li>{txt} {links}</li>")
+            if code == "cesan" and p.year >= 2012:   # midyear updates use the code cesmy (not matched)
                 mid = r - pd.Timedelta(days=150)
-                items.append(f'<li>Consumer Expenditures for July {p.year} through June {p.year + 1} '
-                             f'<a href="/news.release/archives/cesan_{mid.strftime("%m%d%Y")}.htm">(HTML)</a></li>')
-        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><ul>\n" + "\n".join(items) + "\n</ul></body></html>").encode()
+                items.append(f'<li><a href="/news.release/archives/cesmy_{mid.strftime("%m%d%Y")}.htm">{p.year} '
+                             f'&ndash; Midyear Update Consumer Expenditures Surveys</a></li>')
+        if code == "cesan":
+            # the CE annual list sits in the CESAN section of the archive home page, among other releases
+            other = ('<h4 id="CPI">Consumer Price Index</h4><ul><li><a href="/news.release/archives/cpi_01152015.htm">'
+                     'December 2014 Consumer Price Index</a></li></ul>')
+            return (f"<html><!-- {SYNTHETIC_LABEL} --><body>{other}<h4 id=\"CESAN\">Consumer Expenditures Surveys"
+                    f"</h4><ul>\n" + "\n".join(reversed(items)) + "\n</ul></body></html>").encode()
+        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><ul>\n" + "\n".join(reversed(items))
+                + "\n</ul></body></html>").encode()
 
-    def wkyeng_page(self, mmddyyyy: str) -> bytes | None:
-        rel = pd.Timestamp(int(mmddyyyy[4:]), int(mmddyyyy[:2]), int(mmddyyyy[2:4]))
-        per = next((p for p, r in self.releases("wkyeng") if r == rel), None)
-        if per is None:
+    def wkyeng_page(self, path: str) -> bytes | None:
+        """Archived copy of a synthetic wkyeng release, in the live layouts: from 2012 an HTML table (Table 5); from
+        2008 to 2011 preformatted text inside the .htm copy (Table 4); before 2008 the plain .txt copy."""
+        found = [(p, r) for p, r in self.releases("wkyeng") if path in self.archived_copies("wkyeng", r)]
+        if not found or path.endswith(".pdf"):
             return None
+        per, rel = found[0]
         d1 = self.first_print_overrides.get(("LE_D1_USUAL_WEEKLY_EARNINGS", per),
                                             self.series["LE_D1_USUAL_WEEKLY_EARNINGS"][per])
         med = self.first_print_overrides.get(("LE_MEDIAN_USUAL_WEEKLY_EARNINGS", per),
                                              self.series["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"][per])
-        cells = ["Characteristic", "Number of workers (in thousands)", "First decile", "First quartile",
-                 "Second quartile (median)", "Third quartile", "Ninth decile"]
-        hdr = "".join(f"<th>{c}</th>" for c in cells)
-        row = "".join(f"<td>{c}</td>" for c in ["1,000", f"${d1:,.0f}", f"{(d1 + med) / 2:,.0f}", f"{med:,.0f}",
-                                                 f"{med * 1.4:,.0f}", f"{med * 2:,.0f}"])
-        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><p>Table 5. Quartiles and selected deciles (synthetic)</p>"
-                f"<table><thead><tr>{hdr}</tr></thead><tbody><tr><th>Total, 16 years and over</th>{row}</tr>"
-                f"<tr><th>Men, 16 years and over</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>"
-                f"</tbody></table></body></html>").encode()
+        vals = ["1,000", f"${d1:,.0f}", f"${(d1 + med) / 2:,.0f}", f"${med:,.0f}", f"${med * 1.4:,.0f}",
+                f"${med * 2:,.0f}"]
+        if rel.year >= 2012:
+            cells = ["Characteristic", "Number of workers (in thousands)", "First decile", "First quartile",
+                     "Second quartile (median)", "Third quartile", "Ninth decile"]
+            hdr = "".join(f"<th>{c}</th>" for c in cells)
+            row = "".join(f'<td><span class="datavalue">{c}</span></td>' for c in vals)
+            return (f"<html><!-- {SYNTHETIC_LABEL} --><body><table><caption>Table 5. Quartiles and selected deciles "
+                    f"of usual weekly earnings of full-time wage and salary workers (synthetic)</caption>"
+                    f"<thead><tr>{hdr}</tr></thead><tbody><tr><th><p>Total, 16 years and over</p></th>{row}</tr>"
+                    f"<tr><th>Men</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>"
+                    f"</tbody></table></body></html>").encode()
+        q = QWORDS[(per.month - 1) // 3].lower()
+        text = "\r\n".join([
+            f" {SYNTHETIC_LABEL}",
+            " Table 3. Median usual weekly earnings of full-time wage and salary workers by occupation (synthetic)",
+            "   Total, 16 years and over..........................    1,000       $999",
+            "",
+            " Table 4. Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers"
+            " by",
+            f" selected characteristics, {q} quarter {per.year} averages, not seasonally adjusted",
+            "                                                     Number of             Upper limit of:",
+            "                       Characteristic                 workers     First     First    Second     Third"
+            "     Ninth",
+            "                                                               decile  quartile  quartile  quartile"
+            "    decile",
+            "                                                                                   (median)",
+            "",
+            "        SEX, RACE, AND HISPANIC OR LATINO ETHNICITY",
+            "       Total, 16 years and over......................  " + "  ".join(f"{v:>8}" for v in vals),
+            "         Men..........................................     1,000       1       2       3       4       5",
+            "",
+            " Table 5. Median usual weekly earnings of part-time wage and salary workers (synthetic)",
+            "   Total, 16 years and over..........................    1,000       $111",
+            ""])
+        if path.endswith(".txt"):
+            return text.encode()
+        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><pre>\r\n{text}</pre></body></html>").encode()
 
     # ---- curve -------------------------------------------------------------------------------------------------
     def make_curve(self, w_1mc: pd.Series, seed: int = 11) -> pd.DataFrame:
@@ -328,22 +459,32 @@ class FakeTransport:
             key = url[len(BLS_BASE):]
             if key in self.files:
                 return 200, {}, self.files[key]
-            return 404, {}, b""
+            data = self.world.data_file(key)
+            return (200, {}, data) if data is not None else (404, {}, b"")
         if url == API_V1:
             body = json.loads(req.data.decode())
             self.bodies.append(body)
             assert int(body["endyear"]) < HOLDOUT.year, "API query reaches into the holdout"
             assert "registrationkey" not in body
             return 200, {}, self.world.api_response(body)
-        for code in ("cpi", "empsit", "wkyeng", "cesan"):
+        for code in ("cpi", "empsit", "wkyeng"):
             if url == ARCH_INDEX.format(code=code):
                 return 200, {}, self.world.archive_index(code)
-        if "/news.release/archives/wkyeng_" in url and url.endswith(".htm"):
-            page = self.world.wkyeng_page(url.rsplit("_", 1)[1][:8])
+        if url == ARCH_HOME:
+            return 200, {}, self.world.archive_index("cesan")
+        if url.startswith(SITE + "/news.release/") and "/wkyeng_" in url:
+            page = self.world.wkyeng_page(url[len(SITE):])
             return (200, {}, page) if page is not None else (404, {}, b"")
         if url == GSW_URL:
             return 200, {}, self.world.gsw_csv(self.gsw_drop)
         return 404, {}, b""
+
+
+def api_mode() -> dict:
+    """Ingestor overrides that take BLS values from the (synthetic) API instead of the LABSTAT flat files."""
+    bls = dict(C.load_settings()["bls"])
+    bls["values_via"] = "api"
+    return {"bls": bls}
 
 
 def fetcher(transport) -> C.Fetcher:

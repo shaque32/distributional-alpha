@@ -1,12 +1,17 @@
 """Historical BLS release dates from the news-release archive index (spec section 6, reconstructed vintages).
 
-The archive index page of a release (https://www.bls.gov/bls/news-release/<code>.htm) links each past release as
-/news.release/archives/<code>_<MMDDYYYY>.<ext>. The release date is taken from that file name; the reference period
+The archive index page of a release (https://www.bls.gov/bls/news-release/<code>.htm; for the Consumer Expenditure
+annual release the CESAN section of the archive home page, see sources.yaml release_archive_url) links each past release
+as /news.release/archives/<code>_<MMDDYYYY>.<htm|pdf> or, for older releases, only as the plain-text copy
+/news.release/history/<code>_<MMDDYYYY>.txt; releases from the 1990s use a six-digit date, <code>_<MMDDYY>.txt (read as
+19YY; any other six-digit year fails closed). The release date is taken from that file name; the reference period
 is parsed from the text of the same list item (for example "... for December 2019", "Fourth Quarter 2019",
 "Consumer Expenditures--2019"). When the text has no parsable period, the period is inferred as the latest period
 that ended before the release date, and the row is labelled "inferred". Items whose text matches skip_regex (for
 example midyear CE releases) are ignored, as are releases dated on or before the end of their reference period.
-If one period has several releases (re-issues, HTML and PDF links), the earliest date is the first publication.
+If one period has several releases (re-issues, HTML and PDF links), the earliest date is the first publication. The
+column `pages` lists the archived copies linked for that release (site paths, ';'-separated), so that callers can fetch
+the HTML or text copy of a release (bls_cps_earnings first prints) without guessing its URL.
 
 The page itself is stored unmodified under data/raw/<source>/release_archive_<code>/ with its sha256 in the MANIFEST,
 so the calendar is reproducible from raw files.
@@ -31,8 +36,24 @@ _ITEM_SPLIT = re.compile(r"<\s*(?:li|br|p|tr|div|h\d)\b[^>]*>|\n", re.I)
 
 
 def archive_link_re(code: str) -> re.Pattern:
-    return re.compile(r"""href\s*=\s*["']?[^"'>\s]*?/news\.release/archives/""" + re.escape(code)
-                      + r"""_(\d{8})\.(?:htm|html|pdf|txt)""", re.I)
+    """Links to archived copies of a release: group 1 the folder (archives or history), group 2 the date digits (eight,
+    MMDDYYYY, or six, MMDDYY), group 3 the extension."""
+    return re.compile(r"""href\s*=\s*["']?[^"'>\s]*?/news\.release/(archives|history)/""" + re.escape(code)
+                      + r"""_(\d{8}|\d{6})\.(htm|html|pdf|txt)(?![\w.])""", re.I)
+
+
+def link_date(ds: str, code: str) -> pd.Timestamp:
+    """Release date of an archive file name: MMDDYYYY, or MMDDYY with a year from 1970 to 1999 (the archives switched to
+    eight digits in 1999). Anything else fails closed (HoldoutFilterError): the holdout filter works on these dates."""
+    try:
+        if len(ds) == 8:
+            return pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
+        if len(ds) == 6 and 70 <= int(ds[4:]) <= 99:
+            return pd.Timestamp(1900 + int(ds[4:]), int(ds[:2]), int(ds[2:4]))
+    except ValueError:
+        pass
+    raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY (or 19YY MMDDYY) date; "
+                             "nothing stored")
 
 
 def _parse_period(text: str, freq: str) -> pd.Timestamp | None:
@@ -80,26 +101,26 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None 
     skip = re.compile(skip_regex) if skip_regex else None
     recs = []
     for item in _ITEM_SPLIT.split(html):
-        dates = {m.group(1) for m in link_re.finditer(item)}
-        if not dates:
+        pages: dict[pd.Timestamp, set[str]] = {}
+        for m in link_re.finditer(item):
+            # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
+            # calendar_series(before=...) works on these dates)
+            rel = link_date(m.group(2), code)
+            pages.setdefault(rel, set()).add(f"/news.release/{m.group(1).lower()}/{code}_{m.group(2)}."
+                                             f"{m.group(3).lower()}")
+        if not pages:
             continue
         text = strip_tags(item)
         if skip and skip.search(text):
             continue
-        for ds in dates:
-            try:
-                rel = pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
-            except ValueError:
-                # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
-                # calendar_series(before=...) works on these dates)
-                raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY date; "
-                                         "nothing stored") from None
+        for rel, paths in pages.items():
             per = _parse_period(text, freq)
             rule = "text"
             if per is None:
                 per, rule = _latest_ended_period(rel, freq), "inferred"
-            recs.append({"period": per, "release_date": rel, "period_rule": rule, "text": text[:200]})
-    df = pd.DataFrame(recs, columns=["period", "release_date", "period_rule", "text"])
+            recs.append({"period": per, "release_date": rel, "period_rule": rule, "text": text[:200],
+                         "pages": ";".join(sorted(paths))})
+    df = pd.DataFrame(recs, columns=["period", "release_date", "period_rule", "text", "pages"])
     if df.empty:
         return df
     ends = pd.DatetimeIndex([period_end(p, freq) for p in df["period"]])

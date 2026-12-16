@@ -17,8 +17,8 @@ from src.ingestion import frb_gsw
 from src.ingestion import release_calendar as RC
 from src.ingestion.bls_labstat import check_api_holdout, parse_api_response
 from src.ingestion.registry import get
-from tests.test_pipeline_synthetic import (GSW_URL, HOLDOUT, SYNTHETIC_LABEL, FakeTransport, World, fetcher, listing,
-                                           make_root, tsv)
+from tests.test_pipeline_synthetic import (GSW_URL, HOLDOUT, SYNTHETIC_LABEL, FakeTransport, World, api_mode, fetcher,
+                                           listing, make_root, tsv)
 
 NOW = pd.Timestamp("2026-12-15 12:00")
 LM = "Tue, 08 Dec 2026 15:30:00 GMT"
@@ -277,7 +277,7 @@ def test_bls_api_responses_are_checked_before_storage(tmp_path):
             body = json.dumps(js).encode()
         return status, h, body
     with pytest.raises(C.HoldoutFilterError):
-        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(leaky), now=NOW).ingest()
+        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(leaky), now=NOW, overrides=api_mode()).ingest()
     assert not any(r["path"].split("/")[3].startswith("api_") for r in _manifest(root))
 
 

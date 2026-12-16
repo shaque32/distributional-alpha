@@ -18,7 +18,7 @@ from src.ingestion import release_calendar as RC
 from src.ingestion.bls_labstat import resolve_series
 from src.ingestion.registry import get
 from tests.test_pipeline_synthetic import (BLS_SOURCES, HOLDOUT, REPO, SYNTHETIC_LABEL, FakeTransport, World,
-                                           fetcher, make_root, synthetic_world)  # noqa: F401
+                                           api_mode, fetcher, make_root, synthetic_world)  # noqa: F401
 
 NOW = pd.Timestamp("2026-12-15 12:00")
 
@@ -46,7 +46,8 @@ def test_ingest_from_fixture_writes_raw_manifest_and_store(synthetic_world):
     # resolved IDs are recorded, and decoys were not resolved
     assert bls["source_series_id"].str.startswith("SYNTH").all()
     decoys = {"SYNTHCU9001", "SYNTHCU9002", "SYNTHCU9003", "SYNTHLE9001", "SYNTHLE9002", "SYNTHLE9003",
-              "SYNTHCE9001", "SYNTHCE9002", "SYNTHLN9001", "SYNTHLN9002"}
+              "SYNTHLE9004", "SYNTHLE9005", "SYNTHCE9001", "SYNTHCE9002", "SYNTHCE9003", "SYNTHCE9004",
+              "SYNTHLN9001", "SYNTHLN9002", "SYNTHLN9003"}
     assert not bls["source_series_id"].isin(decoys).any()
     assert not bls["source_series_id"].str.startswith("SYNTHCX9").any()
     assert not bls["source_series_id"].str.startswith("SYNTHCX8").any()
@@ -62,7 +63,18 @@ def test_holdout_rows_never_reach_raw_files_or_store(synthetic_world):
     root, world, tr = synthetic_world
     store = C.read_store(root)
     assert (store["obs_date"] < HOLDOUT).all()
-    assert tr.bodies and all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)
+    # BLS values come from the LABSTAT flat files: each stored data file lost its holdout lines before storage and
+    # every line kept is dated before the holdout (API queries, used only in API mode, must end before it too)
+    assert all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)
+    flat = [r for r in _manifest(root) if r["series_id"] in BLS_SOURCES and "_data_" in r["path"].split("/")[3]]
+    assert {r["series_id"] for r in flat} == set(BLS_SOURCES)
+    for r in flat:
+        note = json.loads(r["notes"])
+        assert note["holdout_lines_dropped"] > 0 and pd.Timestamp(note["last_kept_date"]) < HOLDOUT
+        assert note["holdout_cut"] == str(HOLDOUT.date()) and note["complete_response"] is False
+        body = (root / r["path"]).read_text().splitlines()
+        assert body[0].startswith("series_id")
+        assert all(C.period_end_of_code(*ln.split("\t")[1:3]) < HOLDOUT for ln in body[1:] if ln.strip())
     gsw = [r for r in _manifest(root) if r["series_id"] == "FRB_GSW_NOMINAL_CURVE"]
     assert len(gsw) == 1
     note = json.loads(gsw[0]["notes"])
@@ -125,7 +137,7 @@ def test_idempotent_and_resumable(tmp_path):
     assert len(tr.requests) > n_req and len(_manifest(root)) == n_man
     pd.testing.assert_frame_equal(rows1.reset_index(drop=True), rows3.reset_index(drop=True))
 
-    # resumable: an outage on one API chunk stops the run; the rerun fetches only what is missing
+    # resumable: an outage on one API chunk stops the run; the rerun fetches only what is missing (API mode)
     root2 = make_root(tmp_path / "resume")
     bad = FakeTransport(world, fail={"publicAPI": 3})
     bad.fail = {}
@@ -141,11 +153,11 @@ def test_idempotent_and_resumable(tmp_path):
     f = fetcher(flaky)
     f.max_retries = 0
     with pytest.raises(C.FetchError):
-        get("BLS_CPI", root=root2, fetcher=f, now=NOW).ingest()
+        get("BLS_CPI", root=root2, fetcher=f, now=NOW, overrides=api_mode()).ingest()
     stored = {r["path"].split("/")[3] for r in _manifest(root2)}
     assert "cu_series" in stored and sum(s.startswith("api_") for s in stored) == 2
     before = len(bad.requests)
-    get("BLS_CPI", root=root2, fetcher=fetcher(bad), now=NOW + pd.Timedelta(hours=1)).ingest()
+    get("BLS_CPI", root=root2, fetcher=fetcher(bad), now=NOW + pd.Timedelta(hours=1), overrides=api_mode()).ingest()
     again = bad.requests[before:]
     assert not any(u.endswith("/cu/") or u.endswith("cu.series") for u in again)
     assert sum("publicAPI" in u for u in again) == 3       # the failed chunk and the two never reached
@@ -205,12 +217,13 @@ def test_series_resolution_is_unambiguous_or_refused(tmp_path):
     root = make_root(tmp_path)
     world = World(seed=6)
     tr = FakeTransport(world)
-    tr.files["ln/ln.series"] += b"SYNTHLN9999\t(Seas) Unemployment Rate\tS\n"
+    tr.files["ln/ln.series"] += b"SYNTHLN9999\t40\tM\t(Seas) Unemployment Rate\t00\tS\n"
     with pytest.raises(C.ResolutionError):
         get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW).ingest()
     cand = root / "data" / "store" / "reports" / "BLS_CPS_UNEMPLOYMENT" / "resolution_candidates.json"
     assert "SYNTHLN9999" in cand.read_text()
-    assert not any("publicAPI" in u for u in tr.requests), "no values fetched for an unresolved series"
+    assert not any("publicAPI" in u or ".data." in u for u in tr.requests), \
+        "no values fetched for an unresolved series"
 
 
 def test_release_calendar_parsing():
@@ -315,7 +328,8 @@ def test_first_print_check_is_parse_suspect_at_ten_percent_mismatches(tmp_path):
     root = make_root(tmp_path)
     world = World(seed=8)
     periods = [p for p, _ in world.releases("wkyeng") if p < HOLDOUT - pd.DateOffset(months=3)]
-    for p in periods[: len(periods) // 4]:                            # one series in a quarter of the quarters
+    undocumented = [p for p in periods if p >= pd.Timestamp("2003-01-01")]   # outside decision 16's documented window
+    for p in undocumented[: len(periods) // 4]:                       # one series in a quarter of the quarters
         world.first_print_overrides[("LE_D1_USUAL_WEEKLY_EARNINGS", p)] = world.series[
             "LE_D1_USUAL_WEEKLY_EARNINGS"][p] - 5
     ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(FakeTransport(world)), now=NOW)
@@ -399,8 +413,10 @@ def test_refused_api_response_is_not_stored(tmp_path):
             return 200, {}, refusal
         return tr(req, timeout)
     with pytest.raises(C.FetchError):
-        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(limited), now=NOW).ingest()
+        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(limited), now=NOW, overrides=api_mode()).ingest()
     assert not any(r["path"].split("/")[3].startswith("api_") for r in _manifest(root))
     # the next day the same run resumes and succeeds
-    rows = get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW + pd.Timedelta(hours=1)).ingest()
-    assert len(rows) > 0
+    rows = get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW + pd.Timedelta(hours=1),
+               overrides=api_mode()).ingest()
+    assert len(rows) > 0 and (rows["obs_date"] < HOLDOUT).all()
+    assert tr.bodies and all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)     # API queries end before it

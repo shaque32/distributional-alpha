@@ -1,8 +1,9 @@
 # Ingestion settings per cleared catalog entry (builder, Wave 4).
 #
 # Every value here is a setting, a URL pattern, a title pattern or a labelled ASSUMPTION; none is a data value.
-# This file was written without network access (the data hosts are blocked in the build container), so URLs, file
-# names and title patterns are verified on the first live run. Series resolution never guesses: zero or several
+# This file was written without network access (the data hosts are blocked in the build container); URLs, file names
+# and title patterns were then checked against the live files on the first live run (2026-12-16, pipeline fixes before
+# any experiment run; see the comments marked "live check"). Series resolution never guesses: zero or several
 # matches stop the ingestor and write the candidate list next to the raw files, and the resolved IDs are recorded in
 # every store row (column source_series_id) and in each run's metrics.json. To pin an ID after reading the
 # candidate list, add it under `pin:` for that source.
@@ -30,11 +31,14 @@ bls:
   api_v2: https://api.bls.gov/publicAPI/v2/timeseries/data/
   api_key_env: BLS_API_KEY      # v2 only if the human already holds a key; agents may not register
   api_limits: {v1: {series: 25, years: 10}, v2: {series: 50, years: 20}}
-  release_archive_index: https://www.bls.gov/bls/news-release/{code}.htm
+  release_archive_index: https://www.bls.gov/bls/news-release/{code}.htm   # a source may set release_archive_url
   # api: data values come from API responses bounded at the holdout (stored unmodified).
   # flatfile: data values come from the LABSTAT data file; lines dated in the holdout are dropped before storage
   #           and the full-response sha256 is recorded in the MANIFEST notes.
-  values_via: api
+  # Live check: the keyless v1 API answers REQUEST_NOT_PROCESSED (daily threshold of the shared unregistered key
+  # reached from this egress address) and agents may not register a key, so values come from the LABSTAT flat files,
+  # which the catalog clears as the other no-registration route (BLS_CPI known_issues: "the public text files").
+  values_via: flatfile
 
 BLS_CPI:
   prefix: cu
@@ -42,7 +46,12 @@ BLS_CPI:
   frequency: M
   start_year: 1975
   mapping_files: [item, area]
-  flatfile_data_regex: '^cu\.data\.0\.Current$'
+  # Live check (cu.txt and the first flat-file load): cu.data.0.Current holds 1997 onward only; the full history of the
+  # U.S. city average series is in the expenditure-category files (cu.txt: 11 food and beverage, item SAF/SEF; 12
+  # housing, SAH/SEH; 14 transportation, SAT/SET; 20 commodity, services and special aggregates, SA0/SAC/SAN/SAS).
+  # Each pattern must match exactly one file; every resolved series must be found in them.
+  flatfile_data_regex: ['^cu\.data\.11\.USFoodBeverage$', '^cu\.data\.12\.USHousing$',
+                        '^cu\.data\.14\.USTransportation$', '^cu\.data\.20\.USCommoditiesServicesSpecial$']
   pin: {}
   series:
     CPI_U_NSA_ALL:
@@ -83,28 +92,44 @@ BLS_CPS_WEEKLY_EARNINGS_DECILES:
   release_code: wkyeng
   frequency: Q
   start_year: 1979
-  mapping_files: []
+  mapping_files: [ages]
   flatfile_data_regex: '^le\.data\.1\.AllData$'
   pin: {}
   # Title-based resolution (spec: resolve from the series file by title). Nominal (current-dollar) earnings of all
   # full-time wage and salary workers 16 and over, not seasonally adjusted; demographic and constant-dollar variants
   # are excluded. Ambiguity stops the ingestor with the candidate list.
+  # Live check (le.series of 2026-10-21): the titles carry no age ("(unadj)- Usual weekly earnings (first decile),
+  # Employed full time, Wage and salary workers"; demographic variants append ", Men" and so on), so the whole title is
+  # anchored and the age comes from the decoded ages_code (le.ages: 00 = "16 years and over").
   series:
     LE_D1_USUAL_WEEKLY_EARNINGS:
-      - fields: {series_title: '(?i)first decile'}
-        title_all: ['(?i)usual weekly earnings', '(?i)full[- ]time', '(?i)wage and salary', '(?i)16 years and over']
+      - fields: {series_title: '(?i)^\(unadj\)-?\s*usual weekly earnings \(first decile\),\s*employed full time,\s*wage and salary workers$',
+                 ages_text: '(?i)^16 years and over$', seasonal: '^U$'}
         exclude: {series_title: &le_excl '(?i)constant|cpi[- ]adjusted|1982|\(seas\)|\bmen\b|women|white|black|african|asian|hispanic|latino|part[- ]time|diploma|degree|college|occupation|industry|union|married|veteran|born|citizen|private|government|\b(16|20|25|35|45|55|65) to \d+'}
     LE_MEDIAN_USUAL_WEEKLY_EARNINGS:
-      - fields: {series_title: '(?i)median|second quartile'}
-        title_all: ['(?i)usual weekly earnings', '(?i)full[- ]time', '(?i)wage and salary', '(?i)16 years and over']
+      - fields: {series_title: '(?i)^\(unadj\)-?\s*median usual weekly earnings \(second quartile\),\s*employed full time,\s*wage and salary workers$',
+                 ages_text: '(?i)^16 years and over$', seasonal: '^U$'}
         exclude: {series_title: *le_excl}
   first_print_check:
     enabled: true
     max_pages: 200
+    # Director decision 16: revisions documented in an archived release. Mismatches whose period falls in a window are
+    # labelled documented_revision and do not count toward the parse-error share; they stay listed for hand review,
+    # and the quote must appear (whitespace-normalised) in a stored archived page whose name contains release_key,
+    # or ingestion fails closed.
+    documented_revisions:
+      - from: "2000-01-01"
+        through: "2002-10-01"
+        release_key: wkyeng_04172003
+        quote: "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey."
     # Table 5 row of all full-time wage and salary workers 16 and over in each archived release.
+    # Live check: the table is Table 5 (HTML table) in recent releases and Table 4 in older ones, where it is
+    # preformatted text (<pre> in the archived .htm from 2008, plain .txt in /news.release/history/ before), with the
+    # column heads stacked over several lines; text copies are found by text_title_regex instead of the column heads.
     row_label_regex: '(?i)^total,?\s*16 years and over'
     d1_header_regex: '(?i)first\s+decile'
     median_header_regex: '(?i)median'
+    text_title_regex: '(?i)quartiles\s+and\s+selected\s+deciles\s+of\s+usual\s+weekly\s+earnings\s+of\s+full[- ]time\s+wage\s+and\s+salary\s+workers'
     expected_numeric_cells: 6     # workers, first decile, first quartile, median, third quartile, ninth decile
     d1_index: 1
     median_index: 3
@@ -125,9 +150,11 @@ BLS_CES_PAYROLLS:
   flatfile_data_regex: '^ce\.data\.00a\.TotalNonfarm\.Employment$'
   pin: {}
   series:
+    # Live check (ce.series of 2026-12-10): data types 25 ("ALL EMPLOYEES, QUARTERLY AVERAGES, THOUSANDS") and 26
+    # ("ALL EMPLOYEES, 3-MONTH AVERAGE CHANGE, THOUSANDS") also matched the prefix; the data type is now exact.
     CES_TOTAL_NONFARM_SA:
-      - fields: {industry_name: '(?i)^total nonfarm$', data_type_text: '(?i)^all employees', seasonal: '^S$'}
-      - fields: {series_title: '(?i)^all employees.*total nonfarm.*seasonally adjusted', seasonal: '^S$'}
+      - fields: {industry_name: '(?i)^total nonfarm$', data_type_text: '(?i)^all employees, thousands$', seasonal: '^S$'}
+      - fields: {series_title: '(?i)^all employees, thousands, total nonfarm, seasonally adjusted$', seasonal: '^S$'}
 
 BLS_CPS_UNEMPLOYMENT:
   prefix: ln
@@ -144,12 +171,18 @@ BLS_CPS_UNEMPLOYMENT:
   flatfile_data_regex: '^ln\.data\.1\.AllData$'
   pin: {}
   series:
+    # Live check (ln.series of 2026-12-04): the title also names the quarterly average LNS14000000Q; the headline
+    # 16+ rate LNS14000000 is the monthly (periodicity_code M), seasonally adjusted one.
     CPS_UNEMPLOYMENT_RATE_SA:
-      - fields: {series_title: '(?i)^\(seas\)\s*unemployment rate\s*$'}
+      - fields: {series_title: '(?i)^\(seas\)\s*unemployment rate\s*$', periodicity_code: '^M$', seasonal: '^S$'}
 
 BLS_CE_QUINTILE_SHARES:
   prefix: cx
   release_code: cesan
+  # Live check: https://www.bls.gov/bls/news-release/cesan.htm answers 404; the annual CE releases are now listed in
+  # the CESAN section of the archive home page (older ones only as /news.release/history/ text copies; midyear updates
+  # under the separate code cesmy, which the cesan link pattern does not match).
+  release_archive_url: https://www.bls.gov/bls/news-release/
   frequency: A
   start_year: 1984
   mapping_files: [item, demographics, characteristics, process]
@@ -190,10 +223,14 @@ FRB_GSW_NOMINAL_CURVE:
     fit. Past decision-date curves may differ slightly from what was visible then (director decision 15).
 
 FRB_H15:
-  # The Data Download Program package URL is built on the Board's DDP page; it was not fetched in this container.
-  # Paste the CSV package URL here (it must request label=include, layout=seriescolumn, filetype=csv); the
-  # ingestor substitutes {from} and {to} (MM/DD/YYYY), so responses never extend into the holdout.
-  package_url: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from={from}&to={to}&filetype=csv&label=include&layout=seriescolumn&type=package"
+  # Data Download Program package URL (label=include, layout=seriescolumn, filetype=csv). With {from} and {to}
+  # (MM/DD/YYYY) the ingestor bounds the request itself; without them the package is "All Observations" and the
+  # response is cut at the holdout before anything is stored (fail closed, as for feds200628.csv).
+  # Live check (DDP page Choose.aspx?rel=H15, 2026-12-16): series=bf17364827e38702b42a58cf8eaa3f78 is the preformatted
+  # package "Treasury Constant Maturities [csv, All Observations]"; with from/to filled in the server answers an empty
+  # body (the Build Your Package function was retired on 2026-11-12), so the package is requested as offered and cut.
+  # The Board plans to remove preformatted packages on 2027-03-31.
+  package_url: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package"
   frequency: D
   release_time_et: "00:00"
   # ASSUMPTION (director to confirm): H.15 daily rates are published with a lag of days, not weeks; 7 days is a

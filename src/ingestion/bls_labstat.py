@@ -7,11 +7,15 @@ Steps, each stored raw with sha256 in the MANIFEST:
    patterns. Exactly one match is required; otherwise the candidates are written to
    data/store/reports/<source>/resolution_candidates.json and the ingestor stops. A `pin:` entry overrides (it must
    exist in the series file). The resolved IDs are recorded in every store row and in the ingest report.
-3. Values: BLS public API (v1 without key; v2 only if BLS_API_KEY is already set) in chunks within the documented
-   limits, end year bounded by the holdout, responses stored unmodified; or, with values_via: flatfile, the LABSTAT
-   data file with holdout lines dropped before storage (full-response sha256 recorded).
-4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py) gives the documented release
-   date of each period; undated periods use the lag rules in common.Availability.
+3. Values: with values_via: flatfile (the setting since the first live run), the LABSTAT data file(s) named by
+   flatfile_data_regex (one pattern, or a list of patterns, each matching exactly one file of the directory listing)
+   with holdout lines dropped before storage (full-response sha256 recorded); every resolved series must be found in
+   the stored files and a series found in two files must carry the same values; or, with values_via:
+   api, the BLS public API (v1 without key; v2 only if BLS_API_KEY is already set) in chunks within the documented
+   limits, end year bounded by the holdout, responses stored unmodified.
+4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py; release_archive_url if the
+   source sets one, else bls.release_archive_index for its release code) gives the documented release date of each
+   period; undated periods use the lag rules in common.Availability.
 5. Store: build_vintages() over all stored value versions (snapshot vintages: a value that changes between
    snapshots becomes a new vintage at the later ingest time; an observation first seen in a later snapshot although an
    earlier snapshot covered its period cannot have been available before that earlier fetch, see
@@ -206,21 +210,33 @@ def check_api_holdout(content: bytes, cut: pd.Timestamp | None) -> pd.DataFrame:
 
 def flatfile_line_dates(what: str):
     """Line classifier of the flat-file holdout cut: header first (series_id, year, period, value), then one
-    (year, period) per data line, dated by the end of its period."""
+    (year, period) per data line, dated by the end of its period. The (year, period) -> date map is memoised (the
+    data files hold millions of lines but few distinct pairs); an unrecognised pair still raises on every line."""
     def is_header(ln: str) -> bool:
         cols = [c.strip().lower() for c in ln.split("\t")]
         return cols[:3] == ["series_id", "year", "period"] and "value" in cols
+
+    seen: dict[tuple[str, str], pd.Timestamp] = {}
 
     def parse(ln: str) -> pd.Timestamp:
         parts = ln.split("\t")
         if len(parts) < 4:
             raise ValueError(f"{len(parts)} tab-separated fields")
-        return C.period_end_of_code(parts[1], parts[2])
+        key = (parts[1], parts[2])
+        d = seen.get(key)
+        if d is None:
+            d = seen[key] = C.period_end_of_code(parts[1], parts[2])
+        return d
     return C.dated_lines_after_header(is_header, parse, what, sep="\t", header_first=True)
 
 
 def parse_flat_data(content: bytes, wanted: set[str]) -> pd.DataFrame:
-    df = read_labstat_table(content)
+    """Rows of the wanted series from a LABSTAT data file. The file's lines are first narrowed to the header and the
+    wanted series (the CPS and CE files hold several hundred megabytes of other series), then parsed as a table."""
+    lines = C._decode(content).splitlines()
+    h = next((i for i, ln in enumerate(lines) if ln.strip()), 0)          # the header (flat-file cut: header first)
+    keep = [ln for ln in lines[h + 1:] if ln.split("\t", 1)[0].strip() in wanted]
+    df = read_labstat_table("\n".join(lines[h:h + 1] + keep).encode("utf-8"))
     df = df[df["series_id"].isin(wanted)]
     return pd.DataFrame({"bls_id": df["series_id"], "year": df["year"].astype(int), "period": df["period"],
                          "value": df["value"]})
@@ -307,6 +323,9 @@ class LabstatIngestor:
 
     def fetch_calendar(self) -> C.RawFile:
         code = self.s["release_code"]
+        url = self.s.get("release_archive_url")
+        if url:                         # the release's archive list lives on another page (sources.yaml)
+            return self._get(f"release_archive_{code}", "news_release_archive.htm", url)
         url = self.s["bls"]["release_archive_index"].format(code=code)
         return self._get(f"release_archive_{code}", f"{code}.htm", url)
 
@@ -316,23 +335,27 @@ class LabstatIngestor:
         if mode == "flatfile":
             listing = self.raw.latest(self.catalog_id, "listing")
             files = listing_files(self.raw.read(listing), self.prefix)
-            rx = re.compile(self.s["flatfile_data_regex"])
-            names = [f for f in files if rx.search(f)]
-            if len(names) != 1:
-                raise C.ResolutionError(f"{self.catalog_id}: data file regex matched {names}")
-            fn = names[0]
-            classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
+            names = []
+            for rx in self.data_file_patterns():
+                hit = [f for f in files if rx.search(f)]
+                if len(hit) != 1:
+                    raise C.ResolutionError(f"{self.catalog_id}: data file regex {rx.pattern!r} matched {hit}")
+                names += hit
             sealed = not C.holdout_open()
+            out = []
+            for fn in names:
+                classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
 
-            def transform(content):
-                # fails closed: header first, every data line dated; while sealed the file (which runs to the
-                # present) must lose at least one holdout line
-                stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
-                                                   require_drop=sealed, what=f"{self.catalog_id}:{fn}")
-                if not sealed:
-                    note["holdout_cut"] = None
-                return stored, note
-            return [self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform)]
+                def transform(content, classify=classify, fn=fn):
+                    # fails closed: header first, every data line dated; while sealed the file (which runs to the
+                    # present) must lose at least one holdout line
+                    stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
+                                                       require_drop=sealed, what=f"{self.catalog_id}:{fn}")
+                    if not sealed:
+                        note["holdout_cut"] = None
+                    return stored, note
+                out.append(self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform))
+            return out
         key = os.environ.get(self.s["bls"].get("api_key_env", "BLS_API_KEY"), "").strip()
         ver = "v2" if key else "v1"
         lim = self.s["bls"]["api_limits"][ver]
@@ -356,6 +379,20 @@ class LabstatIngestor:
                                validate=lambda b, c=cut_api: check_api_holdout(b, c))
                 out.append(rf)
         return out
+
+    def data_file_patterns(self) -> list[re.Pattern]:
+        rx = self.s["flatfile_data_regex"]
+        return [re.compile(r) for r in ([rx] if isinstance(rx, str) else list(rx))]
+
+    def is_value_file(self, rf: C.RawFile) -> bool:
+        """API responses, and stored LABSTAT data files whose file name matches the configured data file patterns
+        (a data file stored under an earlier setting is kept in the MANIFEST but no longer read)."""
+        if rf.logical.startswith("api_"):
+            return True
+        if not rf.logical.startswith(f"{self.prefix}_data_"):
+            return False
+        fn = Path(rf.path).name.split("__", 1)[-1]
+        return any(rx.search(fn) for rx in self.data_file_patterns())
 
     # parse --------------------------------------------------------------------------------------------------
     def load_metadata(self) -> pd.DataFrame:
@@ -411,8 +448,7 @@ class LabstatIngestor:
         """Group stored value files into snapshots: files fetched within resume_within_hours of each other form one
         snapshot (a resumed run), in fetch order."""
         id_to_name = {v: k for k, v in resolved.items()}
-        files = [rf for rf in self.raw.versions(self.catalog_id)
-                 if rf.logical.startswith("api_") or rf.logical.startswith(f"{self.prefix}_data_")]
+        files = [rf for rf in self.raw.versions(self.catalog_id) if self.is_value_file(rf)]
         if not files:
             raise C.FetchError(f"{self.catalog_id}: no value files stored")
         within = pd.Timedelta(hours=float(self.s["defaults"].get("resume_within_hours", 20)))
@@ -434,6 +470,17 @@ class LabstatIngestor:
                 frames.append(parse_api_response(b) if rf.logical.startswith("api_")
                               else parse_flat_data(b, set(id_to_name)))
             raw = pd.concat(frames, ignore_index=True)
+            flat = [rf for rf in last.values() if not rf.logical.startswith("api_")]
+            if flat:
+                missing = sorted(set(id_to_name) - set(raw["bls_id"]))
+                if missing:
+                    raise C.SchemaDriftError(f"{self.catalog_id}: resolved series {missing} not found in the stored "
+                                             f"data file(s) {[rf.path for rf in flat]}")
+            dup = raw[raw.duplicated(subset=["bls_id", "year", "period"], keep=False)].copy()
+            dup["num"] = pd.to_numeric(dup["value"].astype(str).str.replace(",", "").str.strip(), errors="coerce")
+            if len(dup) and (dup.groupby(["bls_id", "year", "period"])["num"].nunique() > 1).any():
+                raise C.SchemaDriftError(f"{self.catalog_id}: a series carries different values for one period in "
+                                         "two stored value files")
             obs = to_obs(raw, id_to_name, self.freq)
             obs, _ = C.drop_holdout_rows(obs, "obs_date", self.root)
             sha = C.sha256_bytes("".join(sorted(rf.sha256 for rf in last.values())).encode())
