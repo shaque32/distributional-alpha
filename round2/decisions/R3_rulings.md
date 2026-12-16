@@ -34,3 +34,29 @@ credit-02, and asked for revisions to the other five. None of the revisions woul
 cards were not revised. The cross-card issues the panels raised (pre-1983 core CPI, CPI rent bias, base-year term in
 12-month-change targets, delinquency missing from the credit baseline, roll-down in Stage B, holdout boundary of the
 rates cards) are recorded in the reviews and carried to the final report as open design issues for any future test.
+
+R3-8 (code audit, audit/round2_R3_power_and_ingest.md: pass with fixes). Rulings on its findings:
+- Finding 1 (lagged Stage A outcome in the spanning regression). Spec v4 section 5.3 has code regress the predictor
+  on the core baseline, and section 5.4 puts the lagged target in that baseline, so past outcome values may enter the
+  spanning measure; no forward outcome is read. The check in src/round2/checks.spanning refuses columns by name for
+  the confirmatory run, where it guards against a target-derived predictor; it is not the power design. The Stage B
+  and credit designs dropped their lagged term only because reading it would touch Treasury returns or a not-yet-
+  loaded series. No Stage A test was frozen, so nothing is run on this basis. Any future freeze must state it.
+- Finding 2 (month-end dates). Corrected in src/round2/designs.py after the runs; the audit's re-run moved power by
+  less than 0.01. The logged records stand as the designs actually simulated; no new version was spent.
+- Finding 3 (hand-set design fields). The residualisation setting is now written by the builder from each card's
+  registered rule, and the builder never overwrites a design that has a power record. fiscal_inflation-02 stays a
+  hand-written design with assumed parameters, as disclosed in R3-3.
+- Finding 4. The claim in R3-2 that every simplification favours passing is withdrawn: the audit shows effects in
+  both directions, the largest favourable stack reaching about 0.6 against a gate near 0.82. The verdicts stand. The
+  MDE in incremental population R-squared depends on the spanning setting; the MDE in out-of-sample R-squared is the
+  stable figure and is the one the final report leads with.
+- Findings 5 to 10: immaterial to the verdicts; recorded in the audit file. The hardened Census parser was checked
+  against the live workbook in memory before the audit: it reproduces all stored pre-holdout rows exactly.
+
+R3-9 (outcome of Wave R3, decided by code under spec v4 section 7). No card test passes the power gate, so no
+Round 2 hypothesis is frozen, registered or run, no target is loaded and no trial is spent. The round stops before
+Wave R4 and the final report states that the question cannot be tested with power on free public data. The formal
+gate file approvals/round2_gate_1.yaml was not written: auto mode blocked the director from writing under approvals/
+(a protected path). The record is left for Arsh to commit; nothing downstream depends on it, because the stop needs
+no approval to take effect.

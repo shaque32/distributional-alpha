@@ -1,7 +1,7 @@
 """`lab2`: Round 2 conductor commands (spec v4). Target-free unless a command says otherwise.
 
   lab2 status                      trial count, holdout lock hash, closed tests, power records, Round 2 registry
-  lab2 power <design.json> [--sims N] [--lever TEXT]
+  lab2 power <round2/designs/<card>__<stage>.json> [--sims N] [--lever TEXT]
                                    run the full-threshold power gate on a design built by code (src/round2/design.py)
                                    and log it as the next design version of that card (at most five per card)
   lab2 untouched                   Round 1 target windows (run scan plus the hand-verified register)

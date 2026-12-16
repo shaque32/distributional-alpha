@@ -21,4 +21,4 @@ Tests: 14 across 10 cards. Passing the gate: 0. Highest power at a card's own pl
 | `R2-rates-03:stage_b` | 711 | 1 | 0.712 | 0.010 | 0.465 | 0.028 | 0.023 | 0.028 | no | revise / revise |
 | `R2-rates-04:stage_a` | 705 | 3 | 0.972 | 0.010 | 0.144 | 0.105 | 0.081 | 0.105 | no | reject / reject |
 
-Horizon is in decision periods (months, or quarters for the credit cards). The equivalence bound equals the MDE: a fail of that design would rule out effects at or above it with at least the target power. Design files: `round2/designs/`; records: `round2/power/`; append-only log: `round2/power_log.tsv`.
+Horizon is in decision periods (months, or quarters for the credit cards). The equivalence bound equals the MDE: a fail of that design would rule out effects at or above it with at least the target power. The MDE in incremental population R-squared depends on the spanning setting; the MDE as a median out-of-sample R-squared is the stable figure (code audit, finding 4). Design files: `round2/designs/`; records: `round2/power/`; append-only log: `round2/power_log.tsv`.

@@ -5,8 +5,10 @@ Reads only predictor and baseline series from the store. No Stage A forward outc
 - Stage B spanning drops the lagged excess-return term (reading pre-1984 returns would touch the untouched segment)
   and the GSW slope (curve data are market data of the Stage B target family); it uses the macro summary only.
 - Credit spanning drops the lagged charge-off change (the charge-off series is not loaded before Gate 1).
-Every dropped term is listed in the design's provenance. Dropping terms lowers measured spanning, which raises
-simulated power: the simplification favours passing, so a fail is not an artefact of it.
+Every dropped term is listed in the design's provenance. The code audit (audit/round2_R3_power_and_ingest.md) found
+that these simplifications move power in both directions by small amounts; none moves any Round 2 test near the gate.
+Business days ignore federal holidays. Records under round2/power/ embed the design actually simulated; the date rule
+was corrected after the R3 runs (audit finding 2; effect on power below 0.01 in the audit's re-run).
 
 Writes round2/designs/<card>__<stage>.json. Not a trial (ruling R1-1 applies: no target is read).
 """
@@ -172,8 +174,9 @@ def decision_dates(card: dict) -> pd.DatetimeIndex:
         months = [m for m in months if m.month in (3, 6, 9, 12)]
         return pd.DatetimeIndex([pd.Timestamp(m.year, m.month, 20) + pd.offsets.BDay(0) for m in months])
     if "Second business day" in str(dd["rule"]):
-        return pd.DatetimeIndex([pd.Timestamp(m.year, m.month, 1) + pd.offsets.BDay(1) for m in months])
-    return pd.DatetimeIndex([m.to_timestamp(how="end").normalize() + pd.offsets.BMonthEnd(0) for m in months])
+        return pd.DatetimeIndex([pd.offsets.BDay().rollforward(pd.Timestamp(m.year, m.month, 1)) + pd.offsets.BDay(1)
+                                 for m in months])
+    return pd.DatetimeIndex([pd.offsets.BMonthEnd().rollback(m.to_timestamp(how="end").normalize()) for m in months])
 
 
 def ar1(x: np.ndarray) -> float:
@@ -220,6 +223,10 @@ def build(card_id: str, stage: str, card: dict, d: dict, av: AsOf) -> dict:
     n_missing_pred = int(df["x"].isna().sum())
     df = df.dropna()
     span_r2 = r2(df["x"].values, df[list(terms)].values) if terms else 0.0
+    measured = span_r2
+    rule = str(card["predictor"].get("residualisation_rule", "none")).strip().lower()
+    if span_r2 > 0.5 and not rule.startswith("none"):
+        span_r2 = 0.0      # the card's registered residualisation rule makes the predictor orthogonal to the baseline
     b_ar1 = float(np.mean([ar1(df[k].values) for k in terms])) if terms else 0.9
     N = len(dates)
     first_test = 40 if quarterly else FIRST_TEST_MONTHLY
@@ -242,7 +249,7 @@ def build(card_id: str, stage: str, card: dict, d: dict, av: AsOf) -> dict:
                            "horizon_months": h_months, "first_test_rule": "40 quarters" if quarterly else "120 months",
                            "predictor_dates_missing": n_missing_pred, "spanning_terms_used": list(terms),
                            "spanning_terms_dropped": d[stage].get("dropped", []),
-                           "spanning_obs": int(len(df)), "full_baseline_clause": "not simulated (n_full_extra=0), "
+                           "spanning_obs": int(len(df)), "measured_core_spanning_r2": round(measured, 4), "full_baseline_clause": "not simulated (n_full_extra=0), "
                            "which favours passing", "innov_corr": "0 (Stambaugh correlation needs the target)"}}
 
 
@@ -259,6 +266,8 @@ def main() -> int:
     for cid, d in defs.items():
         card = yaml.safe_load((ROOT / f"round2/cards/{cid}.yaml").read_text())
         for stage in ("stage_a", "stage_b"):
+            if (OUT / f"{cid}__{stage}.json").exists() and (ROOT / "round2/power" / cid).exists():
+                continue   # a design already simulated is never overwritten (its record embeds it)
             if stage not in d or not card.get(stage):
                 continue
             rec = build(cid, stage, card, d, av)
