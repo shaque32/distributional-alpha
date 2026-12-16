@@ -83,7 +83,8 @@ def main() -> int:
                      f"{mde} | {mo} | {eq} | {{{{run:{p}.passes_power_gate}}}} | {r['adversary_fable']} / {r['adversary_opus']} |")
     lines += ["", "Horizon is in decision periods (months, or quarters for the credit cards). The equivalence bound "
               "equals the MDE: a fail of that design would rule out effects at or above it with at least the target "
-              "power. Design files: `round2/designs/`; records: `round2/power/`; append-only log: `round2/power_log.tsv`."]
+              "power. The MDE in incremental population R-squared depends on the spanning setting; the MDE as a median "
+              "out-of-sample R-squared is the stable figure (code audit, finding 4). Design files: `round2/designs/`; records: `round2/power/`; append-only log: `round2/power_log.tsv`."]
     MD.write_text("\n".join(lines) + "\n")
     print(json.dumps({k: v for k, v in summ.items() if k != "rows"}, indent=1, default=float))
     return 0
