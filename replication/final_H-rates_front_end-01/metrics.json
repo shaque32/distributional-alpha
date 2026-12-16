@@ -1,0 +1,680 @@
+{
+  "hypothesis": "H-rates_front_end-01",
+  "replication": "final",
+  "generated_at_utc": "2026-12-16T18:29:05+00:00",
+  "sample": "development sample only (origins through 2022-10; targets realized by 2023-12-31)",
+  "n_decision_dates": 80,
+  "first_decision_date": "2003-01-31",
+  "last_decision_date": "2022-10-31",
+  "b_hat": -0.21809164219378585,
+  "k_regressors": 11,
+  "df_resid": 69,
+  "se_b_newey_west": 0.12901929756267447,
+  "t_b_newey_west": -1.6903800153449307,
+  "p_b_newey_west": 0.9522657519771912,
+  "se_b_hodrick_1b": 0.15701096482018587,
+  "t_b_hodrick_1b": -1.3890217313392832,
+  "p_b_hodrick_1b": 0.9153534609401542,
+  "b_hat_january": 0.24245618332271482,
+  "se_b_january": 0.20737846727203604,
+  "n_january": 20,
+  "k_january": 11,
+  "df_january": 9,
+  "t_b_january": 1.1691483041229365,
+  "p_b_january": 0.1361880221283302,
+  "p_b_most_conservative": 0.9522657519771912,
+  "most_conservative_method": "newey_west",
+  "t_b_most_conservative": -1.6903800153449307,
+  "january_included_in_conservative": true,
+  "n_oos": 40,
+  "first_oos_origin": "2013-01-31",
+  "last_oos_origin": "2022-10-31",
+  "oos_r2": -0.04130436834096374,
+  "clark_west_stat": -0.7117729782439467,
+  "clark_west_p": 0.7616973159025879,
+  "se_b": 0.12901929756267447,
+  "p_b_one_sided_newey_west": 0.9522657519771912,
+  "p_b_one_sided_hodrick_1b": 0.9153534609401542,
+  "p_b_one_sided_january": 0.1361880221283302,
+  "nw_lags_quarters": 6,
+  "se_b_ols_classical_full_sample": 0.08917059270105902,
+  "b_intervals": {
+    "newey_west": {
+      "ci90": [
+        -0.4331975886124162,
+        -0.002985695775155478
+      ],
+      "ci95": [
+        -0.4754780983267999,
+        0.03929481393922818
+      ]
+    },
+    "hodrick_1b": {
+      "ci90": [
+        -0.47986637530564275,
+        0.043683090918071044
+      ],
+      "ci95": [
+        -0.5313199465833797,
+        0.09513666219580796
+      ]
+    },
+    "january": {
+      "ci90": [
+        -0.13769196698808264,
+        0.6226043336335123
+      ],
+      "ci95": [
+        -0.22666650182683437,
+        0.711578868472264
+      ]
+    }
+  },
+  "n_oos_c0": 34,
+  "n_oos_c1": 6,
+  "oos_c0_origins_only": {
+    "n_oos": 34,
+    "oos_r2": -0.03479370077215438,
+    "clark_west_stat": -0.2630404588396488,
+    "clark_west_p": 0.6037403024243945
+  },
+  "oos_mspe_baseline": 2.695298232050066,
+  "oos_mspe_augmented": 2.80662582301541,
+  "ar1_W": 0.6765166376473503,
+  "ar1_W_raw": 0.756017219004711,
+  "ar1_W_times_1_minus_C": 0.6132290612127362,
+  "stambaugh_ivx": {
+    "trigger": "AR(1) of W > 0.9",
+    "triggered": false,
+    "status": "not triggered; not computed"
+  },
+  "coefficients_full_sample": {
+    "const": -2.5231588147623736,
+    "lag_rx": 0.258248640813018,
+    "slope": 0.0764845090307436,
+    "cp": 0.3008510432428101,
+    "payroll_g": 0.08232044222510393,
+    "unrate": 0.09989448261823008,
+    "cpi_head": -0.19705670626125643,
+    "cpi_core": 0.9519886878769,
+    "med_g": 0.14201231419418697,
+    "C": -4.2714982516418925,
+    "WC": -0.2180916421937859
+  },
+  "r2_full_sample_augmented": 0.649369451160961,
+  "n_c1_dates": 6,
+  "n_c0_dates": 74,
+  "subperiods_c0": {
+    "1990-2007": {
+      "n_c0_dates": 20,
+      "has_data": true,
+      "first": "2003-01-31",
+      "last": "2007-10-31",
+      "k": 10,
+      "b_hat": 0.04614861999119484,
+      "estimable": true,
+      "b_hat_no_controls_secondary": -0.2598011577341113
+    },
+    "2008-2015": {
+      "n_c0_dates": 32,
+      "has_data": true,
+      "first": "2008-01-31",
+      "last": "2015-10-30",
+      "k": 10,
+      "b_hat": -0.062191759409160635,
+      "estimable": true,
+      "b_hat_no_controls_secondary": -0.08140297732512533
+    },
+    "2016-2022": {
+      "n_c0_dates": 22,
+      "has_data": true,
+      "first": "2016-01-29",
+      "last": "2021-04-30",
+      "k": 10,
+      "b_hat": -0.7259650753898386,
+      "estimable": true,
+      "b_hat_no_controls_secondary": -0.5580627373985515
+    }
+  },
+  "subperiods_all_positive": false,
+  "leave_one_cycle_out": [
+    {
+      "cycle": "easing_1990_1993",
+      "start": "1990-07-01",
+      "end": "1993-12-31",
+      "n_origins_deleted": 0,
+      "status": "no sample origins in this cycle; nothing deleted"
+    },
+    {
+      "cycle": "tightening_1994_1995",
+      "start": "1994-01-01",
+      "end": "1995-06-30",
+      "n_origins_deleted": 0,
+      "status": "no sample origins in this cycle; nothing deleted"
+    },
+    {
+      "cycle": "mid_1995_2000",
+      "start": "1995-07-01",
+      "end": "2000-12-31",
+      "n_origins_deleted": 0,
+      "status": "no sample origins in this cycle; nothing deleted"
+    },
+    {
+      "cycle": "easing_2001_2003",
+      "start": "2001-01-01",
+      "end": "2004-05-31",
+      "n_origins_deleted": 6,
+      "n_decision_dates": 74,
+      "b_hat": -0.2286634210587461,
+      "se_b_newey_west": 0.13610096857919035,
+      "p_b_newey_west": 0.9510548613797933,
+      "se_b_hodrick_1b": 0.15999365876474977,
+      "p_b_hodrick_1b": 0.9210570614102978,
+      "b_hat_january": 0.2246710626862403,
+      "se_b_january": 0.25082468645019934,
+      "p_b_january": 0.20007486241009503,
+      "n_january": 18,
+      "df_january": 7,
+      "p_b_most_conservative": 0.9510548613797933,
+      "most_conservative_method": "newey_west",
+      "t_b_most_conservative": -1.6801013500921433,
+      "n_oos": 34,
+      "first_oos_origin": "2014-07-31",
+      "oos_r2": -0.01849171608582445,
+      "clark_west_stat": 0.00544033802781202,
+      "clark_west_p": 0.4978296298472101,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": false,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    },
+    {
+      "cycle": "tightening_2004_2006",
+      "start": "2004-06-01",
+      "end": "2007-08-31",
+      "n_origins_deleted": 13,
+      "n_decision_dates": 67,
+      "b_hat": -0.2200155085514336,
+      "se_b_newey_west": 0.12675421228998013,
+      "p_b_newey_west": 0.9559473659620376,
+      "se_b_hodrick_1b": 0.10633815796578969,
+      "p_b_hodrick_1b": 0.9784140859895867,
+      "b_hat_january": 1.6982217974817362,
+      "se_b_january": 0.711707276032498,
+      "p_b_january": 0.02715627223869842,
+      "n_january": 17,
+      "df_january": 6,
+      "p_b_most_conservative": 0.9784140859895867,
+      "most_conservative_method": "hodrick_1b",
+      "t_b_most_conservative": -2.069017488738288,
+      "n_oos": 29,
+      "first_oos_origin": "2015-10-30",
+      "oos_r2": 0.033977785107225045,
+      "clark_west_stat": 1.9840001214178344,
+      "clark_west_p": 0.023627913198031605,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": true,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    },
+    {
+      "cycle": "easing_zlb_2007_2015",
+      "start": "2007-09-01",
+      "end": "2015-11-30",
+      "n_origins_deleted": 33,
+      "n_decision_dates": 47,
+      "b_hat": -0.35621538568683214,
+      "se_b_newey_west": 0.19014168025304992,
+      "p_b_newey_west": 0.965426650198994,
+      "se_b_hodrick_1b": 0.3105271203995503,
+      "p_b_hodrick_1b": 0.8705528642172475,
+      "b_hat_january": 0.23424427734384515,
+      "se_b_january": 0.028222869228944784,
+      "p_b_january": null,
+      "n_january": 12,
+      "df_january": 1,
+      "p_b_most_conservative": 0.965426650198994,
+      "most_conservative_method": "newey_west",
+      "t_b_most_conservative": -1.873420836571777,
+      "n_oos": 8,
+      "first_oos_origin": "2021-01-29",
+      "oos_r2": 0.07932260264142643,
+      "clark_west_stat": 2.182679848957167,
+      "clark_west_p": 0.014529697454819902,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": true,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    },
+    {
+      "cycle": "tightening_2015_2018",
+      "start": "2015-12-01",
+      "end": "2019-06-30",
+      "n_origins_deleted": 14,
+      "n_decision_dates": 66,
+      "b_hat": -0.14453174003441063,
+      "se_b_newey_west": 0.11054208475657051,
+      "p_b_newey_west": 0.90175569932722,
+      "se_b_hodrick_1b": 0.16049904123817318,
+      "p_b_hodrick_1b": 0.8141136585854143,
+      "b_hat_january": 0.47958246443251384,
+      "se_b_january": 0.2604543318743761,
+      "p_b_january": 0.06246683973680841,
+      "n_january": 16,
+      "df_january": 5,
+      "p_b_most_conservative": 0.90175569932722,
+      "most_conservative_method": "newey_west",
+      "t_b_most_conservative": -1.3074815836221128,
+      "n_oos": 26,
+      "first_oos_origin": "2013-01-31",
+      "oos_r2": -0.05640226709199836,
+      "clark_west_stat": -1.4823212600043798,
+      "clark_west_p": 0.9308725829851558,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": false,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    },
+    {
+      "cycle": "easing_2019_2021",
+      "start": "2019-07-01",
+      "end": "2022-02-28",
+      "n_origins_deleted": 11,
+      "n_decision_dates": 69,
+      "b_hat": -0.15681530687757878,
+      "se_b_newey_west": 0.12497067261614811,
+      "p_b_newey_west": 0.8927109524432972,
+      "se_b_hodrick_1b": 0.1673891323858562,
+      "p_b_hodrick_1b": 0.8236348953006718,
+      "b_hat_january": 0.3336411572111265,
+      "se_b_january": 0.1914019783813412,
+      "p_b_january": 0.06241764068512582,
+      "n_january": 17,
+      "df_january": 7,
+      "p_b_most_conservative": 0.8927109524432972,
+      "most_conservative_method": "newey_west",
+      "t_b_most_conservative": -1.2548168589861286,
+      "n_oos": 29,
+      "first_oos_origin": "2013-01-31",
+      "oos_r2": -0.0937681316428336,
+      "clark_west_stat": -0.8915165982573379,
+      "clark_west_p": 0.8136739544951764,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": false,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    },
+    {
+      "cycle": "tightening_2022_2023",
+      "start": "2022-03-01",
+      "end": "2023-12-31",
+      "n_origins_deleted": 3,
+      "n_decision_dates": 77,
+      "b_hat": -0.18202405265496252,
+      "se_b_newey_west": 0.13068095459243187,
+      "p_b_newey_west": 0.915836166809035,
+      "se_b_hodrick_1b": 0.14865273625611475,
+      "p_b_hodrick_1b": 0.8874402440406876,
+      "b_hat_january": 0.24415733042172505,
+      "se_b_january": 0.20551476876226016,
+      "p_b_january": 0.13261363058204673,
+      "n_january": 20,
+      "df_january": 9,
+      "p_b_most_conservative": 0.915836166809035,
+      "most_conservative_method": "newey_west",
+      "t_b_most_conservative": -1.3928889119509391,
+      "n_oos": 37,
+      "first_oos_origin": "2013-01-31",
+      "oos_r2": -0.03747965768987149,
+      "clark_west_stat": -1.0024701968864091,
+      "clark_west_p": 0.8419417231623287,
+      "oos_evaluable": true,
+      "survives_sign": false,
+      "survives_significance": false,
+      "survives_oos": false,
+      "survives": false,
+      "status": "deleted and re-estimated"
+    }
+  ],
+  "loco_survives_all": false,
+  "loco_sign_survives_all": false,
+  "holm": {
+    "registry_rows_m": 2,
+    "p_used": 0.9522657519771912,
+    "bonferroni_sufficient_alpha": 0.025,
+    "status": "fail (p >= 0.05 fails Holm at any rank)"
+  },
+  "mde": {
+    "file": "mde.json",
+    "recorded_at_utc": "2026-12-16T18:28:50+00:00",
+    "oos_criterion_80pct_power": {
+      "reached": true,
+      "b_over_sigma": 0.648744769874477,
+      "b_pct_per_sd_of_W": 0.5045426173369586,
+      "population_incremental_r2": 0.3370083248464473,
+      "oos_r2_mean_in_design": 0.29250787833683833,
+      "oos_r2_median_in_design": 0.3339608858273139,
+      "power_check_at_mde": 0.8
+    },
+    "oos_and_conservative_b_80pct_power": {
+      "reached": true,
+      "b_over_sigma": 0.8699507389162562,
+      "b_pct_per_sd_of_W": 0.6765792082639144,
+      "population_incremental_r2": 0.4775500122511958,
+      "oos_r2_mean_in_design": 0.44171155852073873,
+      "oos_r2_median_in_design": 0.492606706183542,
+      "power_check_at_mde": 0.7992
+    },
+    "sigma_u_pct": 0.7777212869624837
+  },
+  "mde_oos_r2": 0.3370083248464473,
+  "mde_b": 0.5045426173369586,
+  "threshold_criteria": {
+    "oos_r2_positive": false,
+    "clark_west_p_below_0.05": false,
+    "b_positive": false,
+    "b_one_sided_5pct_most_conservative": false,
+    "subperiod_point_estimates_positive_on_c0": false,
+    "survives_leave_one_cycle_out": false,
+    "holm_across_registry": false,
+    "t_above_3_promotion_gate": false
+  },
+  "threshold_failed_criteria": [
+    "oos_r2_positive",
+    "clark_west_p_below_0.05",
+    "b_positive",
+    "b_one_sided_5pct_most_conservative",
+    "subperiod_point_estimates_positive_on_c0",
+    "survives_leave_one_cycle_out",
+    "holm_across_registry",
+    "t_above_3_promotion_gate"
+  ],
+  "threshold_verdict": "FAIL",
+  "reading_fixed_in_advance": "the Stevenson-type mechanism does not generalize for this target (spec section 3); see b_intervals and mde",
+  "holdout": "not used: Gate 3 approved an empty holdout window; development sample only; no data line dated 2024-01-01 or later was read",
+  "sensitivity_not_primary": {
+    "standardization_min_obs_4": {
+      "n_decision_dates": 84,
+      "first_decision_date": "2002-01-31",
+      "first_oos_origin": "2012-01-31",
+      "n_oos": 44,
+      "oos_r2": 0.033460743718589425,
+      "clark_west_stat": 1.9948162354131747,
+      "clark_west_p": 0.023031462985660563,
+      "b_hat": -0.2668018091491105,
+      "se_b_newey_west": 0.12291061279206361,
+      "p_b_newey_west": 0.9833967189577908,
+      "se_b_hodrick_1b": 0.14123788836682613,
+      "p_b_hodrick_1b": 0.968569656503158,
+      "b_hat_january": 0.00762684742471762,
+      "se_b_january": 0.22245256545903408,
+      "p_b_january": 0.48666218629672786,
+      "p_b_most_conservative": 0.9833967189577908
+    },
+    "standardization_min_obs_12": {
+      "n_decision_dates": 76,
+      "first_decision_date": "2004-01-30",
+      "first_oos_origin": "2014-01-31",
+      "n_oos": 36,
+      "oos_r2": -0.041795914250128074,
+      "clark_west_stat": -0.8750323228786946,
+      "clark_west_p": 0.8092218406238472,
+      "b_hat": -0.22230992013915601,
+      "se_b_newey_west": 0.1332513053104725,
+      "p_b_newey_west": 0.949971598419296,
+      "se_b_hodrick_1b": 0.15831064988772534,
+      "p_b_hodrick_1b": 0.9174996637571012,
+      "b_hat_january": 0.24196580270385584,
+      "se_b_january": 0.22930432996629152,
+      "p_b_january": 0.16107436414541693,
+      "p_b_most_conservative": 0.949971598419296
+    },
+    "earnings_year_ago_level_revised_from_2003": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.04348213146901592,
+      "clark_west_stat": -0.6368216192836804,
+      "clark_west_p": 0.7378794788845893,
+      "b_hat": -0.2200959683472796,
+      "se_b_newey_west": 0.1272723423149808,
+      "p_b_newey_west": 0.955889187767017,
+      "se_b_hodrick_1b": 0.15531444675480385,
+      "p_b_hodrick_1b": 0.919523230171824,
+      "b_hat_january": 0.2448522427700735,
+      "se_b_january": 0.2065403891221047,
+      "p_b_january": 0.13308909653377826,
+      "p_b_most_conservative": 0.955889187767017
+    },
+    "core_cpi_unrounded_threshold_rule": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.04130436834096374,
+      "clark_west_stat": -0.7117729782439467,
+      "clark_west_p": 0.7616973159025879,
+      "b_hat": -0.21809164219378585,
+      "se_b_newey_west": 0.12901929756267447,
+      "p_b_newey_west": 0.9522657519771912,
+      "se_b_hodrick_1b": 0.15701096482018587,
+      "p_b_hodrick_1b": 0.9153534609401542,
+      "b_hat_january": 0.24245618332271482,
+      "se_b_january": 0.20737846727203604,
+      "p_b_january": 0.1361880221283302,
+      "p_b_most_conservative": 0.9522657519771912
+    },
+    "newey_west_8_lags": {
+      "n_decision_dates": 80,
+      "first_decision_date": "2003-01-31",
+      "first_oos_origin": "2013-01-31",
+      "n_oos": 40,
+      "oos_r2": -0.04130436834096374,
+      "clark_west_stat": -0.7117729782439467,
+      "clark_west_p": 0.7616973159025879,
+      "b_hat": -0.21809164219378585,
+      "se_b_newey_west": 0.13342404799146315,
+      "p_b_newey_west": 0.9466536306947939,
+      "se_b_hodrick_1b": 0.15701096482018587,
+      "p_b_hodrick_1b": 0.9153534609401542,
+      "b_hat_january": 0.24245618332271482,
+      "se_b_january": 0.20737846727203604,
+      "p_b_january": 0.1361880221283302,
+      "p_b_most_conservative": 0.9466536306947939
+    }
+  },
+  "n_dates_where_C_differs_under_unrounded_rule": 0,
+  "preconditions": {
+    "current_vintage_first_quarter_first_decile": "2000Q1",
+    "current_vintage_first_quarter_median": "1979Q1",
+    "first_print_archive_first_quarter": "2000Q1",
+    "first_print_archive_last_quarter_read": "2023Q3",
+    "n_first_print_releases_parsed": 95,
+    "n_quarters_compared": 95,
+    "first_decile_revised_quarters": [
+      "2000Q1",
+      "2000Q2",
+      "2000Q3",
+      "2000Q4",
+      "2001Q3",
+      "2002Q2",
+      "2002Q3",
+      "2002Q4"
+    ],
+    "median_revised_quarters": [
+      "2000Q1",
+      "2000Q2",
+      "2000Q3",
+      "2001Q1",
+      "2001Q2",
+      "2001Q3",
+      "2001Q4",
+      "2002Q1",
+      "2002Q2",
+      "2002Q3",
+      "2002Q4"
+    ],
+    "max_abs_revision_first_decile_usd": 1.0,
+    "max_abs_revision_median_usd": 3.0,
+    "values_are_revised": true,
+    "last_revised_quarter": "2002Q4",
+    "release_dates_filename_vs_index_mismatches": [],
+    "action": "first prints archived and used for every quarter (levels at both ends of the 4-quarter change)"
+  },
+  "holdout_guard": {
+    "lines_skipped_dated_in_holdout": 0
+  },
+  "judgment_calls": [
+    {
+      "id": "J1",
+      "topic": "decision date",
+      "choice": "Last weekday (Mon-Fri) of January, April, July, October. Yields are the GSW row of that exact date; if the curve has no row that day the last earlier row within 7 days is used (flagged in preconditions.json; no such case inside the estimation sample).",
+      "card_text": "Last business day of January, April, July, October"
+    },
+    {
+      "id": "J2",
+      "topic": "published before t",
+      "choice": "A release counts as published before t only if its release date is strictly earlier than the decision date. Release dates come from the stored BLS release-archive index pages (CPI, Employment Situation, Usual Weekly Earnings; all cover the whole sample, so no lag assumption was needed). Consequence: on 2013-10-31 the latest published earnings quarter is 2013Q2 (2013Q3 was released 2013-11-01 after the shutdown)."
+    },
+    {
+      "id": "J3",
+      "topic": "recursive standardization burn-in",
+      "choice": "Expanding mean and SD (ddof = 1) over all published quarterly values of raw W up to and including the current one, requiring at least 8 quarterly values; winsorized at +/-3. Raw W exists from 2001Q1 (deciles start 2000Q1), so standardized W starts with 2002Q4 and the first decision date is 2003-01-31. The card gives no minimum history. Sensitivity with 4 and 12 is reported, not used.",
+      "affects": "n_decision_dates, first_decision_date, first_oos_origin, every estimate"
+    },
+    {
+      "id": "J4",
+      "topic": "revised earnings values / first prints",
+      "choice": "The code finds that 2000Q1-2002Q4 first-decile and median levels were later revised (Census 2000 population controls, announced in the 2003-04-17 release); 2003Q1 onward first prints equal the current file. Per the card, first prints parsed from the 95 archived releases are used for every quarter, at both ends of the 4-quarter log change (so 2003Q1-2003Q4 changes compare new-control first prints with old-control first prints of 2002). Alternative (year-ago level taken from the revised series from 2003Q1) is reported as a sensitivity, not used.",
+      "affects": "W for 2001Q1-2003Q4 and the expanding mean/SD"
+    },
+    {
+      "id": "J5",
+      "topic": "median earnings growth in the baseline",
+      "choice": "100 x 4-quarter log change of the first-print median (same table, same vintage rule as W)."
+    },
+    {
+      "id": "J6",
+      "topic": "C(t) threshold comparison",
+      "choice": "12-month percent change of CUUR0000SA0L1E for the latest published month, rounded to one decimal as BLS publishes it; C = 1 if that published figure exceeds 3.0. The unrounded rule gives the same C on every sample date (count reported in metrics.json)."
+    },
+    {
+      "id": "J7",
+      "topic": "payroll growth and unemployment rate vintages",
+      "choice": "Payroll growth = 100 x 12-month log change of total nonfarm employment, seasonally adjusted (CES0000000001); unemployment rate = LNS14000000 (SA). Timing is real-time (reference month = latest Employment Situation released before t) but VALUES are the current vintage: the raw store holds no first prints for these series. Headline and core CPI are NSA indexes, which are not routinely revised. Headline/core CPI regressors are unrounded 12-month percent changes."
+    },
+    {
+      "id": "J8",
+      "topic": "3-month zero-coupon yield and intra-year maturities",
+      "choice": "The GSW file publishes zero yields only at whole years. The 3-month yield (for the 2y-3m slope) and the 0.25-1.75 year yields (for the Hodrick increments) are evaluated from the published Svensson parameters; the 1- and 2-year yields of the target are the published SVENY01/SVENY02 columns (parameter formula reproduces them to the published rounding). The short end of the GSW curve is an extrapolation below the shortest fitted securities. The curve is the current vintage (staff research product, subject to revision)."
+    },
+    {
+      "id": "J9",
+      "topic": "target timing",
+      "choice": "rx12(t) = 2*y2(t) - y1(t+4 quarters) - y1(t) in percent, where t+4 quarters is the decision date (last weekday) of the same month one year later. Lagged non-overlapping rx12 = rx12(t - 4 quarters), fully realized at t."
+    },
+    {
+      "id": "J10",
+      "topic": "Cochrane-Piazzesi-type factor",
+      "choice": "Fitted value of the regression of the average 12-month excess return of 2- to 5-year zeros on a constant and the five one-year forward rates (y1, f2..f5; this spans the forward-spread version), least squares via SVD. Walk-forward: estimated on the training-window decision dates only and applied to the origin. Full-sample b regression: estimated on the full development sample. Leave-one-cycle-out: re-estimated on the retained dates. Subperiod and January regressions: the full-sample factor is held fixed (those samples are too small to re-estimate it)."
+    },
+    {
+      "id": "J11",
+      "topic": "training window and first forecast origin",
+      "choice": "Training set at origin s = all sample decision dates t with t + 12 months <= s. Non-overlapping C = 0 origins are counted greedily (spacing of at least four quarters); the first origin is the first date with a count of at least ten. Quarterly (overlapping) observations are all used in the training regressions. A C intercept that is all-zero in a training window is dropped (coefficient 0) in both models."
+    },
+    {
+      "id": "J12",
+      "topic": "OOS evaluation set",
+      "choice": "OOS R-squared and Clark-West use every OOS origin of the development sample, including C = 1 origins (where the two forecasts differ only through re-estimated baseline coefficients). The C = 0 only version is reported separately, not used for the verdict."
+    },
+    {
+      "id": "J13",
+      "topic": "Clark-West inference",
+      "choice": "MSPE-adjusted statistic; long-run variance by Newey-West with a Bartlett kernel and exactly 6 quarterly lags (the minimum the card allows); one-sided p from the standard normal."
+    },
+    {
+      "id": "J14",
+      "topic": "Newey-West for b",
+      "choice": "Bartlett kernel, 6 quarterly lags, n/(n-k) degrees-of-freedom factor, one-sided p from Student t with n-k degrees of freedom. 8 lags reported as sensitivity."
+    },
+    {
+      "id": "J15",
+      "topic": "Hodrick (1992) 1B for a 12-month bond excess return",
+      "choice": "The 12-month excess return is not the sum of one fixed one-period return series, so the 1B idea is applied to its exact telescoping decomposition into four quarterly news increments d_j(t) = -(F_j - F_{j-1}), F_j = (2 - j/4) y_{2-j/4}(t+j) - (1 - j/4) y_{1-j/4}(t+j), which are quarterly returns of a forward position and sum to rx12(t). Under the null of no predictability the (increment-specific) demeaned increments are serially uncorrelated; scores x_t * d_j(t) are grouped by the quarter of realization t + j and their outer products summed (no kernel). Same n/(n-k) factor and t reference distribution as Newey-West. The null is the textbook one (unpredictable returns), i.e. increments are demeaned, not residualized on the baseline."
+    },
+    {
+      "id": "J16",
+      "topic": "non-overlapping January regression",
+      "choice": "Same eleven regressors on the January decision dates only (one observation per year, non-overlapping targets); classical OLS standard error; one-sided p from Student t with n-k degrees of freedom. The single C = 1 January is absorbed by the C intercept."
+    },
+    {
+      "id": "J17",
+      "topic": "most conservative",
+      "choice": "Largest one-sided p (smallest t) among Newey-West, Hodrick 1B and January. The t-statistic compared with 3.0 is that smallest t. In leave-one-cycle-out the January regression enters only if it has at least 3 residual degrees of freedom."
+    },
+    {
+      "id": "J18",
+      "topic": "Stambaugh / IVX",
+      "choice": "Trigger evaluated on the AR(1) coefficient of standardized W at the quarterly decision dates. It is well below 0.9 (value in metrics.json), so neither correction is computed; the code would flag the branch as required-but-not-implemented if it were triggered."
+    },
+    {
+      "id": "J19",
+      "topic": "subperiod estimates",
+      "choice": "OLS point estimate of b on the C = 0 dates of each subperiod with the full baseline (C intercept dropped because C = 0; full-sample CP-type factor). Subperiods are by decision-date calendar year. 1990-2007 has data only from 2003. A no-controls estimate is reported as secondary."
+    },
+    {
+      "id": "J20",
+      "topic": "leave-one-cycle-out",
+      "choice": "Delete the decision dates that fall inside a cycle (by origin date), then redo the full-sample b tests and the whole walk-forward on the retained dates (training windows also exclude the deleted dates; first-origin rule re-applied; HAC lags and Hodrick grouping use calendar quarters so gaps are respected). 'Survives' = b > 0 and most conservative one-sided p < 0.05 and, when at least 8 OOS origins remain, OOS R-squared > 0. Sign-only survival is also reported. Cycles with no sample origins (before 2003) delete nothing."
+    },
+    {
+      "id": "J21",
+      "topic": "Holm across the registry",
+      "choice": "Only the number of registry rows is read (id column). Without the other rows' p-values Holm can be decided only at the extremes: p >= 0.05 fails at any rank; p < 0.05/m passes at any rank; otherwise indeterminate."
+    },
+    {
+      "id": "J22",
+      "topic": "minimum detectable effect",
+      "choice": "Simulation on the realized design (regressors, release timing, training windows, per-window CP-type factor), 5000 draws, common random numbers across effect sizes. DGP: rx12* = b W(1-C) + sum of four iid quarterly normal shocks (MA(3) overlap), shock scale from the residual SD of the baseline-only regression (W not involved). Detection = OOS R-squared > 0 and Clark-West p < 0.05; MDE = smallest true b with 80 percent power, reported as b, as the population incremental R-squared and as the mean/median realized OOS R-squared at that b. The lagged-rx12 regressor is held at its realized values. Power for the joint criterion with the conservative b test is also reported. Written to mde.json before the test statistics are computed."
+    },
+    {
+      "id": "J23",
+      "topic": "sample end",
+      "choice": "Origins through 2022-10-31; the last target is realized on 2023-10-31. No data line dated 2024-01-01 or later is parsed (loaders skip on the date key and count; the stored files already end in 2023)."
+    }
+  ],
+  "sequence": [
+    {
+      "step": "start",
+      "utc": "2026-12-16T18:28:42+00:00"
+    },
+    {
+      "step": "preconditions.json and panel.csv written",
+      "utc": "2026-12-16T18:28:46+00:00"
+    },
+    {
+      "step": "mde.json written (before any test statistic is computed)",
+      "utc": "2026-12-16T18:28:50+00:00"
+    },
+    {
+      "step": "registered test computed",
+      "utc": "2026-12-16T18:28:51+00:00"
+    },
+    {
+      "step": "sensitivities computed; metrics.json written",
+      "utc": "2026-12-16T18:29:05+00:00"
+    }
+  ]
+}
