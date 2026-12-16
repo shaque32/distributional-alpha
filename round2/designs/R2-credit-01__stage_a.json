@@ -1,0 +1,93 @@
+{
+ "card_id": "R2-credit-01",
+ "test_id": "R2-credit-01:stage_a",
+ "plausible_oos_r2": 0.03,
+ "plausible_justification": "No published study reports the out-of-sample increment of a rent-minus-pay measure for charge-off rates, so the figure is bounded from studies of what a whole macro information set achieves. (1) Kim and Son (2023, MPRA 116880, Table A4): for the average consumer-loan net charge-off rate of all U.S. bank holding companies, one quarter ahead, recursive out-of-sample forecasts from an autoregression augmented with latent factors from 237 macro series have root mean square prediction errors of 0.937 to 1.004 times the random walk's (0.954 with one partial-least-squares factor), while the plain aut",
+ "design": {
+  "n_origins": 153,
+  "first_test": 40,
+  "horizon": 1,
+  "predictor_ar1": 0.9111,
+  "nonoverlap_step": 1,
+  "n_baseline": 3,
+  "baseline_ar1": 0.673,
+  "baseline_r2": 0.0931,
+  "cycles": [
+   [
+    40,
+    62
+   ],
+   [
+    62,
+    75
+   ],
+   [
+    75,
+    88
+   ],
+   [
+    88,
+    121
+   ],
+   [
+    121,
+    136
+   ],
+   [
+    136,
+    146
+   ],
+   [
+    146,
+    153
+   ]
+  ],
+  "cycle_names": [
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    51
+   ],
+   [
+    51,
+    102
+   ],
+   [
+    102,
+    153
+   ]
+  ],
+  "subperiod_names": [
+   "1985-09..1998-03",
+   "1998-06..2010-12",
+   "2011-03..2023-09"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1985-09-20..2023-09-20 (quarterly)",
+  "horizon_months": 3,
+  "first_test_rule": "40 quarters",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "d12u",
+   "real_pay"
+  ],
+  "spanning_terms_dropped": [
+   "lagged one-quarter charge-off change (series not loaded before Gate 1)"
+  ],
+  "spanning_obs": 153,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "card_id": "R2-fiscal_inflation-01",
+ "test_id": "R2-fiscal_inflation-01:stage_a",
+ "plausible_oos_r2": 0.03,
+ "plausible_justification": "No published out-of-sample test of the Census rental vacancy rate as a predictor of CPI rent inflation was found in this wave; that is stated as a gap, not papered over. The value is bracketed from comparable published predictors. Lower bracket, about zero: Stock and Watson (NBER w14322) find activity-based inflation forecasts \"sometimes better than and sometimes worse than a good (not naive) univariate benchmark\"; their building-permits forecast of CPI inflation has relative RMSE against the UC-SV benchmark of 0.79 (1977-84), 1.12 (1985-92), 1.14 (1993-2000) and 1.75 (2001-07) (Table 1, recur",
+ "design": {
+  "n_origins": 749,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.9754,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.8903,
+  "baseline_r2": 0.0762,
+  "cycles": [
+   [
+    115,
+    167
+   ],
+   [
+    167,
+    231
+   ],
+   [
+    231,
+    259
+   ],
+   [
+    259,
+    349
+   ],
+   [
+    349,
+    392
+   ],
+   [
+    392,
+    410
+   ],
+   [
+    410,
+    475
+   ],
+   [
+    475,
+    517
+   ],
+   [
+    517,
+    556
+   ],
+   [
+    556,
+    655
+   ],
+   [
+    655,
+    697
+   ],
+   [
+    697,
+    730
+   ],
+   [
+    730,
+    749
+   ]
+  ],
+  "cycle_names": [
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    199
+   ],
+   [
+    199,
+    464
+   ],
+   [
+    464,
+    748
+   ]
+  ],
+  "subperiod_names": [
+   "1961-05..1977-12",
+   "1978-01..1999-12",
+   "2000-01..2023-09"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1961-05-31..2023-10-31 (monthly)",
+  "horizon_months": 3,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "lag_target",
+   "catch_up_gap",
+   "d12u"
+  ],
+  "spanning_terms_dropped": [],
+  "spanning_obs": 749,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}

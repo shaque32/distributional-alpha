@@ -1,0 +1,57 @@
+{
+ "card_id": "R2-fiscal_inflation-02",
+ "test_id": "R2-fiscal_inflation-02:stage_a",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "No published out-of-sample forecast evaluation of a means-tested transfer flow for inflation was found. What is verified: micro evidence that recipients spend quickly (Parker, Souleles, Johnson and McClelland: \"about 12-30%\" of 2008 payments on nondurables and \"about 50-90%\" in total in the quarter of receipt); one macro estimate, for the single 2020 to 2021 episode this seed may not lean on, that US income transfers \"may have contributed to an increase in inflation of about 3 percentage points\" by 2021 Q4 with \"considerable uncertainty\"; and Stock and Watson's finding that activity-based infl",
+ "design": {
+  "n_origins": 202,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.9,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.9,
+  "baseline_r2": 0.0,
+  "cycles": [
+   [
+    107,
+    149
+   ],
+   [
+    150,
+    181
+   ],
+   [
+    182,
+    202
+   ]
+  ],
+  "cycle_names": [
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    107
+   ],
+   [
+    107,
+    202
+   ]
+  ],
+  "subperiod_names": [
+   "2007-01..2015-11",
+   "2015-12..2023-10"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "director, round2 R3 (src/round2/designs.py not applicable)",
+  "reads_targets": false,
+  "note": "Daily Treasury Statement not loaded (both card adversaries reject the card; loading it would not change the sample size). predictor_ar1 0.9 and baseline_r2 0 are ASSUMED design parameters, not measurements; both favour passing for a 12-month growth rate of a 3-month sum. The MDE is driven by the 202 monthly origins from 2007.",
+  "decision_dates": "2007-01..2023-10 monthly, second business day",
+  "first_test_rule": "120 months"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "card_id": "R2-rates-02",
+ "test_id": "R2-rates-02:stage_b",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "Published out-of-sample evidence for one-month excess returns on the 2-year Treasury, built from the same GSW curve: Gargano, Pettenuzzo and Timmermann (working-paper version, Table 3 Panel A, evaluation 1990-2011, benchmark with a recursive intercept only) report R2 of 0.09 percent (forward spread), -1.72 percent (Cochrane-Piazzesi) and -0.40 percent (Ludvigson-Ng macro factor) for OLS, and 0.81, 0.36 and 4.59 percent for their Bayesian linear model. Ghysels, Horan and Moench (Table 6, 12-month returns on the 2-year note, 1995-2006) find a mean-squared-error ratio of 0.95 against a constant a",
+ "design": {
+  "n_origins": 645,
+  "first_test": 120,
+  "horizon": 1,
+  "predictor_ar1": 0.9627,
+  "nonoverlap_step": 1,
+  "n_baseline": 3,
+  "baseline_ar1": 0.99,
+  "baseline_r2": 0.0147,
+  "cycles": [
+   [
+    62,
+    126
+   ],
+   [
+    126,
+    154
+   ],
+   [
+    154,
+    244
+   ],
+   [
+    244,
+    287
+   ],
+   [
+    287,
+    305
+   ],
+   [
+    305,
+    370
+   ],
+   [
+    370,
+    412
+   ],
+   [
+    412,
+    451
+   ],
+   [
+    451,
+    550
+   ],
+   [
+    550,
+    592
+   ],
+   [
+    592,
+    625
+   ],
+   [
+    625,
+    645
+   ]
+  ],
+  "cycle_names": [
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    166
+   ],
+   [
+    166,
+    407
+   ],
+   [
+    407,
+    645
+   ]
+  ],
+  "subperiod_names": [
+   "1970-02..1983-12",
+   "1984-01..2003-12",
+   "2004-01..2023-10"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1970-03-31..2023-10-31 (monthly)",
+  "horizon_months": 1,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "macro_core12"
+  ],
+  "spanning_terms_dropped": [
+   "lagged 1-month excess return",
+   "GSW slope"
+  ],
+  "spanning_obs": 645,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}
