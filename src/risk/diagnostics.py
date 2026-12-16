@@ -19,7 +19,8 @@ import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-STATE_COLS = ["slope_2y_3m", "lag_rx12", "cp", "ur", "cpi_g12", "core_g12", "payroll_g12", "f1", "C", "K"]
+STATE_COLS = ["slope_2y_3m", "lag_rx12", "cp", "ur", "cpi_g12", "core_g12", "payroll_g12", "f1", "C", "K", "energy_g12",
+              "gap_x_K", "med_wage_g4"]
 
 
 def _latest(exp: str) -> Path | None:
