@@ -1,7 +1,8 @@
 """Entry point for every recorded result: python -m src.run experiments/<id>/config.yaml (spec section 10).
 
 Run contract (Wave 0, with the Wave 4 precondition gate): refuse on a dirty git tree; run tests/test_leakage.py and
-tests/test_known_answer.py and refuse if they fail; run steps 1 to 4 below (prepare(): no target value) and, if a
+tests/test_known_answer.py and refuse if they fail, and the filled-in tests/test_known_answer_published.py and
+tests/test_schema_contracts.py, refusing if any fails or skips (decision 18); run steps 1 to 4 below (prepare(): no target value) and, if a
 confirmatory config's card preconditions are not all met, record the stop under experiments/<id>/precondition_checks/
 without counting a trial and stop; otherwise create experiments/<id>/runs/<UTC timestamp>/; increment the trial
 counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
@@ -1276,6 +1277,11 @@ def _compare(a: dict, b: dict) -> dict:
     return out
 
 
+PRE_RUN_TESTS = ("tests/test_leakage.py", "tests/test_known_answer.py")
+# Filled-in versions of the two protected placeholders (director decision 18); run strictly, a skip is a failure.
+STRICT_PRE_RUN_TESTS = ("tests/test_known_answer_published.py", "tests/test_schema_contracts.py")
+
+
 def reproduce(ident: str, fetch: bool = False, root: Path = ROOT, tol: float = 1e-9) -> int:
     from src.conductor.common import head_sha, tree_is_dirty
     from src.ingestion import registry
@@ -1373,9 +1379,15 @@ def main(argv: list[str]) -> int:
     if problems:
         print("preflight refused (no trial counted): " + "; ".join(problems), file=sys.stderr)
         return 1
-    tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_leakage.py", "tests/test_known_answer.py"], cwd=ROOT)
+    tests = subprocess.run([sys.executable, "-m", "pytest", "-q", *PRE_RUN_TESTS], cwd=ROOT)
     if tests.returncode != 0:
         print("leakage or known-answer tests failed; run not recorded", file=sys.stderr)
+        return 1
+    # director decision 18: the filled-in published-value and schema-contract tests may not skip
+    strict = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rs", "-o", "addopts=", *STRICT_PRE_RUN_TESTS],
+                            cwd=ROOT, capture_output=True, text=True)
+    if strict.returncode != 0 or "SKIPPED" in strict.stdout or " skipped" in strict.stdout:
+        print("published known-answer or schema-contract tests failed or skipped; run not recorded", file=sys.stderr)
         return 1
     # steps 1 to 4 (features, preconditions, design, MDE; no target value) run before the trial counter moves
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
