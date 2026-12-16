@@ -1,0 +1,9 @@
+$ uv run pytest -q -rs -o addopts=   # pyproject addopts is -q; overriding it keeps one -q so the summary line prints (with -q -q it is suppressed)
+# 2026-12-16T03:14:02Z  git HEAD cdf3797 + uncommitted builder changes
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+........................................................................ [ 29%]
+........................................................................ [ 59%]
+........................................................................ [ 89%]
+.........................                                                [100%]
+241 passed in 323.14s (0:05:23)
+# exit status: 0
