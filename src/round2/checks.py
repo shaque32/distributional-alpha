@@ -44,12 +44,14 @@ def closed_hypothesis_check(card: dict, closed: list[dict] | None = None) -> dic
         out["reasons"].append("round2.predictor_concept, target_concept and horizon_months are required")
         return out
     for c in closed:
-        same_p, same_t, same_h = pc == c["predictor_concept"], tc == c["target_concept"], int(h) == int(c["horizon_months"])
-        if same_p and same_t and same_h:
+        concept_match = pc == c["predictor_concept"] or pc in c.get("related_predictor_concepts", [])
+        same_p, same_t, same_h = concept_match, tc == c["target_concept"], int(h) == int(c["horizon_months"])
+        reversed_of_this = str(r2.get("reversed_sign_of") or "") == str(c["id"]).split(" ")[0]
+        if same_p and same_t and same_h and not reversed_of_this:
             out["refused"] = True
             out["reasons"].append(f"re-parameterisation of closed test {c['id']} (same predictor concept, target "
                                   "concept and horizon)")
-        elif same_p or (pc in c.get("related_predictor_concepts", [])):
+        elif same_p:
             out["flags"].append(f"shares the predictor concept of closed test {c['id']}: adversaries must rule on "
                                 "re-parameterisation")
         elif same_t and same_h:
@@ -75,9 +77,18 @@ def _r2(y: np.ndarray, X: np.ndarray) -> float:
     return float(1 - u @ u / np.sum((y - y.mean()) ** 2))
 
 
-def spanning(pred: pd.Series, core: pd.DataFrame, full: pd.DataFrame | None = None) -> dict:
-    """R-squared of the predictor on the core (and full) baseline over common development decision dates.
-    Full-baseline R-squared above 0.5 requires a registered residualised predictor (spec v4 section 5.3)."""
+def spanning(pred: pd.Series, core: pd.DataFrame, full: pd.DataFrame | None = None,
+             target_derived: tuple = ("lag_target", "lag_rx", "rx", "lag_y")) -> dict:
+    """R-squared of the predictor on the NON-TARGET core (and full) baseline terms over common development decision
+    dates. Full-baseline R-squared above 0.5 requires a registered residualised predictor (spec v4 section 5.3).
+    Target-derived columns (the lagged target) are refused: regressing on them would read realized returns,
+    including the untouched segment, before the test (audit R0 finding 4)."""
+    for df in (core, full):
+        if df is None:
+            continue
+        bad = [c for c in df.columns if str(c).startswith(tuple(target_derived))]
+        if bad:
+            raise ValueError(f"spanning: target-derived baseline columns refused: {bad}")
     df = pd.concat([pred.rename("_x"), core.add_prefix("core_")], axis=1).dropna()
     out = {"n": int(len(df)), "core_terms": list(core.columns),
            "core_r2": _r2(df["_x"].to_numpy(), df.filter(like="core_").to_numpy())}
@@ -151,7 +162,7 @@ def touched_target_windows(root: Path = ROOT) -> dict:
             df = pd.read_parquet(f) if f.endswith(".parquet") else pd.read_csv(f)
         except Exception:
             continue
-        tcols = [c for c in df.columns if str(c).startswith(("rx", "lag_rx"))]
+        tcols = [c for c in df.columns if str(c).startswith(("rx", "lag_rx", "arx", "avg_rx"))]
         if not tcols:
             continue
         if "date" in df.columns:
@@ -163,21 +174,22 @@ def touched_target_windows(root: Path = ROOT) -> dict:
         idx = pd.DatetimeIndex(idx)
         h = 12
         for c in tcols:
-            m = __import__("re").search(r"rx(\d+)", str(c))
-            hh = int(m.group(1)) if m else h
+            hh = h          # Round 1 targets were all 12-month returns (rx2..rx5 name maturities, not horizons)
             ok = df[c].notna().to_numpy()
             if not ok.any():
                 continue
             d0, d1 = idx[ok].min(), idx[ok].max()
-            back = hh if str(c).startswith("lag_") else 0
+            back = hh if (str(c).startswith("lag_") or str(c).endswith("_lag")) else 0
             rows.append({"file": str(Path(f).relative_to(root)), "column": str(c), "first_origin": str(d0.date()),
                          "last_origin": str(d1.date()), "horizon_months": hh,
                          "window_start": str((d0 - pd.DateOffset(months=back)).date()),
                          "window_end": str((d1 + pd.DateOffset(months=0 if back else hh)).date())})
-    if not rows:
-        return {"rows": [], "earliest_window_start": None}
-    return {"rows": rows, "earliest_window_start": min(r["window_start"] for r in rows),
-            "latest_window_end": max(r["window_end"] for r in rows), "files_scanned": len(files)}
+    reg = yaml.safe_load((root / "round2/round1_target_loads.yaml").read_text())["loads"]
+    starts = [r["window_start"] for r in rows] + [str(x["earliest_window_start"]) for x in reg]
+    return {"rows": rows, "register": reg, "earliest_window_start": min(starts),
+            "latest_window_end": max((r["window_end"] for r in rows), default=None), "files_scanned": len(files),
+            "note": "rx<n> columns in Round 1 features are 12-month returns at maturity n; the register covers loads "
+                    "that saved files do not show"}
 
 
 def untouched_segment_ok(card_segment_end: str, root: Path = ROOT) -> dict:

@@ -37,7 +37,7 @@ def _loop_walk_forward(y, Xr, Xu, d, include):
 def _design(**kw):
     base = dict(n_origins=150, first_test=50, horizon=3, predictor_ar1=0.8, n_baseline=2, baseline_ar1=0.7,
                 baseline_r2=0.2, cycles=((60, 80), (100, 125)), subperiods=((0, 75), (75, 150)), family_size=3,
-                ivx=False)
+                ivx=False, nonoverlap_step=3)
     base.update(kw)
     return R2Design(**base)
 
@@ -105,7 +105,7 @@ def test_planted_effect_detected_at_simulated_rate():
     """Clark-West clause at a planted effect: the vectorized rate equals an independent loop simulation's rate within
     Monte Carlo error (fresh draws, loop walk-forward, audited clark_west)."""
     d = _design(n_origins=120, first_test=40, horizon=1, cycles=(), subperiods=(), n_baseline=1, baseline_r2=0.0,
-                predictor_ar1=0.5, family_size=1)
+                predictor_ar1=0.5, family_size=2, nonoverlap_step=1)
     planted = 0.08
     sim = FullThresholdSim(d, n_sims=600, seed=5)
     m = effect_map(d)
@@ -125,22 +125,57 @@ def test_planted_effect_detected_at_simulated_rate():
     assert abs(rate_vec - rate_loop) < 3.5 * se
 
 
-def test_null_size_of_full_threshold():
+def test_null_size_of_full_threshold_on_fresh_draws():
+    """Critical values sized on one set of draws keep the null rejection rate at the Holm level on FRESH draws."""
     d = _design(n_origins=200, first_test=60)
-    sim = FullThresholdSim(d, n_sims=600, seed=8)
-    c = sim.clauses(0.0)
+    sized = FullThresholdSim(d, n_sims=1500, seed=8)
+    fresh = FullThresholdSim(d, n_sims=1500, seed=9)
+    fresh.crit = sized.crit
+    c = fresh.clauses(0.0)
     level = d.alpha / d.family_size
-    assert c["all"].mean() <= level + 3 * math.sqrt(level * (1 - level) / 600)
-    assert c["wf_cw"].mean() <= level + 3 * math.sqrt(level * (1 - level) / 600)
+    assert c["all"].mean() <= level + 3 * math.sqrt(level * (1 - level) / 1500)
+    assert c["wf_cw"].mean() <= level + 3 * math.sqrt(level * (1 - level) / 1500)
 
 
-def test_power_gate_reports_mde_and_equivalence_bound():
+def test_critical_value_matches_real_size_adjusted_p():
+    """A t just above the simulated critical value has size_adjusted_cw_p p_conservative < alpha; just below, not."""
+    from src.evaluation.inference import size_adjusted_cw_p
+    d = _design(n_origins=200, first_test=60)
+    sim = FullThresholdSim(d, n_sims=800, seed=4)
+    t0, _ = sim._cw("full", 0.0)
+    crit = sim.crit["full"]["used"]
+    a = d.alpha / d.family_size
+    assert size_adjusted_cw_p(crit + 1e-9, t0, a)["p_conservative"] < a
+    assert size_adjusted_cw_p(crit - 1e-6, t0, a)["p_conservative"] >= a or crit == sim.crit["full"]["nominal"]
+
+
+def test_full_baseline_clause_lowers_power():
+    base = _design(n_origins=240, first_test=80)
+    with_full = _design(n_origins=240, first_test=80, n_full_extra=6, full_extra_r2=0.3)
+    m = effect_map(base)
+    b = beta_for(0.08, m)
+    assert FullThresholdSim(base, n_sims=200, seed=2).clauses(b)["full_baseline"].all()
+    c = FullThresholdSim(with_full, n_sims=300, seed=2).clauses(b)
+    assert c["full_baseline"].mean() < 1.0          # the clause binds
+    assert c["all"].mean() <= (c["wf_cw"] & c["coef_t3"] & c["subperiods"] & c["loco"]).mean()
+
+
+def test_loco_deletes_target_windows_and_reapplies_first_origin_rule():
+    from src.round2.power import first_scored
+    d = _design(n_origins=150, first_test=50, cycles=((10, 30),))
+    sim = FullThresholdSim(d, n_sims=10, seed=1, batch=10)
+    m = sim.masks["cycle_0"]
+    assert not m[10 - d.horizon + 1] and m[10 - d.horizon]
+    assert first_scored(d, m) > d.first_test
+
+
+def test_power_gate_mde_is_where_power_crosses_target():
     d = _design(n_origins=200, first_test=60)
     g = power_gate(d, plausible_oos_r2=0.01, n_sims=200, grid=[0.05, 0.2, 0.5, 0.9], tol=0.05)
-    assert g["mde_reached"] in (True, False)
     if g["mde_reached"]:
-        assert g["equivalence_bound_incremental_population_r2"] == g["mde_incremental_population_r2"]
-    assert g["passes_power_gate"] == (g["power_at_plausible"] is not None and g["power_at_plausible"] >= 0.8)
+        assert g["mde"]["power_all"] >= g["power_target_mc_adjusted"]
+        below = [r for r in g["scanned"] if r["incremental_population_r2"] < g["mde_incremental_population_r2"] - 0.05]
+        assert all(r["power_all"] < g["power_target_mc_adjusted"] for r in below)
 
 
 def test_core_baseline_cap():

@@ -34,10 +34,10 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 from scipy import stats
 
-from src.evaluation.inference import _bartlett_weights, _cw_t, ivx_wald
+from src.evaluation.inference import _bartlett_weights, _cw_t, ivx_wald, stambaugh_bias_correction
 
 GRID = [0.0025, 0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
-CLAUSES = ("wf_cw", "coef_t3", "subperiods", "loco")
+CLAUSES = ("wf_cw", "coef_t3", "subperiods", "loco", "full_baseline")
 
 
 @dataclass
@@ -46,12 +46,20 @@ class R2Design:
     first_test: int                # grid position of the first scored origin (registered first-origin rule)
     horizon: int                   # target horizon in origin periods
     predictor_ar1: float
+    nonoverlap_step: int           # REQUIRED: spacing of the non-overlapping regression; the Round 2 runner
+                                   # (src/round2/engine.py) uses the same value from the registered card
     n_baseline: int = 3            # core baseline terms besides the constant (spec v4 section 5.4: at most three)
     baseline_ar1: float = 0.9
     baseline_r2: float = 0.0       # spanning: population R-squared of the predictor on the core baseline
-    cycles: tuple = ()             # LOCO deletions: (start, end) grid positions, end exclusive
+    cycles: tuple = ()             # LOCO cycles: (start, end) grid positions, end exclusive; every origin whose
+                                   # target window [t, t + h) meets the cycle is deleted (run.py drop="window")
     subperiods: tuple = ()         # sign-stability subperiods: (start, end) grid positions, end exclusive
-    family_size: int = 3           # Holm family the hypothesis will face (all confirmatory tests ever registered)
+    family_size: int = 5           # Holm family Round 2 will face: C1 and C2 plus at most three Round 2 tests
+    n_full_extra: int = 0          # full-baseline terms beyond the core (the Round 1 control set, robustness clause)
+    full_extra_ar1: float = 0.9
+    full_extra_r2: float = 0.0     # population R-squared of the predictor on the extra full-baseline terms
+    min_train: int | None = None   # first-origin rule: scored origins need >= min_train included training origins
+                                   # (None: the full design's first_test fixes it, deletions re-apply that count)
     alpha: float = 0.05
     t_promotion: float = 3.0
     innov_corr: float = 0.0
@@ -62,6 +70,10 @@ class R2Design:
     notes: dict = field(default_factory=dict)
 
     def validate(self) -> None:
+        if int(self.nonoverlap_step) < self.horizon:
+            raise ValueError("nonoverlap_step must be >= horizon (targets must not overlap)")
+        if self.family_size < 2:
+            raise ValueError("family_size: the Holm family includes C1 and C2, so at least 2")
         if self.n_baseline > 3:
             raise ValueError("core baseline: at most three terms (spec v4 section 5.4)")
         if not (0 < self.first_test < self.n_origins):
@@ -123,15 +135,41 @@ def simulate_panel(d: R2Design, rng: np.random.Generator, S: int) -> dict:
         cols += [B[:, :, j] for j in range(d.n_baseline)]
     Xr = np.stack(cols, axis=2)
     Xu = np.concatenate([Xr, x[:, :N, None]], axis=2)
-    return {"x": x[:, :N], "x_ext": x, "z": z, "e": e, "eps": eps[:, :N + h], "Xr": Xr, "Xu": Xu}
+    out = {"x": x[:, :N], "x_ext": x, "z": z, "e": e, "eps": eps[:, :N + h], "Xr": Xr, "Xu": Xu}
+    if d.n_full_extra:
+        rf = d.full_extra_ar1
+        vf = rng.standard_normal((S, N, d.n_full_extra))
+        F = np.empty_like(vf)
+        F[:, 0] = vf[:, 0] / math.sqrt(1 - rf ** 2)
+        for i in range(1, N):
+            F[:, i] = rf * F[:, i - 1] + vf[:, i]
+        if d.full_extra_r2 > 0:
+            c = math.sqrt(d.full_extra_r2)
+            sx, sf = 1 / math.sqrt(1 - rho ** 2), 1 / math.sqrt(1 - rf ** 2)
+            F[:, :, 0] = c * sf * x[:, :N] / sx + math.sqrt(1 - c ** 2) * F[:, :, 0]
+        XrF = np.concatenate([Xr, F], axis=2)
+        out.update({"XrF": XrF, "XuF": np.concatenate([XrF, x[:, :N, None]], axis=2)})
+    return out
 
 
-def _wf_pieces(P: dict, d: R2Design, include: np.ndarray):
+def first_scored(d: R2Design, include: np.ndarray) -> int:
+    """First-origin rule re-applied to a reduced design: the first included origin t >= first_test whose training
+    prefix (included origins s <= t - h - 1) holds at least min_train origins (default: the full design's count)."""
+    need = d.min_train if d.min_train is not None else d.first_test - d.horizon
+    cum = np.concatenate([[0], np.cumsum(include.astype(int))])
+    for t in range(d.first_test, d.n_origins):
+        if include[t] and t - d.horizon >= 0 and cum[t - d.horizon] >= need:
+            return t
+    raise ValueError("no scored origin")
+
+
+def _wf_pieces(P: dict, d: R2Design, include: np.ndarray, panels=("Xu", "Xr")):
     """Walk-forward forecast loadings for the inclusion mask (excluded origins neither train nor score but keep
     their place in time). Returns (pieces for inference._cw_t, scored grid positions)."""
     N, h = d.n_origins, d.horizon
-    pos = np.arange(d.first_test, N)
-    pos = pos[include[d.first_test:]]
+    f0 = first_scored(d, include)
+    pos = np.arange(f0, N)
+    pos = pos[include[f0:]]
     last = pos - h - 1                          # training origins s <= t - h - 1
     w = include.astype(float)[None, :, None]
     z, e = P["z"], P["e"]
@@ -146,8 +184,8 @@ def _wf_pieces(P: dict, d: R2Design, include: np.ndarray):
         Xt = Xm[:, pos]
         return np.einsum("spk,spk->sp", Xt, G[..., 0]), np.einsum("spk,spk->sp", Xt, G[..., 1])
 
-    a_u, c_u = loadings(P["Xu"])
-    a_r, c_r = loadings(P["Xr"])
+    a_u, c_u = loadings(P[panels[0]])
+    a_r, c_r = loadings(P[panels[1]])
     return (z[:, pos], e[:, pos], a_u, c_u, a_r, c_r), pos
 
 
@@ -189,7 +227,7 @@ def _coef_pvalues(P: dict, d: R2Design, b: float, ivx_ok: bool = True) -> dict:
         covh = np.einsum("skl,slm,smn->skn", bread, np.einsum("snk,snl->skl", gh, gh), bread)
         p["hodrick_1b"] = stats.norm.sf(beta[:, -1] / np.sqrt(covh[:, -1, -1]))
     # non-overlapping regression, classic SE, Student t
-    sel = np.arange(d.nonoverlap_offset, N, h)
+    sel = np.arange(d.nonoverlap_offset, N, int(d.nonoverlap_step))
     Xs, ys = X[:, sel], y[:, sel]
     bs, us, brs = _ols_batch(Xs, ys)
     dof = sel.size - k
@@ -198,11 +236,14 @@ def _coef_pvalues(P: dict, d: R2Design, b: float, ivx_ok: bool = True) -> dict:
     if d.use_ivx and ivx_ok:
         r1 = b / h * P["x"] + P["eps"][:, :N]
         p["ivx"] = np.array([ivx_wald(r1[i], P["x"][i], horizon=h)["p_sign_positive"] for i in range(S)])
+        # Stambaugh bias-corrected sign (run.py _persistence): a corrected coefficient <= 0 counts as p = 1
+        bc = np.array([stambaugh_bias_correction(y[i], P["x"][i], h)["beta_corrected"] for i in range(S)])
+        p["stambaugh_sign"] = np.where(np.isfinite(bc) & (bc > 0), 0.0, 1.0)
     return p, beta[:, -1]
 
 
-def _segment_sign(P: dict, b: float, mask: np.ndarray) -> np.ndarray:
-    X, y = P["Xu"][:, mask], (b * P["z"] + P["e"])[:, mask]
+def _segment_sign(P: dict, b: float, mask: np.ndarray, panel: str = "Xu") -> np.ndarray:
+    X, y = P[panel][:, mask], (b * P["z"] + P["e"])[:, mask]
     beta, _, _ = _ols_batch(X, y)
     return beta[:, -1] > 0
 
@@ -220,8 +261,12 @@ class FullThresholdSim:
         names = d.cycle_names or tuple(f"cycle_{i}" for i in range(len(d.cycles)))
         for nm, (a, b) in zip(names, d.cycles):
             m = np.ones(N, bool)
-            m[a:b] = False
-            if m[d.first_test:].sum() < 12:
+            m[max(0, a - d.horizon + 1):b] = False      # every origin whose window [t, t + h) meets [a, b)
+            try:
+                f0 = first_scored(d, m)
+            except ValueError:
+                f0 = N
+            if m[f0:].sum() < 12:
                 raise ValueError(f"deleting {nm} leaves too few scored origins")
             self.masks[nm] = m
         self.batches = []
@@ -230,6 +275,8 @@ class FullThresholdSim:
             s = min(batch, left)
             P = simulate_panel(d, rng, s)
             wf = {nm: _wf_pieces(P, d, m) for nm, m in self.masks.items()}
+            if d.n_full_extra:
+                wf["_full_baseline"] = _wf_pieces(P, d, self.masks["full"], panels=("XuF", "XrF"))
             self.batches.append((P, wf))
             left -= s
         self.crit = {}
@@ -238,6 +285,7 @@ class FullThresholdSim:
             t0, r0 = self._cw(nm, 0.0)
             level = a_full if nm == "full" else d.alpha
             self.crit[nm] = _size_adjusted_crit(t0, r0, level)
+        self.crit["full"]["holm_family_size"] = d.family_size
         self._ivx_cache: dict = {}
 
     def _cw(self, nm: str, b: float):
@@ -280,20 +328,27 @@ class FullThresholdSim:
             loco &= ok
         out["loco"] = loco
         out["loco_by_cycle"] = per
-        out["all"] = out["wf_cw"] & out["coef_t3"] & out["subperiods"] & out["loco"]
+        if d.n_full_extra:
+            t, r = self._cw("_full_baseline", b)
+            fb = (r >= 0) & np.concatenate([_segment_sign(P, b, self.masks["full"], "XuF") for P, _ in self.batches])
+        else:
+            fb = np.ones(self.n_sims, bool)
+        out["full_baseline"] = fb
+        out["all"] = out["wf_cw"] & out["coef_t3"] & out["subperiods"] & out["loco"] & out["full_baseline"]
         return out
 
 
 def _size_adjusted_crit(t0: np.ndarray, r0: np.ndarray, alpha: float) -> dict:
+    """As inference.size_adjusted_cw_p: p = max(normal p, (1 + #{t0 >= t}) / (1 + n)) over ALL null draws, so the
+    critical value is the smallest t with both p's below alpha (never below the nominal value)."""
     nominal = float(stats.norm.isf(alpha))
-    det = np.isfinite(t0) & (np.nan_to_num(t0, nan=-np.inf) > nominal) & (r0 > 0)
-    size_nom = float(det.mean())
-    crit = nominal
-    if size_nom > alpha:
-        elig = np.sort(t0[np.isfinite(t0) & (r0 > 0)])[::-1]
-        k = int(math.floor(alpha * t0.size))
-        if elig.size > k:
-            crit = max(nominal, float(elig[k]))
+    t0f = np.where(np.isfinite(t0), t0, -np.inf)
+    n = t0f.size
+    size_nom = float(np.mean(t0f > nominal))
+    srt = np.sort(t0f)[::-1]
+    # p_sim(t) < alpha  <=>  #{t0 >= t} < alpha (1 + n) - 1; take t just above the k-th largest null draw
+    k = int(math.ceil(alpha * (1 + n) - 1)) - 1
+    crit = np.inf if k < 0 else (nominal if k >= n else max(nominal, float(srt[k])))
     size_used = float((np.isfinite(t0) & (np.nan_to_num(t0, nan=-np.inf) > crit) & (r0 > 0)).mean())
     return {"alpha": alpha, "nominal": nominal, "used": crit, "size_nominal": size_nom, "size_used": size_used,
             "size_adjusted": crit > nominal}
@@ -416,7 +471,10 @@ def power_gate(d: R2Design, plausible_oos_r2: float, power: float = 0.8, n_sims:
                 else:
                     c = mid
             plaus = at(c)
-    passes = bool(plaus is not None and "power_all" in plaus and plaus["power_all"] >= power)
+    # pass decision uses the same Monte Carlo margin as the MDE (audit R0 finding 10); also report the conservative
+    # bound: power at a POPULATION incremental R-squared equal to the plausible OOS R-squared (finding 11)
+    passes = bool(plaus is not None and "power_all" in plaus and plaus["power_all"] >= target)
+    conservative = None if plausible_oos_r2 is None or plausible_oos_r2 >= grid[-1] else at(float(plausible_oos_r2))
     return {
         "design": asdict(d), "n_sims": n_sims, "seed": seed, "power_target": power,
         "power_target_mc_adjusted": target, "mc_confidence": mc_confidence,
@@ -424,6 +482,8 @@ def power_gate(d: R2Design, plausible_oos_r2: float, power: float = 0.8, n_sims:
         "plausible_oos_r2": plausible_oos_r2, "at_plausible": plaus,
         "power_at_plausible": None if not plaus or "power_all" not in plaus else plaus["power_all"],
         "passes_power_gate": passes,
+        "pass_rule": "power at the plausible effect >= power_target_mc_adjusted",
+        "power_at_population_r2_equal_to_plausible": None if conservative is None else conservative["power_all"],
         "mde": mde, "mde_incremental_population_r2": None if mde is None else mde["incremental_population_r2"],
         "mde_median_oos_r2": None if mde is None else mde["median_oos_r2"],
         "mde_reached": mde is not None, "grid_top": grid[-1],

@@ -27,6 +27,27 @@ def test_shared_predictor_concept_needs_statement():
     assert not r["refused"] and r["flags"]
 
 
+def test_related_concept_same_target_and_horizon_refused():
+    r = closed_hypothesis_check(_card("low_wage_earnings_growth_gap", "treasury_zero_excess_return_2y_over_1y", 12,
+                                      reparameterisation_statement="x"))
+    assert r["refused"]
+
+
+def test_reversed_sign_c1_card_allowed_as_author_informed():
+    r = closed_hypothesis_check(_card("cps_low_decile_weekly_earnings_growth_gap",
+                                      "treasury_zero_excess_return_2y_over_1y", 12, reversed_sign_of="H-rates_front_end-01",
+                                      author_informed=True, reparameterisation_statement="ex-ante mechanism ..."))
+    assert not r["refused"]
+
+
+def test_spanning_refuses_target_derived_columns():
+    import pytest
+    idx = pd.date_range("1980-01-31", periods=50, freq="ME")
+    core = pd.DataFrame({"lag_target": np.arange(50.0), "slope": np.ones(50)}, index=idx)
+    with pytest.raises(ValueError):
+        spanning(pd.Series(np.arange(50.0), index=idx), core)
+
+
 def test_unrelated_card_passes_and_missing_fields_refused():
     assert not closed_hypothesis_check(_card("rent_over_pay_squeeze", "consumer_loan_charge_off_rate", 3))["refused"]
     assert closed_hypothesis_check({"round2": {}})["refused"]
@@ -83,6 +104,8 @@ def test_timing_requires_explanation_when_published_later():
 
 def test_round1_touched_windows_found():
     t = touched_target_windows()
-    assert t["earliest_window_start"] is not None
+    # the final C1 replication computed 12-month targets from 1985-01 decision dates with a one-year lagged target
+    assert t["earliest_window_start"] <= "1984-01-31"
+    assert not untouched_segment_ok("1988-12-31")["pass"]
     assert not untouched_segment_ok("2010-12-31")["pass"]
     assert untouched_segment_ok("1960-12-31")["pass"]
