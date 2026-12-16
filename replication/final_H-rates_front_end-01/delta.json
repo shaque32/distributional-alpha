@@ -1,0 +1,52 @@
+{
+  "hypothesis_id": "H-rates_front_end-01",
+  "original_run": "experiments/C1/runs/20261216T033935Z",
+  "final": "replication/final_H-rates_front_end-01",
+  "headline": {
+    "first_decision_date": {
+      "original": "2003-01-31",
+      "final": "2003-01-31"
+    },
+    "n_realized_origins": {
+      "original": 80,
+      "final": 80,
+      "delta": 0
+    },
+    "first_oos_origin": {
+      "original": "2013-04-30",
+      "final": "2013-01-31"
+    },
+    "n_oos": {
+      "original": 39,
+      "final": 40,
+      "delta": 1
+    },
+    "oos_r2": {
+      "original": -0.05917152798021319,
+      "final": -0.04130436834096374,
+      "delta": 0.017867159639249452,
+      "same_sign": true
+    },
+    "clark_west_p": {
+      "original": 0.8877293885560762,
+      "final": 0.7616973159025879,
+      "delta": -0.12603207265348826
+    },
+    "b": {
+      "original": -0.2360249604415428,
+      "final": -0.21809164219378585,
+      "delta": 0.017933318247756957,
+      "same_sign": true
+    },
+    "se_b_newey_west": {
+      "original": 0.12291962890935168,
+      "final": 0.12901929756267447,
+      "delta": 0.006099668653322787
+    },
+    "verdict": {
+      "original": "fail",
+      "final": "fail"
+    }
+  },
+  "verdicts_agree": true
+}

@@ -1,0 +1,79 @@
+{
+  "all_ok": true,
+  "checks": {
+    "t_sf(1.8331129, 9) = 0.05": {
+      "recomputed": 0.05000000000020664,
+      "ok": true
+    },
+    "t_sf(2.2281389, 10) = 0.025": {
+      "recomputed": 0.025000000000904365,
+      "ok": true
+    },
+    "norm_sf(1.6448536) = 0.05": {
+      "recomputed": 0.05000000000000007,
+      "ok": true
+    },
+    "rx12 2003-01-31 from raw SVENY columns": {
+      "recomputed": 0.9058000000000002,
+      "panel": 0.9058000000000002,
+      "ok": true
+    },
+    "rx12 2022-10-31 from raw SVENY columns": {
+      "recomputed": -0.8846999999999996,
+      "panel": -0.8846999999999996,
+      "ok": true
+    },
+    "b_hat": {
+      "recomputed": -0.21809164219378563,
+      "metrics_json": -0.21809164219378585,
+      "abs_delta": 2.220446049250313e-16,
+      "ok": true
+    },
+    "se_b_newey_west": {
+      "recomputed": 0.1290192975626739,
+      "metrics_json": 0.12901929756267447,
+      "abs_delta": 5.551115123125783e-16,
+      "ok": true
+    },
+    "se_b_hodrick_1b": {
+      "recomputed": 0.15701096482018606,
+      "metrics_json": 0.15701096482018587,
+      "abs_delta": 1.942890293094024e-16,
+      "ok": true
+    },
+    "b_hat_january": {
+      "recomputed": 0.242456183322712,
+      "metrics_json": 0.24245618332271482,
+      "abs_delta": 2.831068712794149e-15,
+      "ok": true
+    },
+    "se_b_january": {
+      "recomputed": 0.2073784672720361,
+      "metrics_json": 0.20737846727203604,
+      "abs_delta": 5.551115123125783e-17,
+      "ok": true
+    },
+    "first_oos_origin": {
+      "recomputed": "2013-01-31",
+      "metrics_json": "2013-01-31",
+      "ok": true
+    },
+    "n_oos": {
+      "recomputed": 40,
+      "metrics_json": 40,
+      "ok": true
+    },
+    "oos_r2": {
+      "recomputed": -0.04130436834095974,
+      "metrics_json": -0.04130436834096374,
+      "abs_delta": 3.9968028886505635e-15,
+      "ok": true
+    },
+    "clark_west_stat": {
+      "recomputed": -0.7117729782438612,
+      "metrics_json": -0.7117729782439467,
+      "abs_delta": 8.548717289613705e-14,
+      "ok": true
+    }
+  }
+}

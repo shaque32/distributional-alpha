@@ -1,0 +1,99 @@
+{
+  "hypothesis_id": "H-fiscal_inflation-02",
+  "original_run": "experiments/C2/runs/20261216T034055Z",
+  "final": "replication/final_H-fiscal_inflation-02",
+  "headline": {
+    "first_decision_date": {
+      "original": "2001-04-30",
+      "final": "1994-01-31"
+    },
+    "n_realized_origins": {
+      "original": 87,
+      "final": 116,
+      "delta": 29
+    },
+    "first_oos_origin": {
+      "original": "2011-07-29",
+      "final": "2004-04-30"
+    },
+    "n_oos": {
+      "original": 46,
+      "final": 75,
+      "delta": 29
+    },
+    "oos_r2": {
+      "original": -0.191662775220925,
+      "final": -0.04444525797156018,
+      "delta": 0.14721751724936483,
+      "same_sign": true
+    },
+    "clark_west_p": {
+      "original": 0.8594371621669119,
+      "final": 0.13020028504493525,
+      "delta": -0.7292368771219766
+    },
+    "b": {
+      "original": -0.7946614347636403,
+      "final": 0.8621111875540952,
+      "delta": 1.6567726223177355,
+      "same_sign": false
+    },
+    "se_b_newey_west": {
+      "original": 0.6530623253800969,
+      "final": 0.9232178011825289,
+      "delta": 0.27015547580243204
+    },
+    "verdict": {
+      "original": "fail",
+      "final": "fail"
+    }
+  },
+  "alternative_reading": {
+    "first_decision_date": {
+      "original": "2001-04-30",
+      "final": "2001-04-30"
+    },
+    "n_realized_origins": {
+      "original": 87,
+      "final": 87,
+      "delta": 0
+    },
+    "first_oos_origin": {
+      "original": "2011-07-29",
+      "final": "2011-04-29"
+    },
+    "n_oos": {
+      "original": 46,
+      "final": 47,
+      "delta": 1
+    },
+    "oos_r2": {
+      "original": -0.191662775220925,
+      "final": -0.09320411996283728,
+      "delta": 0.09845865525808772,
+      "same_sign": true
+    },
+    "clark_west_p": {
+      "original": 0.8594371621669119,
+      "final": 0.7026276004306519,
+      "delta": -0.15680956173626004
+    },
+    "b": {
+      "original": -0.7946614347636403,
+      "final": -0.7392598345872277,
+      "delta": 0.0554016001764126,
+      "same_sign": true
+    },
+    "se_b_newey_west": {
+      "original": 0.6530623253800969,
+      "final": 0.6933190731099906,
+      "delta": 0.04025674772989374
+    },
+    "verdict": {
+      "original": "fail",
+      "final": "fail"
+    }
+  },
+  "like_for_like": "alternative_reading",
+  "verdicts_agree": true
+}
