@@ -11,6 +11,7 @@ import pytest
 import yaml
 
 from src.asof import as_of, validate_store
+from src.ingestion import bls_cps_earnings as E
 from src.ingestion import common as C
 from src.ingestion import guard
 from src.ingestion import release_calendar as RC
@@ -293,8 +294,11 @@ def test_first_print_check_archives_revised_values(tmp_path):
     tr = FakeTransport(world)
     ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(tr), now=NOW)
     store = ing.ingest()
-    assert ing.report["first_print_check"]["status"] == "revisions_found_first_prints_archived"
-    assert len(ing.report["first_print_check"]["mismatched"]) == 2
+    fpc = ing.report["first_print_check"]
+    assert fpc["status"] == "revisions_found_first_prints_archived"
+    assert len(fpc["mismatched"]) == 2 and fpc["hand_review"]["required"] is True      # decision 12: listed
+    assert all(x["archived_page"].startswith("data/raw/") for x in fpc["mismatched"])
+    assert fpc["mismatch_share"] < E.MAX_MISMATCH_SHARE and E.first_print_gate(fpc)[0]
     validate_store(store)
     for p in per:
         rows = store[(store["series_id"] == "LE_D1_USUAL_WEEKLY_EARNINGS") & (store["obs_date"] == p)]
@@ -303,6 +307,48 @@ def test_first_print_check_archives_revised_values(tmp_path):
         mid = first["available_at"] + pd.Timedelta(days=30)
         assert as_of(store, "LE_D1_USUAL_WEEKLY_EARNINGS", mid)[p] == world.series["LE_D1_USUAL_WEEKLY_EARNINGS"][p] - 5
         assert as_of(store, "LE_D1_USUAL_WEEKLY_EARNINGS", NOW)[p] == world.series["LE_D1_USUAL_WEEKLY_EARNINGS"][p]
+
+
+def test_first_print_check_is_parse_suspect_at_ten_percent_mismatches(tmp_path):
+    """Director decision 12 (audit R6): at 10 percent or more mismatches the parser is suspect, nothing from it is
+    stored and the gate fails closed (the earlier rule passed with up to half mismatching)."""
+    root = make_root(tmp_path)
+    world = World(seed=8)
+    periods = [p for p, _ in world.releases("wkyeng") if p < HOLDOUT - pd.DateOffset(months=3)]
+    for p in periods[: len(periods) // 4]:                            # one series in a quarter of the quarters
+        world.first_print_overrides[("LE_D1_USUAL_WEEKLY_EARNINGS", p)] = world.series[
+            "LE_D1_USUAL_WEEKLY_EARNINGS"][p] - 5
+    ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(FakeTransport(world)), now=NOW)
+    store = ing.ingest()
+    fpc = ing.report["first_print_check"]
+    assert fpc["status"] == "parse_suspect" and fpc["matched"] >= 0.5 * fpc["compared"]
+    assert fpc["mismatch_share"] >= E.MAX_MISMATCH_SHARE
+    assert "archived_first_print" not in set(store["available_at_rule"])
+    ok, why = E.first_print_gate(fpc)
+    assert ok is False and "parse_suspect" in why
+
+
+def test_ingest_report_records_the_store_rows_it_wrote(synthetic_world, tmp_path):
+    """Director decision 11 (audit R5): each BLS ingest report records the sha256 of its source's rows in the store; the
+    hash ignores row order, other sources and the parquet round trip, and sees any change to the source's rows. (The
+    recorded path is the store file of the latest rebuild, which in this session may be another test's rebuilt copy
+    with identical rows, as in a reproduction.)"""
+    root, world, tr = synthetic_world
+    store = C.read_store(root)
+    for s in BLS_SOURCES:
+        rep = json.loads((root / "data" / "store" / "reports" / s / "ingest_report.json").read_text())
+        assert rep["store"]["path"].endswith(".parquet") and rep["store"]["source"] == s
+        assert rep["store"]["source_rows_sha256"] == C.source_rows_sha256(store, s), s
+        assert rep["store"]["source_rows"] == int((store["source"] == s).sum())
+    h = C.source_rows_sha256(store, "BLS_CPI")
+    assert C.source_rows_sha256(store.sample(frac=1.0, random_state=0), "BLS_CPI") == h
+    assert C.source_rows_sha256(store[store["source"] == "BLS_CPI"], "BLS_CPI") == h
+    store.to_parquet(tmp_path / "s.parquet", index=False)
+    assert C.source_rows_sha256(pd.read_parquet(tmp_path / "s.parquet"), "BLS_CPI") == h
+    changed = store.copy()
+    i = changed.index[changed["source"] == "BLS_CPI"][0]
+    changed.loc[i, "available_at"] = changed.loc[i, "available_at"] + pd.Timedelta(microseconds=1)
+    assert C.source_rows_sha256(changed, "BLS_CPI") != h
 
 
 def test_h15_requires_configured_package_and_parses_ddp_csv(tmp_path):

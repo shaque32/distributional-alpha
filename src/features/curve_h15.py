@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from src.features.calendar import decision_ts, shift_decision_date
+from src.features.curve import LAG_RX12_ROW_TOLERANCE_DAYS, TARGET_ROW_TOLERANCE_DAYS
 from src.features.pit import PointInTime
 
 SER = {"3m": "H15_CMT_3M", 1: "H15_CMT_1Y", 2: "H15_CMT_2Y", 3: "H15_CMT_3Y", 5: "H15_CMT_5Y"}
@@ -32,7 +33,7 @@ def features_at(pit: PointInTime, date: pd.Timestamp, time_et: str = "16:00", lo
     out.update({"curve_date": e, "slope_2y_3m": r[2] - r["3m"], "f1": r[1], "f2": 2 * r[2] - r[1],
                 "f3": 3 * r[3] - 2 * r[2], "f5": (5 * r[5] - 3 * r[3]) / 2})
     prior = cf.index[cf.index <= e - pd.DateOffset(months=12)]
-    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= 10:
+    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= LAG_RX12_ROW_TOLERANCE_DAYS:
         s = prior.max()
         out["lag_rx12"] = 2 * cf.loc[s, 2] - r[1] - cf.loc[s, 1]
     return out
@@ -46,8 +47,9 @@ def targets(pit: PointInTime, dates: pd.DatetimeIndex, holdout_start: pd.Timesta
         end = shift_decision_date(t, 12)
         rec = {"date": t, "target_end": end, "rx12": np.nan, "rx2": np.nan, "rx3": np.nan, "rx4": np.nan,
                "rx5": np.nan, "r1q": np.nan}
-        ia = cf.index[(cf.index <= t) & (cf.index >= t - pd.Timedelta(days=5))]
-        ib = cf.index[(cf.index <= end) & (cf.index >= end - pd.Timedelta(days=5))]
+        tol = pd.Timedelta(days=TARGET_ROW_TOLERANCE_DAYS)
+        ia = cf.index[(cf.index <= t) & (cf.index >= t - tol)]
+        ib = cf.index[(cf.index <= end) & (cf.index >= end - tol)]
         if len(ia) and len(ib) and end < holdout_start:
             a, b = cf.loc[ia.max()], cf.loc[ib.max()]
             rec["rx12"] = rec["rx2"] = 2 * a[2] - b[1] - a[1]

@@ -185,6 +185,9 @@ FRB_GSW_NOMINAL_CURVE:
   # period (one day) per spec section 6.
   assumed_max_release_lag_days: 14
   assumed_basis: "catalog FRB_GSW_NOMINAL_CURVE known_issues: weekly update, about a week and a half of lag"
+  vintage_limitation: >-
+    The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest
+    fit. Past decision-date curves may differ slightly from what was visible then (director decision 15).
 
 FRB_H15:
   # The Data Download Program package URL is built on the Board's DDP page; it was not fetched in this container.

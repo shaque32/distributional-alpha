@@ -6,12 +6,17 @@ the resolved IDs are recorded. Release dates come from the "wkyeng" archive.
 
 First-print check (C1 precondition: "published values are not revised, or archive first prints"). For each archived
 quarterly release before the holdout, the archived HTML page is fetched and Table 5's row for all workers 16 and over is
-parsed (first decile, median). Each parsed value is compared with the current value of the same quarter:
-- all compared quarters equal (and at least min_compared_for_confirmation of them): status confirmed_not_revised;
-- some differ while most match: status revisions_found; the archived values are stored as first-print vintages
+parsed (first decile, median). Each parsed value is compared with the current value of the same quarter (director
+decision 12, first_print_status()):
+- fewer than min_compared_for_confirmation compared: status unverified;
+- all compared values equal: status confirmed_not_revised;
+- some differ, less than MAX_MISMATCH_SHARE (10 percent) of those compared: status
+  revisions_found_first_prints_archived; every mismatch is listed for hand review in the ingest report
+  (first_print_check.mismatched, with the archived page), and the archived values are stored as first-print vintages
   (available_at = release date), so as_of() returns the value as first published;
-- most differ: the parser is treated as unreliable (status parser_unreliable) and nothing from it is used;
-- too few pages parsed: status unverified.
+- MAX_MISMATCH_SHARE or more differ: status parse_suspect (a parsing error is likelier than revisions); nothing from
+  the parser is used and the C1 gate fails closed.
+first_print_gate() is the C1 precondition src.run applies to the report; it recomputes the status from the counts.
 Snapshot revisions between our own ingests are recorded as observed_revision vintages either way.
 """
 from __future__ import annotations
@@ -30,6 +35,43 @@ from src.ingestion.bls_labstat import LabstatIngestor
 CATALOG_ID = "BLS_CPS_WEEKLY_EARNINGS_DECILES"
 D1, MED = "LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
 ARCHIVE_URL = "https://www.bls.gov/news.release/archives/{code}_{mmddyyyy}.htm"
+MAX_MISMATCH_SHARE = 0.10        # director decision 12: at this share of mismatches or more, parse_suspect
+PASSING_STATUSES = ("confirmed_not_revised", "revisions_found_first_prints_archived")
+
+
+def first_print_status(compared: int, matched: int, min_compared: int) -> str:
+    """Status of the first-print comparison from its counts (director decision 12)."""
+    n, m = int(compared), int(matched)
+    if n < max(int(min_compared), 1):
+        return "unverified"
+    if m == n:
+        return "confirmed_not_revised"
+    if (n - m) / n < MAX_MISMATCH_SHARE:
+        return "revisions_found_first_prints_archived"
+    return "parse_suspect"
+
+
+def first_print_gate(fpc: dict | None) -> tuple[bool, str]:
+    """C1 precondition "published values are not revised, or archive first prints" on an ingest report's
+    first_print_check (director decision 12). Passes only if every compared first print matched, or fewer than
+    MAX_MISMATCH_SHARE differ and each one is listed for hand review; the status is recomputed from the counts, so a
+    status string alone cannot pass. parse_suspect, unverified and anything inconsistent fail closed."""
+    fpc = fpc or {}
+    st = fpc.get("status", "unverified")
+    try:
+        n, m, need = int(fpc["compared"]), int(fpc["matched"]), int(fpc["min_compared"])
+    except (KeyError, TypeError, ValueError):
+        return False, f"status {st}: the report does not record compared, matched and min_compared"
+    expect = first_print_status(n, m, need)
+    if st != expect:
+        return False, f"status {st} does not follow from the counts ({n} compared, {m} matched: {expect})"
+    if st not in PASSING_STATUSES:
+        return False, f"status {st} ({n} compared, {m} matched; parse_suspect at a mismatch share of " \
+                      f"{MAX_MISMATCH_SHARE} or more)"
+    listed = fpc.get("mismatched") or []
+    if len(listed) != n - m or (n > m and not (fpc.get("hand_review") or {}).get("required")):
+        return False, f"{n - m} mismatches but {len(listed)} listed for hand review"
+    return True, f"status {st}: {n} compared, {n - m} mismatches, each listed for hand review"
 
 
 class _Tables(HTMLParser):
@@ -137,7 +179,9 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
     def extra_versions(self, resolved, entry):
         cfg = self.s.get("first_print_check") or {}
         fp = self.first_prints() if cfg.get("enabled") else pd.DataFrame()
-        status = {"status": "unverified", "pages_parsed": 0, "compared": 0, "matched": 0, "mismatched": []}
+        need = int(cfg.get("min_compared_for_confirmation", 10))
+        status = {"status": "unverified", "pages_parsed": 0, "compared": 0, "matched": 0, "mismatched": [],
+                  "min_compared": need, "max_mismatch_share": MAX_MISMATCH_SHARE}
         if fp.empty:
             self.report["first_print_check"] = status
             return []
@@ -156,20 +200,21 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
                         status["matched"] += 1
                     else:
                         status["mismatched"].append({"period": str(r.period.date()), "series": name,
-                                                     "first_print": val, "current": float(cur.loc[r.period, name])})
+                                                     "first_print": val, "current": float(cur.loc[r.period, name]),
+                                                     "release_date": str(r.release_date.date()),
+                                                     "archived_page": r.raw})
                 rows.append({"series_id": name, "obs_date": r.period, "period_end": C.period_end(r.period, "Q"),
                              "value": val, "source_series_id": resolved.get(name),
                              "available_at": C._at_time(r.release_date, self.s.get(
                                  "release_time_et", self.s["defaults"].get("release_time_et", "10:00"))),
                              "available_at_rule": "archived_first_print"})
         n, m = status["compared"], status["matched"]
-        need = int(cfg.get("min_compared_for_confirmation", 10))
-        if n >= need and m == n:
-            status["status"] = "confirmed_not_revised"
-        elif n >= need and m >= 0.5 * n:
-            status["status"] = "revisions_found_first_prints_archived"
-        elif n >= need:
-            status["status"] = "parser_unreliable"
+        status["status"] = first_print_status(n, m, need)
+        status["mismatch_share"] = (n - m) / n if n else None
+        status["hand_review"] = {
+            "required": bool(n > m),
+            "note": "each entry of mismatched (period, series, first print, current value, archived page) is listed "
+                    "for hand review against the archived release (director decision 12)"}
         self.report["first_print_check"] = status
         if status["status"] != "revisions_found_first_prints_archived":
             return []

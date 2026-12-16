@@ -2,6 +2,8 @@
 
 - cpi_g12, core_g12, energy_g12: 12-month percent change of NSA CPI-U all items, all items less food and energy, and
   energy, in the latest published month.
+- core_g12_published: core_g12 as BLS publishes it, one decimal, from the same two index levels in decimal arithmetic
+  (src.regimes.core_cpi.published_pct_change; director decisions 7 and 9). The C and K rule reads it.
 - q_CE (frozen card C2): q(t) = sum_k (w_k,Q1 - w_k,Q5) pi_k(t) over the mapped groups plus the residual, where w are
   expenditure shares of the lowest and highest income quintiles from the latest CE annual table published before t
   (share = item mean expenditure / total mean expenditure, same quintile and year; residual share = 1 - mapped shares)
@@ -17,6 +19,7 @@ import pandas as pd
 
 from src.features.labor import pct_change_12m
 from src.features.pit import PointInTime
+from src.regimes.core_cpi import published_pct_change
 
 CPI_ALL, CPI_CORE, CPI_ENERGY = "CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_ENERGY"
 
@@ -24,9 +27,19 @@ CPI_ALL, CPI_CORE, CPI_ENERGY = "CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_EN
 def cpi_at(pit: PointInTime, ts: pd.Timestamp) -> dict:
     out = {}
     out["cpi_g12"], out["cpi_month"] = pct_change_12m(pit.series(CPI_ALL, ts))
-    out["core_g12"], out["core_month"] = pct_change_12m(pit.series(CPI_CORE, ts))
+    core = pit.series(CPI_CORE, ts)
+    out["core_g12"], out["core_month"] = pct_change_12m(core)
+    out["core_g12_published"] = published_g12(core, out["core_month"])
     out["energy_g12"], _ = pct_change_12m(pit.series(CPI_ENERGY, ts)) if pit.has(CPI_ENERGY) else (np.nan, None)
     return out
+
+
+def published_g12(s: pd.Series, month: pd.Timestamp | None) -> float:
+    """12-month change at `month` (the month pct_change_12m used) as BLS publishes it: one decimal, half up, in decimal
+    arithmetic from the two published index levels. NaN where pct_change_12m gave no month."""
+    if month is None:
+        return np.nan
+    return published_pct_change(s.loc[month], s.loc[month - pd.DateOffset(months=12)])
 
 
 def ce_series_id(item: str, quintile: str) -> str:

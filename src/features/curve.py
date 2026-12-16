@@ -39,6 +39,8 @@ from src.features.calendar import decision_ts, shift_decision_date
 from src.features.pit import PointInTime
 
 PARAMS = ["BETA0", "BETA1", "BETA2", "BETA3", "TAU1", "TAU2"]
+TARGET_ROW_TOLERANCE_DAYS = 5      # target: curve row on the date or up to this many calendar days earlier
+LAG_RX12_ROW_TOLERANCE_DAYS = 10   # lag_rx12: curve row within this many days of e minus 12 months
 
 
 class CurveContractError(ValueError):
@@ -120,13 +122,13 @@ def features_at(pit: PointInTime, date: pd.Timestamp, time_et: str = "16:00", lo
     for n in range(2, 6):
         out[f"f{n}"] = n * y[n] - (n - 1) * y[n - 1]
     prior = cf.index[cf.index <= e - pd.DateOffset(months=12)]
-    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= 10:
+    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= LAG_RX12_ROW_TOLERANCE_DAYS:
         s = prior.max()
         out["lag_rx12"] = 2 * float(cf.loc[s, 2]) - y[1] - float(cf.loc[s, 1])
     return out
 
 
-def _on_or_before(cf: pd.DataFrame, d: pd.Timestamp, tol_days: int = 5):
+def _on_or_before(cf: pd.DataFrame, d: pd.Timestamp, tol_days: int = TARGET_ROW_TOLERANCE_DAYS):
     idx = cf.index[(cf.index <= d) & (cf.index >= d - pd.Timedelta(days=tol_days))]
     return cf.loc[idx.max()] if len(idx) else None
 

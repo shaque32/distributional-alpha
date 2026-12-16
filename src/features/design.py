@@ -2,8 +2,9 @@
 
 build_features(): one row per decision date, every column built through src.asof.as_of at decision_ts
 (curve.features_at, labor.w_at, labor.labor_at, prices.cpi_at, prices.q_ce_at, prices.gap_at); then the regime
-C (src/regimes/core_cpi.py; core_g12 rounded per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE,
-q_x_K = q_CE K; gap_x_K = gap K).
+C (src/regimes/core_cpi.py; from core_g12_published, the one-decimal published figure formed in decimal arithmetic, or
+from unrounded core_g12, per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE, q_x_K = q_CE K;
+gap_x_K = gap K).
 
 build_targets(): rx12, rx2..rx5 and r1q from the latest curve vintage (src/features/curve.py), NaN for any window that
 reaches the holdout start.
@@ -53,9 +54,8 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
         rows.append(rec)
     df = pd.DataFrame(rows).set_index("date")
     thr = float(fc.get("C", {}).get("threshold_pct", 3.0))
-    core = df["core_g12"].astype(float)
-    if c_rounding(cfg) == "one_decimal":     # the published one-decimal figure (half up)
-        core = np.floor(core * 10.0 + 0.5) / 10.0
+    # one_decimal: the published one-decimal figure (half up, decimal arithmetic; src.features.prices.published_g12)
+    core = df["core_g12_published" if c_rounding(cfg) == "one_decimal" else "core_g12"].astype(float)
     df["C"] = regime_c(core, thr)
     df["W_1mC"] = df["W"] * (1.0 - df["C"])
     if mapping is not None:
@@ -70,9 +70,11 @@ C_ROUNDING = ("none", "one_decimal")
 
 
 def c_rounding(cfg: dict) -> str:
-    """Reading of "latest published 12-month change" in the C (and K) rule: "none" = the change computed from NSA
-    index levels, unrounded (default; the Wave 4 builder's reading); "one_decimal" = rounded half up to one decimal,
-    as BLS publishes it. Recorded in metrics.json interpretations; anything else refuses."""
+    """Reading of "latest published 12-month change" in the C (and K) rule: "one_decimal" = the change as BLS
+    publishes it, rounded half up to one decimal in decimal arithmetic (director decisions 7 to 9; every config in
+    experiments/ sets it, and src.run.preflight refuses a confirmatory config that does not); "none" = the change
+    computed from NSA index levels, unrounded (a counted sensitivity reading; also the value when the setting is
+    omitted). Recorded in metrics.json interpretations; anything else refuses."""
     v = str((cfg.get("features", {}).get("C", {}) or {}).get("rounding", "none"))
     if v not in C_ROUNDING:
         raise ValueError(f"features.C.rounding must be one of {C_ROUNDING}, got {v!r}")

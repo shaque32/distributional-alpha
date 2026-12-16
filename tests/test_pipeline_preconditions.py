@@ -12,6 +12,7 @@ import pytest
 import yaml
 
 from src import run as R
+from src.ingestion import bls_cps_earnings as E
 from src.ingestion import common as C
 from tests.test_pipeline_synthetic import REPO, synthetic_world  # noqa: F401
 
@@ -96,8 +97,11 @@ def test_confirmatory_configs_map_every_card_precondition_and_record_interpretat
 
 
 def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_band():
+    from src.regimes.core_cpi import published_pct_change
     cfg = _cfg("C1")
     feats = pd.DataFrame({"core_g12": [3.04, 3.06, 2.9, 3.0, np.nan]})
+    # as build_features gives it: the same change from index levels, published to one decimal
+    feats["core_g12_published"] = [published_pct_change(100.0 + x, 100.0) for x in feats["core_g12"]]
     rec = R.interpretation_record(cfg, feats)
     assert rec["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
     assert rec["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] == 1
@@ -115,10 +119,169 @@ def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_b
         R.interpretation_record(bad, feats)
 
 
+def test_preflight_refuses_a_confirmatory_config_without_one_decimal_rounding():
+    """Director decision 8 (audit R2): a confirmatory config must name features.C.rounding: one_decimal."""
+    for name in ("C1", "C2"):
+        assert not [p for p in R.preflight(_cfg(name), REPO) if "rounding" in p]
+        for value in (None, "none", "two_decimals"):
+            cfg = _cfg(name)
+            if value is None:
+                del cfg["features"]["C"]["rounding"]
+            else:
+                cfg["features"]["C"]["rounding"] = value
+            assert any("features.C.rounding: one_decimal" in p for p in R.preflight(cfg, REPO)), (name, value)
+    for name in ("C1x_h15", "C2x_residual_core"):                   # exploratory variants use the same rule
+        assert _cfg(name)["features"]["C"]["rounding"] == "one_decimal"
+
+
+def test_unverified_card_precondition_takes_precedence_over_a_downgrade():
+    """Audit R10: a downgrade applies only when every unmet card precondition is a failure the card downgrades."""
+    card = {"preconditions": ["A text", "B text"]}
+    cmap = [{"card_index": 0, "text_sha256": _sha("A text"), "checks": ["a"]},
+            {"card_index": 1, "text_sha256": _sha("B text"), "checks": ["b"], "on_fail": "downgrade"}]
+    cfg = {"preconditions": {"card_map": cmap}}
+    for a in ("unverified", "fail"):
+        cards = R.card_precondition_status(cfg, card, {"a": {"status": a}, "b": {"status": "fail_downgrade"}})
+        stop, why = R._precondition_decision(cfg, cards, True)
+        assert stop == "precondition_not_met" and "0 (" in why, a
+    cards = R.card_precondition_status(cfg, card, {"b": {"status": "fail_downgrade"}})     # check a never ran
+    assert R._precondition_decision(cfg, cards, True)[0] == "precondition_not_met"
+    cards = R.card_precondition_status(cfg, card, {"a": {"status": "pass"}, "b": {"status": "fail_downgrade"}})
+    assert R._precondition_decision(cfg, cards, True)[0] == "downgraded_exploratory"
+
+
+def test_first_print_gate_rule():
+    """Director decision 12 (audit R6): pass only with no mismatch, or under 10 percent mismatches each listed for hand
+    review; 10 percent or more is parse_suspect and fails closed; the status is recomputed from the counts."""
+    assert E.MAX_MISMATCH_SHARE == 0.10
+    assert E.first_print_status(9, 9, 10) == "unverified"
+    assert E.first_print_status(100, 100, 10) == "confirmed_not_revised"
+    assert E.first_print_status(100, 91, 10) == "revisions_found_first_prints_archived"
+    assert E.first_print_status(100, 90, 10) == "parse_suspect"
+    assert E.first_print_status(100, 50, 10) == "parse_suspect"      # passed under the earlier half-match rule
+
+    def rep(n, m, listed=None, review=True, **kw):
+        out = {"status": E.first_print_status(n, m, 10), "compared": n, "matched": m, "min_compared": 10,
+               "mismatched": [{"period": str(i)} for i in range(n - m if listed is None else listed)],
+               "hand_review": {"required": review and n > m}}
+        out.update(kw)
+        return out
+    assert E.first_print_gate(rep(100, 100))[0] and E.first_print_gate(rep(100, 91))[0]
+    for bad in (rep(100, 90), rep(100, 91, listed=8), rep(100, 91, review=False), rep(9, 9),
+                rep(100, 50, status="revisions_found_first_prints_archived"), {"status": "confirmed_not_revised"},
+                {}, None):
+        assert E.first_print_gate(bad)[0] is False, bad
+    assert "parse_suspect" in E.first_print_gate(rep(100, 90))[1]
+
+
+def _set_first_print_counts(sub, n_mismatched):
+    p = sub / R.DECILE_REPORT
+    rep = json.loads(p.read_text())
+    fpc = rep["first_print_check"]
+    n = fpc["compared"]
+    fpc.update(matched=n - n_mismatched, mismatched=[{"period": f"q{i}"} for i in range(n_mismatched)],
+               status=E.first_print_status(n, n - n_mismatched, fpc["min_compared"]),
+               hand_review={"required": n_mismatched > 0})
+    p.write_text(json.dumps(rep))
+    return n
+
+
+def test_first_print_gate_on_the_ingest_report(synthetic_world, tmp_path):
+    from src.features.pit import PointInTime
+    root, world, tr = synthetic_world
+    store = C.read_store(root)
+    pit = PointInTime(store)
+    cfg = _cfg("C1")
+    rep = json.loads((root / R.DECILE_REPORT).read_text())
+    assert rep["first_print_check"]["status"] == "confirmed_not_revised"
+    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, root)["checks"][R.FIRST_PRINT_CHECK]
+    assert chk["status"] == "pass" and chk["report_store_match"]["status"] == "pass"
+    sub = _sub_root(root, tmp_path / "root")
+    n = rep["first_print_check"]["compared"]
+    k = -(-n // 10)                                                  # ten percent or more: parse_suspect
+    _set_first_print_counts(sub, k - 1)
+    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
+    assert chk["status"] == "pass", chk["gate"]
+    _set_first_print_counts(sub, k)
+    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
+    assert chk["status"] == "unverified" and "parse_suspect" in chk["gate"]
+    m = R.run_experiment(cfg, tmp_path / "run", sub, store=store)
+    assert m["status"] == "precondition_not_met" and "threshold" not in m
+    assert not (tmp_path / "run" / "mde.json").exists()
+
+
+def test_first_print_report_is_a_hashed_input_tied_to_the_store(synthetic_world, tmp_path):
+    """Director decision 11 (audit R5): the ingest report records the sha256 of the deciles rows it was written for, C1
+    lists it among its hashed inputs, and preflight (and the gate in prepare) refuse when the store the run reads holds
+    other deciles rows."""
+    root, world, tr = synthetic_world
+    cfg = _cfg("C1")
+    assert R.DECILE_REPORT in cfg["inputs"]
+    store = C.read_store(root)
+    rep = json.loads((root / R.DECILE_REPORT).read_text())
+    assert rep["store"]["source_rows_sha256"] == C.source_rows_sha256(store, R.DECILE_SOURCE)
+    assert R.preflight(cfg, root) == []
+    sub = _sub_root(root, tmp_path / "root")
+    shutil.copyfile(root / "data" / "MANIFEST.csv", sub / "data" / "MANIFEST.csv")
+    other = store.copy()                                       # another source's rows do not matter
+    other.loc[other.index[other["source"] == "BLS_CPI"][0], "value"] += 1.0
+    other.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
+    assert R.preflight(cfg, sub) == []
+    changed = store.copy()
+    changed.loc[changed.index[changed["source"] == R.DECILE_SOURCE][0], "value"] += 1.0
+    changed.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
+    assert any(R.DECILE_REPORT in p and "decision 11" in p for p in R.preflight(cfg, sub))
+    m = R.run_experiment(cfg, tmp_path / "run", sub, store=changed)
+    chk = m["preconditions"]["checks"][R.FIRST_PRINT_CHECK]
+    assert m["status"] == "precondition_not_met" and chk["report_store_match"]["status"] == "fail"
+    # a report without a store hash refuses; a confirmatory C1 config without the report among its inputs refuses
+    store.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
+    p = sub / R.DECILE_REPORT
+    bare = json.loads(p.read_text())
+    bare.pop("store")
+    p.write_text(json.dumps(bare))
+    assert any("no store hash" in x for x in R.preflight(cfg, sub))
+    no_input = _cfg("C1")
+    no_input["inputs"] = [x for x in no_input["inputs"] if x != R.DECILE_REPORT]
+    assert any("hashed inputs" in x for x in R.preflight(no_input, root))
+    assert not any("hashed inputs" in x for x in R.preflight(_cfg("C2"), root))   # C2 does not gate on first prints
+
+
+def test_interpretation_code_constants_are_read_from_the_code(monkeypatch):
+    """Director decision 13 (audit R7): code_constants come from the objects the code uses."""
+    from src.features import curve, labor
+    cc = R.interpretation_record(_cfg("C1"))["facts"]["code_constants"]
+    spec = R.persistence_spec("x", 4)
+    assert cc["hodrick_1b_dependent_variable"] == R.HODRICK_1B["dependent_variable"] == "r1q"
+    assert cc["hodrick_1b_null_resid"] == R.HODRICK_1B["null_resid"]
+    assert cc["ivx_dependent_variable"] == spec["ivx"]["dependent_variable"]
+    assert cc["stambaugh_dependent_variable"] == spec["stambaugh"]["dependent_variable"]
+    assert cc["stambaugh_controls"] == spec["stambaugh"]["controls"] and cc["ivx_controls"] == spec["ivx"]["controls"]
+    assert cc["w_moments_include_current_quarter"] is labor.W_MOMENTS_INCLUDE_CURRENT_QUARTER
+    assert cc["target_curve_row_tolerance_days"] == curve.TARGET_ROW_TOLERANCE_DAYS
+    assert cc["lag_rx12_curve_row_tolerance_days"] == curve.LAG_RX12_ROW_TOLERANCE_DAYS
+    monkeypatch.setattr(curve, "LAG_RX12_ROW_TOLERANCE_DAYS", 11)
+    monkeypatch.setattr(R, "HODRICK_1B", {"dependent_variable": "r1q", "null_resid": "ols"})
+    cc = R.interpretation_record(_cfg("C1"))["facts"]["code_constants"]
+    assert cc["lag_rx12_curve_row_tolerance_days"] == 11 and cc["hodrick_1b_null_resid"] == "ols"
+
+
+def test_limitations_flag_latest_only_store_rows():
+    """Director decision 14 (audit R8): any series whose store rows carry vintage_mode latest_only is listed, from the
+    rows themselves, in addition to the sources.yaml notes."""
+    store = pd.DataFrame({"series_id": ["A", "A", "B", "D"], "available_at_rule": ["x", "x", "y", "z"],
+                          "vintage_mode": ["latest_only", "latest_only", "snapshot+reconstructed",
+                                           "snapshot+reconstructed"],
+                          "source": ["SYNTH_SRC", "SYNTH_SRC", "BLS_CES_PAYROLLS", "SYNTH_SRC"],
+                          "source_series_id": ["a", "a", "b", "d"]})
+    lim = {(x["series"], x["kind"]) for x in R.limitations(R.availability_summary(store, {}))}
+    assert lim == {("A", "latest_only_vintage"), ("B", "revised_series_at_latest_vintage")}
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # end to end on the synthetic world
 # ---------------------------------------------------------------------------------------------------------------
-@pytest.mark.parametrize("status", ["unverified", "parser_unreliable"])
+@pytest.mark.parametrize("status", ["unverified", "parser_unreliable", "parse_suspect"])
 def test_confirmatory_run_with_unverified_precondition_reports_no_pass_or_fail(synthetic_world, tmp_path, status):
     root, world, tr = synthetic_world
     sub = _sub_root(root, tmp_path / "root", first_print_status=status)

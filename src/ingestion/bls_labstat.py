@@ -15,7 +15,8 @@ Steps, each stored raw with sha256 in the MANIFEST:
 5. Store: build_vintages() over all stored value versions (snapshot vintages: a value that changes between
    snapshots becomes a new vintage at the later ingest time; an observation first seen in a later snapshot although an
    earlier snapshot covered its period cannot have been available before that earlier fetch, see
-   common.build_vintages).
+   common.build_vintages). The ingest report records the store written (common.store_record: sha256 of this
+   source's rows, director decision 11).
 
 Date filters fail closed (audit wave4_pipeline findings 1 and 11): in flat-file mode the first line must be the header
 and every data line must carry a recognised year and period code (common.period_end_of_code; a period that touches
@@ -513,6 +514,7 @@ class LabstatIngestor:
         entry, _ = C.begin(self.catalog_id, None, self.catalog_path, self.root)
         rows = self.build_rows(entry)
         C.write_source(rows, self.catalog_id, self.root, store_file)
+        self.report["store"] = C.store_record(self.catalog_id, self.root, store_file)   # director decision 11
         self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report)
         return rows
 

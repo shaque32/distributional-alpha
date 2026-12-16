@@ -20,8 +20,12 @@
   publication_info() records HTTP Last-Modified, Date and ETag and any release date printed on the page in the
   MANIFEST notes (published_at_utc = the latest plausible one). They are used for available_at only where they are
   later than the lag rule: an observed publication lag (Availability.observed_lag_days, only from a stored response
-  that is complete to the present, so never from holdout lines) and the first-seen floor of build_vintages (an
-  observation absent from an earlier complete snapshot cannot have been available before that snapshot).
+  that is complete to the present, so never from holdout lines; it never stands in for a missing lag rule, director
+  decision 10) and the first-seen floor of build_vintages (an observation absent from an earlier complete snapshot
+  cannot have been available before that snapshot).
+- Store fingerprint (director decision 11): store_record() gives the sha256 of one source's rows in the store file an
+  ingestor just wrote (source_rows_sha256); ingest reports record it so src.run can refuse a report that was written
+  for other store rows than the ones a run reads.
 
 Timestamps: obs_date, period_end, realtime_start and available_at are US/Eastern wall-clock times (tz-naive), the
 convention of src/features/calendar.decision_ts; ingested_at is UTC (tz-naive). An observed_revision row takes its
@@ -556,8 +560,10 @@ class Availability:
             lag, rule = None, None
         rule_lag = lag
         olag = self.observed_lag_days
-        if olag is not None and np.isfinite(float(olag)) and (lag is None or float(olag) > lag):
-            # decision 1: an observed publication lag later than the rule's lag replaces it (later is conservative)
+        if olag is not None and np.isfinite(float(olag)) and lag is not None and float(olag) > lag:
+            # decisions 1 and 10: an observed publication lag later than the rule's lag replaces it (later is
+            # conservative); it never stands in for a missing rule lag, since one fetch shows how stale the newest
+            # line was then, not the largest lag over history
             lag, rule = float(olag), "lag:observed_publication_lag"
         rel = self.release_dates if self.release_dates is not None else pd.Series(dtype="datetime64[ns]")
         rel_map = {pd.Timestamp(k): pd.Timestamp(v) for k, v in rel.items()}
@@ -573,8 +579,9 @@ class Availability:
                 rules.append(rule)
             else:
                 raise AvailabilityError(
-                    f"no release date, catalog max_release_lag_days, observed lag or labelled assumption for "
-                    f"obs {pd.Timestamp(d).date()}; refusing to guess availability")
+                    f"no release date, catalog max_release_lag_days, release-calendar lag or labelled assumption for "
+                    f"obs {pd.Timestamp(d).date()} (an observed publication lag does not substitute); refusing to "
+                    f"guess availability")
         self.report = {"rule_for_undated_periods": rule, "lag_days_for_undated_periods": lag,
                        "lag_days_before_observed_publication": rule_lag,
                        "max_observed_release_lag_days": obs_lag, "catalog_max_release_lag_days": cat,
@@ -607,6 +614,11 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
     complete version j covered its date was not published at j's fetch time; if the reconstructed available_at is not
     after that time it is provably too early, and available_at becomes version k's publication timestamp (if later
     than j's fetch) else its ingest time (rule FIRST_SEEN_RULE). Explicit (documented) availability is never changed.
+
+    Time zones (audit R9): observed_from, published_at and ingested_at are UTC (tz-naive), available_at is US/Eastern
+    wall-clock (tz-naive). The floor compares the Eastern available_at with UTC fetch times and assigns a UTC time to
+    an Eastern column; UTC reads four to five hours later than Eastern for the same instant, so both the comparison and
+    the assigned value err four to five hours late, which is the safe direction for look-ahead.
     """
     current: dict[tuple, dict] = {}
     rows: list[dict] = []
@@ -679,6 +691,43 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
 
 def store_path(root: Path = ROOT) -> Path:
     return Path(root) / "data" / "store" / "store.parquet"
+
+
+_TIME_COLUMNS = ("obs_date", "realtime_start", "realtime_end", "ingested_at", "available_at", "period_end")
+
+
+def source_rows_sha256(store: pd.DataFrame, source: str) -> str:
+    """sha256 of one source's rows in a store (director decision 11): every STORE_COLUMNS field as text (timestamps to
+    the microsecond, values by repr), rows sorted, so the hash depends neither on row order nor on other sources' rows
+    nor on the parquet encoding. Rebuilding another source leaves it unchanged; any change to this source's rows
+    changes it."""
+    rows = store.loc[store["source"] == source, STORE_COLUMNS]
+    cols = []
+    for c in STORE_COLUMNS:
+        if c in _TIME_COLUMNS:
+            t = pd.to_datetime(rows[c])
+            cols.append(["" if pd.isna(x) else x.strftime("%Y-%m-%dT%H:%M:%S.%f") for x in t])
+        elif c == "value":
+            cols.append([repr(float(x)) for x in rows[c].to_numpy(dtype=float)])
+        else:
+            cols.append(["" if x is None or (isinstance(x, float) and np.isnan(x)) else str(x) for x in rows[c]])
+    lines = sorted("\t".join(r) for r in zip(*cols))
+    return sha256_bytes("\n".join(lines).encode())
+
+
+def store_record(source: str, root: Path = ROOT, path: Path | None = None) -> dict:
+    """What an ingest report records about the store file the ingestor just wrote (director decision 11): its path,
+    the sha256 of the whole file at that moment (it changes whenever another source is rebuilt into the same file) and
+    source_rows_sha256 of this source's rows (stable until this source's rows change; src.run compares this one)."""
+    p = Path(path) if path else store_path(root)
+    try:
+        rel = p.resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        rel = str(p)
+    store = pd.read_parquet(p)
+    return {"path": rel, "file_sha256_at_write": sha256_bytes(p.read_bytes()), "source": source,
+            "source_rows": int((store["source"] == source).sum()),
+            "source_rows_sha256": source_rows_sha256(store, source)}
 
 
 def read_store(root: Path = ROOT, path: Path | None = None) -> pd.DataFrame:
