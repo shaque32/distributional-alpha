@@ -10,7 +10,7 @@
     "4": "running"
   },
   "gates_passed": [],
-  "trial_count": 0,
+  "trial_count": 1,
   "holdout": {
     "locked": false,
     "ingested": false,
