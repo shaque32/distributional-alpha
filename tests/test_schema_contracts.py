@@ -59,7 +59,8 @@ def _store():
 DRIFT_NOW = pd.Timestamp("2026-12-15 12:00")
 DRIFT_LATER = DRIFT_NOW + pd.Timedelta(days=3)        # past resume_within_hours: every file is requested again
 DRIFT_FAMILY = {"frb_gsw": "gsw", "frb_h15": "h15", "bls_cpi": "labstat", "bls_cps_earnings": "labstat",
-                "bls_ces_payrolls": "labstat", "bls_cps_unemployment": "labstat", "bls_ce_quintiles": "labstat"}
+                "bls_ces_payrolls": "labstat", "bls_cps_unemployment": "labstat", "bls_ce_quintiles": "labstat",
+                "bls_round2": "labstat", "round2_misc": "census_hvs"}
 # family -> drift -> (error the ingestor must raise, drift visible before storage)
 DRIFTS = {
     "labstat": {"series_file_header_renamed": ("SchemaDriftError", False),
@@ -77,6 +78,14 @@ DRIFTS = {
             "series_description_row_missing": ("SchemaDriftError", True),
             "semicolon_delimited": ("HoldoutFilterError", True),
             "series_renamed": ("ResolutionError", False)},
+    # Census HVS Table 1 workbook (src/ingestion/round2_misc.py): parsed in memory, so every drift is caught before
+    # anything is stored
+    "census_hvs": {"header_renamed": ("SchemaDriftError", True),
+                   "columns_reordered": ("SchemaDriftError", True),
+                   "quarter_labels_changed": ("SchemaDriftError", True),
+                   "year_rows_missing": ("SchemaDriftError", True),
+                   "values_as_text": ("SchemaDriftError", True),
+                   "not_a_workbook": ("SchemaDriftError", True)},
 }
 
 
@@ -112,6 +121,34 @@ def _serve(body: bytes):
     return transport
 
 
+def _hvs_workbook(drift: str | None = None) -> bytes:
+    """SYNTHETIC Census HVS Table 1 workbook (layout of the live file: two title rows, a blank row, the header row,
+    then a year row followed by its quarter rows; years from 1956 past the holdout start). Values are seeded draws."""
+    import io
+    rng = np.random.default_rng(11)
+    head = ["Year and Quarter", "United States", "Inside MSAs"]
+    rows = [["Table with row headings in column A and column headings in row 4.", None, None],
+            ["Table 1. Quarterly Rental Vacancy Rates: 1956 to Present (SYNTHETIC)", None, None], [None, None, None]]
+    if drift == "header_renamed":
+        head[1] = "U.S. total"
+    rows.append(head)
+    for y in range(1956, 2026):
+        if drift != "year_rows_missing":
+            rows.append([f"{y}3" if y == 1956 else str(y), None, None])
+        for q, suf in enumerate(("st", "nd", "rd", "th"), 1):
+            v = round(float(5 + rng.normal(0, 1)), 1)
+            label = f"Q{q}" if drift == "quarter_labels_changed" else f"{q}{suf}......"
+            rows.append([label, "(X)" if drift == "values_as_text" else v, round(v - 1, 1)])
+    df = pd.DataFrame(rows)
+    if drift == "columns_reordered":
+        df = df[[0, 2, 1]]
+    if drift == "not_a_workbook":
+        return df.to_csv(index=False, header=False).encode()
+    buf = io.BytesIO()
+    df.to_excel(buf, header=False, index=False)
+    return buf.getvalue()
+
+
 def _ingest_kw(family: str) -> dict:
     from tests.test_pipeline_live_formats import PKG
     return {"overrides": {"package_url": PKG}} if family == "h15" else {}
@@ -123,7 +160,8 @@ def _drift_base(tmp_path_factory, source: str, family: str):
     from tests.test_pipeline_synthetic import FakeTransport, fetcher, make_root
     if source not in _DRIFT_BASE:
         root = make_root(tmp_path_factory.mktemp(f"drift_base_{source}"))
-        tr = _serve(_h15_body()) if family == "h15" else FakeTransport(_drift_world(family))
+        tr = (_serve(_h15_body()) if family == "h15" else _serve(_hvs_workbook()) if family == "census_hvs"
+              else FakeTransport(_drift_world(family)))
         get(source, root=root, fetcher=fetcher(tr), now=DRIFT_NOW, **_ingest_kw(family)).ingest()
         _DRIFT_BASE[source] = root
     return _DRIFT_BASE[source]
@@ -209,6 +247,10 @@ def _drifted_server(source: str, family: str, drift: str, base, tmp_path):
             tr.files[k] = v
         logical = {("listing" if k.endswith("/") else k.split("/")[1].replace(".", "_")): v for k, v in changed.items()}
         return tr, logical, kw
+    if family == "census_hvs":
+        drifted = _hvs_workbook(drift)
+        assert drifted != _hvs_workbook()
+        return _serve(drifted), {"table1_preholdout": drifted}, kw
     if family == "gsw":
         body = _drift_world(family).gsw_csv()
         if drift == "yield_column_renamed":
