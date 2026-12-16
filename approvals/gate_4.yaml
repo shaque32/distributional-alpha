@@ -1,0 +1,20 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml; Arsh's standing instruction of 2026-12-15,
+# re-confirmed 2026-12-16).
+gate: '4'
+approver: director
+decision: approved
+decided_on: '2026-12-16'
+approved_sha: 4171dfe54f920ba5af04a435c7d0808204089ff2
+scope: >-
+  Release reports/report_1.md as the final report of this build. Sharing it outside the project stays Arsh's
+  decision. No trades, no holdout data, no further counted trials under this approval.
+evidence:
+- reports/report_1.md
+- reports/rendered/report_1.md
+- reviews/report_1.md
+- reports/CHECKPOINT_6.md
+- replication/
+reasoning: >-
+  The report passes the code linter with zero findings and two fact-check rounds, every number resolves from run
+  outputs, and the final clean-clone replications reach the same fail verdicts as the counted runs. The report
+  states the null result, its power limits and the trial count of 4 plainly.
