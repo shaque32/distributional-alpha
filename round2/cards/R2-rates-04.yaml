@@ -1,0 +1,197 @@
+id: R2-rates-04
+version: 1
+author_agent: rates_front_end domain agent (claude-fable-5-2, Wave R3)
+title: >-
+  The rent-over-pay squeeze (CPI rent rising faster than lower-paid workers' hourly pay) predicts a rising unemployment
+  rate; Stage A only, because the squeeze is itself inflation and gets no rates sign
+lineage: >-
+  New for the rates domain. Rent-over-pay squeeze of H-consumer_credit-05 (seed 3) and the price-squeeze sign rule of H-rates_front_end-04,
+  tested on the aggregate the Fed reacts to instead of charge-offs.
+claim_level: 3
+mechanism: >-
+  Rent is a first claim on a renter's income and takes a much larger budget share at the bottom of the income distribution
+  than at the top (BLS). When rent rises faster than the hourly pay of production and nonsupervisory workers, the income
+  left for other spending shrinks for the households that spend most of what they earn; both legs of the squeeze (rent up,
+  pay down) push the same way for demand. If that matters for the aggregate, the unemployment rate should rise over the
+  following months by more than its own lags imply. The card stops at Stage A on purpose. The rent leg is a component of
+  the CPI the Fed fights, so a rent squeeze has no clean sign for the policy path: weaker demand argues for a lower path,
+  higher shelter inflation for a higher one. Round 1 registered a non-positive rates sign for a rent squeeze (H-rates_front_end-04)
+  and did not run it; registering a Stage B here would spend a confirmatory slot on a sign the mechanism does not pin down.
+  Regime: unconditional, 1965 to 2023. Why the sign could flip or vanish: (1) rents follow incomes with a lag, so a high
+  squeeze may mark the late stage of a boom that is still running (unemployment falling) or simply a past income gain; (2)
+  CPI rent is a slow average over all leases and may lag the squeeze households actually face; (3) owners are untouched,
+  and transfers can offset the squeeze; (4) the squeeze is inflation minus wage growth for one item, so it may only restate
+  the real-wage and inflation terms of the full baseline.
+inflation_direction: >-
+  regime-dependent, and for that reason no rates sign is registered: the rent leg is inflationary by construction, the demand
+  effect disinflationary. Registered rule: Stage A only, one unconditional positive sign of the squeeze on the unemployment
+  change; no Stage B.
+predictor:
+  name: >-
+    Q_rent: 12-month growth of CPI rent of primary residence minus 12-month growth of hourly earnings of production and
+    nonsupervisory workers
+  construction: >-
+    Q_rent(t) = 100 * [ln H(tau_c) - ln H(tau_c-12)] - 100 * [ln A(tau_e) - ln A(tau_e-12)], with H = CPI_U_NSA_RENT_PRIMARY_R2
+    at tau_c, the latest CPI reference month available at the decision date, and A = CES_PRIVATE_PNS_AHE_SA at tau_e, the
+    latest Employment Situation reference month available; higher means rent is outrunning pay. The 12-month change removes
+    the seasonality of the NSA rent index. No standardisation (OLS is scale-invariant). Winsorised at the expanding-window
+    mean plus or minus 3 expanding-window standard deviations, both computed only from values available at the decision
+    date (applied once 36 values exist). As-of rule: every input is the latest value whose store available_at is on or before
+    the decision date (documented release date where stored, otherwise the conservative lag rule; CES and CPS series are
+    latest-vintage values with reconstructed availability, store vintage_mode snapshot+reconstructed; the NSA CPI indexes
+    are not revised). tau denotes the latest reference month available at the decision date, normally the month before the
+    decision month for the Employment Situation and for the CPI.
+  store_series:
+  - CPI_U_NSA_RENT_PRIMARY_R2
+  - CES_PRIVATE_PNS_AHE_SA
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: >-
+    Partly. The pay leg is the establishment-survey average for production and nonsupervisory workers (not an employed-only
+    decile) but is not fixed-weight across industries, so the loss of low-paid jobs raises it and lowers the measured squeeze
+    in recessions. The composition check must be run and reported. The fixed-industry low-wage pay leg (leisure and hospitality)
+    is a pre-listed exploratory run.
+  residualisation_rule: >-
+    If the spanning gate fires (R-squared of the predictor on the non-target full-baseline terms above 0.5), the predictor
+    is replaced by the residual of an expanding-window OLS regression of the predictor on those terms, re-estimated at each
+    decision date on data available at that date (first window 120 months). Rule fixed here, before any target load; the
+    residualised series then becomes the registered predictor for both stages.
+decision_dates:
+  frequency: monthly
+  rule: >-
+    last business day of each month; by then the Employment Situation and the CPI for the previous month are normally published
+    (the as-of rule decides in every case). The last origin is 2023-10: its Stage A target uses reference month 2023-12,
+    the last month in the store under the holdout lock; Stage B, where registered, uses the same last origin
+  sample_start: 1965-02
+  sample_end: 2023-10
+stage_a:
+  target: >-
+    du3(tau) = U(tau+3) - U(tau), percentage points, where U is CPS_UNEMPLOYMENT_RATE_SA_R2 and tau is the latest Employment
+    Situation reference month available at the decision date. One observation per monthly decision date, overlapping at
+    h = 3; the non-overlapping regression uses every third origin. The unemployment rate comes from the household survey
+    (CPS), the predictor's earnings and employment inputs from the establishment survey (CES), so the target is not a re-aggregation
+    of the predictor's inputs and shares no benchmark revision with them. Latest-vintage seasonally adjusted values (limitation
+    as in Round 1: no free first-print archive).
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+  - 'Lagged target: U(tau) - U(tau-3).'
+  - 'Second own lag: U(tau-3) - U(tau-6).'
+  - 'Unemployment rate gap: U(tau) minus the mean of U over months tau-60 to tau-1.'
+  full_baseline:
+  - The three core terms.
+  - 3-month and 12-month log growth of CES_TOTAL_NONFARM_SA.
+  - 12-month log change of CPI_U_NSA_CORE_R2 and of CPI_U_NSA_ALL_R2.
+  - 'Yield-curve slope: GSW_SVENY05 minus GSW_SVENY01 on the decision date.'
+  - >-
+    Aggregate counterpart of the predictor: all-items real pay growth, 12-month log growth of CES_PRIVATE_PNS_AHE_SA minus
+    12-month log change of CPI_U_NSA_ALL_R2 (the rent squeeze must add to the general real-earnings squeeze).
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    No published out-of-sample estimate was found for a rent-burden predictor of unemployment, and none is claimed. The
+    only verified benchmark is the ceiling from Barnichon and Nekarda (direct labour-force flow data cut next-quarter unemployment
+    RMSE from 0.52 for an ARIMA to 0.38, 1976-2011). A price-side squeeze on one budget item is several steps further from
+    the labour market than the wage-bill measure of R2-rates-03, which is itself given 0.03, and the inflation studies read
+    for this lab find non-activity predictors adding nothing out of sample (Stock and Watson: the mean-combined forecast
+    from non-activity variables has relative RMSE of at least 0.99 in each sub-period, for inflation). 0.01 is a token for
+    'small if real'; it is a judgment, not a measured effect.
+  consensus_note: >-
+    Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid.
+timing_table:
+- series: CPI_U_NSA_RENT_PRIMARY_R2
+  typical_release_lag_days: 15
+  aggregate: Employment Situation (unemployment rate, the Stage A outcome)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Lags are the Wave R1 medians (reports/ROUND1_DIAGNOSIS.md D7). The rent index is published with the CPI, about ten days
+    AFTER the Employment Situation for the same reference month, so it has no timing advantage over the aggregate; it is
+    not a nowcast of that month's unemployment rate. The target is the change over the three months after the latest published
+    month, whose first release comes later than every input. The claim rests on content only: a slow-moving squeeze that
+    the labour data do not contain.
+- series: CES_PRIVATE_PNS_AHE_SA
+  typical_release_lag_days: 5
+  aggregate: Employment Situation (same release)
+  aggregate_release_lag_days: 5
+  advantage_explanation: >-
+    Same release as the unemployment rate; a headline-table number with no timing or obscurity advantage.
+why_not_priced: >-
+  Not a pricing claim: the card is capped at claim level 3 (a predictable outcome). On whether forecasters already use it:
+  rent and hourly earnings are headline CPI and Employment Situation numbers, so nothing is hidden; what is unusual is only
+  the difference of the two read as a demand signal. Published unemployment forecasting that beats time-series models relies
+  on labour-force flows (Barnichon and Nekarda), not household cost burdens, which leaves room for the measure to add something
+  and equal room for it to add nothing.
+regime: none. The Round 1 inflation-constraint flag is a reported subsample only.
+subperiods:
+- - 1965-02
+  - 1983-12
+- - 1984-01
+  - 2003-12
+- - 2004-01
+  - 2023-10
+round2:
+  predictor_concept: rent_over_pay_squeeze
+  target_concept: unemployment_rate_change_3m
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of any closed test. Against C1: the predictor is a price-minus-pay squeeze, not a gap in pay
+    growth between the bottom and the middle; the target is the unemployment-rate change at three months, not a Treasury
+    return; no market target is registered at all. Against C2: C2's predictor was an income-weighted CPI gap between the
+    first and fifth quintiles built from expenditure shares; this predictor uses no expenditure weights and no quintile
+    split, it sets one CPI item against pay, and the full baseline holds all-items real pay growth so that it cannot pass
+    by restating ordinary inflation (the C2 failure in diagnosis D4). Neither closed result is cited as evidence.
+exploratory_runs:
+- 'Low-wage pay leg: replace CES_PRIVATE_PNS_AHE_SA by CES_LH_PNS_AHE_SA in the predictor.'
+- >-
+  All-items squeeze: replace the rent index by CPI_U_NSA_ALL_R2 (real-earnings stress, the unsplit R of seed 2 in 12-month
+  form).
+- >-
+  Stage A target payroll growth: 3-month annualised log growth of CES_TOTAL_NONFARM_SA from tau to tau+3 (predicted sign
+  negative), with its own two lags and 12-month growth as core baseline.
+evidence:
+- claim: >-
+    Rent of primary residence takes a much larger budget share at the bottom: 'the first-quintile budget share is more than
+    10.9 percentage points greater than the fifth-quintile budget share' (2021 spending shares, households grouped by equivalized
+    income).
+  citation_url: >-
+    https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm
+  type: published_result
+- claim: >-
+    For inflation, predictors other than activity variables add nothing out of sample: 'the relative RMSE of the mean-combined
+    forecast using non-activity variables is at least 0.99 in each subsample'. Used only as a caution about small effects,
+    not as evidence on unemployment.
+  citation_url: https://www.nber.org/papers/w14322.pdf
+  type: published_result
+- claim: >-
+    Unemployment-rate changes at one to two quarters are forecastable beyond time-series models when labour-market flow
+    data are used: next-quarter RMSE 0.38 percentage point for the flows model against 0.52 (ARIMA) and 0.47 (VAR), 1976-2011
+    (Table 2); 'a root-mean-squared error about 30 percent below that of the next-best forecast in the near term'; 'At longer
+    horizons the improvement over the SPF and the Greenbook disappears'.
+  citation_url: https://www.brookings.edu/wp-content/uploads/2012/09/2012b_Barnichon.pdf
+  type: published_result
+- claim: >-
+    Hourly earnings of production and nonsupervisory employees are published in the Employment Situation (Table B-8).
+  citation_url: https://www.bls.gov/news.release/empsit.t24.htm
+  type: data_documentation
+competing_explanations:
+- The squeeze restates real-wage growth and inflation, which the full baseline holds.
+- >-
+  Monetary policy: rent inflation is high when inflation is high, the Fed tightens, and unemployment rises for that reason;
+  the squeeze then proxies the policy stance, not household stress. The slope term of the full baseline is the only control
+  for this.
+- >-
+  Measurement: the CPI rent index is a slow average over all leases (the lag stressed in H-housing-02) and its methods changed
+  over the sample (recalled, not fetched).
+open_risks:
+- >-
+  No verified published result supports the link from rent burden to unemployment; the mechanism is the author's conjecture.
+- >-
+  Before 1984 high rent inflation coincides with the Volcker tightening; leave-one-cycle-out will show whether one episode
+  carries the result.
+- The author model knows the post-war business-cycle history; only forward data are clean.
+power_expectation_note: >-
+  Author's expectation, to be replaced by the code's power record: the Wave R1 design-lever table gives a minimum detectable
+  incremental population R2 of 0.035 (median OOS R2 0.028) for a monthly 1972-2023 one-month design and 0.092 (0.082) for
+  the three-month design. This card's plausible effects are below those values, and the longer history here lowers the MDE
+  only modestly, so the card is expected to FAIL the power gate at its plausible effect and to be labelled untestable with
+  free public data, with its MDE reported. The plausible effects were not raised to change that.

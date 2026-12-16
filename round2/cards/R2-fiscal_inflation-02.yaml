@@ -1,0 +1,125 @@
+id: R2-fiscal_inflation-02
+version: 1
+author_agent: "Fiscal and inflation domain agent (claude-fable-5-2), Wave R3"
+title: "Means-tested transfer cash from the Daily Treasury Statement (SNAP plus TANF) and the change in core CPI inflation"
+lineage: "Seed 5 (spec v4 section 6); Round 1 card H-fiscal_inflation-01 (never tested). Re-specified: monthly, 3-month horizon, Stage A only, no slack interaction, narrower programme set that is itemised over the whole history."
+claim_level: 3
+mechanism: >-
+  Households that receive means-tested transfers spend most of an extra dollar quickly (the 2008 stimulus
+  payments raised total spending by about 50 to 90 percent of the payment in the quarter of receipt, with
+  responses substantial for lower-income households). A rise in that cash flow that is not explained by rising
+  unemployment or by indexation to past food prices adds to nominal demand within months and is predicted to
+  raise core inflation; a legislated cut does the opposite, a demand loss concentrated at the bottom. This is
+  the inflationary-demand direction of the inequality-inflation link and its mirror image. The Daily Treasury
+  Statement records the cash the next business day, weeks before any spending, income or price release, so this
+  is the one card in the domain with a real speed advantage. Regime and sign flip: (1) when transfers rise
+  BECAUSE unemployment is rising (automatic stabilisers), demand is falling and the sign flips to negative; the
+  unemployment term in the core baseline is the registered control, not an interaction, because the sample
+  cannot support one; (2) if the transfer is financed by a tax or tariff on the same households, no sign is
+  predicted; (3) announcement: transfer laws are public before cash moves, so the flow may add nothing.
+inflation_direction: "inflationary (transfer growth raises core inflation; cuts lower it). Registered rule: coefficient > 0; no regime interaction."
+predictor:
+  name: "Real growth of SNAP plus TANF cash withdrawals"
+  construction: >-
+    From the Daily Treasury Statement table Deposits and Withdrawals of Operating Cash, withdrawals, daily amounts
+    for two programmes that are itemised under a continuous line from 2005-10-03: SNAP ("Food Stamps", later
+    "Supple. Nutrition Assist. Program (SNAP)", later "USDA - Supp Nutrition Assist Prog (SNAP)") and TANF
+    ("Temporary Assistance for Needy Families (HHS)", later "HHS - Temp Assistance for Needy Families"). The
+    line-name mapping is fixed here and must be schema-checked by code for every month. F(d) = sum of both lines
+    over the three complete calendar months ending with month d-1, where d is the decision month.
+    m(t) = [ln F(d) - ln F(d-12)] - [ln C - ln C(-12)], with C = CPI_U_NSA_ALL_R2 for the latest reference month
+    available at t. Winsorised at plus or minus 3 expanding-window standard deviations around the expanding mean,
+    both computed from decision dates before t (no clipping for the first 24 origins), so that the 2020 to 2021
+    emergency allotments cannot dominate through leverage. As-of rule: a statement for business day b is
+    available on the next business day. SSI and WIC are NOT included, a change from the Round 1 card: on the
+    statements opened for this card, SSI appears only as an "Other Withdrawals" sub-item (2012, 2019) and not at
+    all on 2005-10-03, and WIC has its own line only in the recent layout, so a consistent series from 2005
+    cannot be built for them. Economic impact payments were not means-tested lines and are not in the predictor.
+  store_series: ["Treasury Daily Treasury Statement (cleared, not yet loaded; load on demand)", CPI_U_NSA_ALL_R2]
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: "not applicable in the wage sense: programme cash paid, not earnings of the employed. The split unit is programme eligibility, not household income."
+  residualisation_rule: >-
+    If the spanning gate finds the R-squared of m on the full baseline's non-target terms above 0.5, the
+    registered predictor becomes the recursive residual (expanding-window OLS on those terms over earlier decision
+    dates, at least 60 months; residual at t). This is likely to matter: SNAP benefits are indexed to food costs
+    and caseloads follow unemployment, which is why food-at-home inflation and the unemployment change are in the
+    core baseline.
+decision_dates:
+  frequency: monthly
+  rule: "Second business day of each month d (the statement for the last business day of month d-1 is then published; this precedes the Employment Situation and the CPI for month d-1)."
+  sample_start: "2007-01"   # statements start 2005-10-03; a three-month sum and its 12-month change first exist for the quarter ending 2006-12; code verifies
+  sample_end: "2023-10"     # last origin whose 3-month-ahead CPI reference month (2023-11) is published before 2024-01-01; code verifies
+stage_a:
+  target: >-
+    Change in 12-month core CPI inflation over the next 3 months. P = CPI_U_NSA_CORE_R2, pi12(m) = 100 * (ln P(m) -
+    ln P(m-12)), m(t) the latest CPI reference month available at t; y(t) = pi12(m(t)+3) - pi12(m(t)).
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+    - "lag_target: pi12(m(t)) - pi12(m(t)-3) of core CPI"
+    - "d12_unemployment: CPS_UNEMPLOYMENT_RATE_SA_R2 latest published month minus 12 months earlier (the cyclical driver of caseloads)"
+    - "food_home_inflation: 12-month log change of CPI_U_NSA_FOOD_HOME at m(t) (SNAP benefit indexation restates past food prices)"
+  full_baseline:
+    - "the three core terms"
+    - "12-month log change of CPI_U_NSA_ALL_R2 and of CPI_U_NSA_ENERGY; unemployment rate level; 12-month log change of CES_TOTAL_NONFARM_SA"
+    - "GSW slope (GSW_SVENY05 minus GSW_SVENY01)"
+    - "cyclical transfer line from the same statement: real 12-month growth of the trailing three-month sum of unemployment benefit withdrawals"
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    No published out-of-sample forecast evaluation of a means-tested transfer flow for inflation was found. What
+    is verified: micro evidence that recipients spend quickly (Parker, Souleles, Johnson and McClelland: "about
+    12-30%" of 2008 payments on nondurables and "about 50-90%" in total in the quarter of receipt); one macro
+    estimate, for the single 2020 to 2021 episode this seed may not lean on, that US income transfers "may have
+    contributed to an increase in inflation of about 3 percentage points" by 2021 Q4 with "considerable
+    uncertainty"; and Stock and Watson's finding that activity-based inflation forecasts are "sometimes better
+    than and sometimes worse than a good (not naive) univariate benchmark". Outside 2020 to 2021 SNAP and TANF
+    are indexed programmes whose real growth is small, so the plausible increment is at most 0.01 and may be
+    zero. Author's expectation, stated before the gate runs: this card FAILS the power gate by a wide margin.
+    The design has about 200 monthly origins from 2007; the Round 1 diagnosis reports a minimum detectable
+    effect at a median out-of-sample R-squared of about 0.27 for a monthly 2001-2023 design at 3 months (273
+    origins) and 0.10 at 1 month, and this sample is shorter. Seed 5's condition (pass without leaning on 2020
+    to 2021) cannot be met. The card is written so that code reports the minimum detectable effect and the
+    label "untestable with free public data", and so the data gap is named (see open_risks).
+  consensus_note: "Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid."
+timing_table:
+  - {series: "Daily Treasury Statement withdrawals (SNAP, TANF)", typical_release_lag_days: 1, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Published earlier: next business day, so a complete month is known on the first business day of the next month, before the Employment Situation (about 5 days after month end) and the CPI (about 15 days)."}
+  - {series: CPI_U_NSA_ALL_R2, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Deflator and baseline input; the CPI release itself, used at its latest published month."}
+  - {series: CPI_U_NSA_FOOD_HOME, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Baseline input; the CPI release itself."}
+  - {series: CPS_UNEMPLOYMENT_RATE_SA_R2, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Baseline input; the Employment Situation itself (latest vintage)."}
+why_not_priced: >-
+  Stage A makes no pricing claim and the card has no Stage B. For the record: the Daily Treasury Statement is
+  watched daily for the cash balance and tax receipts, programme lines need a mapping across renamed categories
+  (the dataset page lists layout changes in October 2021, April 2022 and February 2023), and transfer
+  legislation is public before cash moves. It is as likely that nothing is overlooked as that something is.
+regime: "none. The Round 1 slack rule S(t) is dropped: with a 2007 start each state would hold too few non-overlapping observations in too few episodes (spec 5.3). Unemployment change enters the core baseline instead."
+subperiods: [["2007-01", "2015-11"], ["2015-12", "2023-10"]]
+round2:
+  predictor_concept: means_tested_transfer_cash_flow_growth
+  target_concept: core_cpi_inflation_change
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C1, C2 or their variants: the predictor is Treasury cash paid under two
+    programmes, not a wage decile gap or an income-weighted CPI basket; the target is a core CPI outcome at 3
+    months, not a 12-month Treasury return. H-fiscal_inflation-01 was never run. No C1 or C2 estimate is cited.
+exploratory_runs:
+  - "Horizon 1 month (the design lever with the lowest detectable effect in the diagnosis table)."
+  - "Target swapped to the 3-month change in the unemployment rate, sign negative."
+  - "Origins 2020-03 to 2021-12 deleted (the seed's condition, reported whatever the main result)."
+open_risks:
+  - "History is the binding constraint. Data that would make the hypothesis testable: a monthly means-tested transfer series back to the 1960s or 1970s. BEA monthly personal income tables carry government social benefits by programme (history not verified in this wave) but BEA has no allowed automated route; Monthly Treasury Statement issues before the machine-readable era exist only as documents. Neither is cleared."
+  - "Two programmes only; SSI, WIC, refundable credits paid through tax refunds, and Medicaid (in kind) are excluded, so the measure understates the transfer flow."
+  - "TANF withdrawals are block-grant drawdowns by states, lumpy and only loosely tied to cash reaching households."
+  - "The leave-one-cycle-out clause deletes 2019-07 to 2022-02; with two subperiods and about 200 origins the full threshold is very hard to reach at any effect."
+  - "Line-name mapping errors would create artificial jumps; schema contracts per layout period are required before any use."
+evidence:
+  - {claim: "The Daily Treasury Statement dataset starts 2005-10-03 and is released daily; layout changes are listed for October 2021, April 2022 and February 2023.", citation_url: "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/deposits-withdrawals-operating-cash", type: data_documentation}
+  - {claim: "Withdrawal line names on 2005-10-03 include 'Food Stamps' and 'Temporary Assistance for Needy Families (HHS)'; no SSI or WIC line appears that day (API response read by the card author; the same query for 2012-06-01, 2019-06-03 and 2023-06-01 gave the later names quoted in the construction).", citation_url: "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/deposits_withdrawals_operating_cash?filter=record_date:eq:2005-10-03&page[size]=300", type: data_documentation}
+  - {claim: "2008 stimulus payments: about 12-30 percent spent on nondurables and about 50-90 percent in total in the three-month period of receipt; responses substantial for older, lower-income and home-owning households.", citation_url: "https://www.nber.org/papers/w16684", type: published_result}
+  - {claim: "US income transfers may have raised inflation about 3 percentage points by 2021 Q4, with considerable uncertainty (one episode).", citation_url: "https://www.frbsf.org/research-and-insights/publications/economic-letter/2022/03/why-is-us-inflation-higher-than-in-other-countries/", type: published_result}
+  - {claim: "Activity-based inflation forecasts are sometimes better and sometimes worse than a good univariate benchmark.", citation_url: "https://www.nber.org/papers/w14322.pdf", type: published_result}

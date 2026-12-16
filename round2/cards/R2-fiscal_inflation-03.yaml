@@ -1,0 +1,133 @@
+id: R2-fiscal_inflation-03
+version: 1
+author_agent: "Fiscal and inflation domain agent (claude-fable-5-2), Wave R3"
+title: "Non-energy necessity price squeeze (rent and food at home relative to core) and the change in unemployment: the disinflationary direction"
+lineage: "new. Draws on the sign-flip condition (1) of H-housing-02 and the renter squeeze of H-housing-03; written against the failure mode of the closed C2 test (a predictor spanned by ordinary inflation)."
+claim_level: 3
+mechanism: >-
+  Rent and food at home take a far larger share of spending at the bottom of the income distribution than at the
+  top (rent of primary residence: first quintile more than 10.9 points above the fifth; food at home 11.1 against
+  7.1 percent, 2021 shares). When these prices rise faster than core prices, households with high marginal
+  propensities to consume lose discretionary income; rent is a contractual first claim, so the cut falls on other
+  spending. Lower discretionary demand reduces hiring in the sectors that serve it, and unemployment rises over
+  the following months. This is the Stevenson-type, disinflationary direction of bottom-end stress: a price
+  squeeze at the bottom acts like a demand loss. The published basis is the energy literature (energy price
+  shocks work mainly through "a reduction in consumer spending", Edelstein and Kilian); this card asks whether
+  the NON-energy part of bottom-weighted price pressure carries the same effect, with energy held in the
+  baseline. Regime and sign flip: the sign flips to negative when necessity prices rise because bottom-end
+  demand is strong (a tight low-wage labour market bids up rents: the inflationary regime of
+  R2-fiscal_inflation-01 and -04), since the relative price is then a symptom of strength and unemployment
+  falls. The two cases cannot be separated by a registered regime variable with enough episodes, so the card
+  registers one sign and treats the opposite sign as a fail, not a second chance.
+inflation_direction: "disinflationary (a bottom-weighted relative price squeeze predicts rising unemployment). Registered rule: coefficient > 0 on the 3-month change in the unemployment rate; no regime interaction."
+predictor:
+  name: "Non-energy necessity relative inflation"
+  construction: >-
+    With pi12_X(m) = 100 * (ln X(m) - ln X(m-12)) and m(t) the latest CPI reference month available at decision
+    date t (as-of rule on store available_at): s(t) = 0.5 * pi12 of CPI_U_NSA_RENT_PRIMARY_R2 + 0.5 * pi12 of
+    CPI_U_NSA_FOOD_HOME - pi12 of CPI_U_NSA_CORE_R2, in percentage points. Equal weights are a convention fixed
+    without data (no Consumer Expenditure weights, so nothing is taken from the closed C2 construction). No
+    standardisation; winsorised at plus or minus 3 expanding-window standard deviations around the expanding
+    mean, both from decision dates before t (no clipping for the first 24 origins).
+  store_series: [CPI_U_NSA_RENT_PRIMARY_R2, CPI_U_NSA_FOOD_HOME, CPI_U_NSA_CORE_R2]
+  frequency: monthly
+  stock_or_flow: flow
+  composition_robust: "not applicable: a price measure, not a wage or income measure, so there is no employed-only composition effect."
+  residualisation_rule: >-
+    Why it should not be spanned the way C2 was: C2's measure was mostly headline, core and energy inflation
+    re-weighted (R-squared 0.66 on those three alone, 0.90 on its baseline). Here energy is excluded by
+    construction and core is subtracted, so what remains is the relative price of rent and food at home. Two
+    honest caveats: headline minus core inflation contains food, so the full baseline (headline, core and
+    energy inflation together) can still span the food half; and core contains shelter. The spanning gate
+    decides. If the R-squared of s on the full baseline's non-target terms exceeds 0.5, the registered predictor
+    becomes the recursive residual: expanding-window OLS of s on those terms over earlier decision dates (at
+    least 120 months), residual at t. The author did not compute the spanning statistic.
+decision_dates:
+  frequency: monthly
+  rule: "Last business day of each month. Every input is the latest value whose store available_at is on or before that day."
+  sample_start: "1958-04"   # core CPI starts 1957-01, so its 12-month change starts 1958-01; the store's conservative historical lag is about two months; code verifies
+  sample_end: "2023-09"     # last origin whose 3-month-ahead unemployment month is published before 2024-01-01; code verifies
+stage_a:
+  target: >-
+    Change in the unemployment rate over the next 3 months: y(t) = u(k(t)+3) - u(k(t)), in percentage points,
+    u = CPS_UNEMPLOYMENT_RATE_SA_R2 and k(t) the latest reference month published at t. Latest vintage: seasonal
+    factors are revised and no free first-print archive is cleared (the Round 1 limitation, stated as required).
+  horizon_months: 3
+  sign: positive
+  core_baseline:
+    - "lag_target: u(k(t)) - u(k(t)-3)"
+    - "energy_relative_inflation: 12-month log change of CPI_U_NSA_ENERGY minus 12-month log change of CPI_U_NSA_CORE_R2 at m(t) (the ordinary energy shock, so the predictor must add to it)"
+    - "payroll_growth: 12-month log change of CES_TOTAL_NONFARM_SA, latest published month"
+  full_baseline:
+    - "the three core terms"
+    - "12-month log change of CPI_U_NSA_ALL_R2 and of CPI_U_NSA_CORE_R2 at m(t)"
+    - "unemployment rate level"
+    - "GSW slope: GSW_SVENY05 minus GSW_SVENY01 (from 1961-06; the full-baseline sample starts there)"
+    - "12-month log change of CES_PRIVATE_PNS_AHE_SA (from 1965)"
+  plausible_oos_r2: 0.01
+  plausible_justification: >-
+    No published forecast evaluation of a non-energy necessity relative price for unemployment was found, so the
+    value is an upper-end judgement anchored on the nearest verified literature, the energy-price one, where the
+    channel is best documented and still forecasts poorly at short horizons. Kilian and Vigfusson (summary
+    column of their JBES 2013 paper) report that linear models with oil prices give "at best small out-of-sample
+    MSPE reductions" for US real GDP growth against a univariate autoregression, that one-quarter results are
+    "less clear cut", and that the reductions of 19 to 26 percent at the one-year horizon come from a net-increase
+    model whose 2008 fit they attribute to overfitting. Rent and food at home move far less than energy, and
+    rent inflation is partly a consequence of a strong labour market, which works against the registered sign.
+    A 3-month increment of 0.01 is therefore generous and zero is a live possibility. Author's expectation,
+    stated before the gate runs: at 0.01 the card FAILS the power gate (the Round 1 diagnosis puts the 3-month
+    minimum detectable effect near a median out-of-sample R-squared of 0.08 for a monthly 1972-2023 design;
+    this design is about a quarter longer). The value of running the gate is the equivalence bound: with close
+    to 790 monthly origins it states how large a disinflationary squeeze effect a long-history test could rule
+    out.
+  consensus_note: "Stage A outcomes are not surprises relative to consensus, since consensus forecasts are paid."
+timing_table:
+  - {series: CPI_U_NSA_RENT_PRIMARY_R2, typical_release_lag_days: 15, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Published about 10 days AFTER the Employment Situation for the same month, and on the same day as headline CPI. No speed advantage is claimed. The claim is a lead of months: the squeeze is predicted to move unemployment 1 to 3 months later, and the target is the change from the latest published unemployment rate to the rate three reference months ahead, none of which is published at the decision date."}
+  - {series: CPI_U_NSA_FOOD_HOME, typical_release_lag_days: 15, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "As above: later than the Employment Situation, same day as headline CPI; the claim is a multi-month lead, not speed."}
+  - {series: CPI_U_NSA_CORE_R2, typical_release_lag_days: 15, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "As above."}
+  - {series: CPI_U_NSA_ENERGY, typical_release_lag_days: 15, aggregate: CPI, aggregate_release_lag_days: 15,
+     advantage_explanation: "Baseline input; the CPI release itself."}
+  - {series: CES_TOTAL_NONFARM_SA, typical_release_lag_days: 5, aggregate: Employment Situation, aggregate_release_lag_days: 5,
+     advantage_explanation: "Baseline input; the Employment Situation itself (revised series, no first-print archive)."}
+why_not_priced: >-
+  No pricing claim: Stage A only, claim level 3, no Stage B. Every input is in the CPI release that rates desks
+  read on the day, so there is no information advantage of the kind spec 5.3 asks about; if the relation exists it
+  is a slow macro lead that forecasters could already use, and a pass would say only that unemployment is
+  predictable from it, not that markets misprice it.
+regime: "none. Demand-driven versus supply-driven necessity inflation is discussed under sign flip but not registered as a regime; subperiods are reported, not interacted."
+subperiods: [["1958-04", "1979-12"], ["1980-01", "2001-12"], ["2002-01", "2023-09"]]
+round2:
+  predictor_concept: non_energy_necessity_relative_inflation
+  target_concept: unemployment_rate_change
+  horizon_months: 3
+  sign: positive
+  reparameterisation_statement: >-
+    Not a re-parameterisation of C2 or C2x_residual_core, though it is the same family of idea and adversaries
+    should rule on it. Differences: (1) the target is the change in the unemployment rate over 3 months, not a
+    12-month 2-year-over-1-year Treasury return; (2) the predictor is not the Consumer Expenditure income-weighted
+    first-minus-fifth quintile basket: it uses no income weights, excludes energy (which drove C2's measure) and
+    is defined relative to core; (3) monthly decision dates from 1958, not quarterly from 2001; (4) no regime
+    interaction. C2's baseline contained an equal-weight food, energy and rent gap times its regime dummy; this
+    predictor is close to the non-energy part of that control, which is disclosed here. No C2 estimate is cited
+    as evidence, and C2's wrong-sign result is not used to choose this card's sign: the sign follows from the
+    demand mechanism above.
+exploratory_runs:
+  - "Rent-only predictor (pi12 of rent minus pi12 of core)."
+  - "Weights 0.75 rent and 0.25 food at home (rounded from the 2021 first-minus-fifth quintile share gaps of 10.9 and 4.0 points; a constant from late in the sample, hence exploratory only)."
+  - "Target swapped to the 3-month change in 12-month core CPI inflation, sign negative."
+open_risks:
+  - "Reverse causation inside the predictor: rent inflation is cyclically sensitive, so s may be high when the labour market is strong; the lagged-target and payroll terms only partly remove this, and it biases toward the opposite sign."
+  - "The 1973 to 1975 and 1979 to 1981 food and rent movements coincide with oil shocks; the energy term in the core baseline is the registered control."
+  - "CPI rent before 1978 under-recorded rent increases at tenant turnover (Crone, Nakamura and Voith), so the rent half of the predictor is biased down in the first subperiod."
+  - "The unemployment rate is latest vintage."
+evidence:
+  - {claim: "Rent of primary residence: first-quintile budget share more than 10.9 points above the fifth quintile; food at home 11.1 percent (first quintile) against 7.1 percent (fifth), 2021 shares (charts 2 and 3).", citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm", type: published_result}
+  - {claim: "Lowest-quintile inflation was 0.28 percentage point a year higher on average than highest-quintile inflation, 2006-23.", citation_url: "https://www.bls.gov/opub/mlr/2024/article/examining-us-inflation-across-households-grouped-by-equivalized-income.htm", type: published_result}
+  - {claim: "The primary effect of energy price shocks on the US economy involves a reduction in consumer spending (Edelstein and Kilian, JME 2009; abstract page opened).", citation_url: "https://ideas.repec.org/a/eee/moneco/v56y2009i6p766-779.html", type: published_result}
+  - {claim: "Linear oil-price models give at best small out-of-sample MSPE reductions for US real GDP growth; one-quarter results are less clear cut; 19 to 26 percent reductions at one year for a net-increase model, with the 2008 fit attributed to overfitting (Kilian and Vigfusson, column summarising JBES 2013).", citation_url: "https://cepr.org/voxeu/columns/do-oil-prices-help-forecast-us-real-gdp-role-non-linearities-and-asymmetries", type: published_result}
+  - {claim: "Nearly one-third of renters with income under 50,000 dollars were behind on rent at some point in the past year, against 5 percent at 100,000 dollars or more.", citation_url: "https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-housing.htm", type: published_result}
+  - {claim: "Housing excluding gas and electric utilities is among the most cyclically sensitive price components (the reverse-causation risk).", citation_url: "https://www.nber.org/papers/w25987.pdf", type: published_result}
+  - {claim: "Before the end of 1977 the CPI rent index tended to omit rent increases at tenant turnover.", citation_url: "https://www.philadelphiafed.org/the-economy/macroeconomics/rents-have-been-rising-not-falling-in-the-postwar-period", type: published_result}
