@@ -417,8 +417,13 @@ class RawStore:
 
     def versions(self, source: str, logical: str | None = None) -> list[RawFile]:
         out = []
+        # LAB_SKIP_MISSING_RAW=1: in a fresh container the raw files of earlier fetches (gitignored) are absent; their
+        # manifest rows stay as provenance but are skipped, so a re-fetch forms a new snapshot (Round 2, Wave R2).
+        skip_missing = os.environ.get("LAB_SKIP_MISSING_RAW") == "1"
         for r in self._rows():
             if r.get("series_id") != source:
+                continue
+            if skip_missing and not (self.root / r["path"]).exists():
                 continue
             parts = Path(r["path"]).parts
             lg = parts[3] if len(parts) >= 5 else ""
