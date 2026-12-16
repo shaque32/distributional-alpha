@@ -46,8 +46,9 @@ def closed_hypothesis_check(card: dict, closed: list[dict] | None = None) -> dic
     for c in closed:
         concept_match = pc == c["predictor_concept"] or pc in c.get("related_predictor_concepts", [])
         same_p, same_t, same_h = concept_match, tc == c["target_concept"], int(h) == int(c["horizon_months"])
+        sgn, csgn = str(r2.get("sign") or "").strip().lower(), str(c.get("sign") or "").strip().lower()
         reversed_of_this = (str(r2.get("reversed_sign_of") or "") == "H-rates_front_end-01" == str(c["id"]).split(" ")[0]
-                            and c.get("sign") and r2.get("sign") and r2.get("sign") != c.get("sign"))
+                            and {sgn, csgn} == {"positive", "negative"})
         if same_p and same_t and same_h and not reversed_of_this:
             out["refused"] = True
             out["reasons"].append(f"re-parameterisation of closed test {c['id']} (same predictor concept, target "
@@ -68,12 +69,11 @@ def closed_hypothesis_check(card: dict, closed: list[dict] | None = None) -> dic
             out["refused"] = True
             out["reasons"].append("a reversed-sign version of a closed test must be labelled author_informed")
         if r2.get("confirmatory_candidate"):
-            end = r2.get("sample_end")
-            unseen = bool(end) and untouched_segment_ok(str(end))["pass"]
-            if not unseen:
-                out["refused"] = True
-                out["reasons"].append("reversed-sign card is capped at exploratory unless its whole sample ends before "
-                                      "every Round 1 target window (checked by code, not declared)")
+            # ruling R0-1 addendum: the untouched segment is not "unseen" in the sense of spec section 4, so a
+            # reversed-sign card can only be confirmed on forward data; in Round 2 it is always exploratory
+            out["refused"] = True
+            out["reasons"].append("reversed-sign card is capped at exploratory: only forward data counts as unseen "
+                                  "(ruling R0-1 addendum)")
     return out
 
 

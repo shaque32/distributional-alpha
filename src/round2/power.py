@@ -51,8 +51,8 @@ class R2Design:
     n_baseline: int = 3            # core baseline terms besides the constant (spec v4 section 5.4: at most three)
     baseline_ar1: float = 0.9
     baseline_r2: float = 0.0       # spanning: population R-squared of the predictor on the core baseline
-    cycles: tuple = ()             # LOCO cycles: (start, end) grid positions, end exclusive; every origin whose
-                                   # target window [t, t + h) meets the cycle is deleted (run.py drop="window")
+    cycles: tuple = ()             # LOCO cycles: (start, end) grid positions, end exclusive; every origin t with
+                                   # t < end and t + h >= start is deleted (run.py drop="window")
     subperiods: tuple = ()         # sign-stability subperiods: (start, end) grid positions, end exclusive
     family_size: int = 5           # Holm family Round 2 will face: C1 and C2 plus at most three Round 2 tests
     n_full_extra: int = 0          # full-baseline terms beyond the core (the Round 1 control set, robustness clause)

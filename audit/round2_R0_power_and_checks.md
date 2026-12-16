@@ -542,3 +542,111 @@ source supports. Add a `plausible_reading` field and gate on it.
 - Diagnostics are not counted toward the exploratory total of 12. Rule on it, since spec section 6 calls them
   exploratory.
 - There is still no file lock (acceptable with one runner).
+
+## Third audit (R0, commit 91172d4)
+
+Auditor: code and leakage auditor (independent). Date: 2026-12-16. Scope: `git diff 98396bd 91172d4`, the rulings
+round2/decisions/R0_untouched_segment_ruling.md and R0_family_and_versions.md, src/run.py `prepare`,
+src/models/walkforward.py `leave_one_cycle_out`, and the Round 1 replication scripts, read again to check the register.
+I did not edit code or change git state. I computed no target values.
+
+Test run: `.venv/bin/python -m pytest -p no:cacheprovider tests/test_round2_power.py tests/test_round2_checks.py`.
+All 24 tests pass.
+
+### Verdict: PASS WITH FIXES (3 small blocking fixes; no new bug in the power simulator, the ledger or the register)
+
+| # | Re-audit finding | Status |
+|---|---|---|
+| R-B1 | register misses the Round 1 main pipeline | RESOLVED by ruling R0-1, and the code enforces it. The main pipeline is in the register as `computed_in_memory_only` from 1959-01-31. `touched_target_windows` leaves it out of the minimum (still 1984-01-31) and reports it as `computed_in_memory_only_from`. I checked the register against the scripts. run.py:468-485 trims `feats` to the first complete date before any estimate, and `preconditions` and the MDE get `sample`, not `feats`. The final C2 replication grid starts in 1988, but its rows and saved panel start in 1994-01 (rx_lag from 1993-01), and the file scan covers that. No missing load found. |
+| R-B2 | reversed-sign exemption admits a C2 flip and never checks the sign | MOSTLY RESOLVED. The exemption is limited to C1, and the sign is compared. A C2 flip is refused, and so is a C1 card with the same sign. Two holes remain: T-B1 and T-B2. |
+| R-B3 | Holm family of 5 vs the registry | RESOLVED by ruling R0-2. ledger.py:110-114 caps confirmatory TESTS at 3, so the family is at most 5, which equals `R2Design.family_size`. |
+| R-B4 | design-version cap evadable | PARTLY RESOLVED. The new code counts versions per card, requires `--lever` after a card's first version, refuses to overwrite a record, and appends hashes to a log. Two problems remain: the cap is double the spec's, and the per-test sub-cap can be evaded (T-B3). |
+
+Checks of the fixes:
+- **LOCO window deletion (power.py:264): correct.** Cycles are half-open grid positions [a, b). run.py and
+  `wf.leave_one_cycle_out(drop="window")` delete t with `t <= end` and `target_end(t) >= start`, i.e. positions
+  a - h to b - 1. `m[max(0, a - h):b] = False` is exactly that. The test now asserts that `m[a - h]` is deleted and
+  `m[a - h - 1]` is kept.
+- **Chained comparison (checks.py:49-50): correct.** `x == "H-rates_front_end-01" == id` matches both C1 rows, since
+  the C1x_h15 id splits to the same string.
+- **Ledger cap: correct.**
+- **Append-only log: fails closed.** If the append fails after the record is written, the counts disagree and
+  `lab2 power` stops.
+
+### Findings
+
+#### T-B1. BLOCKING (one line plus a ruling sentence): the "unseen data only" check for a confirmatory reversed-sign card compares the sample END date, not the last target window, and treats "estimation-untouched" as "unseen" (checks.py:70-76, 207-211)
+
+- **The date test.** `untouched_segment_ok(sample_end)` passes when `sample_end` < 1984-01-31. Probe: a confirmatory
+  reversed-sign C1 card with h = 12 and `sample_end = "1983-12-31"` passes (`refused: False`). Its last target window,
+  1983-12 to 1984-12, overlaps the estimation-touched windows that start 1984-01-31.
+- **This finding is now load-bearing.** It was finding 13 and was non-blocking. Since 91172d4, this check decides
+  whether a reversed-sign card may be confirmatory.
+- **The ruling.** Ruling R0-1 itself says the pre-1984 segment is "untouched by any Round 1 estimate, not 'unseen'".
+  Spec section 4 lets a reversed-sign card be confirmatory only on "data the lab has not seen".
+- **The mismatch.** The code uses the untouched segment as that unseen data. The ruling does not say that this is
+  allowed.
+
+Fix:
+- In `untouched_segment_ok`, compare the last target end, `sample_end + horizon_months` (or the calendar target end of
+  the last origin), with `earliest_window_start`. Pass `horizon_months` from the card.
+- Add a test: h = 12 and `sample_end` = 1983-12-31 must be refused.
+- The director adds one sentence to R0-1. The sentence either:
+  - (a) states that "not seen" in spec section 4 means the estimation-untouched segment; or
+  - (b) restricts confirmatory reversed-sign cards to forward data only.
+  The code then follows the sentence.
+
+#### T-B2. BLOCKING (small): the sign comparison is a raw string inequality, so the same sign spelled differently counts as reversed (checks.py:49-50)
+
+- **Evidence.** Probe with C1's exact triple and `reversed_sign_of: H-rates_front_end-01`:
+  - `sign: "Positive"` gives `refused: False`;
+  - `sign: "zero"` gives `refused: False`.
+- **Result.** The R-B2 sign check can be passed by a spelling change.
+
+Fix:
+- Normalise `sign` (strip and lower-case it) and accept only `{positive, negative}` for both the card and the closed
+  entry.
+- Require the card's sign to be the other member of that set.
+- Add tests for both probes.
+
+#### T-B3. BLOCKING (small, or an explicit amendment): the design-version cap is 10 per card, against spec section 5.1's five per card, and the five-per-test sub-cap is keyed on a free-text test_id (cli.py:42-46; R0_family_and_versions.md)
+
+- **The spec.** Spec section 5.1: "the number of design versions tried per card is capped at five".
+- **The ruling.** R0-3 sets five per test and ten per card. It does not say that this departs from the spec.
+- **The sub-cap.** `test_id` is any string in the design file. A researcher can therefore spend all ten versions on
+  one test under two names. The re-audit asked for stage ids from a fixed list, and that was not done.
+- **Why this is more than a policy reading.** A director ruling can settle what the spec leaves open. It cannot
+  silently double an explicit numeric cap whose purpose is to limit design search.
+
+Fix, one of:
+- (a) Set the cap to five per card (`len(prior) >= MAX_DESIGN_VERSIONS`).
+- (b) Have R0-3 state explicitly that it amends section 5.1 to "five per registered stage", and record that the spec
+  owner approved the amendment. Then refuse any `test_id` that is not `<card_id>` or `<card_id>-A` / `<card_id>-B`
+  (or the card's declared stage list).
+
+#### T-N1. NON-BLOCKING: the power log is checked by count, not by hash (cli.py:39-41)
+
+- **What goes undetected.** Editing a record's contents. So does deleting a record together with its log line.
+- **What is needed.** Ruling R0-3 says a "mismatch between the records and the log stops `lab2 power`".
+  `round2/power_log.tsv` does not exist yet.
+
+Fix:
+- Recompute each record's sha256 and compare it with its log line.
+- Commit `power_log.tsv` with every record, so that git history makes it append-only.
+- Add a test for the cap, the refusal to overwrite and the log mismatch. There is no cli test today.
+
+#### T-N2. NON-BLOCKING: stale comment (power.py:54-55)
+
+The comment still describes the target window as `[t, t + h)`. The deletion now treats it as closed, `[t, t + h]`,
+which matches run.py. Update the comment.
+
+#### T-N3. NON-BLOCKING: carried over
+
+R-N1, R-N3 to R-N7 and finding 13's other items are unchanged by this commit. The ledger issues also remain:
+- "1" is not read as true;
+- `kind="exploratory"` with `confirmatory=True` is accepted;
+- whether diagnostics count toward the 12 exploratory runs is still unruled.
+
+Register labels:
+- final C1 is 1984-01-31 and shadow C1 is 1989-01-31;
+- they are now marked "conservative", which is acceptable.

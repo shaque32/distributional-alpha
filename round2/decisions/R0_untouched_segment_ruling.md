@@ -18,3 +18,7 @@ The untouched segment of a Round 2 card is the span before level 1. Every Round 
 that Round 1 code computed (but never used) 12-month returns there, and that every model's training data includes
 the post-war rate history in general. It is therefore "untouched by any Round 1 estimate", not "unseen". Section
 5.6 already treats only forward paper trading as fully clean; this ruling does not change that.
+
+Addendum (third audit, T-B1). For spec section 4 ("tested on data the lab has not seen"), the untouched segment does
+NOT count as unseen. A reversed-sign C1 card is therefore exploratory in Round 2 whatever its sample, and can only be
+confirmed by forward data. Enforced in src/round2/checks.closed_hypothesis_check.

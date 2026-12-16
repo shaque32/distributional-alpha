@@ -39,11 +39,13 @@ def run_power(design_file: Path, n_sims: int, lever: str, seed: int = 20261216) 
     logged = [l for l in (POWER_LOG.read_text().splitlines() if POWER_LOG.exists() else []) if l.split("\t")[0] == card_id]
     if len(logged) != len(prior):
         raise RuntimeError(f"{card_id}: power records and the append-only log disagree (deleted or added records)")
-    same_test = [p for p in prior if json.loads(p.read_text())["test_id"] == test_id]
-    if len(prior) >= MAX_DESIGN_VERSIONS * 2:
-        raise RuntimeError(f"{card_id}: design-version cap reached (five per test, two stages per card)")
-    if len(same_test) >= MAX_DESIGN_VERSIONS:
-        raise RuntimeError(f"{test_id}: five design versions already tried (spec v4 section 5.1)")
+    for line, p in zip(logged, prior):
+        if line.split("\t")[3] != hashlib.sha256(p.read_bytes()).hexdigest():
+            raise RuntimeError(f"{p} does not match its sha256 in the append-only log (edited record)")
+    if test_id not in (f"{card_id}:stage_a", f"{card_id}:stage_b", f"{card_id}:single"):
+        raise RuntimeError("test_id must be <card_id>:stage_a, <card_id>:stage_b or <card_id>:single")
+    if len(prior) >= MAX_DESIGN_VERSIONS:
+        raise RuntimeError(f"{card_id}: five design versions already tried (spec v4 section 5.1, per card)")
     if prior and not lever:
         raise RuntimeError("a further design version of a card must name the section 5.2 lever it changes (--lever)")
     d = R2Design(**{k: tuple(tuple(x) for x in v) if k in ("cycles", "subperiods") else
