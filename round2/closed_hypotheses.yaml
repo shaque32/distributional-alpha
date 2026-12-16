@@ -9,12 +9,14 @@ closed:
     related_predictor_concepts: [low_wage_earnings_growth_gap, low_wage_wage_growth_gap]
     target_concept: treasury_zero_excess_return_2y_over_1y
     horizon_months: 12
+    sign: positive
   - id: H-rates_front_end-01 (exploratory C1x_h15)
     run: C1x_h15
     predictor_concept: cps_low_decile_weekly_earnings_growth_gap
     related_predictor_concepts: [low_wage_earnings_growth_gap, low_wage_wage_growth_gap]
     target_concept: treasury_par_excess_return_2y_over_1y_h15
     horizon_months: 12
+    sign: positive
   - id: H-fiscal_inflation-02
     run: C2
     predictor_concept: income_weighted_cpi_squeeze_q1_minus_q5

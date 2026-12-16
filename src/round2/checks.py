@@ -46,7 +46,8 @@ def closed_hypothesis_check(card: dict, closed: list[dict] | None = None) -> dic
     for c in closed:
         concept_match = pc == c["predictor_concept"] or pc in c.get("related_predictor_concepts", [])
         same_p, same_t, same_h = concept_match, tc == c["target_concept"], int(h) == int(c["horizon_months"])
-        reversed_of_this = str(r2.get("reversed_sign_of") or "") == str(c["id"]).split(" ")[0]
+        reversed_of_this = (str(r2.get("reversed_sign_of") or "") == "H-rates_front_end-01" == str(c["id"]).split(" ")[0]
+                            and c.get("sign") and r2.get("sign") and r2.get("sign") != c.get("sign"))
         if same_p and same_t and same_h and not reversed_of_this:
             out["refused"] = True
             out["reasons"].append(f"re-parameterisation of closed test {c['id']} (same predictor concept, target "
@@ -60,12 +61,19 @@ def closed_hypothesis_check(card: dict, closed: list[dict] | None = None) -> dic
         out["refused"] = True
         out["reasons"].append("flagged against a closed test but round2.reparameterisation_statement is empty")
     if r2.get("reversed_sign_of"):
+        if r2.get("reversed_sign_of") != "H-rates_front_end-01":
+            out["refused"] = True
+            out["reasons"].append("spec v4 section 4 allows a reversed-sign card only for C1 (H-rates_front_end-01)")
         if not r2.get("author_informed"):
             out["refused"] = True
             out["reasons"].append("a reversed-sign version of a closed test must be labelled author_informed")
-        if card.get("round2", {}).get("confirmatory_candidate") and not r2.get("tested_on_unseen_data_only"):
-            out["refused"] = True
-            out["reasons"].append("reversed-sign card is capped at exploratory unless tested on unseen data only")
+        if r2.get("confirmatory_candidate"):
+            end = r2.get("sample_end")
+            unseen = bool(end) and untouched_segment_ok(str(end))["pass"]
+            if not unseen:
+                out["refused"] = True
+                out["reasons"].append("reversed-sign card is capped at exploratory unless its whole sample ends before "
+                                      "every Round 1 target window (checked by code, not declared)")
     return out
 
 
@@ -185,8 +193,12 @@ def touched_target_windows(root: Path = ROOT) -> dict:
                          "window_start": str((d0 - pd.DateOffset(months=back)).date()),
                          "window_end": str((d1 + pd.DateOffset(months=0 if back else hh)).date())})
     reg = yaml.safe_load((root / "round2/round1_target_loads.yaml").read_text())["loads"]
-    starts = [r["window_start"] for r in rows] + [str(x["earliest_window_start"]) for x in reg]
+    counted = [x for x in reg if not str(x.get("level", "")).startswith("computed_in_memory_only")]
+    memory_only = [x for x in reg if str(x.get("level", "")).startswith("computed_in_memory_only")]
+    starts = [r["window_start"] for r in rows] + [str(x["earliest_window_start"]) for x in counted]
     return {"rows": rows, "register": reg, "earliest_window_start": min(starts),
+            "computed_in_memory_only_from": min((str(x["earliest_window_start"]) for x in memory_only), default=None),
+            "ruling": "round2/decisions/R0_untouched_segment_ruling.md",
             "latest_window_end": max((r["window_end"] for r in rows), default=None), "files_scanned": len(files),
             "note": "rx<n> columns in Round 1 features are 12-month returns at maturity n; the register covers loads "
                     "that saved files do not show"}

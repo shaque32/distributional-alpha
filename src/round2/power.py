@@ -261,7 +261,7 @@ class FullThresholdSim:
         names = d.cycle_names or tuple(f"cycle_{i}" for i in range(len(d.cycles)))
         for nm, (a, b) in zip(names, d.cycles):
             m = np.ones(N, bool)
-            m[max(0, a - d.horizon + 1):b] = False      # every origin whose window [t, t + h) meets [a, b)
+            m[max(0, a - d.horizon):b] = False          # run.py drop="window": t <= end and target_end(t) = t + h >= start
             try:
                 f0 = first_scored(d, m)
             except ValueError:

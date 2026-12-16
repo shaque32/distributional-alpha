@@ -36,8 +36,27 @@ def test_related_concept_same_target_and_horizon_refused():
 def test_reversed_sign_c1_card_allowed_as_author_informed():
     r = closed_hypothesis_check(_card("cps_low_decile_weekly_earnings_growth_gap",
                                       "treasury_zero_excess_return_2y_over_1y", 12, reversed_sign_of="H-rates_front_end-01",
-                                      author_informed=True, reparameterisation_statement="ex-ante mechanism ..."))
+                                      author_informed=True, sign="negative",
+                                      reparameterisation_statement="ex-ante mechanism ..."))
     assert not r["refused"]
+    # same sign claimed as "reversed": refused
+    r = closed_hypothesis_check(_card("cps_low_decile_weekly_earnings_growth_gap",
+                                      "treasury_zero_excess_return_2y_over_1y", 12, reversed_sign_of="H-rates_front_end-01",
+                                      author_informed=True, sign="positive", reparameterisation_statement="x"))
+    assert r["refused"]
+    # confirmatory reversed card on author-known data: refused (unseen status derived by code)
+    r = closed_hypothesis_check(_card("cps_low_decile_weekly_earnings_growth_gap",
+                                      "treasury_zero_excess_return_2y_over_1y", 12, reversed_sign_of="H-rates_front_end-01",
+                                      author_informed=True, sign="negative", confirmatory_candidate=True,
+                                      sample_end="2023-12-31", reparameterisation_statement="x"))
+    assert r["refused"]
+
+
+def test_reversed_sign_of_c2_refused():
+    r = closed_hypothesis_check(_card("income_weighted_cpi_squeeze_q1_minus_q5", "treasury_zero_excess_return_2y_over_1y",
+                                      12, reversed_sign_of="H-fiscal_inflation-02", author_informed=True,
+                                      sign="negative", reparameterisation_statement="x"))
+    assert r["refused"]
 
 
 def test_spanning_refuses_target_derived_columns():
@@ -60,6 +79,8 @@ def test_reversed_sign_needs_author_informed_label():
     assert not closed_hypothesis_check(c)["refused"]
     c["round2"]["confirmatory_candidate"] = True
     assert closed_hypothesis_check(c)["refused"]
+    c["round2"]["sample_end"] = "1975-12-31"
+    assert not closed_hypothesis_check(c)["refused"]
 
 
 def test_closed_list_has_all_four_round1_trials():

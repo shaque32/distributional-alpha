@@ -165,7 +165,7 @@ def test_loco_deletes_target_windows_and_reapplies_first_origin_rule():
     d = _design(n_origins=150, first_test=50, cycles=((10, 30),))
     sim = FullThresholdSim(d, n_sims=10, seed=1, batch=10)
     m = sim.masks["cycle_0"]
-    assert not m[10 - d.horizon + 1] and m[10 - d.horizon]
+    assert not m[10 - d.horizon] and m[10 - d.horizon - 1]
     assert first_scored(d, m) > d.first_test
 
 
