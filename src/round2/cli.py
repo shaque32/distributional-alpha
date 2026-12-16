@@ -59,7 +59,7 @@ def run_power(design_file: Path, n_sims: int, lever: str, seed: int = 20261216) 
     if out.exists():
         raise RuntimeError(f"{out} exists: power records are never overwritten")
     rec = {"card_id": card_id, "test_id": test_id, "version": n, "version_for_test": len(same_test) + 1,
-           "lever_changed": lever or "initial design", "design_file": str(Path(design_file).relative_to(ROOT)),
+           "lever_changed": lever or "initial design", "design_file": str(Path(design_file).resolve().relative_to(ROOT)),
            "design_provenance": spec.get("provenance"), "git_sha": head_sha(), "reads_targets": False,
            "plausible_oos_r2": spec.get("plausible_oos_r2"),
            "plausible_justification": spec.get("plausible_justification"), "result": res}
