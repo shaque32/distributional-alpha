@@ -28,6 +28,21 @@ def main() -> int:
            "gate_required_power": max(json.loads((ROOT / r["record"]).read_text())["result"]["power_target_mc_adjusted"]
                                       for r in s["rows"]),
            "n_sims_per_test": min(r["n_sims"] for r in s["rows"])}
+    import csv
+    ratios = [r["ratio_mde_oos_to_plausible"] for r in s["rows"] if r["ratio_mde_oos_to_plausible"]]
+    out["min_ratio_mde_to_plausible"] = min(ratios)
+    out["max_ratio_mde_to_plausible"] = max(ratios)
+    fi2 = json.loads((ROOT / "round2/power/R2-fiscal_inflation-02/v1.json").read_text())["result"]
+    out["fi02_grid_top"] = fi2["grid_top"]
+    out["fi02_power_at_grid_top"] = fi2["scanned"][-1]["power_all"]
+    out["power_target_nominal"] = json.loads((ROOT / s["rows"][0]["record"]).read_text())["result"]["power_target"]
+    sc = list(csv.DictReader(open(ROOT / "round2/scores.csv")))
+    for r in sc:
+        r["total"] = sum(int(r[k]) for k in ("plausibility", "novelty", "data_access", "feasibility"))
+        r.pop("reasoning", None)
+        for k in ("plausibility", "novelty", "data_access", "feasibility"):
+            r[k] = int(r[k])
+    out["scores_ranked"] = sorted(sc, key=lambda r: -r["total"])
     p = ROOT / "round2/R3/report_facts.json"
     p.write_text(json.dumps(out, indent=1, default=float))
     print(json.dumps(out, indent=1, default=float))

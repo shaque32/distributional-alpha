@@ -14,5 +14,92 @@
  "max_plausible_oos_r2": 0.03,
  "design_versions_max_per_card": 2,
  "gate_required_power": 0.8208059355150223,
- "n_sims_per_test": 1000
+ "n_sims_per_test": 1000,
+ "min_ratio_mde_to_plausible": 1.9172045869143137,
+ "max_ratio_mde_to_plausible": 9.169655392709913,
+ "fi02_grid_top": 0.8905,
+ "fi02_power_at_grid_top": 0.808,
+ "power_target_nominal": 0.8,
+ "scores_ranked": [
+  {
+   "card_id": "R2-fiscal_inflation-01",
+   "plausibility": 7,
+   "novelty": 4,
+   "data_access": 8,
+   "feasibility": 4,
+   "total": 23
+  },
+  {
+   "card_id": "R2-rates-03",
+   "plausibility": 4,
+   "novelty": 5,
+   "data_access": 9,
+   "feasibility": 4,
+   "total": 22
+  },
+  {
+   "card_id": "R2-fiscal_inflation-03",
+   "plausibility": 3,
+   "novelty": 5,
+   "data_access": 9,
+   "feasibility": 3,
+   "total": 20
+  },
+  {
+   "card_id": "R2-fiscal_inflation-04",
+   "plausibility": 4,
+   "novelty": 4,
+   "data_access": 9,
+   "feasibility": 3,
+   "total": 20
+  },
+  {
+   "card_id": "R2-credit-01",
+   "plausibility": 5,
+   "novelty": 6,
+   "data_access": 6,
+   "feasibility": 2,
+   "total": 19
+  },
+  {
+   "card_id": "R2-rates-01",
+   "plausibility": 3,
+   "novelty": 4,
+   "data_access": 9,
+   "feasibility": 3,
+   "total": 19
+  },
+  {
+   "card_id": "R2-rates-04",
+   "plausibility": 2,
+   "novelty": 5,
+   "data_access": 9,
+   "feasibility": 2,
+   "total": 18
+  },
+  {
+   "card_id": "R2-credit-02",
+   "plausibility": 4,
+   "novelty": 5,
+   "data_access": 6,
+   "feasibility": 2,
+   "total": 17
+  },
+  {
+   "card_id": "R2-rates-02",
+   "plausibility": 2,
+   "novelty": 3,
+   "data_access": 9,
+   "feasibility": 2,
+   "total": 16
+  },
+  {
+   "card_id": "R2-fiscal_inflation-02",
+   "plausibility": 3,
+   "novelty": 7,
+   "data_access": 3,
+   "feasibility": 1,
+   "total": 14
+  }
+ ]
 }
