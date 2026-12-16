@@ -2,7 +2,7 @@
 
 Placeholders: {{run:<path to a JSON file under the repo>#<dotted.key>}} and {{lab:<key>}}, where lab keys are read
 from governance/state.json (trial_count, holdout.ingested, ...). Every placeholder must resolve, or rendering fails.
-Floats are shown to 3 significant decimals unless the key ends in a count. Writes <name>.rendered.md beside the input
+Floats are shown to 3 significant decimals unless the key ends in a count. Writes reports/rendered/<name>
 and prints the path; the source file stays the version of record.
 
 Usage: python -m src.evaluation.render_report reports/report_1.md
@@ -68,7 +68,8 @@ def render(text: str, root: Path = ROOT) -> str:
 
 def main(argv: list[str]) -> int:
     src = Path(argv[0])
-    out = src.with_name(src.stem + ".rendered.md")
+    out = ROOT / "reports" / "rendered" / src.name      # outside the reports/report_*.md lint glob
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(src.read_text()))
     print(out.as_posix())
     return 0
