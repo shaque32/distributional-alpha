@@ -1,0 +1,123 @@
+{
+ "card_id": "R2-fiscal_inflation-01",
+ "test_id": "R2-fiscal_inflation-01:stage_b",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "Gargano, Pettenuzzo and Timmermann (Management Science 2019; working-paper Table 3, Panel A, 2-year bond, one-month returns over the one-month bill, evaluation 1990-01 to 2011-12) report linear-model out-of-sample R-squared of 0.81 percent for the Fama-Bliss spread, 0.36 percent for the Cochrane-Piazzesi factor and 4.59 percent for the Ludvigson-Ng macro factor. The macro factor is extracted from a large panel of revised series, and Ghysels, Horan and Moench find such predictability \"significantly diminished when real-time as opposed to revised macroeconomic data are used\". A single housing-ti",
+ "design": {
+  "n_origins": 749,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.9754,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.7911,
+  "baseline_r2": 0.0758,
+  "cycles": [
+   [
+    115,
+    167
+   ],
+   [
+    167,
+    231
+   ],
+   [
+    231,
+    259
+   ],
+   [
+    259,
+    349
+   ],
+   [
+    349,
+    392
+   ],
+   [
+    392,
+    410
+   ],
+   [
+    410,
+    475
+   ],
+   [
+    475,
+    517
+   ],
+   [
+    517,
+    556
+   ],
+   [
+    556,
+    655
+   ],
+   [
+    655,
+    697
+   ],
+   [
+    697,
+    730
+   ],
+   [
+    730,
+    749
+   ]
+  ],
+  "cycle_names": [
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    199
+   ],
+   [
+    199,
+    464
+   ],
+   [
+    464,
+    748
+   ]
+  ],
+  "subperiod_names": [
+   "1961-05..1977-12",
+   "1978-01..1999-12",
+   "2000-01..2023-09"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1961-05-31..2023-10-31 (monthly)",
+  "horizon_months": 3,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "macro_d3rent12"
+  ],
+  "spanning_terms_dropped": [
+   "lagged 3-month excess return",
+   "GSW 2y minus 3m slope"
+  ],
+  "spanning_obs": 749,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "card_id": "R2-rates-03",
+ "test_id": "R2-rates-03:stage_a",
+ "plausible_oos_r2": 0.03,
+ "plausible_justification": "No published out-of-sample estimate exists for a low-wage wage-bill predictor of unemployment. The verified ceiling is Barnichon and Nekarda: with direct labour-force flow data the next-quarter RMSE of the unemployment rate is 0.38 point against 0.52 for an ARIMA and 0.47 for a VAR (1976-2011), an MSE reduction of about 47 and 35 percent by hand arithmetic, and the gain fades at longer horizons. That shows three-month unemployment changes are forecastable beyond their own lags by labour-market information. A sectoral wage-bill gap is a far less direct measure than job-finding and separation ra",
+ "design": {
+  "n_origins": 711,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.712,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.7324,
+  "baseline_r2": 0.0,
+  "cycles": [
+   [
+    76,
+    128
+   ],
+   [
+    128,
+    192
+   ],
+   [
+    192,
+    220
+   ],
+   [
+    220,
+    310
+   ],
+   [
+    310,
+    353
+   ],
+   [
+    353,
+    371
+   ],
+   [
+    371,
+    436
+   ],
+   [
+    436,
+    478
+   ],
+   [
+    478,
+    517
+   ],
+   [
+    517,
+    616
+   ],
+   [
+    616,
+    658
+   ],
+   [
+    658,
+    691
+   ],
+   [
+    691,
+    711
+   ]
+  ],
+  "cycle_names": [
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    232
+   ],
+   [
+    232,
+    473
+   ],
+   [
+    473,
+    711
+   ]
+  ],
+  "subperiod_names": [
+   "1964-08..1983-12",
+   "1984-01..2003-12",
+   "2004-01..2023-10"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1964-08-31..2023-10-31 (monthly)",
+  "horizon_months": 3,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 1,
+  "spanning_terms_used": [
+   "lag_target",
+   "second_lag",
+   "ugap"
+  ],
+  "spanning_terms_dropped": [],
+  "spanning_obs": 710,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)",
+  "measured_core_spanning_r2": 0.5025,
+  "spanning_note": "card registers a residualisation rule; the residualised predictor is orthogonal to the core terms, so baseline_r2 is set to 0 (favours passing)"
+ }
+}

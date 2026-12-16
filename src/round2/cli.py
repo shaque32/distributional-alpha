@@ -53,6 +53,7 @@ def run_power(design_file: Path, n_sims: int, lever: str, seed: int = 20261216) 
                     for k, v in spec["design"].items()})
     res = power_gate(d, spec.get("plausible_oos_r2"), n_sims=n_sims, seed=seed)
     n = len(prior) + 1
+    same_test = [p for p in prior if json.loads(p.read_text()).get("test_id") == test_id]
     out = POWER_DIR / key / f"v{n}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():

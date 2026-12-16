@@ -1,0 +1,127 @@
+{
+ "card_id": "R2-fiscal_inflation-03",
+ "test_id": "R2-fiscal_inflation-03:stage_a",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "No published forecast evaluation of a non-energy necessity relative price for unemployment was found, so the value is an upper-end judgement anchored on the nearest verified literature, the energy-price one, where the channel is best documented and still forecasts poorly at short horizons. Kilian and Vigfusson (summary column of their JBES 2013 paper) report that linear models with oil prices give \"at best small out-of-sample MSPE reductions\" for US real GDP growth against a univariate autoregression, that one-quarter results are \"less clear cut\", and that the reductions of 19 to 26 percent at",
+ "design": {
+  "n_origins": 786,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.9537,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.8518,
+  "baseline_r2": 0.0006,
+  "cycles": [
+   [
+    35,
+    152
+   ],
+   [
+    152,
+    204
+   ],
+   [
+    204,
+    268
+   ],
+   [
+    268,
+    296
+   ],
+   [
+    296,
+    386
+   ],
+   [
+    386,
+    429
+   ],
+   [
+    429,
+    447
+   ],
+   [
+    447,
+    512
+   ],
+   [
+    512,
+    554
+   ],
+   [
+    554,
+    593
+   ],
+   [
+    593,
+    692
+   ],
+   [
+    692,
+    734
+   ],
+   [
+    734,
+    767
+   ],
+   [
+    767,
+    786
+   ]
+  ],
+  "cycle_names": [
+   "nber_1961_1970",
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    261
+   ],
+   [
+    261,
+    525
+   ],
+   [
+    525,
+    785
+   ]
+  ],
+  "subperiod_names": [
+   "1958-04..1979-12",
+   "1980-01..2001-12",
+   "2002-01..2023-09"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1958-04-30..2023-10-31 (monthly)",
+  "horizon_months": 3,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 0,
+  "spanning_terms_used": [
+   "lag_target",
+   "energy_rel",
+   "payroll_g12"
+  ],
+  "spanning_terms_dropped": [],
+  "spanning_obs": 786,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}

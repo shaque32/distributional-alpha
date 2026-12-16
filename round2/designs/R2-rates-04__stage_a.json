@@ -1,0 +1,122 @@
+{
+ "card_id": "R2-rates-04",
+ "test_id": "R2-rates-04:stage_a",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "No published out-of-sample estimate was found for a rent-burden predictor of unemployment, and none is claimed. The only verified benchmark is the ceiling from Barnichon and Nekarda (direct labour-force flow data cut next-quarter unemployment RMSE from 0.52 for an ARIMA to 0.38, 1976-2011). A price-side squeeze on one budget item is several steps further from the labour market than the wage-bill measure of R2-rates-03, which is itself given 0.03, and the inflation studies read for this lab find non-activity predictors adding nothing out of sample (Stock and Watson: the mean-combined forecast f",
+ "design": {
+  "n_origins": 705,
+  "first_test": 120,
+  "horizon": 3,
+  "predictor_ar1": 0.9718,
+  "nonoverlap_step": 3,
+  "n_baseline": 3,
+  "baseline_ar1": 0.7326,
+  "baseline_r2": 0.0723,
+  "cycles": [
+   [
+    70,
+    122
+   ],
+   [
+    122,
+    186
+   ],
+   [
+    186,
+    214
+   ],
+   [
+    214,
+    304
+   ],
+   [
+    304,
+    347
+   ],
+   [
+    347,
+    365
+   ],
+   [
+    365,
+    430
+   ],
+   [
+    430,
+    472
+   ],
+   [
+    472,
+    511
+   ],
+   [
+    511,
+    610
+   ],
+   [
+    610,
+    652
+   ],
+   [
+    652,
+    685
+   ],
+   [
+    685,
+    705
+   ]
+  ],
+  "cycle_names": [
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    226
+   ],
+   [
+    226,
+    467
+   ],
+   [
+    467,
+    705
+   ]
+  ],
+  "subperiod_names": [
+   "1965-02..1983-12",
+   "1984-01..2003-12",
+   "2004-01..2023-10"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1965-03-31..2023-10-31 (monthly)",
+  "horizon_months": 3,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 2,
+  "spanning_terms_used": [
+   "lag_target",
+   "second_lag",
+   "ugap"
+  ],
+  "spanning_terms_dropped": [],
+  "spanning_obs": 703,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)"
+ }
+}

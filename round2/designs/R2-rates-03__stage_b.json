@@ -1,0 +1,125 @@
+{
+ "card_id": "R2-rates-03",
+ "test_id": "R2-rates-03:stage_b",
+ "plausible_oos_r2": 0.01,
+ "plausible_justification": "Published out-of-sample evidence for one-month excess returns on the 2-year Treasury, built from the same GSW curve: Gargano, Pettenuzzo and Timmermann (working-paper version, Table 3 Panel A, evaluation 1990-2011, benchmark with a recursive intercept only) report R2 of 0.09 percent (forward spread), -1.72 percent (Cochrane-Piazzesi) and -0.40 percent (Ludvigson-Ng macro factor) for OLS, and 0.81, 0.36 and 4.59 percent for their Bayesian linear model. Ghysels, Horan and Moench (Table 6, 12-month returns on the 2-year note, 1995-2006) find a mean-squared-error ratio of 0.95 against a constant a",
+ "design": {
+  "n_origins": 711,
+  "first_test": 120,
+  "horizon": 1,
+  "predictor_ar1": 0.712,
+  "nonoverlap_step": 1,
+  "n_baseline": 3,
+  "baseline_ar1": 0.905,
+  "baseline_r2": 0.0,
+  "cycles": [
+   [
+    76,
+    128
+   ],
+   [
+    128,
+    192
+   ],
+   [
+    192,
+    220
+   ],
+   [
+    220,
+    310
+   ],
+   [
+    310,
+    353
+   ],
+   [
+    353,
+    371
+   ],
+   [
+    371,
+    436
+   ],
+   [
+    436,
+    478
+   ],
+   [
+    478,
+    517
+   ],
+   [
+    517,
+    616
+   ],
+   [
+    616,
+    658
+   ],
+   [
+    658,
+    691
+   ],
+   [
+    691,
+    711
+   ]
+  ],
+  "cycle_names": [
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    0,
+    232
+   ],
+   [
+    232,
+    473
+   ],
+   [
+    473,
+    711
+   ]
+  ],
+  "subperiod_names": [
+   "1964-08..1983-12",
+   "1984-01..2003-12",
+   "2004-01..2023-10"
+  ],
+  "family_size": 5
+ },
+ "provenance": {
+  "builder": "src/round2/designs.py",
+  "reads_targets": false,
+  "decision_dates": "1964-08-31..2023-10-31 (monthly)",
+  "horizon_months": 1,
+  "first_test_rule": "120 months",
+  "predictor_dates_missing": 1,
+  "spanning_terms_used": [
+   "macro_d12u"
+  ],
+  "spanning_terms_dropped": [
+   "lagged 1-month excess return",
+   "GSW slope"
+  ],
+  "spanning_obs": 710,
+  "full_baseline_clause": "not simulated (n_full_extra=0), which favours passing",
+  "innov_corr": "0 (Stambaugh correlation needs the target)",
+  "measured_core_spanning_r2": 0.096,
+  "spanning_note": "card registers a residualisation rule; the residualised predictor is orthogonal to the core terms, so baseline_r2 is set to 0 (favours passing)"
+ }
+}
