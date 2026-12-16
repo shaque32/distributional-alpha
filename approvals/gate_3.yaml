@@ -4,7 +4,7 @@ gate: '3'
 approver: director
 decision: approved
 decided_on: '2026-12-16'
-approved_sha: 950a7cdceed8f596bbc804557c4ad1f1e18c6ad6
+approved_sha: 225e7dc375ff8fc85346e6c817866e5f8ce74d82
 scope: >-
   Holdout: no frozen hypothesis is named, so no holdout data is ingested and the sealed holdout stays sealed.
   Proceed to Wave 6 (final clean-clone replication of the development-sample results of C1 and C2, final report).
