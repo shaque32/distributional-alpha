@@ -1,0 +1,24 @@
+# Decision record (director_auto mode, governance/approval_mode.yaml; Arsh's standing instruction of 2026-12-15,
+# re-confirmed 2026-12-16).
+gate: '3'
+approver: director
+decision: approved
+decided_on: '2026-12-16'
+approved_sha: 5556911fa8f1af812643f7cbb5b7b8b7ec464a50
+scope: >-
+  Holdout: no frozen hypothesis is named, so no holdout data is ingested and the sealed holdout stays sealed.
+  Proceed to Wave 6 (final clean-clone replication of the development-sample results of C1 and C2, final report).
+holdout_hypotheses: []
+evidence:
+- reports/CHECKPOINT_5.md
+- approvals/gate_2.yaml
+- risk/H-rates_front_end-01.md
+- risk/H-fiscal_inflation-02.md
+- risk/outputs/
+- reviews/results_H-rates_front_end-01.fable.md
+- reviews/results_H-rates_front_end-01.opus.md
+- reviews/results_H-fiscal_inflation-02.fable.md
+- reviews/results_H-fiscal_inflation-02.opus.md
+reasoning: >-
+  Both confirmatory hypotheses failed on the development sample; the cards send only a pass to the holdout. Keeping
+  the holdout sealed preserves it for a future pre-registered test.

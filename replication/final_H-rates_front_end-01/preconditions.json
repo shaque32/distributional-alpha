@@ -1,0 +1,72 @@
+{
+  "hypothesis": "H-rates_front_end-01",
+  "recorded_at_utc": "2026-12-16T18:28:46+00:00",
+  "decile_history_and_revisions": {
+    "current_vintage_first_quarter_first_decile": "2000Q1",
+    "current_vintage_first_quarter_median": "1979Q1",
+    "first_print_archive_first_quarter": "2000Q1",
+    "first_print_archive_last_quarter_read": "2023Q3",
+    "n_first_print_releases_parsed": 95,
+    "n_quarters_compared": 95,
+    "first_decile_revised_quarters": [
+      "2000Q1",
+      "2000Q2",
+      "2000Q3",
+      "2000Q4",
+      "2001Q3",
+      "2002Q2",
+      "2002Q3",
+      "2002Q4"
+    ],
+    "median_revised_quarters": [
+      "2000Q1",
+      "2000Q2",
+      "2000Q3",
+      "2001Q1",
+      "2001Q2",
+      "2001Q3",
+      "2001Q4",
+      "2002Q1",
+      "2002Q2",
+      "2002Q3",
+      "2002Q4"
+    ],
+    "max_abs_revision_first_decile_usd": 1.0,
+    "max_abs_revision_median_usd": 3.0,
+    "values_are_revised": true,
+    "last_revised_quarter": "2002Q4",
+    "release_dates_filename_vs_index_mismatches": [],
+    "action": "first prints archived and used for every quarter (levels at both ends of the 4-quarter change)"
+  },
+  "holdout_guard": {
+    "lines_skipped_dated_in_holdout": 0
+  },
+  "audit": {
+    "gsw_first_date": "1961-06-14",
+    "gsw_last_date_read": "2023-12-29",
+    "decision_dates_with_curve_fallback": [
+      [
+        "1993-04-30",
+        "1993-04-29"
+      ]
+    ],
+    "max_abs_gap_param_vs_published_zero_yield_pct": 4.995734889634562e-05,
+    "max_abs_gap_sum_of_increments_vs_rx12_pct": 0.00016410649432985203,
+    "release_calendar_first_reference_period": {
+      "cpi": "1994-01",
+      "empsit": "1994-01",
+      "wkyeng": "1996Q1"
+    },
+    "w_raw_first_quarter": "2001Q1",
+    "w_z_first_quarter": "2002Q4",
+    "n_quarters_winsorized": 0,
+    "sample_is_contiguous_quarterly": true,
+    "latest_reference_periods_used": {
+      "cpi": "2022-09",
+      "empsit": "2022-09",
+      "wkyeng": "2022Q3",
+      "last_origin": "2022-10-31",
+      "last_target_realization_date": "2023-10-31"
+    }
+  }
+}
