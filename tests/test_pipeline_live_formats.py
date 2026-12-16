@@ -75,6 +75,21 @@ def test_ce_release_list_is_read_from_the_archive_home_page(tmp_path):
         "lag:max_observed_release_lag"}
 
 
+def test_ce_midyear_items_listed_under_the_annual_code_are_skipped(tmp_path):
+    """Audit wave4_live_ingestion finding 9: release_skip_regex at ingest level. When midyear updates are linked with
+    the annual release code, the skip keeps every documented CE date at the annual release; without it the earlier
+    midyear release would date its year."""
+    root = make_root(tmp_path)
+    world = World(seed=23, midyear_code="cesan")
+    ing = get("BLS_CE_QUINTILE_SHARES", root=root, fetcher=fetcher(FakeTransport(world)), now=NOW)
+    rows = ing.ingest()
+    annual = dict(world.releases("cesan"))
+    doc = rows[rows["available_at_rule"] == "release_calendar"]
+    assert len(doc) and all(a.normalize() == annual[d] for d, a in zip(doc["obs_date"], doc["available_at"]))
+    unskipped = get("BLS_CE_QUINTILE_SHARES", root=root, overrides={"release_skip_regex": None}).calendar()
+    assert any(unskipped[p] < annual[p] for p in unskipped.index if p.year >= 2012)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # first prints
 # ---------------------------------------------------------------------------------------------------------------

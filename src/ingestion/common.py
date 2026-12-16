@@ -475,9 +475,18 @@ class RawStore:
             raise IngestionError(f"sha256 mismatch for {rf.path}: raw data changed after storage")
         return b
 
-    def write_sidecar(self, source: str, name: str, payload: dict) -> Path:
+    def sidecar_dir(self, source: str, store_file: Path | None = None) -> Path:
+        """Where a source's derived reports go: data/store/reports/<source>/ for the canonical store; for a rebuild into
+        another store file (a reproduction), <that file without suffix>_reports/<source>/ beside it, so the canonical
+        store's hashed ingest report is never rewritten by it (audit wave4_live_ingestion finding 10)."""
+        if store_file is None or Path(store_file).resolve() == store_path(self.root).resolve():
+            return self.root / "data" / "store" / "reports" / source
+        sf = Path(store_file)
+        return sf.parent / f"{sf.stem}_reports" / source
+
+    def write_sidecar(self, source: str, name: str, payload: dict, store_file: Path | None = None) -> Path:
         """Derived, regenerable reports (resolution candidates, calendar coverage); not raw data, not in MANIFEST."""
-        p = self.root / "data" / "store" / "reports" / source / name
+        p = self.sidecar_dir(source, store_file) / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str))
         return p

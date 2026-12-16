@@ -111,6 +111,8 @@ class World:
     curve: pd.DataFrame | None = None
     release_lag_days: dict = field(default_factory=lambda: {"cpi": 14, "empsit": 7, "wkyeng": 21, "cesan": 270})
     first_print_overrides: dict = field(default_factory=dict)   # (canonical, period) -> archived value
+    page_notes: dict = field(default_factory=dict)     # wkyeng release date -> note text printed in its archived copy
+    midyear_code: str = "cesmy"                        # code of the CE midyear-update links (live: cesmy)
 
     def __post_init__(self):
         rng = np.random.default_rng(self.seed)
@@ -330,8 +332,8 @@ class World:
             items.append(f"<li>{txt} {links}</li>")
             if code == "cesan" and p.year >= 2012:   # midyear updates use the code cesmy (not matched)
                 mid = r - pd.Timedelta(days=150)
-                items.append(f'<li><a href="/news.release/archives/cesmy_{mid.strftime("%m%d%Y")}.htm">{p.year} '
-                             f'&ndash; Midyear Update Consumer Expenditures Surveys</a></li>')
+                items.append(f'<li><a href="/news.release/archives/{self.midyear_code}_{mid.strftime("%m%d%Y")}.htm">'
+                             f'{p.year} &ndash; Midyear Update Consumer Expenditures Surveys</a></li>')
         if code == "cesan":
             # the CE annual list sits in the CESAN section of the archive home page, among other releases
             other = ('<h4 id="CPI">Consumer Price Index</h4><ul><li><a href="/news.release/archives/cpi_01152015.htm">'
@@ -354,12 +356,14 @@ class World:
                                              self.series["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"][per])
         vals = ["1,000", f"${d1:,.0f}", f"${(d1 + med) / 2:,.0f}", f"${med:,.0f}", f"${med * 1.4:,.0f}",
                 f"${med * 2:,.0f}"]
+        note = self.page_notes.get(pd.Timestamp(rel))
         if rel.year >= 2012:
             cells = ["Characteristic", "Number of workers (in thousands)", "First decile", "First quartile",
                      "Second quartile (median)", "Third quartile", "Ninth decile"]
             hdr = "".join(f"<th>{c}</th>" for c in cells)
             row = "".join(f'<td><span class="datavalue">{c}</span></td>' for c in vals)
-            return (f"<html><!-- {SYNTHETIC_LABEL} --><body><table><caption>Table 5. Quartiles and selected deciles "
+            return (f"<html><!-- {SYNTHETIC_LABEL} --><body>{f'<p>{note}</p>' if note else ''}"
+                    f"<table><caption>Table 5. Quartiles and selected deciles "
                     f"of usual weekly earnings of full-time wage and salary workers (synthetic)</caption>"
                     f"<thead><tr>{hdr}</tr></thead><tbody><tr><th><p>Total, 16 years and over</p></th>{row}</tr>"
                     f"<tr><th>Men</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>"
@@ -367,6 +371,7 @@ class World:
         q = QWORDS[(per.month - 1) // 3].lower()
         text = "\r\n".join([
             f" {SYNTHETIC_LABEL}",
+            *([""] + [f"   {ln}" for ln in str(note).splitlines()] + [""] if note else []),
             " Table 3. Median usual weekly earnings of full-time wage and salary workers by occupation (synthetic)",
             "   Total, 16 years and over..........................    1,000       $999",
             "",

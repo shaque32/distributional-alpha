@@ -151,6 +151,20 @@ interpretations:
       decision 4). Each run lists them in metrics.json limitations and flags them per series
       (availability.<series>.revised_values_at_latest_vintage). That this makes C1 harder to pass is an assumption,
       not a result.
+  decile_revision_window:
+    reading: >-
+      First-decile and median quarters inside a documented revision window (src/ingestion/sources.yaml
+      first_print_check.documented_revisions, director decision 16) are stored as the archived first print, available
+      from its release date, and as the current, revised value, available only from the ingest time (rule
+      observed_revision). The revised values are not backdated to the release that documents the revision: current
+      values may fold in later revisions, so backdating could add look-ahead. Hence, at every decision date before the
+      holdout, the window's quarters enter at their first print on the pre-revision population-control basis while
+      later quarters are on the revised basis, and W_raw and med_wage_g4 for the quarters whose year-earlier quarter
+      lies in the window compare the two bases. Each run lists this in metrics.json limitations (kind
+      first_print_then_revised_at_ingest_time), per decile series, with the quarters, their availability times, the
+      documenting release, quote and page, and the mixed-basis quarters, all computed by src.run from the store rows
+      and the ingest report (audit wave4_live_ingestion finding 3). Recorded before any target data load; changing
+      this reading after target data are loaded is a new trial.
 
 threshold:
   kind: C1

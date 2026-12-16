@@ -99,10 +99,11 @@ def test_run_uses_conservative_inference_and_explicit_embargo(c1_run):
     assert m["walk_forward"]["settings"]["target_end_source"] == "explicit"
 
 
-def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
+def test_run_records_interpretations_limitations_and_card_preconditions(c1_run, synthetic_world):
     """Wave 4 audit fixes (findings 2, 5, 7): every card precondition passed before targets, every unrecorded reading
     is in metrics.json with its code facts, and the revised baseline series are flagged and listed as limitations."""
-    out, m, _ = c1_run
+    out, m, world = c1_run
+    _root = synthetic_world[0]                      # the root c1_run ran on (one shared synthetic world)
     pre = m["preconditions"]
     assert pre["binding_all_pass"] is True and [c["status"] for c in pre["card"]] == ["pass", "pass"]
     assert pre["checks"]["mde_recorded_before_targets"]["status"] == "pass"
@@ -116,9 +117,15 @@ def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
     spec = m["coefficients"]["persistence"]["by_term"]["W_1mC"]["specification"]
     assert spec["stambaugh"]["controls"] == [] and spec["ivx"]["dependent_variable"] == "r1q"
     assert all("spec" in s for s in m["subperiods"] if s.get("has_data"))
-    lim = {x["series"] for x in m["limitations"]}
-    assert {s for s in lim if not s.startswith("GSW_")} == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
-    assert any(s.startswith("GSW_") for s in lim)   # decision 15: the Board curve is listed
+    # exact set: the two revised BLS baseline series (decision 4) and every Board curve series the fixture served and
+    # the store carries (decision 15), each once, as a revised series at its latest vintage; no other entry
+    params = C.source_settings("FRB_GSW_NOMINAL_CURVE")
+    gsw = {f"GSW_{c}" for c in params["columns_params"] + params["columns_yields"] if c in world.curve.columns}
+    store = C.read_store(_root)
+    assert gsw == set(store.loc[store["source"] == "FRB_GSW_NOMINAL_CURVE", "series_id"])
+    expected = {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"} | gsw
+    assert sorted((x["series"], x["kind"]) for x in m["limitations"]) == sorted(
+        (s, "revised_series_at_latest_vintage") for s in expected)
     av = m["availability"]
     assert av["CES_TOTAL_NONFARM_SA"]["revised_values_at_latest_vintage"] is True
     assert av["CPI_U_NSA_CORE"]["revised_values_at_latest_vintage"] is False

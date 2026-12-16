@@ -17,8 +17,9 @@ from src.ingestion import guard
 from src.ingestion import release_calendar as RC
 from src.ingestion.bls_labstat import resolve_series
 from src.ingestion.registry import get
-from tests.test_pipeline_synthetic import (BLS_SOURCES, HOLDOUT, REPO, SYNTHETIC_LABEL, FakeTransport, World,
-                                           api_mode, fetcher, make_root, synthetic_world)  # noqa: F401
+from tests.test_pipeline_synthetic import (BLS_SOURCES, CPI_ITEMS, DATA_FILES, HOLDOUT, REPO, SYNTHETIC_LABEL,
+                                           FakeTransport, World, api_mode, fetcher, make_root,
+                                           synthetic_world)  # noqa: F401
 
 NOW = pd.Timestamp("2026-12-15 12:00")
 
@@ -161,6 +162,31 @@ def test_idempotent_and_resumable(tmp_path):
     again = bad.requests[before:]
     assert not any(u.endswith("/cu/") or u.endswith("cu.series") for u in again)
     assert sum("publicAPI" in u for u in again) == 3       # the failed chunk and the two never reached
+
+
+def test_resume_after_a_failed_fetch_of_one_of_several_flat_files(tmp_path):
+    """Audit wave4_live_ingestion finding 9: in flat-file mode a source with several data files (CPI) stops when one
+    file cannot be fetched, before anything is built; the rerun within the resume window fetches only the files not
+    yet stored (the failed one and those never reached) and builds the store from all of them."""
+    root = make_root(tmp_path)
+    world = World(seed=12)
+    names = sorted(k.split("/")[1] for k in DATA_FILES if k.startswith("cu/"))
+    failing = "cu.data.14.USTransportation"
+    assert failing in names
+    bad = FakeTransport(world, fail={failing: 10 ** 6})
+    with pytest.raises(C.FetchError):
+        get("BLS_CPI", root=root, fetcher=fetcher(bad), now=NOW).ingest()
+    stored = {r["path"].split("/")[3] for r in _manifest(root)}
+    tried = [u.rsplit("/", 1)[1] for u in bad.requests if "/cu/cu.data." in u]
+    done = sorted(set(tried) - {failing})
+    assert done and {n.replace(".", "_") for n in done} <= stored and failing.replace(".", "_") not in stored
+    assert not (root / "data" / "store" / "store.parquet").exists()
+    ok = FakeTransport(world)
+    rows = get("BLS_CPI", root=root, fetcher=fetcher(ok), now=NOW + pd.Timedelta(hours=1)).ingest()
+    again = [u.rsplit("/", 1)[1] for u in ok.requests if "/cu/cu.data." in u]
+    assert sorted(again) == sorted(set(names) - set(done)) and failing in again
+    assert not any(u.endswith("/cu/") or u.endswith("cu.series") or "news-release" in u for u in ok.requests)
+    assert set(rows["series_id"]) == set(CPI_ITEMS) and (rows["obs_date"] < HOLDOUT).all()
 
 
 def test_snapshot_revision_becomes_new_vintage_and_leaves_earlier_features(tmp_path):
@@ -344,14 +370,14 @@ def test_first_print_check_is_parse_suspect_at_ten_percent_mismatches(tmp_path):
 
 def test_ingest_report_records_the_store_rows_it_wrote(synthetic_world, tmp_path):
     """Director decision 11 (audit R5): each BLS ingest report records the sha256 of its source's rows in the store; the
-    hash ignores row order, other sources and the parquet round trip, and sees any change to the source's rows. (The
-    recorded path is the store file of the latest rebuild, which in this session may be another test's rebuilt copy
-    with identical rows, as in a reproduction.)"""
+    hash ignores row order, other sources and the parquet round trip, and sees any change to the source's rows. The
+    canonical report records the canonical store: a rebuild into another store file writes its report beside that
+    file (audit wave4_live_ingestion finding 10; see test_rebuild_into_another_store_leaves_the_canonical_report)."""
     root, world, tr = synthetic_world
     store = C.read_store(root)
     for s in BLS_SOURCES:
         rep = json.loads((root / "data" / "store" / "reports" / s / "ingest_report.json").read_text())
-        assert rep["store"]["path"].endswith(".parquet") and rep["store"]["source"] == s
+        assert rep["store"]["path"] == "data/store/store.parquet" and rep["store"]["source"] == s
         assert rep["store"]["source_rows_sha256"] == C.source_rows_sha256(store, s), s
         assert rep["store"]["source_rows"] == int((store["source"] == s).sum())
     h = C.source_rows_sha256(store, "BLS_CPI")
@@ -363,6 +389,58 @@ def test_ingest_report_records_the_store_rows_it_wrote(synthetic_world, tmp_path
     i = changed.index[changed["source"] == "BLS_CPI"][0]
     changed.loc[i, "available_at"] = changed.loc[i, "available_at"] + pd.Timedelta(microseconds=1)
     assert C.source_rows_sha256(changed, "BLS_CPI") != h
+
+
+def test_rebuild_into_another_store_leaves_the_canonical_report(synthetic_world, tmp_path):
+    """Audit wave4_live_ingestion finding 10: a rebuild into another store file (as a reproduction does) writes its
+    ingest report beside that file and leaves the canonical, hashed report byte for byte unchanged."""
+    root, world, tr = synthetic_world
+    src = "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+    canonical = root / "data" / "store" / "reports" / src / "ingest_report.json"
+    before = canonical.read_bytes()
+    out = tmp_path / "repro.parquet"
+    get(src, root=root).rebuild(out)
+    assert canonical.read_bytes() == before
+    rep = json.loads((tmp_path / "repro_reports" / src / "ingest_report.json").read_text())
+    assert rep["store"]["source_rows_sha256"] == json.loads(before)["store"]["source_rows_sha256"]
+    assert rep["store"]["path"] == str(out)                           # the report names the store it was written for
+    assert C.RawStore(root).sidecar_dir(src, C.store_path(root)) == canonical.parent
+
+
+def test_stored_index_pages_are_used_only_after_the_holdout_filter(synthetic_world, monkeypatch):
+    """Audit wave4_live_ingestion finding 6: the stored archive index pages list releases dated in the holdout (titles
+    and link dates). While every BLS source's store rows are rebuilt from raw files, those pages are read only by the
+    two calendar readers, which return, and report, only releases dated before the holdout."""
+    import sys
+    root, world, tr = synthetic_world
+    for s in BLS_SOURCES:                              # the stored pages do list releases dated in the holdout
+        ing = get(s, root=root)
+        code = ing.s["release_code"]
+        rf = ing.raw.latest(s, f"release_archive_{code}")
+        cal = RC.parse_archive_index(ing.raw.read(rf).decode("utf-8"), code, ing.freq, ing.s.get("release_skip_regex"))
+        assert (pd.to_datetime(cal["release_date"]) >= HOLDOUT).any(), s
+    readers = []
+    read = C.RawStore.read
+
+    def spy(self, rf, verify=True):
+        if rf.logical.startswith("release_archive_"):
+            readers.append(sys._getframe(1).f_code.co_name)
+        return read(self, rf, verify)
+    monkeypatch.setattr(C.RawStore, "read", spy)
+    for s in BLS_SOURCES:
+        ing = get(s, root=root)
+        rows = ing.build_rows(C.begin(s, None, None, root)[0])            # nothing written
+        rc = ing.report["release_calendar"]
+        assert pd.Timestamp(rc["last_period"]) < HOLDOUT
+        assert rc["n_period_from_text"] + rc["n_period_inferred"] == rc["n_periods"]     # kept releases only
+        cal = ing.calendar()
+        assert len(cal) and (cal.index < HOLDOUT).all() and (pd.DatetimeIndex(cal.values) < HOLDOUT).all()
+        rel = rows.loc[rows["available_at_rule"] == "release_calendar", "available_at"]
+        assert len(rel) and (rel < HOLDOUT).all()
+    e = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root)
+    frame = e._calendar_frame()
+    assert len(frame) and (pd.to_datetime(frame["release_date"]) < HOLDOUT).all()
+    assert readers and set(readers) == {"calendar", "_calendar_frame"}, set(readers)
 
 
 def test_h15_requires_configured_package_and_parses_ddp_csv(tmp_path):

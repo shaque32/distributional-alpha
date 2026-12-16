@@ -247,7 +247,7 @@ class H15Ingestor:
         entry, _ = C.begin(self.catalog_id, None, self.catalog_path, self.root)
         rows = self.build_rows(entry)
         C.write_source(rows, self.catalog_id, self.root, store_file)
-        self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report)
+        self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report, store_file=store_file)
         return rows
 
     def ingest(self, end_date: dt.date | None = None) -> pd.DataFrame:
