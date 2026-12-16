@@ -1,0 +1,69 @@
+{
+  "run": "experiments/C1/runs/20261216T033935Z",
+  "experiment_id": "C1",
+  "hypothesis_id": "H-rates_front_end-01",
+  "confirmatory": true,
+  "trial_number": 1,
+  "status": "completed",
+  "level": 0.95,
+  "terms": {
+    "W_1mC": {
+      "methods": {
+        "newey_west": {
+          "estimate": -0.2360249604415428,
+          "se": 0.12291962890935168,
+          "lower": -0.47694300609690055,
+          "upper": 0.0048930852138149294,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.9725809513115529
+        },
+        "hodrick_1b": {
+          "estimate": -0.23270621023749294,
+          "se": 0.13812577421115754,
+          "lower": -0.5034277530280731,
+          "upper": 0.038015332553087255,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.9539807623780641
+        },
+        "nonoverlap_january": {
+          "estimate": 0.09490360873006626,
+          "se": 0.24302296518170827,
+          "lower": -0.4548525326801938,
+          "upper": 0.6446597501403264,
+          "reference": "Student t, 9 dof",
+          "p_one_sided_registered_direction": 0.3526198261164499
+        }
+      },
+      "widest_interval_method": "nonoverlap_january",
+      "most_conservative_p": 0.9725809513115529
+    }
+  },
+  "threshold_pass": {
+    "oos_r2_positive": false,
+    "clark_west": false,
+    "sign_W_1mC": false,
+    "subperiod_signs": false,
+    "t_above_promotion": false,
+    "loco": false,
+    "holm": false
+  },
+  "verdict": "fail",
+  "oos_r2": -0.05917152798021319,
+  "clark_west_p": 0.8877293885560762,
+  "n_test": 39,
+  "first_origin": "2013-04-30T00:00:00",
+  "mde": {
+    "detectable": false,
+    "power_target": 0.8147120180916023,
+    "max_power_on_grid": 0.419,
+    "largest_effect_on_grid": 0.6,
+    "grid_axis": "population R-squared of the predictor term (see labels in metrics.json mde)"
+  },
+  "effective_sample": {
+    "n_realized_origins": 80,
+    "n_nonoverlapping": 20,
+    "n_nonoverlapping_regime0": 19,
+    "n_regime0_origins": 74,
+    "n_policy_cycles_covered": 6
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "run": "experiments/C1x_h15/runs/20261216T035133Z",
+  "experiment_id": "C1x_h15",
+  "hypothesis_id": "H-rates_front_end-01",
+  "confirmatory": false,
+  "trial_number": 3,
+  "status": "completed",
+  "level": 0.95,
+  "terms": {
+    "W_1mC": {
+      "methods": {
+        "newey_west": {
+          "estimate": -0.2597331413938113,
+          "se": 0.11923732921156732,
+          "lower": -0.49343401226122896,
+          "upper": -0.026032270526393647,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.9853076671821495
+        },
+        "nonoverlap_january": {
+          "estimate": 0.022497152796569855,
+          "se": 0.21625063732811678,
+          "lower": -0.4666957753949064,
+          "upper": 0.5116900809880461,
+          "reference": "Student t, 9 dof",
+          "p_one_sided_registered_direction": 0.4597123860944125
+        }
+      },
+      "widest_interval_method": "nonoverlap_january",
+      "most_conservative_p": 1.0
+    }
+  },
+  "threshold_pass": {
+    "oos_r2_positive": true,
+    "clark_west": false,
+    "sign_W_1mC": false,
+    "subperiod_signs": false,
+    "t_above_promotion": false,
+    "loco": false,
+    "holm": null
+  },
+  "verdict": "fail",
+  "oos_r2": 0.0045810057573009155,
+  "clark_west_p": 0.27636181909045476,
+  "n_test": 39,
+  "first_origin": "2013-04-30T00:00:00",
+  "mde": {
+    "detectable": false,
+    "power_target": 0.8147120180916023,
+    "max_power_on_grid": 0.4625,
+    "largest_effect_on_grid": 0.6,
+    "grid_axis": "population R-squared of the predictor term (see labels in metrics.json mde)"
+  },
+  "effective_sample": {
+    "n_realized_origins": 80,
+    "n_nonoverlapping": 20,
+    "n_nonoverlapping_regime0": 19,
+    "n_regime0_origins": 74,
+    "n_policy_cycles_covered": 6
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "run": "experiments/C2x_residual_core/runs/20261216T035223Z",
+  "experiment_id": "C2x_residual_core",
+  "hypothesis_id": "H-fiscal_inflation-02",
+  "confirmatory": false,
+  "trial_number": 4,
+  "status": "completed",
+  "level": 0.95,
+  "terms": {
+    "q_CE": {
+      "methods": {
+        "newey_west": {
+          "estimate": -0.9491159970994859,
+          "se": 0.8631237896096107,
+          "lower": -2.64080753893405,
+          "upper": 0.742575544735078,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.8642531113860636
+        },
+        "hodrick_1b": {
+          "estimate": -0.5769543237101605,
+          "se": 1.2329540577175302,
+          "lower": -2.993499871429039,
+          "upper": 1.8395912240087178,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.6800879338385897
+        },
+        "nonoverlap_january": {
+          "estimate": -2.8188371420726237,
+          "se": 2.0227019838087372,
+          "lower": -7.601767306731599,
+          "upper": 1.964093022586351,
+          "reference": "Student t, 7 dof",
+          "p_one_sided_registered_direction": 0.8969578891887602
+        }
+      },
+      "widest_interval_method": "nonoverlap_january",
+      "most_conservative_p": 1.0
+    },
+    "q_plus_qK": {
+      "methods": {
+        "newey_west": {
+          "estimate": 0.5988750395415946,
+          "se": 1.488244539442005,
+          "lower": -2.3180306579531353,
+          "upper": 3.5157807370363243,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.6563065090601344
+        },
+        "hodrick_1b": {
+          "estimate": 0.03272277613028296,
+          "se": 3.543191034718269,
+          "lower": -6.911804042262732,
+          "upper": 6.977249594523299,
+          "reference": "standard normal",
+          "p_one_sided_registered_direction": 0.5036843379963628
+        },
+        "nonoverlap_january": {
+          "estimate": -2.8454182137505986,
+          "se": 2.0219478787658725,
+          "lower": -7.626565203336966,
+          "upper": 1.9357287758357695,
+          "reference": "Student t, 7 dof",
+          "p_one_sided_registered_direction": 0.10108316673044666
+        }
+      },
+      "widest_interval_method": "hodrick_1b",
+      "most_conservative_p": 0.6563065090601344
+    }
+  },
+  "threshold_pass": {
+    "oos_r2_positive": false,
+    "clark_west": false,
+    "sign_q_CE": false,
+    "sign_q_plus_qK": false,
+    "loco": false,
+    "holm": null
+  },
+  "verdict": "fail",
+  "oos_r2": -0.026333719165976266,
+  "clark_west_p": 0.4657671164417791,
+  "n_test": 46,
+  "first_origin": "2011-07-29T00:00:00",
+  "mde": {
+    "detectable": false,
+    "power_target": 0.8147120180916023,
+    "max_power_on_grid": 0.066,
+    "largest_effect_on_grid": 0.6,
+    "grid_axis": "population R-squared of the predictor term (see labels in metrics.json mde)"
+  },
+  "effective_sample": {
+    "n_realized_origins": 87,
+    "n_nonoverlapping": 22,
+    "n_nonoverlapping_regime0": 21,
+    "n_regime0_origins": 81,
+    "n_policy_cycles_covered": 6
+  }
+}
