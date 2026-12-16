@@ -1,0 +1,2574 @@
+diff --git a/experiments/C1/config.yaml b/experiments/C1/config.yaml
+index a589cf6..b0186df 100644
+--- a/experiments/C1/config.yaml
++++ b/experiments/C1/config.yaml
+@@ -12,6 +12,9 @@ inputs:
+   - hypotheses/registry.csv
+   - data/MANIFEST.csv
+   - data/store/store.parquet
++  # first-print gate report (director decision 11): hashed into run_meta.json; preflight refuses if the store hash it
++  # records differs from the store the run reads
++  - data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json
+   - governance/holdout.lock
+   - governance/policy_cycles.yaml
+ sources: [FRB_GSW_NOMINAL_CURVE, BLS_CPI, BLS_CPS_WEEKLY_EARNINGS_DECILES, BLS_CES_PAYROLLS, BLS_CPS_UNEMPLOYMENT]
+diff --git a/experiments/C1x_h15/config.yaml b/experiments/C1x_h15/config.yaml
+index a5220f8..87ed052 100644
+--- a/experiments/C1x_h15/config.yaml
++++ b/experiments/C1x_h15/config.yaml
+@@ -19,7 +19,7 @@ decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
+ target: {name: rx12, source: h15, horizon_months: 12, horizon_periods: 4}
+ features:
+   W: {winsor_sd: 3.0, min_history_quarters: 8}
+-  C: {threshold_pct: 3.0}
++  C: {threshold_pct: 3.0, rounding: one_decimal}    # as C1 (director decision 8)
+   cp: {fwd: [f1, f2, f3, f5], aux: [rx2, rx3]}
+ regime_column: C
+ predictors: [W_1mC]
+diff --git a/experiments/C2x_residual_core/config.yaml b/experiments/C2x_residual_core/config.yaml
+index 8a0fa31..b5e2101 100644
+--- a/experiments/C2x_residual_core/config.yaml
++++ b/experiments/C2x_residual_core/config.yaml
+@@ -77,6 +77,7 @@ features:
+     min_history_quarters: 8
+   C:
+     threshold_pct: 3.0
++    rounding: one_decimal     # as C2 (director decision 8)
+   cp:
+     fwd:
+     - f1
+diff --git a/src/features/curve.py b/src/features/curve.py
+index 82b5fd1..2ea761a 100644
+--- a/src/features/curve.py
++++ b/src/features/curve.py
+@@ -39,6 +39,8 @@ from src.features.calendar import decision_ts, shift_decision_date
+ from src.features.pit import PointInTime
+ 
+ PARAMS = ["BETA0", "BETA1", "BETA2", "BETA3", "TAU1", "TAU2"]
++TARGET_ROW_TOLERANCE_DAYS = 5      # target: curve row on the date or up to this many calendar days earlier
++LAG_RX12_ROW_TOLERANCE_DAYS = 10   # lag_rx12: curve row within this many days of e minus 12 months
+ 
+ 
+ class CurveContractError(ValueError):
+@@ -120,13 +122,13 @@ def features_at(pit: PointInTime, date: pd.Timestamp, time_et: str = "16:00", lo
+     for n in range(2, 6):
+         out[f"f{n}"] = n * y[n] - (n - 1) * y[n - 1]
+     prior = cf.index[cf.index <= e - pd.DateOffset(months=12)]
+-    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= 10:
++    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= LAG_RX12_ROW_TOLERANCE_DAYS:
+         s = prior.max()
+         out["lag_rx12"] = 2 * float(cf.loc[s, 2]) - y[1] - float(cf.loc[s, 1])
+     return out
+ 
+ 
+-def _on_or_before(cf: pd.DataFrame, d: pd.Timestamp, tol_days: int = 5):
++def _on_or_before(cf: pd.DataFrame, d: pd.Timestamp, tol_days: int = TARGET_ROW_TOLERANCE_DAYS):
+     idx = cf.index[(cf.index <= d) & (cf.index >= d - pd.Timedelta(days=tol_days))]
+     return cf.loc[idx.max()] if len(idx) else None
+ 
+diff --git a/src/features/curve_h15.py b/src/features/curve_h15.py
+index a44daaa..aff617e 100644
+--- a/src/features/curve_h15.py
++++ b/src/features/curve_h15.py
+@@ -10,6 +10,7 @@ import numpy as np
+ import pandas as pd
+ 
+ from src.features.calendar import decision_ts, shift_decision_date
++from src.features.curve import LAG_RX12_ROW_TOLERANCE_DAYS, TARGET_ROW_TOLERANCE_DAYS
+ from src.features.pit import PointInTime
+ 
+ SER = {"3m": "H15_CMT_3M", 1: "H15_CMT_1Y", 2: "H15_CMT_2Y", 3: "H15_CMT_3Y", 5: "H15_CMT_5Y"}
+@@ -32,7 +33,7 @@ def features_at(pit: PointInTime, date: pd.Timestamp, time_et: str = "16:00", lo
+     out.update({"curve_date": e, "slope_2y_3m": r[2] - r["3m"], "f1": r[1], "f2": 2 * r[2] - r[1],
+                 "f3": 3 * r[3] - 2 * r[2], "f5": (5 * r[5] - 3 * r[3]) / 2})
+     prior = cf.index[cf.index <= e - pd.DateOffset(months=12)]
+-    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= 10:
++    if len(prior) and (e - pd.DateOffset(months=12) - prior.max()).days <= LAG_RX12_ROW_TOLERANCE_DAYS:
+         s = prior.max()
+         out["lag_rx12"] = 2 * cf.loc[s, 2] - r[1] - cf.loc[s, 1]
+     return out
+@@ -46,8 +47,9 @@ def targets(pit: PointInTime, dates: pd.DatetimeIndex, holdout_start: pd.Timesta
+         end = shift_decision_date(t, 12)
+         rec = {"date": t, "target_end": end, "rx12": np.nan, "rx2": np.nan, "rx3": np.nan, "rx4": np.nan,
+                "rx5": np.nan, "r1q": np.nan}
+-        ia = cf.index[(cf.index <= t) & (cf.index >= t - pd.Timedelta(days=5))]
+-        ib = cf.index[(cf.index <= end) & (cf.index >= end - pd.Timedelta(days=5))]
++        tol = pd.Timedelta(days=TARGET_ROW_TOLERANCE_DAYS)
++        ia = cf.index[(cf.index <= t) & (cf.index >= t - tol)]
++        ib = cf.index[(cf.index <= end) & (cf.index >= end - tol)]
+         if len(ia) and len(ib) and end < holdout_start:
+             a, b = cf.loc[ia.max()], cf.loc[ib.max()]
+             rec["rx12"] = rec["rx2"] = 2 * a[2] - b[1] - a[1]
+diff --git a/src/features/design.py b/src/features/design.py
+index 0dc43c6..d6d65a7 100644
+--- a/src/features/design.py
++++ b/src/features/design.py
+@@ -2,8 +2,9 @@
+ 
+ build_features(): one row per decision date, every column built through src.asof.as_of at decision_ts
+ (curve.features_at, labor.w_at, labor.labor_at, prices.cpi_at, prices.q_ce_at, prices.gap_at); then the regime
+-C (src/regimes/core_cpi.py; core_g12 rounded per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE,
+-q_x_K = q_CE K; gap_x_K = gap K).
++C (src/regimes/core_cpi.py; from core_g12_published, the one-decimal published figure formed in decimal arithmetic, or
++from unrounded core_g12, per c_rounding(cfg)) and the predictor terms (W_1mC = W (1 - C); q_CE, q_x_K = q_CE K;
++gap_x_K = gap K).
+ 
+ build_targets(): rx12, rx2..rx5 and r1q from the latest curve vintage (src/features/curve.py), NaN for any window that
+ reaches the holdout start.
+@@ -53,9 +54,8 @@ def build_features(pit: PointInTime, dates: pd.DatetimeIndex, cfg: dict, mapping
+         rows.append(rec)
+     df = pd.DataFrame(rows).set_index("date")
+     thr = float(fc.get("C", {}).get("threshold_pct", 3.0))
+-    core = df["core_g12"].astype(float)
+-    if c_rounding(cfg) == "one_decimal":     # the published one-decimal figure (half up)
+-        core = np.floor(core * 10.0 + 0.5) / 10.0
++    # one_decimal: the published one-decimal figure (half up, decimal arithmetic; src.features.prices.published_g12)
++    core = df["core_g12_published" if c_rounding(cfg) == "one_decimal" else "core_g12"].astype(float)
+     df["C"] = regime_c(core, thr)
+     df["W_1mC"] = df["W"] * (1.0 - df["C"])
+     if mapping is not None:
+@@ -70,9 +70,11 @@ C_ROUNDING = ("none", "one_decimal")
+ 
+ 
+ def c_rounding(cfg: dict) -> str:
+-    """Reading of "latest published 12-month change" in the C (and K) rule: "none" = the change computed from NSA
+-    index levels, unrounded (default; the Wave 4 builder's reading); "one_decimal" = rounded half up to one decimal,
+-    as BLS publishes it. Recorded in metrics.json interpretations; anything else refuses."""
++    """Reading of "latest published 12-month change" in the C (and K) rule: "one_decimal" = the change as BLS
++    publishes it, rounded half up to one decimal in decimal arithmetic (director decisions 7 to 9; every config in
++    experiments/ sets it, and src.run.preflight refuses a confirmatory config that does not); "none" = the change
++    computed from NSA index levels, unrounded (a counted sensitivity reading; also the value when the setting is
++    omitted). Recorded in metrics.json interpretations; anything else refuses."""
+     v = str((cfg.get("features", {}).get("C", {}) or {}).get("rounding", "none"))
+     if v not in C_ROUNDING:
+         raise ValueError(f"features.C.rounding must be one of {C_ROUNDING}, got {v!r}")
+diff --git a/src/features/labor.py b/src/features/labor.py
+index 415fb73..5f8fe58 100644
+--- a/src/features/labor.py
++++ b/src/features/labor.py
+@@ -18,6 +18,7 @@ from src.features.pit import PointInTime
+ 
+ D1, MED = "LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+ PAYROLLS, UR = "CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"
++W_MOMENTS_INCLUDE_CURRENT_QUARTER = True     # the standardizing mean and SD include W_raw(Q) itself (read by src.run)
+ 
+ 
+ def lagged(s: pd.Series, months: int) -> pd.Series:
+@@ -44,7 +45,8 @@ def w_at(pit: PointInTime, ts: pd.Timestamp, winsor_sd: float = 3.0, min_history
+     q = hist.index.max()
+     out.update({"W_raw": float(hist.loc[q, "w_raw"]), "W_quarter": q, "med_wage_g4": float(hist.loc[q, "med_g4"])})
+     if len(hist) >= min_history:
+-        mu, sd = float(hist["w_raw"].mean()), float(hist["w_raw"].std(ddof=1))
++        ref = hist["w_raw"] if W_MOMENTS_INCLUDE_CURRENT_QUARTER else hist["w_raw"].drop(q)
++        mu, sd = float(ref.mean()), float(ref.std(ddof=1))
+         if sd > 0:
+             out["W"] = float(np.clip((out["W_raw"] - mu) / sd, -winsor_sd, winsor_sd))
+     return out
+diff --git a/src/features/prices.py b/src/features/prices.py
+index b8a3541..fb7769f 100644
+--- a/src/features/prices.py
++++ b/src/features/prices.py
+@@ -2,6 +2,8 @@
+ 
+ - cpi_g12, core_g12, energy_g12: 12-month percent change of NSA CPI-U all items, all items less food and energy, and
+   energy, in the latest published month.
++- core_g12_published: core_g12 as BLS publishes it, one decimal, from the same two index levels in decimal arithmetic
++  (src.regimes.core_cpi.published_pct_change; director decisions 7 and 9). The C and K rule reads it.
+ - q_CE (frozen card C2): q(t) = sum_k (w_k,Q1 - w_k,Q5) pi_k(t) over the mapped groups plus the residual, where w are
+   expenditure shares of the lowest and highest income quintiles from the latest CE annual table published before t
+   (share = item mean expenditure / total mean expenditure, same quintile and year; residual share = 1 - mapped shares)
+@@ -17,6 +19,7 @@ import pandas as pd
+ 
+ from src.features.labor import pct_change_12m
+ from src.features.pit import PointInTime
++from src.regimes.core_cpi import published_pct_change
+ 
+ CPI_ALL, CPI_CORE, CPI_ENERGY = "CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_ENERGY"
+ 
+@@ -24,11 +27,21 @@ CPI_ALL, CPI_CORE, CPI_ENERGY = "CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_EN
+ def cpi_at(pit: PointInTime, ts: pd.Timestamp) -> dict:
+     out = {}
+     out["cpi_g12"], out["cpi_month"] = pct_change_12m(pit.series(CPI_ALL, ts))
+-    out["core_g12"], out["core_month"] = pct_change_12m(pit.series(CPI_CORE, ts))
++    core = pit.series(CPI_CORE, ts)
++    out["core_g12"], out["core_month"] = pct_change_12m(core)
++    out["core_g12_published"] = published_g12(core, out["core_month"])
+     out["energy_g12"], _ = pct_change_12m(pit.series(CPI_ENERGY, ts)) if pit.has(CPI_ENERGY) else (np.nan, None)
+     return out
+ 
+ 
++def published_g12(s: pd.Series, month: pd.Timestamp | None) -> float:
++    """12-month change at `month` (the month pct_change_12m used) as BLS publishes it: one decimal, half up, in decimal
++    arithmetic from the two published index levels. NaN where pct_change_12m gave no month."""
++    if month is None:
++        return np.nan
++    return published_pct_change(s.loc[month], s.loc[month - pd.DateOffset(months=12)])
++
++
+ def ce_series_id(item: str, quintile: str) -> str:
+     return f"CE_{item}_{quintile}"
+ 
+diff --git a/src/ingestion/bls_cps_earnings.py b/src/ingestion/bls_cps_earnings.py
+index 631714a..fed717e 100644
+--- a/src/ingestion/bls_cps_earnings.py
++++ b/src/ingestion/bls_cps_earnings.py
+@@ -5,18 +5,29 @@ Series are resolved at run time from https://download.bls.gov/pub/time.series/le
+ the resolved IDs are recorded. Release dates come from the "wkyeng" archive.
+ 
+ First-print check (C1 precondition: "published values are not revised, or archive first prints"). For each archived
+-quarterly release before the holdout, the archived HTML page is fetched and Table 5's row for all workers 16 and over is
+-parsed (first decile, median). Each parsed value is compared with the current value of the same quarter:
+-- all compared quarters equal (and at least min_compared_for_confirmation of them): status confirmed_not_revised;
+-- some differ while most match: status revisions_found; the archived values are stored as first-print vintages
+-  (available_at = release date), so as_of() returns the value as first published;
+-- most differ: the parser is treated as unreliable (status parser_unreliable) and nothing from it is used;
+-- too few pages parsed: status unverified.
++quarterly release before the holdout whose reference quarter is on or after the decile series' history start (the
++first quarter with current values of both the first decile and the median), the archived copy is fetched: the HTML
++copy (/news.release/archives/wkyeng_<date>.htm, from 2008) or, where the archive lists none, the plain-text copy
++(/news.release/history/wkyeng_<date>.txt); PDF-only releases are skipped and counted. The quartiles-and-deciles table's
++row for all workers 16 and over is parsed (first decile, median): as an HTML table in recent releases (Table 5), and as
++preformatted text in older ones (Table 4, found by its title; see parse_text_table). Each parsed value is compared with
++the current value of the same quarter (director decision 12, first_print_status()):
++- fewer than min_compared_for_confirmation compared: status unverified;
++- all compared values equal: status confirmed_not_revised;
++- some differ, less than MAX_MISMATCH_SHARE (10 percent) of those compared: status
++  revisions_found_first_prints_archived; every mismatch is listed for hand review in the ingest report
++  (first_print_check.mismatched, with the archived page), and the archived values are stored as first-print vintages
++  (available_at = release date), so as_of() returns the value as first published (only for quarters and series that
++  have a current value: archived pages never extend a series' history);
++- MAX_MISMATCH_SHARE or more differ: status parse_suspect (a parsing error is likelier than revisions); nothing from
++  the parser is used and the C1 gate fails closed.
++first_print_gate() is the C1 precondition src.run applies to the report; it recomputes the status from the counts.
+ Snapshot revisions between our own ingests are recorded as observed_revision vintages either way.
+ """
+ from __future__ import annotations
+ 
+ import datetime as dt
++import html as html_lib
+ import re
+ from html.parser import HTMLParser
+ 
+@@ -29,7 +40,49 @@ from src.ingestion.bls_labstat import LabstatIngestor
+ 
+ CATALOG_ID = "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+ D1, MED = "LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+-ARCHIVE_URL = "https://www.bls.gov/news.release/archives/{code}_{mmddyyyy}.htm"
++SITE = "https://www.bls.gov"
++ARCHIVE_URL = SITE + "/news.release/archives/{code}_{mmddyyyy}.htm"     # used when the calendar lists no pages
++MAX_MISMATCH_SHARE = 0.10        # director decision 12: at this share of mismatches or more, parse_suspect
++PASSING_STATUSES = ("confirmed_not_revised", "revisions_found_first_prints_archived")
++
++
++def first_print_status(compared: int, matched: int, min_compared: int, documented: int = 0) -> str:
++    """Status of the first-print comparison from its counts (director decisions 12 and 16). Mismatches inside a
++    revision window documented in an archived release (documented) do not count toward the parse-error share."""
++    n, m, d = int(compared), int(matched), int(documented)
++    if n < max(int(min_compared), 1) or d < 0 or d > n - m:
++        return "unverified"
++    if m == n:
++        return "confirmed_not_revised"
++    if (n - m - d) / n < MAX_MISMATCH_SHARE:
++        return "revisions_found_first_prints_archived"
++    return "parse_suspect"
++
++
++def first_print_gate(fpc: dict | None) -> tuple[bool, str]:
++    """C1 precondition "published values are not revised, or archive first prints" on an ingest report's
++    first_print_check (director decision 12). Passes only if every compared first print matched, or fewer than
++    MAX_MISMATCH_SHARE differ and each one is listed for hand review; the status is recomputed from the counts, so a
++    status string alone cannot pass. parse_suspect, unverified and anything inconsistent fail closed."""
++    fpc = fpc or {}
++    st = fpc.get("status", "unverified")
++    try:
++        n, m, need = int(fpc["compared"]), int(fpc["matched"]), int(fpc["min_compared"])
++    except (KeyError, TypeError, ValueError):
++        return False, f"status {st}: the report does not record compared, matched and min_compared"
++    listed = fpc.get("mismatched") or []
++    documented = sum(1 for x in listed if x.get("documented_revision"))
++    if documented != int(fpc.get("documented_revisions", 0) or 0):
++        return False, f"status {st}: documented_revisions count does not match the listed mismatches"
++    expect = first_print_status(n, m, need, documented)
++    if st != expect:
++        return False, f"status {st} does not follow from the counts ({n} compared, {m} matched: {expect})"
++    if st not in PASSING_STATUSES:
++        return False, f"status {st} ({n} compared, {m} matched; parse_suspect at a mismatch share of " \
++                      f"{MAX_MISMATCH_SHARE} or more)"
++    if len(listed) != n - m or (n > m and not (fpc.get("hand_review") or {}).get("required")):
++        return False, f"{n - m} mismatches but {len(listed)} listed for hand review"
++    return True, f"status {st}: {n} compared, {n - m} mismatches, each listed for hand review"
+ 
+ 
+ class _Tables(HTMLParser):
+@@ -68,24 +121,61 @@ def _number(cell: str) -> float | None:
+     return float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s) else None
+ 
+ 
++_TABLE_HEAD = re.compile(r"(?i)^\s*table\s+\d+\.")
++
++
++def parse_text_table(page: str, cfg: dict) -> tuple[float, float] | None:
++    """(first decile, median) from the preformatted-text copy of the table (older releases: Table 4 inside <pre> in
++    the archived .htm, or the .txt copy). The table is found by its title (text_title_regex, over the "Table N." line
++    and the next two, since titles wrap); its first line whose label matches row_label_regex must hold exactly
++    expected_numeric_cells numbers after the dot leader. None unless exactly one such table and row is found."""
++    title = cfg.get("text_title_regex")
++    if not title:
++        return None
++    title, lab = re.compile(title), re.compile(cfg["row_label_regex"])
++    text = html_lib.unescape(re.sub(r"<[^>]+>", "", page))
++    lines = text.splitlines()
++    found, i = [], 0
++    while i < len(lines):
++        if not (_TABLE_HEAD.match(lines[i]) and title.search(" ".join(ln.strip() for ln in lines[i:i + 3]))):
++            i += 1
++            continue
++        j = i + 1
++        while j < len(lines) and not _TABLE_HEAD.match(lines[j]):
++            m = lab.search(lines[j].strip())
++            if m:
++                nums = [n for n in (_number(c) for c in lines[j].strip()[m.end():].split()) if n is not None]
++                if len(nums) == int(cfg["expected_numeric_cells"]):
++                    found.append((nums[int(cfg["d1_index"])], nums[int(cfg["median_index"])]))
++                break
++            j += 1
++        i = j
++    return found[0] if len(found) == 1 else None
++
++
+ def parse_table5(html: str, cfg: dict) -> tuple[float, float] | None:
+-    """(first decile, median) for all full-time wage and salary workers 16+, or None if not found unambiguously."""
++    """(first decile, median) for all full-time wage and salary workers 16+, or None if not found unambiguously.
++    HTML tables first (recent releases); a page without a matching HTML table is read as preformatted text
++    (parse_text_table)."""
+     p = _Tables()
+     p.feed(html)
+     d1h, mh, lab = (re.compile(cfg["d1_header_regex"]), re.compile(cfg["median_header_regex"]),
+                     re.compile(cfg["row_label_regex"]))
+-    found = []
++    found, candidates = [], 0
+     for t in p.tables:
+         cells = [c for row in t for c in row]
+         if not (any(d1h.search(c) for c in cells) and any(mh.search(c) for c in cells)):
+             continue
++        candidates += 1
+         for row in t:
+             if row and lab.search(row[0]):
+                 nums = [n for n in (_number(c) for c in row[1:]) if n is not None]
+                 if len(nums) == int(cfg["expected_numeric_cells"]):
+                     found.append((nums[int(cfg["d1_index"])], nums[int(cfg["median_index"])]))
+                 break
+-    return found[0] if len(found) == 1 else None
++    if candidates:
++        return found[0] if len(found) == 1 else None
++    return parse_text_table(html, cfg)
+ 
+ 
+ class BlsCpsEarningsIngestor(LabstatIngestor):
+@@ -102,26 +192,59 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
+             raise C.HoldoutFilterError(f"{self.catalog_id}: release calendar row without a parseable date")
+         return cal[rd < C.holdout_start(self.root)]
+ 
++    def decile_start(self, resolved) -> pd.Timestamp | None:
++        """First quarter with current values of both the first decile and the median (latest stored snapshot)."""
++        cur = self.value_versions(resolved)[-1][2]
++        firsts = [cur.loc[(cur["series_id"] == s) & cur["value"].notna(), "obs_date"].min() for s in (D1, MED)]
++        return None if any(pd.isna(f) for f in firsts) else max(pd.Timestamp(f) for f in firsts)
++
++    @staticmethod
++    def archived_copy(pages: str | None, code: str, ds: str) -> str | None:
++        """Site path of the copy to parse: the HTML copy under /news.release/archives/, else the text copy under
++        /news.release/history/; None for a release archived only as PDF. A calendar without a pages column (older
++        stored calendars) falls back to the HTML archive path."""
++        if pages is None or (isinstance(pages, float) and pd.isna(pages)):
++            return ARCHIVE_URL.format(code=code, mmddyyyy=ds)[len(SITE):]
++        paths = [x for x in str(pages).split(";") if x]
++        for pat in (r"/archives/[^/]+\.html?$", r"/history/[^/]+\.txt$"):
++            hit = sorted(x for x in paths if re.search(pat, x))
++            if hit:
++                return hit[0]
++        return None
++
+     def fetch_extra(self, resolved, end) -> list[C.RawFile]:
+         cfg = self.s.get("first_print_check") or {}
+         if not cfg.get("enabled"):
+             return []
+         code = self.s["release_code"]
+         out = []
+-        cal = self._calendar_frame().sort_values("release_date").tail(int(cfg.get("max_pages", 200)))
++        start = self.decile_start(resolved)
++        cal = self._calendar_frame()
++        if start is not None:
++            cal = cal[pd.DatetimeIndex(cal["period"]) >= start]
++        cal = cal.sort_values("release_date").tail(int(cfg.get("max_pages", 200)))
++        skipped = []
+         for r in cal.itertuples(index=False):
+             ds = pd.Timestamp(r.release_date).strftime("%m%d%Y")
++            path = self.archived_copy(getattr(r, "pages", None), code, ds)
++            if path is None:
++                skipped.append(str(pd.Timestamp(r.release_date).date()))
++                continue
+             try:
+-                out.append(self._get(f"archive_{code}_{ds}", f"{code}_{ds}.htm",
+-                                     ARCHIVE_URL.format(code=code, mmddyyyy=ds)))
+-            except C.FetchError as exc:            # old releases may exist only as PDF or text: not parsed
++                out.append(self._get(f"archive_{code}_{ds}", path.rsplit("/", 1)[-1], SITE + path))
++            except C.FetchError as exc:
+                 self.report.setdefault("first_print_fetch_errors", []).append(str(exc)[:200])
++        self.report["first_print_pages"] = {"decile_history_start": str(start.date()) if start is not None else None,
++                                            "releases": int(len(cal)), "fetched_or_reused": len(out),
++                                            "skipped_pdf_only": skipped}
+         return out
+ 
+-    def first_prints(self) -> pd.DataFrame:
++    def first_prints(self, start: pd.Timestamp | None = None) -> pd.DataFrame:
+         cfg = self.s.get("first_print_check") or {}
+         code = self.s["release_code"]
+         cal = self._calendar_frame()
++        if start is not None and len(cal):
++            cal = cal[pd.DatetimeIndex(cal["period"]) >= start]
+         recs = []
+         for r in cal.itertuples(index=False):
+             ds = pd.Timestamp(r.release_date).strftime("%m%d%Y")
+@@ -134,13 +257,38 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
+                          "sha": rf.sha256, "fetched_at": rf.fetched_at})
+         return pd.DataFrame(recs, columns=["period", "release_date", "d1", "median", "raw", "sha", "fetched_at"])
+ 
++    def documented_windows(self, cfg: dict, periods: list | None = None) -> list[dict]:
++        """Revision windows from sources.yaml (director decision 16), each verified against a stored archived page:
++        the quote must appear, whitespace-normalised, in a stored raw page whose path contains release_key.
++        A window that a mismatch falls in and that cannot be verified stops ingestion (fail closed); windows no
++        mismatch falls in are skipped."""
++        out = []
++        norm = lambda t: re.sub(r"\s+", " ", t).strip()
++        for w in cfg.get("documented_revisions") or []:
++            lo, hi = pd.Timestamp(w["from"]), pd.Timestamp(w["through"])
++            if periods is not None and not any(lo <= pd.Timestamp(p) <= hi for p in periods):
++                continue            # no mismatch falls in this window, so nothing rests on it
++            key, quote = str(w["release_key"]), norm(str(w["quote"]))
++            pages = [rf for rf in self.raw.versions(self.catalog_id) if key in rf.path]
++            hit = next((rf.path for rf in pages
++                        if quote in norm(self.raw.read(rf).decode("utf-8", errors="replace"))), None)
++            if hit is None:
++                raise C.IngestionError(f"{self.catalog_id}: documented revision window {w['from']}..{w['through']} "
++                                       f"not verified: quote not found in a stored page matching {key}")
++            out.append({"from": pd.Timestamp(w["from"]), "through": pd.Timestamp(w["through"]), "page": hit})
++        return out
++
+     def extra_versions(self, resolved, entry):
+         cfg = self.s.get("first_print_check") or {}
+-        fp = self.first_prints() if cfg.get("enabled") else pd.DataFrame()
+-        status = {"status": "unverified", "pages_parsed": 0, "compared": 0, "matched": 0, "mismatched": []}
++        fp = self.first_prints(self.decile_start(resolved)) if cfg.get("enabled") else pd.DataFrame()
++        need = int(cfg.get("min_compared_for_confirmation", 10))
++        status = {"status": "unverified", "pages_parsed": 0, "compared": 0, "matched": 0, "mismatched": [],
++                  "min_compared": need, "max_mismatch_share": MAX_MISMATCH_SHARE}
+         if fp.empty:
+             self.report["first_print_check"] = status
+             return []
++        status["pages_stored"] = int(len(fp))
++        status["pages_unparsed"] = sorted(fp.loc[fp["d1"].isna() | fp["median"].isna(), "raw"].astype(str))
+         fp = fp.dropna(subset=["d1", "median"])
+         status["pages_parsed"] = int(len(fp))
+         current = self.value_versions(resolved)[-1][2]
+@@ -150,26 +298,37 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
+             if r.period not in cur.index:
+                 continue
+             for name, val in ((D1, r.d1), (MED, r.median)):
+-                if name in cur.columns and np.isfinite(cur.loc[r.period, name]):
+-                    status["compared"] += 1
+-                    if abs(cur.loc[r.period, name] - val) < 0.5:
+-                        status["matched"] += 1
+-                    else:
+-                        status["mismatched"].append({"period": str(r.period.date()), "series": name,
+-                                                     "first_print": val, "current": float(cur.loc[r.period, name])})
++                if not (name in cur.columns and np.isfinite(cur.loc[r.period, name])):
++                    continue            # no current value: an archived page never extends the series' history
++                status["compared"] += 1
++                if abs(cur.loc[r.period, name] - val) < 0.5:
++                    status["matched"] += 1
++                else:
++                    status["mismatched"].append({"period": str(r.period.date()), "series": name,
++                                                 "first_print": val, "current": float(cur.loc[r.period, name]),
++                                                 "release_date": str(r.release_date.date()),
++                                                 "archived_page": r.raw})
+                 rows.append({"series_id": name, "obs_date": r.period, "period_end": C.period_end(r.period, "Q"),
+                              "value": val, "source_series_id": resolved.get(name),
+                              "available_at": C._at_time(r.release_date, self.s.get(
+                                  "release_time_et", self.s["defaults"].get("release_time_et", "10:00"))),
+                              "available_at_rule": "archived_first_print"})
++        windows = self.documented_windows(cfg, [x["period"] for x in status["mismatched"]])
++        for x in status["mismatched"]:
++            w = next((w for w in windows if w["from"] <= pd.Timestamp(x["period"]) <= w["through"]), None)
++            x["documented_revision"] = bool(w)
++            if w:
++                x["documented_by"] = w["page"]
+         n, m = status["compared"], status["matched"]
+-        need = int(cfg.get("min_compared_for_confirmation", 10))
+-        if n >= need and m == n:
+-            status["status"] = "confirmed_not_revised"
+-        elif n >= need and m >= 0.5 * n:
+-            status["status"] = "revisions_found_first_prints_archived"
+-        elif n >= need:
+-            status["status"] = "parser_unreliable"
++        d = sum(1 for x in status["mismatched"] if x["documented_revision"])
++        status["documented_revisions"] = d
++        status["status"] = first_print_status(n, m, need, d)
++        status["mismatch_share"] = (n - m) / n if n else None
++        status["undocumented_mismatch_share"] = (n - m - d) / n if n else None
++        status["hand_review"] = {
++            "required": bool(n > m),
++            "note": "each entry of mismatched (period, series, first print, current value, archived page) is listed "
++                    "for hand review against the archived release (director decision 12)"}
+         self.report["first_print_check"] = status
+         if status["status"] != "revisions_found_first_prints_archived":
+             return []
+diff --git a/src/ingestion/bls_labstat.py b/src/ingestion/bls_labstat.py
+index a48180b..058c490 100644
+--- a/src/ingestion/bls_labstat.py
++++ b/src/ingestion/bls_labstat.py
+@@ -7,15 +7,20 @@ Steps, each stored raw with sha256 in the MANIFEST:
+    patterns. Exactly one match is required; otherwise the candidates are written to
+    data/store/reports/<source>/resolution_candidates.json and the ingestor stops. A `pin:` entry overrides (it must
+    exist in the series file). The resolved IDs are recorded in every store row and in the ingest report.
+-3. Values: BLS public API (v1 without key; v2 only if BLS_API_KEY is already set) in chunks within the documented
+-   limits, end year bounded by the holdout, responses stored unmodified; or, with values_via: flatfile, the LABSTAT
+-   data file with holdout lines dropped before storage (full-response sha256 recorded).
+-4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py) gives the documented release
+-   date of each period; undated periods use the lag rules in common.Availability.
++3. Values: with values_via: flatfile (the setting since the first live run), the LABSTAT data file(s) named by
++   flatfile_data_regex (one pattern, or a list of patterns, each matching exactly one file of the directory listing)
++   with holdout lines dropped before storage (full-response sha256 recorded); every resolved series must be found in
++   the stored files and a series found in two files must carry the same values; or, with values_via:
++   api, the BLS public API (v1 without key; v2 only if BLS_API_KEY is already set) in chunks within the documented
++   limits, end year bounded by the holdout, responses stored unmodified.
++4. Release calendar: the news-release archive index (src/ingestion/release_calendar.py; release_archive_url if the
++   source sets one, else bls.release_archive_index for its release code) gives the documented release date of each
++   period; undated periods use the lag rules in common.Availability.
+ 5. Store: build_vintages() over all stored value versions (snapshot vintages: a value that changes between
+    snapshots becomes a new vintage at the later ingest time; an observation first seen in a later snapshot although an
+    earlier snapshot covered its period cannot have been available before that earlier fetch, see
+-   common.build_vintages).
++   common.build_vintages). The ingest report records the store written (common.store_record: sha256 of this
++   source's rows, director decision 11).
+ 
+ Date filters fail closed (audit wave4_pipeline findings 1 and 11): in flat-file mode the first line must be the header
+ and every data line must carry a recognised year and period code (common.period_end_of_code; a period that touches
+@@ -205,21 +210,33 @@ def check_api_holdout(content: bytes, cut: pd.Timestamp | None) -> pd.DataFrame:
+ 
+ def flatfile_line_dates(what: str):
+     """Line classifier of the flat-file holdout cut: header first (series_id, year, period, value), then one
+-    (year, period) per data line, dated by the end of its period."""
++    (year, period) per data line, dated by the end of its period. The (year, period) -> date map is memoised (the
++    data files hold millions of lines but few distinct pairs); an unrecognised pair still raises on every line."""
+     def is_header(ln: str) -> bool:
+         cols = [c.strip().lower() for c in ln.split("\t")]
+         return cols[:3] == ["series_id", "year", "period"] and "value" in cols
+ 
++    seen: dict[tuple[str, str], pd.Timestamp] = {}
++
+     def parse(ln: str) -> pd.Timestamp:
+         parts = ln.split("\t")
+         if len(parts) < 4:
+             raise ValueError(f"{len(parts)} tab-separated fields")
+-        return C.period_end_of_code(parts[1], parts[2])
++        key = (parts[1], parts[2])
++        d = seen.get(key)
++        if d is None:
++            d = seen[key] = C.period_end_of_code(parts[1], parts[2])
++        return d
+     return C.dated_lines_after_header(is_header, parse, what, sep="\t", header_first=True)
+ 
+ 
+ def parse_flat_data(content: bytes, wanted: set[str]) -> pd.DataFrame:
+-    df = read_labstat_table(content)
++    """Rows of the wanted series from a LABSTAT data file. The file's lines are first narrowed to the header and the
++    wanted series (the CPS and CE files hold several hundred megabytes of other series), then parsed as a table."""
++    lines = C._decode(content).splitlines()
++    h = next((i for i, ln in enumerate(lines) if ln.strip()), 0)          # the header (flat-file cut: header first)
++    keep = [ln for ln in lines[h + 1:] if ln.split("\t", 1)[0].strip() in wanted]
++    df = read_labstat_table("\n".join(lines[h:h + 1] + keep).encode("utf-8"))
+     df = df[df["series_id"].isin(wanted)]
+     return pd.DataFrame({"bls_id": df["series_id"], "year": df["year"].astype(int), "period": df["period"],
+                          "value": df["value"]})
+@@ -306,6 +323,9 @@ class LabstatIngestor:
+ 
+     def fetch_calendar(self) -> C.RawFile:
+         code = self.s["release_code"]
++        url = self.s.get("release_archive_url")
++        if url:                         # the release's archive list lives on another page (sources.yaml)
++            return self._get(f"release_archive_{code}", "news_release_archive.htm", url)
+         url = self.s["bls"]["release_archive_index"].format(code=code)
+         return self._get(f"release_archive_{code}", f"{code}.htm", url)
+ 
+@@ -315,23 +335,27 @@ class LabstatIngestor:
+         if mode == "flatfile":
+             listing = self.raw.latest(self.catalog_id, "listing")
+             files = listing_files(self.raw.read(listing), self.prefix)
+-            rx = re.compile(self.s["flatfile_data_regex"])
+-            names = [f for f in files if rx.search(f)]
+-            if len(names) != 1:
+-                raise C.ResolutionError(f"{self.catalog_id}: data file regex matched {names}")
+-            fn = names[0]
+-            classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
++            names = []
++            for rx in self.data_file_patterns():
++                hit = [f for f in files if rx.search(f)]
++                if len(hit) != 1:
++                    raise C.ResolutionError(f"{self.catalog_id}: data file regex {rx.pattern!r} matched {hit}")
++                names += hit
+             sealed = not C.holdout_open()
+-
+-            def transform(content):
+-                # fails closed: header first, every data line dated; while sealed the file (which runs to the
+-                # present) must lose at least one holdout line
+-                stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
+-                                                   require_drop=sealed, what=f"{self.catalog_id}:{fn}")
+-                if not sealed:
+-                    note["holdout_cut"] = None
+-                return stored, note
+-            return [self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform)]
++            out = []
++            for fn in names:
++                classify = flatfile_line_dates(f"{self.catalog_id}:{fn}")
++
++                def transform(content, classify=classify, fn=fn):
++                    # fails closed: header first, every data line dated; while sealed the file (which runs to the
++                    # present) must lose at least one holdout line
++                    stored, note = C.holdout_cut_lines(content, classify, hs if sealed else OPEN_COVERAGE,
++                                                       require_drop=sealed, what=f"{self.catalog_id}:{fn}")
++                    if not sealed:
++                        note["holdout_cut"] = None
++                    return stored, note
++                out.append(self._get(fn.replace(".", "_"), fn, self._base() + fn, transform=transform))
++            return out
+         key = os.environ.get(self.s["bls"].get("api_key_env", "BLS_API_KEY"), "").strip()
+         ver = "v2" if key else "v1"
+         lim = self.s["bls"]["api_limits"][ver]
+@@ -356,6 +380,20 @@ class LabstatIngestor:
+                 out.append(rf)
+         return out
+ 
++    def data_file_patterns(self) -> list[re.Pattern]:
++        rx = self.s["flatfile_data_regex"]
++        return [re.compile(r) for r in ([rx] if isinstance(rx, str) else list(rx))]
++
++    def is_value_file(self, rf: C.RawFile) -> bool:
++        """API responses, and stored LABSTAT data files whose file name matches the configured data file patterns
++        (a data file stored under an earlier setting is kept in the MANIFEST but no longer read)."""
++        if rf.logical.startswith("api_"):
++            return True
++        if not rf.logical.startswith(f"{self.prefix}_data_"):
++            return False
++        fn = Path(rf.path).name.split("__", 1)[-1]
++        return any(rx.search(fn) for rx in self.data_file_patterns())
++
+     # parse --------------------------------------------------------------------------------------------------
+     def load_metadata(self) -> pd.DataFrame:
+         sf = self.raw.latest(self.catalog_id, f"{self.prefix}_series")
+@@ -410,8 +448,7 @@ class LabstatIngestor:
+         """Group stored value files into snapshots: files fetched within resume_within_hours of each other form one
+         snapshot (a resumed run), in fetch order."""
+         id_to_name = {v: k for k, v in resolved.items()}
+-        files = [rf for rf in self.raw.versions(self.catalog_id)
+-                 if rf.logical.startswith("api_") or rf.logical.startswith(f"{self.prefix}_data_")]
++        files = [rf for rf in self.raw.versions(self.catalog_id) if self.is_value_file(rf)]
+         if not files:
+             raise C.FetchError(f"{self.catalog_id}: no value files stored")
+         within = pd.Timedelta(hours=float(self.s["defaults"].get("resume_within_hours", 20)))
+@@ -433,6 +470,17 @@ class LabstatIngestor:
+                 frames.append(parse_api_response(b) if rf.logical.startswith("api_")
+                               else parse_flat_data(b, set(id_to_name)))
+             raw = pd.concat(frames, ignore_index=True)
++            flat = [rf for rf in last.values() if not rf.logical.startswith("api_")]
++            if flat:
++                missing = sorted(set(id_to_name) - set(raw["bls_id"]))
++                if missing:
++                    raise C.SchemaDriftError(f"{self.catalog_id}: resolved series {missing} not found in the stored "
++                                             f"data file(s) {[rf.path for rf in flat]}")
++            dup = raw[raw.duplicated(subset=["bls_id", "year", "period"], keep=False)].copy()
++            dup["num"] = pd.to_numeric(dup["value"].astype(str).str.replace(",", "").str.strip(), errors="coerce")
++            if len(dup) and (dup.groupby(["bls_id", "year", "period"])["num"].nunique() > 1).any():
++                raise C.SchemaDriftError(f"{self.catalog_id}: a series carries different values for one period in "
++                                         "two stored value files")
+             obs = to_obs(raw, id_to_name, self.freq)
+             obs, _ = C.drop_holdout_rows(obs, "obs_date", self.root)
+             sha = C.sha256_bytes("".join(sorted(rf.sha256 for rf in last.values())).encode())
+@@ -513,6 +561,7 @@ class LabstatIngestor:
+         entry, _ = C.begin(self.catalog_id, None, self.catalog_path, self.root)
+         rows = self.build_rows(entry)
+         C.write_source(rows, self.catalog_id, self.root, store_file)
++        self.report["store"] = C.store_record(self.catalog_id, self.root, store_file)   # director decision 11
+         self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report)
+         return rows
+ 
+diff --git a/src/ingestion/common.py b/src/ingestion/common.py
+index fbef2f3..a83d539 100644
+--- a/src/ingestion/common.py
++++ b/src/ingestion/common.py
+@@ -20,8 +20,12 @@
+   publication_info() records HTTP Last-Modified, Date and ETag and any release date printed on the page in the
+   MANIFEST notes (published_at_utc = the latest plausible one). They are used for available_at only where they are
+   later than the lag rule: an observed publication lag (Availability.observed_lag_days, only from a stored response
+-  that is complete to the present, so never from holdout lines) and the first-seen floor of build_vintages (an
+-  observation absent from an earlier complete snapshot cannot have been available before that snapshot).
++  that is complete to the present, so never from holdout lines; it never stands in for a missing lag rule, director
++  decision 10) and the first-seen floor of build_vintages (an observation absent from an earlier complete snapshot
++  cannot have been available before that snapshot).
++- Store fingerprint (director decision 11): store_record() gives the sha256 of one source's rows in the store file an
++  ingestor just wrote (source_rows_sha256); ingest reports record it so src.run can refuse a report that was written
++  for other store rows than the ones a run reads.
+ 
+ Timestamps: obs_date, period_end, realtime_start and available_at are US/Eastern wall-clock times (tz-naive), the
+ convention of src/features/calendar.decision_ts; ingested_at is UTC (tz-naive). An observed_revision row takes its
+@@ -556,8 +560,10 @@ class Availability:
+             lag, rule = None, None
+         rule_lag = lag
+         olag = self.observed_lag_days
+-        if olag is not None and np.isfinite(float(olag)) and (lag is None or float(olag) > lag):
+-            # decision 1: an observed publication lag later than the rule's lag replaces it (later is conservative)
++        if olag is not None and np.isfinite(float(olag)) and lag is not None and float(olag) > lag:
++            # decisions 1 and 10: an observed publication lag later than the rule's lag replaces it (later is
++            # conservative); it never stands in for a missing rule lag, since one fetch shows how stale the newest
++            # line was then, not the largest lag over history
+             lag, rule = float(olag), "lag:observed_publication_lag"
+         rel = self.release_dates if self.release_dates is not None else pd.Series(dtype="datetime64[ns]")
+         rel_map = {pd.Timestamp(k): pd.Timestamp(v) for k, v in rel.items()}
+@@ -573,8 +579,9 @@ class Availability:
+                 rules.append(rule)
+             else:
+                 raise AvailabilityError(
+-                    f"no release date, catalog max_release_lag_days, observed lag or labelled assumption for "
+-                    f"obs {pd.Timestamp(d).date()}; refusing to guess availability")
++                    f"no release date, catalog max_release_lag_days, release-calendar lag or labelled assumption for "
++                    f"obs {pd.Timestamp(d).date()} (an observed publication lag does not substitute); refusing to "
++                    f"guess availability")
+         self.report = {"rule_for_undated_periods": rule, "lag_days_for_undated_periods": lag,
+                        "lag_days_before_observed_publication": rule_lag,
+                        "max_observed_release_lag_days": obs_lag, "catalog_max_release_lag_days": cat,
+@@ -607,6 +614,11 @@ def build_vintages(versions: list[tuple[pd.Timestamp, str, pd.DataFrame]], avail
+     complete version j covered its date was not published at j's fetch time; if the reconstructed available_at is not
+     after that time it is provably too early, and available_at becomes version k's publication timestamp (if later
+     than j's fetch) else its ingest time (rule FIRST_SEEN_RULE). Explicit (documented) availability is never changed.
++
++    Time zones (audit R9): observed_from, published_at and ingested_at are UTC (tz-naive), available_at is US/Eastern
++    wall-clock (tz-naive). The floor compares the Eastern available_at with UTC fetch times and assigns a UTC time to
++    an Eastern column; UTC reads four to five hours later than Eastern for the same instant, so both the comparison and
++    the assigned value err four to five hours late, which is the safe direction for look-ahead.
+     """
+     current: dict[tuple, dict] = {}
+     rows: list[dict] = []
+@@ -681,6 +693,43 @@ def store_path(root: Path = ROOT) -> Path:
+     return Path(root) / "data" / "store" / "store.parquet"
+ 
+ 
++_TIME_COLUMNS = ("obs_date", "realtime_start", "realtime_end", "ingested_at", "available_at", "period_end")
++
++
++def source_rows_sha256(store: pd.DataFrame, source: str) -> str:
++    """sha256 of one source's rows in a store (director decision 11): every STORE_COLUMNS field as text (timestamps to
++    the microsecond, values by repr), rows sorted, so the hash depends neither on row order nor on other sources' rows
++    nor on the parquet encoding. Rebuilding another source leaves it unchanged; any change to this source's rows
++    changes it."""
++    rows = store.loc[store["source"] == source, STORE_COLUMNS]
++    cols = []
++    for c in STORE_COLUMNS:
++        if c in _TIME_COLUMNS:
++            t = pd.to_datetime(rows[c])
++            cols.append(["" if pd.isna(x) else x.strftime("%Y-%m-%dT%H:%M:%S.%f") for x in t])
++        elif c == "value":
++            cols.append([repr(float(x)) for x in rows[c].to_numpy(dtype=float)])
++        else:
++            cols.append(["" if x is None or (isinstance(x, float) and np.isnan(x)) else str(x) for x in rows[c]])
++    lines = sorted("\t".join(r) for r in zip(*cols))
++    return sha256_bytes("\n".join(lines).encode())
++
++
++def store_record(source: str, root: Path = ROOT, path: Path | None = None) -> dict:
++    """What an ingest report records about the store file the ingestor just wrote (director decision 11): its path,
++    the sha256 of the whole file at that moment (it changes whenever another source is rebuilt into the same file) and
++    source_rows_sha256 of this source's rows (stable until this source's rows change; src.run compares this one)."""
++    p = Path(path) if path else store_path(root)
++    try:
++        rel = p.resolve().relative_to(Path(root).resolve()).as_posix()
++    except ValueError:
++        rel = str(p)
++    store = pd.read_parquet(p)
++    return {"path": rel, "file_sha256_at_write": sha256_bytes(p.read_bytes()), "source": source,
++            "source_rows": int((store["source"] == source).sum()),
++            "source_rows_sha256": source_rows_sha256(store, source)}
++
++
+ def read_store(root: Path = ROOT, path: Path | None = None) -> pd.DataFrame:
+     p = Path(path) if path else store_path(root)
+     if not p.exists():
+diff --git a/src/ingestion/frb_h15.py b/src/ingestion/frb_h15.py
+index 2eead56..2220c04 100644
+--- a/src/ingestion/frb_h15.py
++++ b/src/ingestion/frb_h15.py
+@@ -2,10 +2,15 @@
+ exploratory H.15 par-yield variant of C1 only).
+ 
+ The DDP CSV layout has label rows ("Series Description", "Unit:", "Multiplier:", "Currency:", "Unique Identifier:")
+-followed by a "Time Period" header row and one row per date; "ND"/"NC" mark missing values. The package URL is set
+-in sources.yaml (FRB_H15.package_url) with {from} and {to} placeholders (MM/DD/YYYY), so the request itself ends before
+-the holdout and the response is stored unmodified. Columns are resolved by their Series Description (patterns in
+-sources.yaml); exactly one column must match each pattern.
++followed by a "Time Period" header row and one row per date; "ND"/"NC" (or an empty cell) mark missing values. The
++package URL is set in sources.yaml (FRB_H15.package_url). With {from} and {to} placeholders (MM/DD/YYYY) the request
++itself ends before the holdout and the response is stored unmodified. Without them (the preformatted "All Observations"
++package, the only form the DDP still serves since its Build Your Package function was retired) the response runs to
++the present and is cut at the holdout before anything is stored, as feds200628.csv is (frb_gsw): every line before the
++"Time Period" header must be one of the DDP label rows, every line after it must start with a YYYY-MM-DD or YYYY-MM
++date, at least one line must be dropped while the holdout is sealed, and the stored bytes are re-read
++(common.holdout_cut_lines); the MANIFEST note records the full-response sha256 and the number of lines dropped. Columns
++are resolved by their Series Description (patterns in sources.yaml); exactly one column must match each pattern.
+ 
+ Date filter (fails closed, audit wave4_pipeline finding 1): every data row after "Time Period" must carry a
+ YYYY-MM-DD (daily) or YYYY-MM (monthly) date; a row whose date cannot be parsed stops ingestion before anything is
+@@ -51,6 +56,49 @@ def _ddp_dates(col: pd.Series) -> pd.Series:
+     return out
+ 
+ 
++DDP_LABELS = ("series description", "unit:", "multiplier:", "currency:", "unique identifier:")
++
++
++def _first_csv_field(line: str) -> str:
++    row = next(csv.reader([line]), [])
++    return row[0].strip() if row else ""
++
++
++def ddp_line_dates(lines: list[str]) -> list:
++    """Line classifier of the DDP holdout cut (common.holdout_cut_lines): DDP label rows and blank lines before the
++    "Time Period" header (anything else there fails closed), then one date per data line, YYYY-MM-DD or YYYY-MM (dated
++    by the end of its month, so a month touching the holdout is dropped). A data line without such a date raises
++    HoldoutFilterError: nothing is stored."""
++    out, seen = [], False
++    for i, ln in enumerate(lines):
++        first = _first_csv_field(ln) if ln.strip() else ""
++        if not seen:
++            if first.lower() == "time period":
++                seen = True
++            elif ln.strip() and first.lower() not in DDP_LABELS:
++                raise C.HoldoutFilterError(f"{CATALOG_ID}: line {i + 1} comes before the 'Time Period' header and is "
++                                           "not a DDP label row; nothing stored")
++            out.append(None)
++            continue
++        if not ln.strip():
++            out.append(None)
++            continue
++        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", first):
++            d = pd.to_datetime(first, format="%Y-%m-%d", errors="coerce")
++        elif re.fullmatch(r"\d{4}-\d{2}", first):
++            d = pd.to_datetime(first, format="%Y-%m", errors="coerce")
++            d = d + pd.offsets.MonthEnd(0) if pd.notna(d) else d
++        else:
++            d = pd.NaT
++        if pd.isna(d):
++            raise C.HoldoutFilterError(f"{CATALOG_ID}: line {i + 1}: date {first[:40]!r} not recognised; holdout "
++                                       "filter cannot be verified, nothing stored")
++        out.append(pd.Timestamp(d))
++    if not seen:
++        raise C.HoldoutFilterError(f"{CATALOG_ID}: no 'Time Period' header row; nothing stored")
++    return out
++
++
+ def parse_ddp_csv(content: bytes) -> tuple[pd.DataFrame, dict[str, str], dict[str, str]]:
+     """Return (data with a Date column and one column per series identifier, id -> description, id -> unit)."""
+     rows = list(csv.reader(io.StringIO(content.decode("utf-8-sig", errors="replace"))))
+@@ -91,14 +139,17 @@ class H15Ingestor:
+     def fetch(self, end_date: dt.date | None = None, start: dt.date = dt.date(1962, 1, 1)) -> list[C.RawFile]:
+         entry, end = C.begin(self.catalog_id, end_date, self.catalog_path, self.root)
+         tmpl = self.s.get("package_url")
+-        if not tmpl or "{from}" not in tmpl or "{to}" not in tmpl:
+-            raise C.IngestionError(f"{self.catalog_id}: set package_url with {{from}} and {{to}} in sources.yaml")
++        if not tmpl or ("{from}" in tmpl) != ("{to}" in tmpl):
++            raise C.IngestionError(f"{self.catalog_id}: set package_url in sources.yaml (with both {{from}} and "
++                                   "{to}, or neither for an all-observations package)")
+         within = float(self.s["defaults"].get("resume_within_hours", 20))
+         rec = self.raw.recent(self.catalog_id, "ddp_package", within, self.now)
+         if rec is not None:
+             return [rec]
+         if self.fetcher is None:
+             raise C.FetchError(f"{self.catalog_id}: offline and nothing stored")
++        if "{from}" not in tmpl:
++            return [self._fetch_package(tmpl, end)]
+         url = tmpl.replace("{from}", start.strftime("%m/%d/%Y")).replace("{to}", end.strftime("%m/%d/%Y"))
+         resp = self.fetcher.request_full(url)
+         fetched_at = self.now or C.utcnow()
+@@ -118,6 +169,27 @@ class H15Ingestor:
+                               url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
+         return [rf]
+ 
++    def _fetch_package(self, url: str, end: dt.date) -> C.RawFile:
++        """All-observations package: cut at min(end + 1 day, holdout start) before storage (fails closed, see the module
++        docstring); the note's `to` is the last day kept, so build_rows treats the file as complete before the cut."""
++        resp = self.fetcher.request_full(url)
++        fetched_at = self.now or C.utcnow()
++        cut = pd.Timestamp(end) + pd.Timedelta(days=1)
++        sealed = not C.holdout_open()
++        if sealed:
++            cut = min(cut, C.holdout_start(self.root))
++        stored, note = C.holdout_cut_lines(resp.body, ddp_line_dates, cut, require_drop=sealed, what=self.catalog_id)
++        data, _, _ = parse_ddp_csv(stored)
++        if data.empty:
++            raise C.HoldoutFilterError(f"{self.catalog_id}: no dated data row in the response; not stored")
++        if data["Date"].max() >= cut:
++            raise C.HoldoutFilterError(f"{self.catalog_id}: parsed dates reach the cut {cut.date()}; nothing stored")
++        note.update({"from": None, "to": str((cut - pd.Timedelta(days=1)).date())})
++        note.update(C.publication_info(resp.headers, fetched_at))
++        rf, _ = self.raw.save(source=self.catalog_id, logical="ddp_package", filename="h15.csv", content=stored,
++                              url=url, ingestor=self.name, notes=note, fetched_at=fetched_at)
++        return rf
++
+     def resolve(self, desc: dict[str, str]) -> dict[str, str]:
+         out, bad = {}, {}
+         for name, rx in (self.s.get("series") or {}).items():
+diff --git a/src/ingestion/release_calendar.py b/src/ingestion/release_calendar.py
+index cd1f287..7b4954f 100644
+--- a/src/ingestion/release_calendar.py
++++ b/src/ingestion/release_calendar.py
+@@ -1,12 +1,17 @@
+ """Historical BLS release dates from the news-release archive index (spec section 6, reconstructed vintages).
+ 
+-The archive index page of a release (https://www.bls.gov/bls/news-release/<code>.htm) links each past release as
+-/news.release/archives/<code>_<MMDDYYYY>.<ext>. The release date is taken from that file name; the reference period
++The archive index page of a release (https://www.bls.gov/bls/news-release/<code>.htm; for the Consumer Expenditure
++annual release the CESAN section of the archive home page, see sources.yaml release_archive_url) links each past release
++as /news.release/archives/<code>_<MMDDYYYY>.<htm|pdf> or, for older releases, only as the plain-text copy
++/news.release/history/<code>_<MMDDYYYY>.txt; releases from the 1990s use a six-digit date, <code>_<MMDDYY>.txt (read as
++19YY; any other six-digit year fails closed). The release date is taken from that file name; the reference period
+ is parsed from the text of the same list item (for example "... for December 2019", "Fourth Quarter 2019",
+ "Consumer Expenditures--2019"). When the text has no parsable period, the period is inferred as the latest period
+ that ended before the release date, and the row is labelled "inferred". Items whose text matches skip_regex (for
+ example midyear CE releases) are ignored, as are releases dated on or before the end of their reference period.
+-If one period has several releases (re-issues, HTML and PDF links), the earliest date is the first publication.
++If one period has several releases (re-issues, HTML and PDF links), the earliest date is the first publication. The
++column `pages` lists the archived copies linked for that release (site paths, ';'-separated), so that callers can fetch
++the HTML or text copy of a release (bls_cps_earnings first prints) without guessing its URL.
+ 
+ The page itself is stored unmodified under data/raw/<source>/release_archive_<code>/ with its sha256 in the MANIFEST,
+ so the calendar is reproducible from raw files.
+@@ -31,8 +36,24 @@ _ITEM_SPLIT = re.compile(r"<\s*(?:li|br|p|tr|div|h\d)\b[^>]*>|\n", re.I)
+ 
+ 
+ def archive_link_re(code: str) -> re.Pattern:
+-    return re.compile(r"""href\s*=\s*["']?[^"'>\s]*?/news\.release/archives/""" + re.escape(code)
+-                      + r"""_(\d{8})\.(?:htm|html|pdf|txt)""", re.I)
++    """Links to archived copies of a release: group 1 the folder (archives or history), group 2 the date digits (eight,
++    MMDDYYYY, or six, MMDDYY), group 3 the extension."""
++    return re.compile(r"""href\s*=\s*["']?[^"'>\s]*?/news\.release/(archives|history)/""" + re.escape(code)
++                      + r"""_(\d{8}|\d{6})\.(htm|html|pdf|txt)(?![\w.])""", re.I)
++
++
++def link_date(ds: str, code: str) -> pd.Timestamp:
++    """Release date of an archive file name: MMDDYYYY, or MMDDYY with a year from 1970 to 1999 (the archives switched to
++    eight digits in 1999). Anything else fails closed (HoldoutFilterError): the holdout filter works on these dates."""
++    try:
++        if len(ds) == 8:
++            return pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
++        if len(ds) == 6 and 70 <= int(ds[4:]) <= 99:
++            return pd.Timestamp(1900 + int(ds[4:]), int(ds[:2]), int(ds[2:4]))
++    except ValueError:
++        pass
++    raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY (or 19YY MMDDYY) date; "
++                             "nothing stored")
+ 
+ 
+ def _parse_period(text: str, freq: str) -> pd.Timestamp | None:
+@@ -80,26 +101,26 @@ def parse_archive_index(html: str, code: str, freq: str, skip_regex: str | None
+     skip = re.compile(skip_regex) if skip_regex else None
+     recs = []
+     for item in _ITEM_SPLIT.split(html):
+-        dates = {m.group(1) for m in link_re.finditer(item)}
+-        if not dates:
++        pages: dict[pd.Timestamp, set[str]] = {}
++        for m in link_re.finditer(item):
++            # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
++            # calendar_series(before=...) works on these dates)
++            rel = link_date(m.group(2), code)
++            pages.setdefault(rel, set()).add(f"/news.release/{m.group(1).lower()}/{code}_{m.group(2)}."
++                                             f"{m.group(3).lower()}")
++        if not pages:
+             continue
+         text = strip_tags(item)
+         if skip and skip.search(text):
+             continue
+-        for ds in dates:
+-            try:
+-                rel = pd.Timestamp(int(ds[4:]), int(ds[:2]), int(ds[2:4]))
+-            except ValueError:
+-                # fails closed: a release link whose date cannot be read stops the ingestor (the holdout filter
+-                # calendar_series(before=...) works on these dates)
+-                raise HoldoutFilterError(f"release archive {code}: link date {ds!r} is not a valid MMDDYYYY date; "
+-                                         "nothing stored") from None
++        for rel, paths in pages.items():
+             per = _parse_period(text, freq)
+             rule = "text"
+             if per is None:
+                 per, rule = _latest_ended_period(rel, freq), "inferred"
+-            recs.append({"period": per, "release_date": rel, "period_rule": rule, "text": text[:200]})
+-    df = pd.DataFrame(recs, columns=["period", "release_date", "period_rule", "text"])
++            recs.append({"period": per, "release_date": rel, "period_rule": rule, "text": text[:200],
++                         "pages": ";".join(sorted(paths))})
++    df = pd.DataFrame(recs, columns=["period", "release_date", "period_rule", "text", "pages"])
+     if df.empty:
+         return df
+     ends = pd.DatetimeIndex([period_end(p, freq) for p in df["period"]])
+diff --git a/src/ingestion/sources.yaml b/src/ingestion/sources.yaml
+index 763124a..d392d04 100644
+--- a/src/ingestion/sources.yaml
++++ b/src/ingestion/sources.yaml
+@@ -1,8 +1,9 @@
+ # Ingestion settings per cleared catalog entry (builder, Wave 4).
+ #
+ # Every value here is a setting, a URL pattern, a title pattern or a labelled ASSUMPTION; none is a data value.
+-# This file was written without network access (the data hosts are blocked in the build container), so URLs, file
+-# names and title patterns are verified on the first live run. Series resolution never guesses: zero or several
++# This file was written without network access (the data hosts are blocked in the build container); URLs, file names
++# and title patterns were then checked against the live files on the first live run (2026-12-16, pipeline fixes before
++# any experiment run; see the comments marked "live check"). Series resolution never guesses: zero or several
+ # matches stop the ingestor and write the candidate list next to the raw files, and the resolved IDs are recorded in
+ # every store row (column source_series_id) and in each run's metrics.json. To pin an ID after reading the
+ # candidate list, add it under `pin:` for that source.
+@@ -30,11 +31,14 @@ bls:
+   api_v2: https://api.bls.gov/publicAPI/v2/timeseries/data/
+   api_key_env: BLS_API_KEY      # v2 only if the human already holds a key; agents may not register
+   api_limits: {v1: {series: 25, years: 10}, v2: {series: 50, years: 20}}
+-  release_archive_index: https://www.bls.gov/bls/news-release/{code}.htm
++  release_archive_index: https://www.bls.gov/bls/news-release/{code}.htm   # a source may set release_archive_url
+   # api: data values come from API responses bounded at the holdout (stored unmodified).
+   # flatfile: data values come from the LABSTAT data file; lines dated in the holdout are dropped before storage
+   #           and the full-response sha256 is recorded in the MANIFEST notes.
+-  values_via: api
++  # Live check: the keyless v1 API answers REQUEST_NOT_PROCESSED (daily threshold of the shared unregistered key
++  # reached from this egress address) and agents may not register a key, so values come from the LABSTAT flat files,
++  # which the catalog clears as the other no-registration route (BLS_CPI known_issues: "the public text files").
++  values_via: flatfile
+ 
+ BLS_CPI:
+   prefix: cu
+@@ -42,7 +46,12 @@ BLS_CPI:
+   frequency: M
+   start_year: 1975
+   mapping_files: [item, area]
+-  flatfile_data_regex: '^cu\.data\.0\.Current$'
++  # Live check (cu.txt and the first flat-file load): cu.data.0.Current holds 1997 onward only; the full history of the
++  # U.S. city average series is in the expenditure-category files (cu.txt: 11 food and beverage, item SAF/SEF; 12
++  # housing, SAH/SEH; 14 transportation, SAT/SET; 20 commodity, services and special aggregates, SA0/SAC/SAN/SAS).
++  # Each pattern must match exactly one file; every resolved series must be found in them.
++  flatfile_data_regex: ['^cu\.data\.11\.USFoodBeverage$', '^cu\.data\.12\.USHousing$',
++                        '^cu\.data\.14\.USTransportation$', '^cu\.data\.20\.USCommoditiesServicesSpecial$']
+   pin: {}
+   series:
+     CPI_U_NSA_ALL:
+@@ -83,28 +92,44 @@ BLS_CPS_WEEKLY_EARNINGS_DECILES:
+   release_code: wkyeng
+   frequency: Q
+   start_year: 1979
+-  mapping_files: []
++  mapping_files: [ages]
+   flatfile_data_regex: '^le\.data\.1\.AllData$'
+   pin: {}
+   # Title-based resolution (spec: resolve from the series file by title). Nominal (current-dollar) earnings of all
+   # full-time wage and salary workers 16 and over, not seasonally adjusted; demographic and constant-dollar variants
+   # are excluded. Ambiguity stops the ingestor with the candidate list.
++  # Live check (le.series of 2026-10-21): the titles carry no age ("(unadj)- Usual weekly earnings (first decile),
++  # Employed full time, Wage and salary workers"; demographic variants append ", Men" and so on), so the whole title is
++  # anchored and the age comes from the decoded ages_code (le.ages: 00 = "16 years and over").
+   series:
+     LE_D1_USUAL_WEEKLY_EARNINGS:
+-      - fields: {series_title: '(?i)first decile'}
+-        title_all: ['(?i)usual weekly earnings', '(?i)full[- ]time', '(?i)wage and salary', '(?i)16 years and over']
++      - fields: {series_title: '(?i)^\(unadj\)-?\s*usual weekly earnings \(first decile\),\s*employed full time,\s*wage and salary workers$',
++                 ages_text: '(?i)^16 years and over$', seasonal: '^U$'}
+         exclude: {series_title: &le_excl '(?i)constant|cpi[- ]adjusted|1982|\(seas\)|\bmen\b|women|white|black|african|asian|hispanic|latino|part[- ]time|diploma|degree|college|occupation|industry|union|married|veteran|born|citizen|private|government|\b(16|20|25|35|45|55|65) to \d+'}
+     LE_MEDIAN_USUAL_WEEKLY_EARNINGS:
+-      - fields: {series_title: '(?i)median|second quartile'}
+-        title_all: ['(?i)usual weekly earnings', '(?i)full[- ]time', '(?i)wage and salary', '(?i)16 years and over']
++      - fields: {series_title: '(?i)^\(unadj\)-?\s*median usual weekly earnings \(second quartile\),\s*employed full time,\s*wage and salary workers$',
++                 ages_text: '(?i)^16 years and over$', seasonal: '^U$'}
+         exclude: {series_title: *le_excl}
+   first_print_check:
+     enabled: true
+     max_pages: 200
++    # Director decision 16: revisions documented in an archived release. Mismatches whose period falls in a window are
++    # labelled documented_revision and do not count toward the parse-error share; they stay listed for hand review,
++    # and the quote must appear (whitespace-normalised) in a stored archived page whose name contains release_key,
++    # or ingestion fails closed.
++    documented_revisions:
++      - from: "2000-01-01"
++        through: "2002-10-01"
++        release_key: wkyeng_04172003
++        quote: "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey."
+     # Table 5 row of all full-time wage and salary workers 16 and over in each archived release.
++    # Live check: the table is Table 5 (HTML table) in recent releases and Table 4 in older ones, where it is
++    # preformatted text (<pre> in the archived .htm from 2008, plain .txt in /news.release/history/ before), with the
++    # column heads stacked over several lines; text copies are found by text_title_regex instead of the column heads.
+     row_label_regex: '(?i)^total,?\s*16 years and over'
+     d1_header_regex: '(?i)first\s+decile'
+     median_header_regex: '(?i)median'
++    text_title_regex: '(?i)quartiles\s+and\s+selected\s+deciles\s+of\s+usual\s+weekly\s+earnings\s+of\s+full[- ]time\s+wage\s+and\s+salary\s+workers'
+     expected_numeric_cells: 6     # workers, first decile, first quartile, median, third quartile, ninth decile
+     d1_index: 1
+     median_index: 3
+@@ -125,9 +150,11 @@ BLS_CES_PAYROLLS:
+   flatfile_data_regex: '^ce\.data\.00a\.TotalNonfarm\.Employment$'
+   pin: {}
+   series:
++    # Live check (ce.series of 2026-12-10): data types 25 ("ALL EMPLOYEES, QUARTERLY AVERAGES, THOUSANDS") and 26
++    # ("ALL EMPLOYEES, 3-MONTH AVERAGE CHANGE, THOUSANDS") also matched the prefix; the data type is now exact.
+     CES_TOTAL_NONFARM_SA:
+-      - fields: {industry_name: '(?i)^total nonfarm$', data_type_text: '(?i)^all employees', seasonal: '^S$'}
+-      - fields: {series_title: '(?i)^all employees.*total nonfarm.*seasonally adjusted', seasonal: '^S$'}
++      - fields: {industry_name: '(?i)^total nonfarm$', data_type_text: '(?i)^all employees, thousands$', seasonal: '^S$'}
++      - fields: {series_title: '(?i)^all employees, thousands, total nonfarm, seasonally adjusted$', seasonal: '^S$'}
+ 
+ BLS_CPS_UNEMPLOYMENT:
+   prefix: ln
+@@ -144,12 +171,18 @@ BLS_CPS_UNEMPLOYMENT:
+   flatfile_data_regex: '^ln\.data\.1\.AllData$'
+   pin: {}
+   series:
++    # Live check (ln.series of 2026-12-04): the title also names the quarterly average LNS14000000Q; the headline
++    # 16+ rate LNS14000000 is the monthly (periodicity_code M), seasonally adjusted one.
+     CPS_UNEMPLOYMENT_RATE_SA:
+-      - fields: {series_title: '(?i)^\(seas\)\s*unemployment rate\s*$'}
++      - fields: {series_title: '(?i)^\(seas\)\s*unemployment rate\s*$', periodicity_code: '^M$', seasonal: '^S$'}
+ 
+ BLS_CE_QUINTILE_SHARES:
+   prefix: cx
+   release_code: cesan
++  # Live check: https://www.bls.gov/bls/news-release/cesan.htm answers 404; the annual CE releases are now listed in
++  # the CESAN section of the archive home page (older ones only as /news.release/history/ text copies; midyear updates
++  # under the separate code cesmy, which the cesan link pattern does not match).
++  release_archive_url: https://www.bls.gov/bls/news-release/
+   frequency: A
+   start_year: 1984
+   mapping_files: [item, demographics, characteristics, process]
+@@ -185,12 +218,19 @@ FRB_GSW_NOMINAL_CURVE:
+   # period (one day) per spec section 6.
+   assumed_max_release_lag_days: 14
+   assumed_basis: "catalog FRB_GSW_NOMINAL_CURVE known_issues: weekly update, about a week and a half of lag"
++  vintage_limitation: >-
++    The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest
++    fit. Past decision-date curves may differ slightly from what was visible then (director decision 15).
+ 
+ FRB_H15:
+-  # The Data Download Program package URL is built on the Board's DDP page; it was not fetched in this container.
+-  # Paste the CSV package URL here (it must request label=include, layout=seriescolumn, filetype=csv); the
+-  # ingestor substitutes {from} and {to} (MM/DD/YYYY), so responses never extend into the holdout.
+-  package_url: null
++  # Data Download Program package URL (label=include, layout=seriescolumn, filetype=csv). With {from} and {to}
++  # (MM/DD/YYYY) the ingestor bounds the request itself; without them the package is "All Observations" and the
++  # response is cut at the holdout before anything is stored (fail closed, as for feds200628.csv).
++  # Live check (DDP page Choose.aspx?rel=H15, 2026-12-16): series=bf17364827e38702b42a58cf8eaa3f78 is the preformatted
++  # package "Treasury Constant Maturities [csv, All Observations]"; with from/to filled in the server answers an empty
++  # body (the Build Your Package function was retired on 2026-11-12), so the package is requested as offered and cut.
++  # The Board plans to remove preformatted packages on 2027-03-31.
++  package_url: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package"
+   frequency: D
+   release_time_et: "00:00"
+   # ASSUMPTION (director to confirm): H.15 daily rates are published with a lag of days, not weeks; 7 days is a
+diff --git a/src/regimes/core_cpi.py b/src/regimes/core_cpi.py
+index 6c8c93e..8728c87 100644
+--- a/src/regimes/core_cpi.py
++++ b/src/regimes/core_cpi.py
+@@ -2,14 +2,30 @@
+ 
+ C(t) (frozen card C1) = 1 if the latest published 12-month NSA core CPI-U change before t exceeds the threshold
+ (3.0 percent in the card), else 0; NaN when core inflation is not observable at t. K(t) in card C2 is the same rule.
+-Subperiods (card C1 threshold) and policy cycles (governance/policy_cycles.yaml) are date labels only.
++The published change is the one-decimal figure BLS prints (director decision 7), formed by published_pct_change() in
++decimal arithmetic (decision 9). Subperiods (card C1 threshold) and policy cycles (governance/policy_cycles.yaml) are
++date labels only.
+ """
+ from __future__ import annotations
+ 
++from decimal import ROUND_HALF_UP, Decimal
++
+ import numpy as np
+ import pandas as pd
+ 
+ 
++def published_pct_change(new_level, old_level, places: int = 1) -> float:
++    """Percent change from old_level to new_level as BLS publishes it (director decisions 7 and 9): computed in decimal
++    arithmetic from Decimal(repr(level)) of each published index level, then rounded half up (ROUND_HALF_UP, a tie
++    goes away from zero) to `places` decimals. No binary floating point enters the change or the rounding, so an exact
++    tie such as 3.05 rounds to 3.1. NaN if a level is missing or the base level is not positive."""
++    a, b = float(new_level), float(old_level)
++    if not (np.isfinite(a) and np.isfinite(b)) or b <= 0:
++        return float("nan")
++    change = (Decimal(repr(a)) / Decimal(repr(b)) - 1) * 100
++    return float(change.quantize(Decimal(1).scaleb(-int(places)), rounding=ROUND_HALF_UP))
++
++
+ def regime_c(core_g12, threshold: float) -> np.ndarray:
+     x = np.asarray(core_g12, dtype=float)
+     return np.where(np.isfinite(x), (x > float(threshold)).astype(float), np.nan)
+diff --git a/src/run.py b/src/run.py
+index b9317f3..731cb72 100644
+--- a/src/run.py
++++ b/src/run.py
+@@ -6,13 +6,16 @@ confirmatory config's card preconditions are not all met, record the stop under
+ without counting a trial and stop; otherwise create experiments/<id>/runs/<UTC timestamp>/; increment the trial
+ counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
+ trial number. A preflight (inputs exist, frozen card and frozen mapping present; a confirmatory config records every
+-required interpretation and maps the card's preconditions to checks) refuses before anything is counted.
++required interpretation, sets features.C.rounding: one_decimal, maps the card's preconditions to checks and, where the
++first-print check is mapped, lists its ingest report among the hashed inputs; an ingest report among the inputs must
++record the store rows the run reads) refuses before anything is counted.
+ 
+ Preconditions (audit wave4_pipeline finding 2): every precondition of the frozen card is mapped in the config
+ (preconditions.card_map, matched by the sha256 of the card text) to checks run by code. For a confirmatory config a
+ card precondition that failed, could not be verified, or is not mapped stops the run before any target value: no pass
+-or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so) and no trial
+-is counted. Exploratory configs record the same statuses and continue.
++or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so and every unmet
++card precondition is such a failure; an unverified one takes precedence, audit R10) and no trial is counted.
++Exploratory configs record the same statuses and continue.
+ 
+ Experiment body (builder, Wave 4), run_experiment():
+   1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
+@@ -103,19 +106,56 @@ def _write_json(path: Path, obj) -> None:
+ # ---------------------------------------------------------------------------------------------------------------
+ # preflight (before a trial is counted)
+ # ---------------------------------------------------------------------------------------------------------------
++DECILE_SOURCE = "BLS_CPS_WEEKLY_EARNINGS_DECILES"
++DECILE_REPORT = f"data/store/reports/{DECILE_SOURCE}/ingest_report.json"
++FIRST_PRINT_CHECK = "decile_not_revised_or_first_prints"
++
++
++def _first_print_gated(cfg: dict) -> bool:
++    """Whether the config maps the first-print check to a card precondition (C1's first-print gate)."""
++    return any(FIRST_PRINT_CHECK in (e.get("checks") or [])
++               for e in (cfg.get("preconditions") or {}).get("card_map") or [])
++
++
++def report_store_match(rep: dict, store: pd.DataFrame) -> dict:
++    """Director decision 11: the first-print ingest report must have been written for the store rows the run reads.
++    Compares the report's store.source_rows_sha256 with the same hash of the deciles rows of `store`."""
++    from src.ingestion.common import source_rows_sha256
++    want = ((rep or {}).get("store") or {}).get("source_rows_sha256")
++    if not want:
++        return {"status": "fail", "reason": "the ingest report records no store hash (store.source_rows_sha256)"}
++    got = source_rows_sha256(store, DECILE_SOURCE)
++    return {"status": "pass" if got == want else "fail", "recorded_source_rows_sha256": want,
++            "store_source_rows_sha256": got, "recorded_store_path": rep["store"].get("path"),
++            **({} if got == want else {"reason": "the ingest report was written for other store rows than the run "
++                                                 "reads; rebuild the source"})}
++
++
+ def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
+     problems = []
+     if cfg.get("confirmatory"):
+         missing = [k for k in REQUIRED_INTERPRETATIONS if k not in (cfg.get("interpretations") or {})]
+         if missing:
+             problems.append(f"confirmatory config does not record the interpretations {missing}")
++        rounding = _resolve_setting(cfg, "features.C.rounding")
++        if rounding != "one_decimal":
++            problems.append(f"confirmatory config must set features.C.rounding: one_decimal (director decision 8), "
++                            f"got {rounding!r}")
+         card_p = root / cfg.get("frozen_card", "")
+         card = yaml.safe_load(card_p.read_text()) if card_p.is_file() else {}
+         if (card or {}).get("preconditions") and not (cfg.get("preconditions") or {}).get("card_map"):
+             problems.append("confirmatory config maps no card precondition to a check (preconditions.card_map)")
++        if _first_print_gated(cfg) and DECILE_REPORT not in (cfg.get("inputs") or []):
++            problems.append(f"confirmatory config maps {FIRST_PRINT_CHECK} to a card precondition but does not list "
++                            f"{DECILE_REPORT} among its hashed inputs (director decision 11)")
+     for p in cfg.get("inputs", []):
+         if not (root / p).exists():
+             problems.append(f"input missing: {p}")
++    rep_p, store_p = root / DECILE_REPORT, root / cfg.get("store", "data/store/store.parquet")
++    if DECILE_REPORT in (cfg.get("inputs") or []) and rep_p.is_file() and store_p.is_file():
++        chk = report_store_match(json.loads(rep_p.read_text()), pd.read_parquet(store_p))
++        if chk["status"] != "pass":
++            problems.append(f"{DECILE_REPORT}: {chk['reason']} (director decision 11)")
+     if not (root / cfg["frozen_card"]).exists():
+         problems.append(f"frozen card missing: {cfg['frozen_card']}")
+     m = cfg.get("mapping") or {}
+@@ -293,14 +333,15 @@ def card_precondition_status(cfg: dict, card: dict, checks: dict) -> list[dict]:
+ 
+ def _precondition_decision(cfg: dict, cards: list[dict], confirmatory: bool) -> tuple[str | None, str | None]:
+     """(stop status or None, reason). Confirmatory: any binding card precondition failed or unverified stops the run
+-    before any target value (downgrade where the card says so); exploratory: recorded only, unless the config sets
+-    on_unverified: refuse."""
++    before any target value; the downgrade applies only if every unmet card precondition is a failure the card
++    downgrades, so an unverified (or refusing) one takes precedence and gives precondition_not_met, exit 1 (audit R10);
++    exploratory: recorded only, unless the config sets on_unverified: refuse."""
+     bad = [c for c in cards if c["status"] in ("fail", "unverified")]
+     if not bad:
+         return None, None
+     down = [c for c in bad if c["status"] == "fail" and c.get("on_fail") == "downgrade"]
+     if confirmatory or (cfg.get("preconditions", {}) or {}).get("on_unverified", "record") == "refuse":
+-        if down and confirmatory:
++        if down and confirmatory and len(down) == len(bad):
+             return "downgraded_exploratory", "card precondition failed; the card downgrades the test to exploratory: " \
+                 + "; ".join(c["text"][:120] for c in down)
+         return "precondition_not_met", "card precondition(s) " + ", ".join(
+@@ -320,7 +361,9 @@ def _resolve_setting(cfg: dict, path: str):
+ def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
+     """The readings of the frozen card that the config declares (config `interpretations`), each checked against the
+     setting the code uses (a mismatch refuses the run before anything is counted), plus facts computed from features
+-    only (no target): how many decision dates the C rounding reading decides."""
++    only (no target): how many decision dates the C rounding reading decides (core_g12 against core_g12_published,
++    both from build_features). code_constants are read from the objects the code uses (director decision 13)."""
++    from src.features import curve, labor
+     from src.features.design import c_rounding
+     from src.regimes.core_cpi import regime_c
+     decl = dict(cfg.get("interpretations") or {})
+@@ -330,18 +373,22 @@ def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
+             if got != v["value"]:
+                 raise ValueError(f"interpretation {k}: declared {v['setting']} = {v['value']!r} but the config "
+                                  f"sets {got!r}")
+-    facts = {"code_constants": {"hodrick_1b_dependent_variable": "r1q", "hodrick_1b_null_resid": "demean",
+-                                "ivx_dependent_variable": "r1q", "ivx_regressors": "one term column, no controls",
+-                                "stambaugh_dependent_variable": "rx12", "stambaugh_controls": [],
+-                                "w_moments_include_current_quarter": True,
+-                                "target_curve_row_tolerance_days": 5, "lag_rx12_curve_row_tolerance_days": 10}}
++    spec = persistence_spec("<term column>", 4)
++    facts = {"code_constants": {"hodrick_1b_dependent_variable": HODRICK_1B["dependent_variable"],
++                                "hodrick_1b_null_resid": HODRICK_1B["null_resid"],
++                                "ivx_dependent_variable": spec["ivx"]["dependent_variable"],
++                                "ivx_controls": spec["ivx"]["controls"],
++                                "stambaugh_dependent_variable": spec["stambaugh"]["dependent_variable"],
++                                "stambaugh_controls": spec["stambaugh"]["controls"],
++                                "w_moments_include_current_quarter": labor.W_MOMENTS_INCLUDE_CURRENT_QUARTER,
++                                "target_curve_row_tolerance_days": curve.TARGET_ROW_TOLERANCE_DAYS,
++                                "lag_rx12_curve_row_tolerance_days": curve.LAG_RX12_ROW_TOLERANCE_DAYS}}
+     rounding = c_rounding(cfg)
+     facts["c_rule_rounding_applied"] = rounding
+-    if feats is not None and "core_g12" in feats:
++    if feats is not None and {"core_g12", "core_g12_published"} <= set(feats.columns):
+         thr = float(cfg.get("features", {}).get("C", {}).get("threshold_pct", 3.0))
+-        x = feats["core_g12"].to_numpy(dtype=float)
+-        a = regime_c(x, thr)
+-        b = regime_c(np.floor(x * 10.0 + 0.5) / 10.0, thr)
++        a = regime_c(feats["core_g12"].to_numpy(dtype=float), thr)
++        b = regime_c(feats["core_g12_published"].to_numpy(dtype=float), thr)
+         ok = np.isfinite(a) & np.isfinite(b)
+         facts["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] = int((a[ok] != b[ok]).sum())
+         facts["c_rule_dates_with_core_change"] = int(ok.sum())
+@@ -699,18 +746,21 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
+     kinds = cfg.get("preconditions", {}).get("checks", [])
+     if "decile_history_and_revisions" in kinds:
+         from src.features.labor import D1, MED
++        from src.ingestion.bls_cps_earnings import first_print_gate
+         starts = {s: (pit.rows(s)["obs_date"].min() if pit.has(s) else None) for s in (D1, MED)}
+-        rep_p = root / "data" / "store" / "reports" / "BLS_CPS_WEEKLY_EARNINGS_DECILES" / "ingest_report.json"
++        rep_p = root / DECILE_REPORT
+         rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
+         fpc = rep.get("first_print_check", {})
+         revs = int(sum((pit.rows(s)["available_at_rule"] == "observed_revision").sum() for s in (D1, MED)
+                        if pit.has(s)))
+-        st = fpc.get("status", "unverified")
++        gate_ok, gate_why = first_print_gate(fpc)       # director decision 12
++        store_chk = report_store_match(rep, pit.store) if rep else {"status": "fail", "reason": "no ingest report"}
+         checks["decile_history_start"] = {"status": "pass" if all(starts.values()) else "fail",
+                                           "history_start": starts, "resolved_ids": rep.get("resolved_series")}
+-        checks["decile_not_revised_or_first_prints"] = {
+-            "status": "pass" if st in ("confirmed_not_revised", "revisions_found_first_prints_archived") else
+-            "unverified", "first_print_check": fpc, "snapshot_revisions_observed": revs,
++        checks[FIRST_PRINT_CHECK] = {
++            "status": "pass" if gate_ok and store_chk["status"] == "pass" else "unverified",
++            "gate": gate_why, "report_store_match": store_chk, "first_print_check": fpc,
++            "snapshot_revisions_observed": revs,
+             "ingest_report": str(rep_p.relative_to(root)) if rep_p.exists() else None,
+             "ingest_report_sha256": _sha_file(rep_p) if rep_p.exists() else None}
+     if "ce_documented_origins" in kinds:
+@@ -761,6 +811,15 @@ def _mean_with_nw(y: np.ndarray, lags: int) -> dict:
+ 
+ 
+ REGISTERED_METHODS = ("newey_west", "hodrick_1b", "nonoverlap_january")
++HODRICK_1B = {"dependent_variable": "r1q", "null_resid": "demean"}   # read by interpretation_record
++
++
++def persistence_spec(xcol: str, ivx_horizon: int) -> dict:
++    """Stambaugh and IVX specification used by _persistence (and quoted by interpretation_record): each regresses its
++    dependent variable on the term column alone, no controls."""
++    return {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
++            "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
++                    "horizon_periods": int(ivx_horizon)}}
+ 
+ 
+ def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series | None = None) -> dict:
+@@ -779,14 +838,15 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series
+     methods = {}
+     methods["newey_west"] = {"beta": beta, "cov": cov_nw, "dof": None}
+     # Hodrick 1B on r1q over the contiguous block of complete rows with realized r1q
+-    blk = data.dropna(subset=base + preds + ["r1q"])
++    hy = HODRICK_1B["dependent_variable"]
++    blk = data.dropna(subset=base + preds + [hy])
+     hod = {"status": "not computed"}
+-    if len(blk) > len(names) + h and _contiguous(blk.index) and blk["r1q"].notna().all():
++    if len(blk) > len(names) + h and _contiguous(blk.index) and blk[hy].notna().all():
+         Xb = np.column_stack([np.ones(len(blk))] + [blk[c].to_numpy(dtype=float) for c in base + preds])
+-        hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
++        hr = inf.hodrick_1b(Xb, blk[hy].to_numpy(dtype=float), h, null_resid=HODRICK_1B["null_resid"])
+         methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
+         hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
+-               "null_resid": hr["null_resid"], "dependent_variable": "r1q", "regressors": names,
++               "null_resid": hr["null_resid"], "dependent_variable": hy, "regressors": names,
+                "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12); "
+                        "null_resid 'demean' is the joint null that nothing predicts (Hodrick 1992); the sign test "
+                        "never decides on Hodrick 1B alone (largest p across methods)"}
+@@ -864,20 +924,20 @@ def _persistence(cfg, data, blk, preds, regime, terms, alpha) -> dict:
+         if xcol is None or xcol not in blk:
+             continue
+         x = blk[xcol].to_numpy(dtype=float)
++        spec = persistence_spec(xcol, int(ic.get("ivx_horizon_periods", h)))
+         r = {}
+         try:
+-            yv = blk["rx12"].to_numpy(dtype=float)
++            yv = blk[spec["stambaugh"]["dependent_variable"]].to_numpy(dtype=float)
+             r["stambaugh"] = {k: v for k, v in inf.stambaugh_bias_correction(yv, x, h).items() if k != "phi"}
+         except ValueError as exc:
+             r["stambaugh"] = {"status": f"not computed: {exc}"}
+         try:
+-            r["ivx"] = inf.ivx_wald(blk["r1q"].to_numpy(dtype=float), x, int(ic.get("ivx_horizon_periods", h)))
++            r["ivx"] = inf.ivx_wald(blk[spec["ivx"]["dependent_variable"]].to_numpy(dtype=float), x,
++                                    spec["ivx"]["horizon_periods"])
+         except ValueError as exc:
+             r["ivx"] = {"status": f"not computed: {exc}"}
+         r["x_column"] = xcol
+-        r["specification"] = {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
+-                              "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
+-                                      "horizon_periods": int(ic.get("ivx_horizon_periods", h))}}
++        r["specification"] = spec
+         res[tname] = r
+     out["by_term"] = res
+     out["status"] = "ok"
+@@ -1076,12 +1136,18 @@ def availability_summary(store: pd.DataFrame, cfg) -> dict:
+ 
+ def limitations(avail: dict) -> list[dict]:
+     """Run-level limitations derived from the store (written into every metrics.json, so a model card cannot omit
+-    them): series whose revised values enter at the latest revision with first-release availability."""
++    them): series whose revised values enter at the latest revision with first-release availability (sources.yaml
++    vintage_limitation), and series whose store rows carry vintage_mode latest_only (from the rows themselves,
++    director decision 14)."""
+     out = []
+     for sid, a in sorted(avail.items()):
+         if a.get("revised_values_at_latest_vintage"):
+             out.append({"series": sid, "source": a.get("source"), "kind": "revised_series_at_latest_vintage",
+                         "limitation": a.get("vintage_limitation")})
++        if any("latest_only" in str(m).split("+") for m in a.get("vintage_mode") or []):
++            out.append({"series": sid, "source": a.get("source"), "kind": "latest_only_vintage",
++                        "limitation": "store rows carry vintage_mode latest_only: values enter at the vintage of the "
++                                      "fetch, with no archive of earlier vintages"})
+     return out
+ 
+ 
+diff --git a/tests/test_first_print_documented.py b/tests/test_first_print_documented.py
+new file mode 100644
+index 0000000..972e22e
+--- /dev/null
++++ b/tests/test_first_print_documented.py
+@@ -0,0 +1,43 @@
++"""Director decision 16: mismatches inside a revision window documented in an archived release do not count toward
++the parse-error share, stay listed for hand review, and a window whose quote cannot be found fails closed."""
++import pytest
++
++from src.ingestion import bls_cps_earnings as E
++from src.ingestion import common as C
++
++
++def _fpc(n, m, documented, status):
++    mism = [{"period": "2000-01-01", "documented_revision": i < documented} for i in range(n - m)]
++    return {"status": status, "compared": n, "matched": m, "min_compared": 10, "mismatched": mism,
++            "documented_revisions": documented, "hand_review": {"required": n > m}}
++
++
++def test_status_excludes_documented_mismatches():
++    assert E.first_print_status(190, 171, 10) == "parse_suspect"
++    assert E.first_print_status(190, 171, 10, documented=19) == "revisions_found_first_prints_archived"
++    assert E.first_print_status(190, 171, 10, documented=0) == "parse_suspect"
++    assert E.first_print_status(100, 80, 10, documented=5) == "parse_suspect"      # 15 undocumented >= 10 percent
++    assert E.first_print_status(100, 90, 10, documented=11) == "unverified"        # more documented than mismatched
++
++
++def test_gate_recounts_documented_mismatches():
++    ok, _ = E.first_print_gate(_fpc(190, 171, 19, "revisions_found_first_prints_archived"))
++    assert ok
++    bad = _fpc(190, 171, 19, "revisions_found_first_prints_archived")
++    bad["documented_revisions"] = 0                                                 # count disagrees with the list
++    assert not E.first_print_gate(bad)[0]
++    claim = _fpc(190, 171, 0, "revisions_found_first_prints_archived")              # no documented label: suspect
++    assert not E.first_print_gate(claim)[0]
++
++
++def test_unverifiable_window_fails_closed(tmp_path):
++    ing = E.ingestor(root=tmp_path)
++    cfg = {"documented_revisions": [{"from": "2000-01-01", "through": "2002-10-01", "release_key": "wkyeng_04172003",
++                                     "quote": "All data have been revised back to January 2000."}]}
++    with pytest.raises(C.IngestionError):
++        ing.documented_windows(cfg)
++    ing.raw.save(source=E.CATALOG_ID, logical="archive_wkyeng_04172003", filename="wkyeng_04172003.txt",
++                 content=b"Note.  All data have been revised\n back to January 2000.  More.", url="https://x",
++                 ingestor="test")
++    w = ing.documented_windows(cfg)
++    assert len(w) == 1 and "wkyeng_04172003" in w[0]["page"]
+diff --git a/tests/test_pipeline_experiment.py b/tests/test_pipeline_experiment.py
+index 6c67d78..8be655f 100644
+--- a/tests/test_pipeline_experiment.py
++++ b/tests/test_pipeline_experiment.py
+@@ -117,7 +117,8 @@ def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
+     assert spec["stambaugh"]["controls"] == [] and spec["ivx"]["dependent_variable"] == "r1q"
+     assert all("spec" in s for s in m["subperiods"] if s.get("has_data"))
+     lim = {x["series"] for x in m["limitations"]}
+-    assert lim == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
++    assert {s for s in lim if not s.startswith("GSW_")} == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
++    assert any(s.startswith("GSW_") for s in lim)   # decision 15: the Board curve is listed
+     av = m["availability"]
+     assert av["CES_TOTAL_NONFARM_SA"]["revised_values_at_latest_vintage"] is True
+     assert av["CPI_U_NSA_CORE"]["revised_values_at_latest_vintage"] is False
+diff --git a/tests/test_pipeline_failclosed.py b/tests/test_pipeline_failclosed.py
+index c00a014..36a3a84 100644
+--- a/tests/test_pipeline_failclosed.py
++++ b/tests/test_pipeline_failclosed.py
+@@ -17,8 +17,8 @@ from src.ingestion import frb_gsw
+ from src.ingestion import release_calendar as RC
+ from src.ingestion.bls_labstat import check_api_holdout, parse_api_response
+ from src.ingestion.registry import get
+-from tests.test_pipeline_synthetic import (GSW_URL, HOLDOUT, SYNTHETIC_LABEL, FakeTransport, World, fetcher, listing,
+-                                           make_root, tsv)
++from tests.test_pipeline_synthetic import (GSW_URL, HOLDOUT, SYNTHETIC_LABEL, FakeTransport, World, api_mode, fetcher,
++                                           listing, make_root, tsv)
+ 
+ NOW = pd.Timestamp("2026-12-15 12:00")
+ LM = "Tue, 08 Dec 2026 15:30:00 GMT"
+@@ -277,7 +277,7 @@ def test_bls_api_responses_are_checked_before_storage(tmp_path):
+             body = json.dumps(js).encode()
+         return status, h, body
+     with pytest.raises(C.HoldoutFilterError):
+-        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(leaky), now=NOW).ingest()
++        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(leaky), now=NOW, overrides=api_mode()).ingest()
+     assert not any(r["path"].split("/")[3].startswith("api_") for r in _manifest(root))
+ 
+ 
+@@ -332,6 +332,15 @@ def test_observed_publication_lag_replaces_a_shorter_lag_rule():
+     assert frb_gsw.observed_lag_days(cut, df) is None
+ 
+ 
++def test_observed_publication_lag_never_stands_in_for_a_missing_lag_rule():
++    """Director decision 10 (audit R4): with no release date, catalog lag, calendar lag or labelled assumption the
++    resolver refuses, whatever lag one fetch observed."""
++    obs = pd.DataFrame({"obs_date": pd.to_datetime(["2020-01-02"]), "period_end": pd.to_datetime(["2020-01-02"])})
++    for olag in (0, 30, 365):
++        with pytest.raises(C.AvailabilityError):
++            C.Availability("D", release_time="00:00", observed_lag_days=olag).resolve(obs)
++
++
+ def test_first_seen_floor_uses_publication_time_when_later_than_the_lag_rule():
+     def obs(dates):
+         d = pd.to_datetime(dates)
+@@ -368,7 +377,7 @@ def test_gsw_backfilled_value_is_available_only_from_its_publication(tmp_path):
+     assert np.isnan(world.curve.loc[d, "BETA3"])
+     world.curve.loc[d, "BETA3"] = 0.0                                  # a value the Board adds later
+     later = NOW + pd.Timedelta(days=3)
+-    lm2 = "Mon, 16 Dec 2026 15:00:00 GMT"
++    lm2 = "Wed, 16 Dec 2026 15:00:00 GMT"
+     store = get("FRB_GSW_NOMINAL_CURVE", root=root, fetcher=fetcher(_serve_gsw(tr, headers={"Last-Modified": lm2})),
+                 now=later).ingest()
+     row = store[(store["series_id"] == "GSW_BETA3") & (store["obs_date"] == d)]
+diff --git a/tests/test_pipeline_features.py b/tests/test_pipeline_features.py
+index 6321d94..773b665 100644
+--- a/tests/test_pipeline_features.py
++++ b/tests/test_pipeline_features.py
+@@ -92,6 +92,46 @@ def test_features_are_point_in_time(synthetic_world):
+         assert (full["curve_date"] <= ts).all()
+ 
+ 
++@pytest.mark.parametrize("name", ["C1", "C2"])
++def test_c_rule_uses_the_published_one_decimal_change_through_build_features(synthetic_world, name):
++    """Director decisions 8 and 9 (audit R1, R3), through build_features with each confirmatory config: a core 12-month
++    change of 3.04 gives C = 0 and 3.06 gives C = 1 (K = C for C2); an exact tie of 3.05 rounds up in decimal arithmetic
++    although the change computed in binary floating point is just below 3.05. The unrounded reading gives C = 1 for
++    3.04, so the test separates the two readings."""
++    root, world, tr = synthetic_world
++    store = C.read_store(root)
++    cfg = _cfg(name)
++    assert cfg["features"]["C"]["rounding"] == "one_decimal"
++    mapping = cfg["mapping_proposal"] if name == "C2" else None
++    dates = pd.DatetimeIndex([pd.Timestamp("2000-01-31"), pd.Timestamp("2005-01-31"), pd.Timestamp("2010-01-29")])
++    pit0 = PointInTime(store)
++    core = store["series_id"] == prices.CPI_CORE
++    for d, level in zip(dates, (103.04, 103.06, 103.05)):     # base level 100.0 twelve months earlier
++        month = prices.cpi_at(pit0, decision_ts(d))["core_month"]
++        for obs, v in ((month - pd.DateOffset(months=12), 100.0), (month, level)):
++            sel = core & (store["obs_date"] == obs)
++            assert sel.any()
++            store.loc[sel, "value"] = v
++    feats = build_features(PointInTime(store), dates, cfg, mapping)
++    assert feats["core_g12_published"].tolist() == [3.0, 3.1, 3.1]
++    assert feats["C"].tolist() == [0.0, 1.0, 1.0]
++    if name == "C2":
++        assert feats["K"].tolist() == [0.0, 1.0, 1.0]
++    tie = float(feats["core_g12"].iloc[2])
++    assert tie < 3.05 and np.floor(tie * 10.0 + 0.5) / 10.0 == 3.0     # what binary half-up would have given
++    unrounded = dict(cfg, features=dict(cfg["features"], C=dict(cfg["features"]["C"], rounding="none")))
++    assert build_features(PointInTime(store), dates, unrounded, mapping)["C"].tolist() == [1.0, 1.0, 1.0]
++
++
++def test_published_change_rounds_half_up_in_decimal_arithmetic():
++    from src.regimes.core_cpi import published_pct_change
++    assert published_pct_change(204.1, 200.0) == 2.1          # binary: 2.0499999999999963
++    assert published_pct_change(103.05, 100.0) == 3.1        # binary: 3.049999999999997
++    assert published_pct_change(103.04, 100.0) == 3.0 and published_pct_change(103.06, 100.0) == 3.1
++    assert published_pct_change(96.95, 100.0) == -3.1        # ROUND_HALF_UP: a tie goes away from zero
++    assert np.isnan(published_pct_change(np.nan, 100.0)) and np.isnan(published_pct_change(101.0, 0.0))
++
++
+ def test_w_uses_only_quarters_released_before_the_decision(synthetic_world):
+     root, world, tr = synthetic_world
+     store = C.read_store(root)
+diff --git a/tests/test_pipeline_ingestion.py b/tests/test_pipeline_ingestion.py
+index ec59789..31ee22b 100644
+--- a/tests/test_pipeline_ingestion.py
++++ b/tests/test_pipeline_ingestion.py
+@@ -11,13 +11,14 @@ import pytest
+ import yaml
+ 
+ from src.asof import as_of, validate_store
++from src.ingestion import bls_cps_earnings as E
+ from src.ingestion import common as C
+ from src.ingestion import guard
+ from src.ingestion import release_calendar as RC
+ from src.ingestion.bls_labstat import resolve_series
+ from src.ingestion.registry import get
+ from tests.test_pipeline_synthetic import (BLS_SOURCES, HOLDOUT, REPO, SYNTHETIC_LABEL, FakeTransport, World,
+-                                           fetcher, make_root, synthetic_world)  # noqa: F401
++                                           api_mode, fetcher, make_root, synthetic_world)  # noqa: F401
+ 
+ NOW = pd.Timestamp("2026-12-15 12:00")
+ 
+@@ -45,7 +46,8 @@ def test_ingest_from_fixture_writes_raw_manifest_and_store(synthetic_world):
+     # resolved IDs are recorded, and decoys were not resolved
+     assert bls["source_series_id"].str.startswith("SYNTH").all()
+     decoys = {"SYNTHCU9001", "SYNTHCU9002", "SYNTHCU9003", "SYNTHLE9001", "SYNTHLE9002", "SYNTHLE9003",
+-              "SYNTHCE9001", "SYNTHCE9002", "SYNTHLN9001", "SYNTHLN9002"}
++              "SYNTHLE9004", "SYNTHLE9005", "SYNTHCE9001", "SYNTHCE9002", "SYNTHCE9003", "SYNTHCE9004",
++              "SYNTHLN9001", "SYNTHLN9002", "SYNTHLN9003"}
+     assert not bls["source_series_id"].isin(decoys).any()
+     assert not bls["source_series_id"].str.startswith("SYNTHCX9").any()
+     assert not bls["source_series_id"].str.startswith("SYNTHCX8").any()
+@@ -61,7 +63,18 @@ def test_holdout_rows_never_reach_raw_files_or_store(synthetic_world):
+     root, world, tr = synthetic_world
+     store = C.read_store(root)
+     assert (store["obs_date"] < HOLDOUT).all()
+-    assert tr.bodies and all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)
++    # BLS values come from the LABSTAT flat files: each stored data file lost its holdout lines before storage and
++    # every line kept is dated before the holdout (API queries, used only in API mode, must end before it too)
++    assert all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)
++    flat = [r for r in _manifest(root) if r["series_id"] in BLS_SOURCES and "_data_" in r["path"].split("/")[3]]
++    assert {r["series_id"] for r in flat} == set(BLS_SOURCES)
++    for r in flat:
++        note = json.loads(r["notes"])
++        assert note["holdout_lines_dropped"] > 0 and pd.Timestamp(note["last_kept_date"]) < HOLDOUT
++        assert note["holdout_cut"] == str(HOLDOUT.date()) and note["complete_response"] is False
++        body = (root / r["path"]).read_text().splitlines()
++        assert body[0].startswith("series_id")
++        assert all(C.period_end_of_code(*ln.split("\t")[1:3]) < HOLDOUT for ln in body[1:] if ln.strip())
+     gsw = [r for r in _manifest(root) if r["series_id"] == "FRB_GSW_NOMINAL_CURVE"]
+     assert len(gsw) == 1
+     note = json.loads(gsw[0]["notes"])
+@@ -124,7 +137,7 @@ def test_idempotent_and_resumable(tmp_path):
+     assert len(tr.requests) > n_req and len(_manifest(root)) == n_man
+     pd.testing.assert_frame_equal(rows1.reset_index(drop=True), rows3.reset_index(drop=True))
+ 
+-    # resumable: an outage on one API chunk stops the run; the rerun fetches only what is missing
++    # resumable: an outage on one API chunk stops the run; the rerun fetches only what is missing (API mode)
+     root2 = make_root(tmp_path / "resume")
+     bad = FakeTransport(world, fail={"publicAPI": 3})
+     bad.fail = {}
+@@ -140,11 +153,11 @@ def test_idempotent_and_resumable(tmp_path):
+     f = fetcher(flaky)
+     f.max_retries = 0
+     with pytest.raises(C.FetchError):
+-        get("BLS_CPI", root=root2, fetcher=f, now=NOW).ingest()
++        get("BLS_CPI", root=root2, fetcher=f, now=NOW, overrides=api_mode()).ingest()
+     stored = {r["path"].split("/")[3] for r in _manifest(root2)}
+     assert "cu_series" in stored and sum(s.startswith("api_") for s in stored) == 2
+     before = len(bad.requests)
+-    get("BLS_CPI", root=root2, fetcher=fetcher(bad), now=NOW + pd.Timedelta(hours=1)).ingest()
++    get("BLS_CPI", root=root2, fetcher=fetcher(bad), now=NOW + pd.Timedelta(hours=1), overrides=api_mode()).ingest()
+     again = bad.requests[before:]
+     assert not any(u.endswith("/cu/") or u.endswith("cu.series") for u in again)
+     assert sum("publicAPI" in u for u in again) == 3       # the failed chunk and the two never reached
+@@ -204,12 +217,13 @@ def test_series_resolution_is_unambiguous_or_refused(tmp_path):
+     root = make_root(tmp_path)
+     world = World(seed=6)
+     tr = FakeTransport(world)
+-    tr.files["ln/ln.series"] += b"SYNTHLN9999\t(Seas) Unemployment Rate\tS\n"
++    tr.files["ln/ln.series"] += b"SYNTHLN9999\t40\tM\t(Seas) Unemployment Rate\t00\tS\n"
+     with pytest.raises(C.ResolutionError):
+         get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW).ingest()
+     cand = root / "data" / "store" / "reports" / "BLS_CPS_UNEMPLOYMENT" / "resolution_candidates.json"
+     assert "SYNTHLN9999" in cand.read_text()
+-    assert not any("publicAPI" in u for u in tr.requests), "no values fetched for an unresolved series"
++    assert not any("publicAPI" in u or ".data." in u for u in tr.requests), \
++        "no values fetched for an unresolved series"
+ 
+ 
+ def test_release_calendar_parsing():
+@@ -293,8 +307,11 @@ def test_first_print_check_archives_revised_values(tmp_path):
+     tr = FakeTransport(world)
+     ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(tr), now=NOW)
+     store = ing.ingest()
+-    assert ing.report["first_print_check"]["status"] == "revisions_found_first_prints_archived"
+-    assert len(ing.report["first_print_check"]["mismatched"]) == 2
++    fpc = ing.report["first_print_check"]
++    assert fpc["status"] == "revisions_found_first_prints_archived"
++    assert len(fpc["mismatched"]) == 2 and fpc["hand_review"]["required"] is True      # decision 12: listed
++    assert all(x["archived_page"].startswith("data/raw/") for x in fpc["mismatched"])
++    assert fpc["mismatch_share"] < E.MAX_MISMATCH_SHARE and E.first_print_gate(fpc)[0]
+     validate_store(store)
+     for p in per:
+         rows = store[(store["series_id"] == "LE_D1_USUAL_WEEKLY_EARNINGS") & (store["obs_date"] == p)]
+@@ -305,6 +322,49 @@ def test_first_print_check_archives_revised_values(tmp_path):
+         assert as_of(store, "LE_D1_USUAL_WEEKLY_EARNINGS", NOW)[p] == world.series["LE_D1_USUAL_WEEKLY_EARNINGS"][p]
+ 
+ 
++def test_first_print_check_is_parse_suspect_at_ten_percent_mismatches(tmp_path):
++    """Director decision 12 (audit R6): at 10 percent or more mismatches the parser is suspect, nothing from it is
++    stored and the gate fails closed (the earlier rule passed with up to half mismatching)."""
++    root = make_root(tmp_path)
++    world = World(seed=8)
++    periods = [p for p, _ in world.releases("wkyeng") if p < HOLDOUT - pd.DateOffset(months=3)]
++    undocumented = [p for p in periods if p >= pd.Timestamp("2003-01-01")]   # outside decision 16's documented window
++    for p in undocumented[: len(periods) // 4]:                       # one series in a quarter of the quarters
++        world.first_print_overrides[("LE_D1_USUAL_WEEKLY_EARNINGS", p)] = world.series[
++            "LE_D1_USUAL_WEEKLY_EARNINGS"][p] - 5
++    ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(FakeTransport(world)), now=NOW)
++    store = ing.ingest()
++    fpc = ing.report["first_print_check"]
++    assert fpc["status"] == "parse_suspect" and fpc["matched"] >= 0.5 * fpc["compared"]
++    assert fpc["mismatch_share"] >= E.MAX_MISMATCH_SHARE
++    assert "archived_first_print" not in set(store["available_at_rule"])
++    ok, why = E.first_print_gate(fpc)
++    assert ok is False and "parse_suspect" in why
++
++
++def test_ingest_report_records_the_store_rows_it_wrote(synthetic_world, tmp_path):
++    """Director decision 11 (audit R5): each BLS ingest report records the sha256 of its source's rows in the store; the
++    hash ignores row order, other sources and the parquet round trip, and sees any change to the source's rows. (The
++    recorded path is the store file of the latest rebuild, which in this session may be another test's rebuilt copy
++    with identical rows, as in a reproduction.)"""
++    root, world, tr = synthetic_world
++    store = C.read_store(root)
++    for s in BLS_SOURCES:
++        rep = json.loads((root / "data" / "store" / "reports" / s / "ingest_report.json").read_text())
++        assert rep["store"]["path"].endswith(".parquet") and rep["store"]["source"] == s
++        assert rep["store"]["source_rows_sha256"] == C.source_rows_sha256(store, s), s
++        assert rep["store"]["source_rows"] == int((store["source"] == s).sum())
++    h = C.source_rows_sha256(store, "BLS_CPI")
++    assert C.source_rows_sha256(store.sample(frac=1.0, random_state=0), "BLS_CPI") == h
++    assert C.source_rows_sha256(store[store["source"] == "BLS_CPI"], "BLS_CPI") == h
++    store.to_parquet(tmp_path / "s.parquet", index=False)
++    assert C.source_rows_sha256(pd.read_parquet(tmp_path / "s.parquet"), "BLS_CPI") == h
++    changed = store.copy()
++    i = changed.index[changed["source"] == "BLS_CPI"][0]
++    changed.loc[i, "available_at"] = changed.loc[i, "available_at"] + pd.Timedelta(microseconds=1)
++    assert C.source_rows_sha256(changed, "BLS_CPI") != h
++
++
+ def test_h15_requires_configured_package_and_parses_ddp_csv(tmp_path):
+     root = make_root(tmp_path)
+     with pytest.raises(C.IngestionError):
+@@ -353,8 +413,10 @@ def test_refused_api_response_is_not_stored(tmp_path):
+             return 200, {}, refusal
+         return tr(req, timeout)
+     with pytest.raises(C.FetchError):
+-        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(limited), now=NOW).ingest()
++        get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(limited), now=NOW, overrides=api_mode()).ingest()
+     assert not any(r["path"].split("/")[3].startswith("api_") for r in _manifest(root))
+     # the next day the same run resumes and succeeds
+-    rows = get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW + pd.Timedelta(hours=1)).ingest()
+-    assert len(rows) > 0
++    rows = get("BLS_CPS_UNEMPLOYMENT", root=root, fetcher=fetcher(tr), now=NOW + pd.Timedelta(hours=1),
++               overrides=api_mode()).ingest()
++    assert len(rows) > 0 and (rows["obs_date"] < HOLDOUT).all()
++    assert tr.bodies and all(int(b["endyear"]) < HOLDOUT.year for b in tr.bodies)     # API queries end before it
+diff --git a/tests/test_pipeline_live_formats.py b/tests/test_pipeline_live_formats.py
+new file mode 100644
+index 0000000..bead2a6
+--- /dev/null
++++ b/tests/test_pipeline_live_formats.py
+@@ -0,0 +1,243 @@
++"""Pipeline fixes from the first live ingestion (2026-12-16), before any experiment run. SYNTHETIC fixtures only
++(tests/test_pipeline_synthetic.py); no network is used.
++
++Covered: archive pages that link older releases only as /news.release/history/ text copies (six-digit dates before
++1999), the decile table read from preformatted text, first-print pages chosen from the archive's own links and limited
++to the decile series' history, several LABSTAT data files per source (CPI), and the H.15 all-observations package cut
++at the holdout before storage. Every date filter here must fail closed."""
++import csv
++import datetime as dt
++import json
++
++import pandas as pd
++import pytest
++
++from src.ingestion import bls_cps_earnings as E
++from src.ingestion import common as C
++from src.ingestion import release_calendar as RC
++from src.ingestion.registry import get
++from tests.test_pipeline_synthetic import (DATA_FILES, HOLDOUT, SITE, SYNTHETIC_LABEL, FakeTransport, World, fetcher,
++                                           labstat_data, make_root)
++
++NOW = pd.Timestamp("2026-12-15 12:00")
++D1, MED = E.D1, E.MED
++
++
++def _manifest(root):
++    p = root / "data" / "MANIFEST.csv"
++    if not p.exists():
++        return []
++    with open(p, newline="") as f:
++        return list(csv.DictReader(f))
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# release archive pages
++# ---------------------------------------------------------------------------------------------------------------
++def test_release_calendar_reads_history_copies_and_six_digit_dates():
++    html = f"""<!-- {SYNTHETIC_LABEL} --><ul>
++    <li>January 2009 Consumer Price Index (<a href="/news.release/archives/cpi_02202009.htm">HTML</a>) """ \
++        f"""(<a href="/news.release/archives/cpi_02202009.pdf">PDF</a>)</li>
++    <li>April 2002 Consumer Price Index (<a href="/news.release/history/cpi_05152002.txt">TXT</a>)</li>
++    <li>December 1996 Consumer Price Index (<a href="/news.release/history/cpi_011497.txt">TXT</a>)</li>
++    <li>Other release <a href="/news.release/history/ppi_011497.txt">TXT</a></li>
++    </ul>"""
++    cal = RC.parse_archive_index(html, "cpi", "M")
++    got = dict(zip(cal["period"], cal["release_date"]))
++    assert got == {pd.Timestamp("2009-01-01"): pd.Timestamp("2009-02-20"),
++                   pd.Timestamp("2002-04-01"): pd.Timestamp("2002-05-15"),
++                   pd.Timestamp("1996-12-01"): pd.Timestamp("1997-01-14")}
++    pages = dict(zip(cal["period"], cal["pages"]))
++    assert pages[pd.Timestamp("2009-01-01")] == ("/news.release/archives/cpi_02202009.htm;"
++                                                 "/news.release/archives/cpi_02202009.pdf")
++    assert pages[pd.Timestamp("1996-12-01")] == "/news.release/history/cpi_011497.txt"
++    # six-digit dates are read as 19YY only; anything else stops the parser (the holdout filter uses these dates)
++    for bad in ("cpi_011405.txt", "cpi_131497.txt", "cpi_02302009.htm"):
++        folder = "archives" if bad.endswith(".htm") else "history"
++        with pytest.raises(C.HoldoutFilterError):
++            RC.parse_archive_index(f'<li>March 2005 CPI <a href="/news.release/{folder}/{bad}">x</a></li>', "cpi",
++                                   "M")
++
++
++def test_ce_release_list_is_read_from_the_archive_home_page(tmp_path):
++    root = make_root(tmp_path)
++    world = World(seed=21)
++    tr = FakeTransport(world)
++    ing = get("BLS_CE_QUINTILE_SHARES", root=root, fetcher=fetcher(tr), now=NOW)
++    rows = ing.ingest()
++    assert not any(u.endswith("/cesan.htm") for u in tr.requests), "the retired cesan.htm page is not requested"
++    cal = ing.report["release_calendar"]
++    years = [p.year for p, r in world.releases("cesan") if r < HOLDOUT]
++    assert cal["n_periods"] == len(years) and cal["first_period"] == f"{min(years)}-01-01"
++    documented = rows.loc[rows["available_at_rule"] == "release_calendar", "obs_date"].dt.year
++    assert set(documented) == set(years)                          # midyear (cesmy) and CPI links are not read
++    assert set(rows.loc[rows["obs_date"].dt.year < min(years), "available_at_rule"]) == {
++        "lag:max_observed_release_lag"}
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# first prints
++# ---------------------------------------------------------------------------------------------------------------
++CFG = C.source_settings("BLS_CPS_WEEKLY_EARNINGS_DECILES")["first_print_check"]
++TEXT_TABLE = "\n".join([
++    f" {SYNTHETIC_LABEL}",
++    " Table 4. Quartiles and selected deciles of usual weekly earnings of full-time wage and",
++    " salary workers by selected characteristics, first quarter 2001 averages, not seasonally adjusted",
++    "                                 Number of            Upper limit of:",
++    "        Characteristic             workers    First    First   Second    Third    Ninth",
++    "                                              decile quartile quartile quartile   decile",
++    "  Total, 16 years and over..........  1,000     $111     $222     $333     $444     $555",
++    "    Men.............................  1,000      100      200      300      400      500",
++    "",
++    " Table 5. Median usual weekly earnings of part-time wage and salary workers (synthetic)",
++    "  Total, 16 years and over..........  1,000     $999"])
++
++
++def test_decile_table_is_read_from_preformatted_text():
++    assert E.parse_table5(TEXT_TABLE, CFG) == (111.0, 333.0)                    # plain-text copy, wrapped title
++    assert E.parse_table5(f"<html><body><pre>\r\n{TEXT_TABLE}</pre></body></html>", CFG) == (111.0, 333.0)
++    # a missing cell, or the table twice, is not read (no guess)
++    short = TEXT_TABLE.replace("     $555", "")
++    assert E.parse_table5(short, CFG) is None
++    assert E.parse_table5(TEXT_TABLE + "\n" + TEXT_TABLE, CFG) is None
++    # without the title the decoy tables are never read
++    assert E.parse_table5(TEXT_TABLE.replace("Quartiles and selected deciles", "Medians"), CFG) is None
++
++
++def test_first_print_pages_follow_the_archive_links_and_the_decile_history(tmp_path):
++    root = make_root(tmp_path)
++    world = World(seed=22)
++    start = pd.Timestamp("2000-01-01")
++    world.series[D1] = world.series[D1][world.series[D1].index >= start]      # first decile published from 2000
++    revised = [pd.Timestamp("2004-07-01"), pd.Timestamp("2009-01-01"), pd.Timestamp("2015-04-01")]
++    for p in revised:
++        world.first_print_overrides[(D1, p)] = world.series[D1][p] - 4
++    tr = FakeTransport(world)
++    ing = get("BLS_CPS_WEEKLY_EARNINGS_DECILES", root=root, fetcher=fetcher(tr), now=NOW)
++    store = ing.ingest()
++    pages = [u[len(SITE):] for u in tr.requests if "/wkyeng_" in u]
++    expect = [c for p, r in world.releases("wkyeng") if p >= start and r < HOLDOUT
++              for c in world.archived_copies("wkyeng", r) if not c.endswith(".pdf")]
++    assert sorted(pages) == sorted(expect)                  # HTML copy, else the text copy; never PDF; from 2000 only
++    assert any(x.endswith(".txt") for x in pages) and any(x.endswith(".htm") for x in pages)
++    fpc = ing.report["first_print_check"]
++    assert fpc["pages_unparsed"] == [] and fpc["pages_parsed"] == len(expect)
++    assert fpc["status"] == "revisions_found_first_prints_archived" and len(fpc["mismatched"]) == len(revised)
++    assert ing.report["first_print_pages"]["decile_history_start"] == "2000-01-01"
++    fp = store[store["available_at_rule"] == "archived_first_print"]
++    assert fp.loc[fp["series_id"] == D1, "obs_date"].min() >= start      # archived pages never extend a history
++    for p in revised:
++        first = fp[(fp["series_id"] == D1) & (fp["obs_date"] == p)]
++        assert len(first) == 1 and first["value"].iloc[0] == world.series[D1][p] - 4
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# several LABSTAT data files per source
++# ---------------------------------------------------------------------------------------------------------------
++def _rows(world, name, value=None):
++    return [(world.ids[name], y, per, value or v) for y, per, v in world._periods(name)]
++
++
++def test_cpi_values_come_from_the_configured_files_and_every_series_must_be_found(tmp_path):
++    root = make_root(tmp_path)
++    world = World(seed=23)
++    tr = FakeTransport(world)
++    rows = get("BLS_CPI", root=root, fetcher=fetcher(tr), now=NOW).ingest()
++    fetched = {u.rsplit("/", 1)[-1] for u in tr.requests if ".data." in u}
++    assert fetched == {k.split("/")[1] for k in DATA_FILES if k.startswith("cu/")}    # never cu.data.0.Current
++    assert set(rows["series_id"]) == {n for k, v in DATA_FILES.items() if k.startswith("cu/") for n in v}
++    # a resolved series absent from every configured file stops the rebuild
++    root = make_root(tmp_path / "missing")
++    tr = FakeTransport(world)
++    tr.files["cu/cu.data.14.USTransportation"] = labstat_data(
++        [("SYNTHCU9001", y, per, "1.0") for _, y, per, _ in _rows(world, "CPI_U_NSA_MOTOR_FUEL")])
++    with pytest.raises(C.SchemaDriftError):
++        get("BLS_CPI", root=root, fetcher=fetcher(tr), now=NOW).ingest()
++    assert not C.store_path(root).exists()
++    # a series found in two files with different values stops it too
++    root = make_root(tmp_path / "conflict")
++    tr = FakeTransport(world)
++    tr.files["cu/cu.data.11.USFoodBeverage"] = labstat_data(_rows(world, "CPI_U_NSA_FOOD_HOME")
++                                                            + _rows(world, "CPI_U_NSA_ALL", value="1.5"))
++    with pytest.raises(C.SchemaDriftError):
++        get("BLS_CPI", root=root, fetcher=fetcher(tr), now=NOW).ingest()
++    assert not C.store_path(root).exists()
++
++
++# ---------------------------------------------------------------------------------------------------------------
++# H.15 all-observations package
++# ---------------------------------------------------------------------------------------------------------------
++PKG = ("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=synthetic&lastobs=&from=&to="
++       "&filetype=csv&label=include&layout=seriescolumn&type=package")
++TENORS = {"S3M": "3-month", "S1Y": "1-year", "S2Y": "2-year", "S3Y": "3-year", "S5Y": "5-year", "S10Y": "10-year"}
++
++
++def _ddp(days, head_extra=None, bad_row=None) -> bytes:
++    desc = [f"Market yield on U.S. Treasury securities at {t}  constant maturity, quoted on investment basis "
++            f"(synthetic)" for t in TENORS.values()]
++    lines = ['"Series Description",' + ",".join(f'"{d}"' for d in desc),
++             '"Unit:",' + ",".join('"Percent:_Per_Year"' for _ in TENORS),
++             '"Multiplier:",' + ",".join('"1"' for _ in TENORS),
++             '"Currency:",' + ",".join('"NA"' for _ in TENORS),
++             '"Unique Identifier:",' + ",".join(f'"H15/H15/{k}"' for k in TENORS)]
++    if head_extra:
++        lines.append(head_extra)
++    lines.append('"Time Period",' + ",".join(f'"{k}"' for k in TENORS))
++    for i, d in enumerate(days):
++        vals = ["ND" if i % 7 == 3 else f"{1 + 0.01 * i:.2f}" for _ in TENORS]
++        vals[0] = "" if i == 0 else vals[0]
++        lines.append(d.strftime("%Y-%m-%d") + "," + ",".join(vals))
++    if bad_row:
++        lines.insert(len(lines) - 2, bad_row)
++    return ("\r\n".join(lines) + "\r\n").encode()
++
++
++def test_h15_package_is_cut_at_the_holdout_before_storage(tmp_path):
++    root = make_root(tmp_path)
++    days = pd.bdate_range("2023-11-01", "2024-01-31")
++    body = _ddp(days)
++    ing = get("FRB_H15", root=root, fetcher=fetcher(lambda r, t: (200, {}, body)), now=NOW,
++              overrides={"package_url": PKG})
++    rows = ing.ingest()
++    (man,) = [r for r in _manifest(root) if r["series_id"] == "FRB_H15"]
++    note = json.loads(man["notes"])
++    n_hold = int((days >= HOLDOUT).sum())
++    assert note["holdout_lines_dropped"] == n_hold and note["complete_response"] is False
++    assert note["full_response_sha256"] == C.sha256_bytes(body) and note["to"] == "2023-12-31"
++    stored = (root / man["path"]).read_text().splitlines()
++    assert not any(ln.startswith("2024") for ln in stored) and stored[0].startswith('"Series Description"')
++    assert (rows["obs_date"] < HOLDOUT).all() and set(rows["series_id"]) == {
++        "H15_CMT_3M", "H15_CMT_1Y", "H15_CMT_2Y", "H15_CMT_3Y", "H15_CMT_5Y"}
++    assert ing.report["resolved_series"]["H15_CMT_1Y"]["id"] == "S1Y"        # not the 10-year column
++
++
++@pytest.mark.parametrize("case", ["no_holdout_line", "stray_line_before_header", "bad_date", "slash_date"])
++def test_h15_package_cut_fails_closed(tmp_path, case):
++    root = make_root(tmp_path)
++    days = pd.bdate_range("2023-11-01", "2024-01-31")
++    body = {"no_holdout_line": lambda: _ddp(pd.bdate_range("2023-11-01", "2023-12-29")),
++            "stray_line_before_header": lambda: _ddp(days, head_extra="2023-01-03,1.00,1.00,1.00,1.00,1.00,1.00"),
++            "bad_date": lambda: _ddp(days, bad_row="2023-12-O5,1,1,1,1,1,1"),
++            "slash_date": lambda: _ddp(days, bad_row="12/05/2023,1,1,1,1,1,1")}[case]()
++    ing = get("FRB_H15", root=root, fetcher=fetcher(lambda r, t: (200, {}, body)), now=NOW,
++              overrides={"package_url": PKG})
++    with pytest.raises(C.HoldoutFilterError):
++        ing.fetch()
++    assert not (root / "data" / "raw" / "FRB_H15").exists() and not _manifest(root)
++
++
++def test_h15_bounded_package_url_still_requests_the_dates(tmp_path):
++    root = make_root(tmp_path)
++    days = pd.bdate_range("2019-01-01", "2019-03-29")
++    seen = []
++
++    def tr(req, timeout):
++        seen.append(req.full_url)
++        return 200, {}, _ddp(days)
++    url = PKG.replace("from=&to=", "from={from}&to={to}")
++    (rf,) = get("FRB_H15", root=root, fetcher=fetcher(tr), now=NOW, overrides={"package_url": url}).fetch(
++        dt.date(2019, 12, 31))
++    assert "to=12/31/2019" in seen[0] and rf.notes["to"] == "2019-12-31"
++    with pytest.raises(C.IngestionError):
++        get("FRB_H15", root=make_root(tmp_path / "half"), fetcher=fetcher(tr), now=NOW,
++            overrides={"package_url": PKG.replace("from=&", "from={from}&")}).fetch()
+diff --git a/tests/test_pipeline_preconditions.py b/tests/test_pipeline_preconditions.py
+index 80753a2..f7b92fd 100644
+--- a/tests/test_pipeline_preconditions.py
++++ b/tests/test_pipeline_preconditions.py
+@@ -12,6 +12,7 @@ import pytest
+ import yaml
+ 
+ from src import run as R
++from src.ingestion import bls_cps_earnings as E
+ from src.ingestion import common as C
+ from tests.test_pipeline_synthetic import REPO, synthetic_world  # noqa: F401
+ 
+@@ -96,8 +97,11 @@ def test_confirmatory_configs_map_every_card_precondition_and_record_interpretat
+ 
+ 
+ def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_band():
++    from src.regimes.core_cpi import published_pct_change
+     cfg = _cfg("C1")
+     feats = pd.DataFrame({"core_g12": [3.04, 3.06, 2.9, 3.0, np.nan]})
++    # as build_features gives it: the same change from index levels, published to one decimal
++    feats["core_g12_published"] = [published_pct_change(100.0 + x, 100.0) for x in feats["core_g12"]]
+     rec = R.interpretation_record(cfg, feats)
+     assert rec["facts"]["c_rule_rounding_applied"] == "one_decimal"   # director decision 7
+     assert rec["facts"]["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] == 1
+@@ -115,10 +119,169 @@ def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_b
+         R.interpretation_record(bad, feats)
+ 
+ 
++def test_preflight_refuses_a_confirmatory_config_without_one_decimal_rounding():
++    """Director decision 8 (audit R2): a confirmatory config must name features.C.rounding: one_decimal."""
++    for name in ("C1", "C2"):
++        assert not [p for p in R.preflight(_cfg(name), REPO) if "rounding" in p]
++        for value in (None, "none", "two_decimals"):
++            cfg = _cfg(name)
++            if value is None:
++                del cfg["features"]["C"]["rounding"]
++            else:
++                cfg["features"]["C"]["rounding"] = value
++            assert any("features.C.rounding: one_decimal" in p for p in R.preflight(cfg, REPO)), (name, value)
++    for name in ("C1x_h15", "C2x_residual_core"):                   # exploratory variants use the same rule
++        assert _cfg(name)["features"]["C"]["rounding"] == "one_decimal"
++
++
++def test_unverified_card_precondition_takes_precedence_over_a_downgrade():
++    """Audit R10: a downgrade applies only when every unmet card precondition is a failure the card downgrades."""
++    card = {"preconditions": ["A text", "B text"]}
++    cmap = [{"card_index": 0, "text_sha256": _sha("A text"), "checks": ["a"]},
++            {"card_index": 1, "text_sha256": _sha("B text"), "checks": ["b"], "on_fail": "downgrade"}]
++    cfg = {"preconditions": {"card_map": cmap}}
++    for a in ("unverified", "fail"):
++        cards = R.card_precondition_status(cfg, card, {"a": {"status": a}, "b": {"status": "fail_downgrade"}})
++        stop, why = R._precondition_decision(cfg, cards, True)
++        assert stop == "precondition_not_met" and "0 (" in why, a
++    cards = R.card_precondition_status(cfg, card, {"b": {"status": "fail_downgrade"}})     # check a never ran
++    assert R._precondition_decision(cfg, cards, True)[0] == "precondition_not_met"
++    cards = R.card_precondition_status(cfg, card, {"a": {"status": "pass"}, "b": {"status": "fail_downgrade"}})
++    assert R._precondition_decision(cfg, cards, True)[0] == "downgraded_exploratory"
++
++
++def test_first_print_gate_rule():
++    """Director decision 12 (audit R6): pass only with no mismatch, or under 10 percent mismatches each listed for hand
++    review; 10 percent or more is parse_suspect and fails closed; the status is recomputed from the counts."""
++    assert E.MAX_MISMATCH_SHARE == 0.10
++    assert E.first_print_status(9, 9, 10) == "unverified"
++    assert E.first_print_status(100, 100, 10) == "confirmed_not_revised"
++    assert E.first_print_status(100, 91, 10) == "revisions_found_first_prints_archived"
++    assert E.first_print_status(100, 90, 10) == "parse_suspect"
++    assert E.first_print_status(100, 50, 10) == "parse_suspect"      # passed under the earlier half-match rule
++
++    def rep(n, m, listed=None, review=True, **kw):
++        out = {"status": E.first_print_status(n, m, 10), "compared": n, "matched": m, "min_compared": 10,
++               "mismatched": [{"period": str(i)} for i in range(n - m if listed is None else listed)],
++               "hand_review": {"required": review and n > m}}
++        out.update(kw)
++        return out
++    assert E.first_print_gate(rep(100, 100))[0] and E.first_print_gate(rep(100, 91))[0]
++    for bad in (rep(100, 90), rep(100, 91, listed=8), rep(100, 91, review=False), rep(9, 9),
++                rep(100, 50, status="revisions_found_first_prints_archived"), {"status": "confirmed_not_revised"},
++                {}, None):
++        assert E.first_print_gate(bad)[0] is False, bad
++    assert "parse_suspect" in E.first_print_gate(rep(100, 90))[1]
++
++
++def _set_first_print_counts(sub, n_mismatched):
++    p = sub / R.DECILE_REPORT
++    rep = json.loads(p.read_text())
++    fpc = rep["first_print_check"]
++    n = fpc["compared"]
++    fpc.update(matched=n - n_mismatched, mismatched=[{"period": f"q{i}"} for i in range(n_mismatched)],
++               status=E.first_print_status(n, n - n_mismatched, fpc["min_compared"]),
++               hand_review={"required": n_mismatched > 0})
++    p.write_text(json.dumps(rep))
++    return n
++
++
++def test_first_print_gate_on_the_ingest_report(synthetic_world, tmp_path):
++    from src.features.pit import PointInTime
++    root, world, tr = synthetic_world
++    store = C.read_store(root)
++    pit = PointInTime(store)
++    cfg = _cfg("C1")
++    rep = json.loads((root / R.DECILE_REPORT).read_text())
++    assert rep["first_print_check"]["status"] == "confirmed_not_revised"
++    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, root)["checks"][R.FIRST_PRINT_CHECK]
++    assert chk["status"] == "pass" and chk["report_store_match"]["status"] == "pass"
++    sub = _sub_root(root, tmp_path / "root")
++    n = rep["first_print_check"]["compared"]
++    k = -(-n // 10)                                                  # ten percent or more: parse_suspect
++    _set_first_print_counts(sub, k - 1)
++    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
++    assert chk["status"] == "pass", chk["gate"]
++    _set_first_print_counts(sub, k)
++    chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
++    assert chk["status"] == "unverified" and "parse_suspect" in chk["gate"]
++    m = R.run_experiment(cfg, tmp_path / "run", sub, store=store)
++    assert m["status"] == "precondition_not_met" and "threshold" not in m
++    assert not (tmp_path / "run" / "mde.json").exists()
++
++
++def test_first_print_report_is_a_hashed_input_tied_to_the_store(synthetic_world, tmp_path):
++    """Director decision 11 (audit R5): the ingest report records the sha256 of the deciles rows it was written for, C1
++    lists it among its hashed inputs, and preflight (and the gate in prepare) refuse when the store the run reads holds
++    other deciles rows."""
++    root, world, tr = synthetic_world
++    cfg = _cfg("C1")
++    assert R.DECILE_REPORT in cfg["inputs"]
++    store = C.read_store(root)
++    rep = json.loads((root / R.DECILE_REPORT).read_text())
++    assert rep["store"]["source_rows_sha256"] == C.source_rows_sha256(store, R.DECILE_SOURCE)
++    assert R.preflight(cfg, root) == []
++    sub = _sub_root(root, tmp_path / "root")
++    shutil.copyfile(root / "data" / "MANIFEST.csv", sub / "data" / "MANIFEST.csv")
++    other = store.copy()                                       # another source's rows do not matter
++    other.loc[other.index[other["source"] == "BLS_CPI"][0], "value"] += 1.0
++    other.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
++    assert R.preflight(cfg, sub) == []
++    changed = store.copy()
++    changed.loc[changed.index[changed["source"] == R.DECILE_SOURCE][0], "value"] += 1.0
++    changed.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
++    assert any(R.DECILE_REPORT in p and "decision 11" in p for p in R.preflight(cfg, sub))
++    m = R.run_experiment(cfg, tmp_path / "run", sub, store=changed)
++    chk = m["preconditions"]["checks"][R.FIRST_PRINT_CHECK]
++    assert m["status"] == "precondition_not_met" and chk["report_store_match"]["status"] == "fail"
++    # a report without a store hash refuses; a confirmatory C1 config without the report among its inputs refuses
++    store.to_parquet(sub / "data" / "store" / "store.parquet", index=False)
++    p = sub / R.DECILE_REPORT
++    bare = json.loads(p.read_text())
++    bare.pop("store")
++    p.write_text(json.dumps(bare))
++    assert any("no store hash" in x for x in R.preflight(cfg, sub))
++    no_input = _cfg("C1")
++    no_input["inputs"] = [x for x in no_input["inputs"] if x != R.DECILE_REPORT]
++    assert any("hashed inputs" in x for x in R.preflight(no_input, root))
++    assert not any("hashed inputs" in x for x in R.preflight(_cfg("C2"), root))   # C2 does not gate on first prints
++
++
++def test_interpretation_code_constants_are_read_from_the_code(monkeypatch):
++    """Director decision 13 (audit R7): code_constants come from the objects the code uses."""
++    from src.features import curve, labor
++    cc = R.interpretation_record(_cfg("C1"))["facts"]["code_constants"]
++    spec = R.persistence_spec("x", 4)
++    assert cc["hodrick_1b_dependent_variable"] == R.HODRICK_1B["dependent_variable"] == "r1q"
++    assert cc["hodrick_1b_null_resid"] == R.HODRICK_1B["null_resid"]
++    assert cc["ivx_dependent_variable"] == spec["ivx"]["dependent_variable"]
++    assert cc["stambaugh_dependent_variable"] == spec["stambaugh"]["dependent_variable"]
++    assert cc["stambaugh_controls"] == spec["stambaugh"]["controls"] and cc["ivx_controls"] == spec["ivx"]["controls"]
++    assert cc["w_moments_include_current_quarter"] is labor.W_MOMENTS_INCLUDE_CURRENT_QUARTER
++    assert cc["target_curve_row_tolerance_days"] == curve.TARGET_ROW_TOLERANCE_DAYS
++    assert cc["lag_rx12_curve_row_tolerance_days"] == curve.LAG_RX12_ROW_TOLERANCE_DAYS
++    monkeypatch.setattr(curve, "LAG_RX12_ROW_TOLERANCE_DAYS", 11)
++    monkeypatch.setattr(R, "HODRICK_1B", {"dependent_variable": "r1q", "null_resid": "ols"})
++    cc = R.interpretation_record(_cfg("C1"))["facts"]["code_constants"]
++    assert cc["lag_rx12_curve_row_tolerance_days"] == 11 and cc["hodrick_1b_null_resid"] == "ols"
++
++
++def test_limitations_flag_latest_only_store_rows():
++    """Director decision 14 (audit R8): any series whose store rows carry vintage_mode latest_only is listed, from the
++    rows themselves, in addition to the sources.yaml notes."""
++    store = pd.DataFrame({"series_id": ["A", "A", "B", "D"], "available_at_rule": ["x", "x", "y", "z"],
++                          "vintage_mode": ["latest_only", "latest_only", "snapshot+reconstructed",
++                                           "snapshot+reconstructed"],
++                          "source": ["SYNTH_SRC", "SYNTH_SRC", "BLS_CES_PAYROLLS", "SYNTH_SRC"],
++                          "source_series_id": ["a", "a", "b", "d"]})
++    lim = {(x["series"], x["kind"]) for x in R.limitations(R.availability_summary(store, {}))}
++    assert lim == {("A", "latest_only_vintage"), ("B", "revised_series_at_latest_vintage")}
++
++
+ # ---------------------------------------------------------------------------------------------------------------
+ # end to end on the synthetic world
+ # ---------------------------------------------------------------------------------------------------------------
+-@pytest.mark.parametrize("status", ["unverified", "parser_unreliable"])
++@pytest.mark.parametrize("status", ["unverified", "parser_unreliable", "parse_suspect"])
+ def test_confirmatory_run_with_unverified_precondition_reports_no_pass_or_fail(synthetic_world, tmp_path, status):
+     root, world, tr = synthetic_world
+     sub = _sub_root(root, tmp_path / "root", first_print_status=status)
+diff --git a/tests/test_pipeline_synthetic.py b/tests/test_pipeline_synthetic.py
+index 8ed3270..6251c07 100644
+--- a/tests/test_pipeline_synthetic.py
++++ b/tests/test_pipeline_synthetic.py
+@@ -2,8 +2,14 @@
+ 
+ Every value is drawn from a seeded random generator; every series ID starts with "SYNTH"; every file carries the label
+ SYNTHETIC_LABEL. The fixtures mimic the layouts the ingestors expect (LABSTAT tab-delimited files, BLS API JSON, BLS
+-news-release archive pages, the Board's feds200628.csv) so that the code paths can be tested offline; whether those
+-layouts match the live sources is verified only on the first live run. Fixtures are generated into pytest tmp
++news-release archive pages, the Board's feds200628.csv) so that the code paths can be tested offline. After the first
++live run (2026-12-16) the layouts follow the live files: LABSTAT data files (padded series IDs, right-aligned values,
++CRLF lines, annual-average codes, several files per directory, the CPI history split over expenditure-category files),
++real-style series titles and code columns (le.series with le.ages, ln.series with periodicity_code, ce.series with the
++quarterly-average and 3-month-change data types as decoys), archive pages that link older releases only as
++/news.release/history/ text copies (six-digit dates before 1999), the CE annual release list in the CESAN section of
++the archive home page (cesan.htm answers 404), and the deciles table as an HTML table, as preformatted text inside an
++.htm copy, or as a plain .txt copy. Labels and values remain synthetic. Fixtures are generated into pytest tmp
+ directories (the builder may write only tests/test_*.py), and a fake HTTP transport serves them: no test reaches the
+ network. Dates are calendar dates only; synthetic series extend past the holdout start so the holdout filters are
+ exercised.
+@@ -30,6 +36,8 @@ HOLDOUT = pd.Timestamp("2024-01-01")
+ BLS_BASE = "https://download.bls.gov/pub/time.series/"
+ API_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+ ARCH_INDEX = "https://www.bls.gov/bls/news-release/{code}.htm"
++ARCH_HOME = "https://www.bls.gov/bls/news-release/"          # CESAN section (sources.yaml release_archive_url)
++SITE = "https://www.bls.gov"
+ GSW_URL = "https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv"
+ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December"]
+@@ -60,6 +68,29 @@ def tsv(header: list[str], rows: list[list], trailing_tab: bool = False) -> byte
+     return "".join(lines).encode()
+ 
+ 
++def labstat_data(rows: list[tuple[str, int, str, str]]) -> bytes:
++    """LABSTAT data file as served: header, then series_id padded to 17 characters, year, period, value right-aligned
++    in 12 characters, empty footnote; CRLF line ends."""
++    lines = ["series_id        \tyear\tperiod\t       value\tfootnote_codes\r\n"]
++    lines += [f"{sid:<17}\t{y}\t{per}\t{val:>12}\t\r\n" for sid, y, per, val in rows]
++    return "".join(lines).encode()
++
++
++# LABSTAT data files served by the fake transport: path -> canonical series in it (decoys added in World.data_file).
++DATA_FILES = {
++    "cu/cu.data.11.USFoodBeverage": ["CPI_U_NSA_FOOD_HOME"],
++    "cu/cu.data.12.USHousing": ["CPI_U_NSA_HH_ENERGY", "CPI_U_NSA_RENT_PRIMARY"],
++    "cu/cu.data.14.USTransportation": ["CPI_U_NSA_MOTOR_FUEL"],
++    "cu/cu.data.20.USCommoditiesServicesSpecial": ["CPI_U_NSA_ALL", "CPI_U_NSA_CORE", "CPI_U_NSA_ENERGY",
++                                                   "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY"],
++    "le/le.data.1.AllData": ["LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"],
++    "ce/ce.data.00a.TotalNonfarm.Employment": ["CES_TOTAL_NONFARM_SA"],
++    "ln/ln.data.1.AllData": ["CPS_UNEMPLOYMENT_RATE_SA"],
++}
++# listed in the directories but not configured in sources.yaml (never fetched)
++UNUSED_DATA_FILES = ["cu/cu.data.0.Current", "le/le.data.0.Current", "ce/ce.data.0.AllCESSeries"]
++
++
+ def listing(prefix: str, names: list[str]) -> bytes:
+     links = "".join(f'<A HREF="/pub/time.series/{prefix}/{n}">{n}</A><br>\n' for n in names)
+     return f"<html><!-- {SYNTHETIC_LABEL} --><body>{links}</body></html>".encode()
+@@ -149,28 +180,47 @@ class World:
+                               [[f"I{i}", n, 0, "T", i] for i, (k, (sid, n)) in enumerate(CPI_ITEMS.items())])
+         f["cu/cu.area"] = tsv(["area_code", "area_name", "display_level", "selectable", "sort_sequence"],
+                               [["0000", "U.S. city average", 0, "T", 1], ["A100", "Synthetic region", 1, "T", 2]])
+-        t = "Usual weekly earnings, Employed full time, Wage and salary workers, 16 years and over"
+-        le_rows = [[self.ids["LE_D1_USUAL_WEEKLY_EARNINGS"], f"(Unadj)- {t}, first decile, current dollars", "U"],
+-                   [self.ids["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"], f"(Unadj)- {t}, median, current dollars", "U"],
+-                   ["SYNTHLE9001", f"(Seas)- {t}, median, current dollars", "S"],
+-                   ["SYNTHLE9002", f"(Unadj)- {t}, Women, first decile, current dollars", "U"],
+-                   ["SYNTHLE9003", f"(Unadj)- {t}, first decile, constant 1982-84 dollars", "U"]]
+-        f["le/le.series"] = tsv(["series_id", "series_title", "seasonal"], le_rows)
++        ft = "Employed full time, Wage and salary workers"
++        le_rows = [[self.ids["LE_D1_USUAL_WEEKLY_EARNINGS"], "25",
++                    f"(unadj)- Usual weekly earnings (first decile), {ft}", "03", "00", "U"],
++                   [self.ids["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"], "25",
++                    f"(unadj)- Median usual weekly earnings (second quartile), {ft}", "01", "00", "U"],
++                   ["SYNTHLE9001", "25", f"(Seas)- Median usual weekly earnings (second quartile), {ft}", "01", "00",
++                    "S"],
++                   ["SYNTHLE9002", "25", f"(unadj)- Usual weekly earnings (first decile), {ft}, Women", "03", "00",
++                    "U"],
++                   ["SYNTHLE9003", "25", f"(unadj)- Constant (1982-84) dollar adjusted to CPI-U- Median usual weekly "
++                    f"earnings, {ft}", "02", "00", "U"],
++                   ["SYNTHLE9004", "25", f"(unadj)- Usual weekly earnings (first decile), {ft}", "03", "28", "U"],
++                   ["SYNTHLE9005", "25", f"(unadj)- Usual weekly earnings (ninth decile), {ft}", "06", "00", "U"]]
++        f["le/le.series"] = tsv(["series_id", "lfst_code", "series_title", "earn_code", "ages_code", "seasonal"],
++                                le_rows, trailing_tab=True)
++        f["le/le.ages"] = tsv(["ages_code", "ages_text"], [["00", "16 years and over"], ["28", "25 years and over"]])
+         f["ce/ce.series"] = tsv(["series_id", "supersector_code", "industry_code", "data_type_code", "seasonal",
+                                  "series_title"],
+                                 [[self.ids["CES_TOTAL_NONFARM_SA"], "00", "00000000", "01", "S",
+                                   "All employees, thousands, total nonfarm, seasonally adjusted"],
+                                  ["SYNTHCE9001", "00", "00000000", "01", "U", "All employees, total nonfarm, NSA"],
+-                                 ["SYNTHCE9002", "05", "05000000", "01", "S", "All employees, total private, SA"]])
++                                 ["SYNTHCE9002", "05", "05000000", "01", "S", "All employees, total private, SA"],
++                                 ["SYNTHCE9003", "00", "00000000", "25", "S", "All employees, quarterly averages, "
++                                  "thousands, total nonfarm, seasonally adjusted"],
++                                 ["SYNTHCE9004", "00", "00000000", "26", "S", "All employees, 3-month average change, "
++                                  "thousands, total nonfarm, seasonally adjusted"]])
+         f["ce/ce.industry"] = tsv(["industry_code", "naics_code", "publishing_status", "industry_name",
+                                    "display_level", "selectable", "sort_sequence"],
+                                   [["00000000", "-", "A", "Total nonfarm", 0, "T", 1],
+                                    ["05000000", "-", "A", "Total private", 1, "T", 2]])
+-        f["ce/ce.datatype"] = tsv(["data_type_code", "data_type_text"], [["01", "ALL EMPLOYEES, THOUSANDS"]])
+-        f["ln/ln.series"] = tsv(["series_id", "series_title", "seasonal"],
+-                                [[self.ids["CPS_UNEMPLOYMENT_RATE_SA"], "(Seas) Unemployment Rate", "S"],
+-                                 ["SYNTHLN9001", "(Unadj) Unemployment Rate", "U"],
+-                                 ["SYNTHLN9002", "(Seas) Unemployment Rate - 20 Yrs. & over", "S"]])
++        f["ce/ce.datatype"] = tsv(["data_type_code", "data_type_text"],
++                                  [["01", "ALL EMPLOYEES, THOUSANDS"],
++                                   ["25", "ALL EMPLOYEES, QUARTERLY AVERAGES, THOUSANDS"],
++                                   ["26", "ALL EMPLOYEES, 3-MONTH AVERAGE CHANGE, THOUSANDS"]])
++        f["ln/ln.series"] = tsv(["series_id", "lfst_code", "periodicity_code", "series_title", "ages_code",
++                                 "seasonal"],
++                                [[self.ids["CPS_UNEMPLOYMENT_RATE_SA"], "40", "M", "(Seas) Unemployment Rate", "00",
++                                  "S"],
++                                 ["SYNTHLN9001", "40", "M", "(Unadj) Unemployment Rate", "00", "U"],
++                                 ["SYNTHLN9002", "40", "M", "(Seas) Unemployment Rate - 20 Yrs. & over", "24", "S"],
++                                 ["SYNTHLN9003", "40", "Q", "(Seas) Unemployment Rate", "00", "S"]])
+         cx_rows, items = [], list(CE_ITEMS)
+         for it in items:
+             for q in ("Q1", "Q5"):
+@@ -188,10 +238,40 @@ class World:
+                                           ["LB01", "05", "Highest 20 percent"]])
+         f["cx/cx.process"] = tsv(["process_code", "process_text"], [["M", "Mean"], ["S", "Share"]])
+         for p in ("cu", "le", "ce", "ln", "cx"):
+-            names = sorted(k.split("/")[1] for k in f if k.startswith(p + "/"))
++            names = sorted(k.split("/")[1] for k in list(f) + list(DATA_FILES) + UNUSED_DATA_FILES + [
++                "cx/cx.data.1.AllData"] if k.startswith(p + "/"))
+             f[f"{p}/"] = listing(p, names)
+         return f
+ 
++    def _periods(self, name: str) -> list[tuple[int, str, str]]:
++        """(year, period code, value) of a canonical series as LABSTAT publishes it, with annual averages (M13) for
++        monthly series."""
++        s, f = self.series[name], self.freq[name]
++        out = []
++        for d, v in s.items():
++            per = {"M": f"M{d.month:02d}", "Q": f"Q0{(d.month - 1) // 3 + 1}", "A": "A01"}[f]
++            out.append((d.year, per, f"{v}"))
++        if f == "M":
++            for y, g in s.groupby(s.index.year):
++                out.append((int(y), "M13", f"{round(float(g.mean()), 3)}"))
++        return sorted(out)
++
++    def data_file(self, key: str) -> bytes | None:
++        """LABSTAT data file built from the current series (so a test that edits a series sees the edit on the next
++        fetch). Each file also holds a decoy series that the ingestor must not read."""
++        if key == "cx/cx.data.1.AllData":
++            names = sorted(k for k in self.series if k.startswith("CE_"))
++        elif key in DATA_FILES:
++            names = DATA_FILES[key]
++        else:
++            return None
++        rows = []
++        for n in names:
++            rows += [(self.ids[n], y, per, v) for y, per, v in self._periods(n)]
++        decoy = "SYNTH" + key.split("/")[0].upper() + "9001"
++        rows += [(decoy, y, per, "1.0") for y, per, _ in self._periods(names[0])]
++        return labstat_data(rows)
++
+     def api_response(self, body: dict) -> bytes:
+         y0, y1 = int(body["startyear"]), int(body["endyear"])
+         out = []
+@@ -221,44 +301,95 @@ class World:
+             idx = pd.date_range("1990-01-01", f"{self.end - 1}-01-01", freq="YS")
+         return [(p, C.period_end(p, f) + lag) for p in idx]
+ 
++    @staticmethod
++    def archived_copies(code: str, r: pd.Timestamp) -> list[str]:
++        """Archived copies of a release as the live archive pages link them: HTML and PDF from 2008, PDF and a text
++        copy under /news.release/history/ from 2002, a text copy only before that, with a six-digit date before
++        1999."""
++        if r.year >= 2008:
++            ds = r.strftime("%m%d%Y")
++            return [f"/news.release/archives/{code}_{ds}.htm", f"/news.release/archives/{code}_{ds}.pdf"]
++        if r.year >= 2002:
++            ds = r.strftime("%m%d%Y")
++            return [f"/news.release/history/{code}_{ds}.txt", f"/news.release/archives/{code}_{ds}.pdf"]
++        return [f"/news.release/history/{code}_{r.strftime('%m%d%Y' if r.year >= 1999 else '%m%d%y')}.txt"]
++
+     def archive_index(self, code: str) -> bytes:
+         items = []
+         for p, r in self.releases(code):
+-            ds = r.strftime("%m%d%Y")
+             if code == "cpi":
+-                txt = f"Consumer Price Index for {MONTHS[p.month - 1]} {p.year}"
++                txt = f"{MONTHS[p.month - 1]} {p.year} Consumer Price Index"
+             elif code == "empsit":
+                 txt = f"The Employment Situation - {MONTHS[p.month - 1]} {p.year}"
+             elif code == "wkyeng":
+-                txt = f"Usual Weekly Earnings of Wage and Salary Workers {QWORDS[(p.month - 1) // 3]} Quarter {p.year}"
++                txt = f"{QWORDS[(p.month - 1) // 3]} Quarter"            # the year is a heading (live page)
+             else:
+-                txt = f"Consumer Expenditures--{p.year}"
+-            items.append(f'<li>{txt} <a href="/news.release/archives/{code}_{ds}.htm">(HTML)</a> '
+-                         f'<a href="/news.release/archives/{code}_{ds}.pdf">(PDF)</a></li>')
+-            if code == "cesan":   # a midyear release that must be skipped
++                txt = f"{p.year} Consumer Expenditures Surveys"
++            links = " ".join(f'(<a aria-label="{txt} {u.rsplit(".", 1)[1].upper()}" href="{u}">'
++                             f'{u.rsplit(".", 1)[1].upper()}</a>)' for u in self.archived_copies(code, r))
++            items.append(f"<li>{txt} {links}</li>")
++            if code == "cesan" and p.year >= 2012:   # midyear updates use the code cesmy (not matched)
+                 mid = r - pd.Timedelta(days=150)
+-                items.append(f'<li>Consumer Expenditures for July {p.year} through June {p.year + 1} '
+-                             f'<a href="/news.release/archives/cesan_{mid.strftime("%m%d%Y")}.htm">(HTML)</a></li>')
+-        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><ul>\n" + "\n".join(items) + "\n</ul></body></html>").encode()
+-
+-    def wkyeng_page(self, mmddyyyy: str) -> bytes | None:
+-        rel = pd.Timestamp(int(mmddyyyy[4:]), int(mmddyyyy[:2]), int(mmddyyyy[2:4]))
+-        per = next((p for p, r in self.releases("wkyeng") if r == rel), None)
+-        if per is None:
++                items.append(f'<li><a href="/news.release/archives/cesmy_{mid.strftime("%m%d%Y")}.htm">{p.year} '
++                             f'&ndash; Midyear Update Consumer Expenditures Surveys</a></li>')
++        if code == "cesan":
++            # the CE annual list sits in the CESAN section of the archive home page, among other releases
++            other = ('<h4 id="CPI">Consumer Price Index</h4><ul><li><a href="/news.release/archives/cpi_01152015.htm">'
++                     'December 2014 Consumer Price Index</a></li></ul>')
++            return (f"<html><!-- {SYNTHETIC_LABEL} --><body>{other}<h4 id=\"CESAN\">Consumer Expenditures Surveys"
++                    f"</h4><ul>\n" + "\n".join(reversed(items)) + "\n</ul></body></html>").encode()
++        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><ul>\n" + "\n".join(reversed(items))
++                + "\n</ul></body></html>").encode()
++
++    def wkyeng_page(self, path: str) -> bytes | None:
++        """Archived copy of a synthetic wkyeng release, in the live layouts: from 2012 an HTML table (Table 5); from
++        2008 to 2011 preformatted text inside the .htm copy (Table 4); before 2008 the plain .txt copy."""
++        found = [(p, r) for p, r in self.releases("wkyeng") if path in self.archived_copies("wkyeng", r)]
++        if not found or path.endswith(".pdf"):
+             return None
++        per, rel = found[0]
+         d1 = self.first_print_overrides.get(("LE_D1_USUAL_WEEKLY_EARNINGS", per),
+                                             self.series["LE_D1_USUAL_WEEKLY_EARNINGS"][per])
+         med = self.first_print_overrides.get(("LE_MEDIAN_USUAL_WEEKLY_EARNINGS", per),
+                                              self.series["LE_MEDIAN_USUAL_WEEKLY_EARNINGS"][per])
+-        cells = ["Characteristic", "Number of workers (in thousands)", "First decile", "First quartile",
+-                 "Second quartile (median)", "Third quartile", "Ninth decile"]
+-        hdr = "".join(f"<th>{c}</th>" for c in cells)
+-        row = "".join(f"<td>{c}</td>" for c in ["1,000", f"${d1:,.0f}", f"{(d1 + med) / 2:,.0f}", f"{med:,.0f}",
+-                                                 f"{med * 1.4:,.0f}", f"{med * 2:,.0f}"])
+-        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><p>Table 5. Quartiles and selected deciles (synthetic)</p>"
+-                f"<table><thead><tr>{hdr}</tr></thead><tbody><tr><th>Total, 16 years and over</th>{row}</tr>"
+-                f"<tr><th>Men, 16 years and over</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>"
+-                f"</tbody></table></body></html>").encode()
++        vals = ["1,000", f"${d1:,.0f}", f"${(d1 + med) / 2:,.0f}", f"${med:,.0f}", f"${med * 1.4:,.0f}",
++                f"${med * 2:,.0f}"]
++        if rel.year >= 2012:
++            cells = ["Characteristic", "Number of workers (in thousands)", "First decile", "First quartile",
++                     "Second quartile (median)", "Third quartile", "Ninth decile"]
++            hdr = "".join(f"<th>{c}</th>" for c in cells)
++            row = "".join(f'<td><span class="datavalue">{c}</span></td>' for c in vals)
++            return (f"<html><!-- {SYNTHETIC_LABEL} --><body><table><caption>Table 5. Quartiles and selected deciles "
++                    f"of usual weekly earnings of full-time wage and salary workers (synthetic)</caption>"
++                    f"<thead><tr>{hdr}</tr></thead><tbody><tr><th><p>Total, 16 years and over</p></th>{row}</tr>"
++                    f"<tr><th>Men</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>"
++                    f"</tbody></table></body></html>").encode()
++        q = QWORDS[(per.month - 1) // 3].lower()
++        text = "\r\n".join([
++            f" {SYNTHETIC_LABEL}",
++            " Table 3. Median usual weekly earnings of full-time wage and salary workers by occupation (synthetic)",
++            "   Total, 16 years and over..........................    1,000       $999",
++            "",
++            " Table 4. Quartiles and selected deciles of usual weekly earnings of full-time wage and salary workers"
++            " by",
++            f" selected characteristics, {q} quarter {per.year} averages, not seasonally adjusted",
++            "                                                     Number of             Upper limit of:",
++            "                       Characteristic                 workers     First     First    Second     Third"
++            "     Ninth",
++            "                                                               decile  quartile  quartile  quartile"
++            "    decile",
++            "                                                                                   (median)",
++            "",
++            "        SEX, RACE, AND HISPANIC OR LATINO ETHNICITY",
++            "       Total, 16 years and over......................  " + "  ".join(f"{v:>8}" for v in vals),
++            "         Men..........................................     1,000       1       2       3       4       5",
++            "",
++            " Table 5. Median usual weekly earnings of part-time wage and salary workers (synthetic)",
++            "   Total, 16 years and over..........................    1,000       $111",
++            ""])
++        if path.endswith(".txt"):
++            return text.encode()
++        return (f"<html><!-- {SYNTHETIC_LABEL} --><body><pre>\r\n{text}</pre></body></html>").encode()
+ 
+     # ---- curve -------------------------------------------------------------------------------------------------
+     def make_curve(self, w_1mc: pd.Series, seed: int = 11) -> pd.DataFrame:
+@@ -328,24 +459,34 @@ class FakeTransport:
+             key = url[len(BLS_BASE):]
+             if key in self.files:
+                 return 200, {}, self.files[key]
+-            return 404, {}, b""
++            data = self.world.data_file(key)
++            return (200, {}, data) if data is not None else (404, {}, b"")
+         if url == API_V1:
+             body = json.loads(req.data.decode())
+             self.bodies.append(body)
+             assert int(body["endyear"]) < HOLDOUT.year, "API query reaches into the holdout"
+             assert "registrationkey" not in body
+             return 200, {}, self.world.api_response(body)
+-        for code in ("cpi", "empsit", "wkyeng", "cesan"):
++        for code in ("cpi", "empsit", "wkyeng"):
+             if url == ARCH_INDEX.format(code=code):
+                 return 200, {}, self.world.archive_index(code)
+-        if "/news.release/archives/wkyeng_" in url and url.endswith(".htm"):
+-            page = self.world.wkyeng_page(url.rsplit("_", 1)[1][:8])
++        if url == ARCH_HOME:
++            return 200, {}, self.world.archive_index("cesan")
++        if url.startswith(SITE + "/news.release/") and "/wkyeng_" in url:
++            page = self.world.wkyeng_page(url[len(SITE):])
+             return (200, {}, page) if page is not None else (404, {}, b"")
+         if url == GSW_URL:
+             return 200, {}, self.world.gsw_csv(self.gsw_drop)
+         return 404, {}, b""
+ 
+ 
++def api_mode() -> dict:
++    """Ingestor overrides that take BLS values from the (synthetic) API instead of the LABSTAT flat files."""
++    bls = dict(C.load_settings()["bls"])
++    bls["values_via"] = "api"
++    return {"bls": bls}
++
++
+ def fetcher(transport) -> C.Fetcher:
+     return C.Fetcher(transport=transport, settings={"defaults": {"min_interval_seconds": {"default": 0.0},
+                                                                  "max_retries": 3, "backoff_base_seconds": 0.0,
+@@ -382,14 +523,15 @@ def ingest_bls(root: Path, transport, now: pd.Timestamp | None = None) -> dict:
+ 
+ 
+ def planted_w(root: Path) -> pd.Series:
+-    """W (1 - C) at decision dates, computed by the pipeline's own feature code from the ingested synthetic store."""
++    """W (1 - C) at decision dates, computed by the pipeline's own feature code from the ingested synthetic store. C uses
++    the confirmatory rule (director decisions 7 to 9): the published one-decimal core change, core_g12_published."""
+     pit = PointInTime(C.read_store(root))
+     dd = decision_dates("1979-01-01", "2023-12-31")
+     vals = {}
+     for d in dd:
+         ts = decision_ts(d)
+         w = labor.w_at(pit, ts)["W"]
+-        c = regime_c([prices.cpi_at(pit, ts)["core_g12"]], 3.0)[0]
++        c = regime_c([prices.cpi_at(pit, ts)["core_g12_published"]], 3.0)[0]
+         vals[d] = w * (1 - c) if np.isfinite(w) and np.isfinite(c) else np.nan
+     return pd.Series(vals)
+ 
