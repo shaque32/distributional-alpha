@@ -1,6 +1,7 @@
 """One ingestor per cleared source. Keys are catalog series_ids."""
 from __future__ import annotations
 
+from src.ingestion import bls_round2
 from src.ingestion import (bls_ce_quintiles, bls_ces_payrolls, bls_cpi, bls_cps_earnings, bls_cps_unemployment,
                            frb_gsw, frb_h15)
 
@@ -12,6 +13,9 @@ INGESTORS = {
     "BLS_CES_PAYROLLS": bls_ces_payrolls.ingestor,
     "BLS_CPS_UNEMPLOYMENT": bls_cps_unemployment.ingestor,
     "BLS_CE_QUINTILE_SHARES": bls_ce_quintiles.ingestor,
+    "BLS_CES_INDUSTRY_R2": bls_round2.ces_industry,
+    "BLS_CPI_R2": bls_round2.cpi,
+    "BLS_CPS_UNEMPLOYMENT_R2": bls_round2.unemployment,
 }
 
 

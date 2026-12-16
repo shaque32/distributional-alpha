@@ -112,11 +112,11 @@ def spanning(pred: pd.Series, core: pd.DataFrame, full: pd.DataFrame | None = No
 
 
 def composition(pred: pd.Series, low_wage_emp_change: pd.Series, unemployment: pd.Series,
-                employed_only: bool) -> dict:
+                employed_only: bool, periods_per_year: int = 12) -> dict:
     """Correlations of the predictor with low-wage employment change and with the unemployment rate (level and
     12-month change). Flag a mechanical cycle effect when the measure covers only the employed and any |corr| > 0.3."""
     df = pd.concat([pred.rename("x"), low_wage_emp_change.rename("lw_emp"), unemployment.rename("ur")], axis=1)
-    df["d_ur"] = df["ur"].diff(12)
+    df["d_ur"] = df["ur"].diff(periods_per_year)          # 12-month change at any frequency
     df = df.dropna()
     c = {k: float(df["x"].corr(df[k])) for k in ("lw_emp", "ur", "d_ur")}
     flag = employed_only and any(abs(v) > COMPOSITION_FLAG_ABS_CORR for v in c.values())

@@ -246,3 +246,76 @@ FRB_H15:
     H15_CMT_2Y: '(?i)constant maturity.*\b2-year\b|\b2-year\b.*constant maturity'
     H15_CMT_3Y: '(?i)constant maturity.*\b3-year\b|\b3-year\b.*constant maturity'
     H15_CMT_5Y: '(?i)constant maturity.*\b5-year\b|\b5-year\b.*constant maturity'
+
+# ---------------------------------------------------------------------------------------------------------------
+# Round 2 sources (spec v4 Wave R2). Separate catalog ids so Round 1 ingestion and replications are unchanged.
+BLS_CES_INDUSTRY_R2:
+  prefix: ce
+  release_code: empsit
+  vintage_limitation: >-
+    Revised series (monthly revisions, annual benchmarks, seasonal-factor revisions) entered at the latest revision
+    with first-release availability dates. BLS publishes no machine-readable first-release archive of CES hourly
+    earnings by industry (research/data_licensing/ROUND2_SOURCES.md), so every CES feature carries revision
+    information that was not available at the decision date. Recorded as a limitation of every Round 2 result.
+  frequency: M
+  start_year: 1964
+  mapping_files: [industry, datatype]
+  flatfile_data_regex: ['^ce\.data\.05a\.TotalPrivate\.Employment$', '^ce\.data\.05c\.TotalPrivate\.ProductionEmployeeHoursAndEarnings$',
+                        '^ce\.data\.42a\.RetailTrade\.Employment$', '^ce\.data\.42c\.RetailTrade\.ProductionEmployeeHoursAndEarnings$',
+                        '^ce\.data\.70a\.LeisureAndHospitality\.Employment$', '^ce\.data\.70c\.LeisureAndHospitality\.ProductionEmployeeHoursAndEarnings$']
+  pin: {}
+  series:
+    CES_PRIVATE_PNS_AHE_SA:
+      - fields: {series_title: '(?i)^average hourly earnings of production and nonsupervisory employees, total private, seasonally adjusted$', seasonal: '^S$'}
+    CES_PRIVATE_PNS_EMP_SA:
+      - fields: {series_title: '(?i)^production and nonsupervisory employees, thousands, total private, seasonally adjusted$', seasonal: '^S$'}
+    CES_RETAIL_PNS_AHE_SA:
+      - fields: {series_title: '(?i)^average hourly earnings of production and nonsupervisory employees, retail trade, seasonally adjusted$', seasonal: '^S$'}
+    CES_RETAIL_PNS_EMP_SA:
+      - fields: {series_title: '(?i)^production and nonsupervisory employees, thousands, retail trade, seasonally adjusted$', seasonal: '^S$'}
+    CES_LH_PNS_AHE_SA:
+      - fields: {series_title: '(?i)^average hourly earnings of production and nonsupervisory employees, leisure and hospitality, seasonally adjusted$', seasonal: '^S$'}
+    CES_LH_PNS_EMP_SA:
+      - fields: {series_title: '(?i)^production and nonsupervisory employees, thousands, leisure and hospitality, seasonally adjusted$', seasonal: '^S$'}
+    CES_LH_ALL_EMP_SA:
+      - fields: {series_title: '(?i)^all employees, thousands, leisure and hospitality, seasonally adjusted$', seasonal: '^S$'}
+    CES_RETAIL_ALL_EMP_SA:
+      - fields: {series_title: '(?i)^all employees, thousands, retail trade, seasonally adjusted$', seasonal: '^S$'}
+
+BLS_CPI_R2:
+  prefix: cu
+  release_code: cpi
+  frequency: M
+  start_year: 1957
+  mapping_files: [item, area]
+  flatfile_data_regex: ['^cu\.data\.12\.USHousing$', '^cu\.data\.20\.USCommoditiesServicesSpecial$']
+  pin: {}
+  series:
+    CPI_U_NSA_ALL_R2:
+      - fields: {item_name: '^All items$', area_name: '^U\.S\. city average$', seasonal: '^U$'}
+        prefer: [{periodicity_code: '^R$'}, {base_code: '^S$'}]
+    CPI_U_NSA_CORE_R2:
+      - fields: {item_name: '^All items less food and energy$', area_name: '^U\.S\. city average$', seasonal: '^U$'}
+        prefer: [{periodicity_code: '^R$'}, {base_code: '^S$'}]
+    CPI_U_NSA_SHELTER_R2:
+      - fields: {item_name: '^Shelter$', area_name: '^U\.S\. city average$', seasonal: '^U$'}
+        prefer: [{periodicity_code: '^R$'}, {base_code: '^S$'}]
+    CPI_U_NSA_RENT_PRIMARY_R2:
+      - fields: {item_name: '^Rent of primary residence$', area_name: '^U\.S\. city average$', seasonal: '^U$'}
+        prefer: [{periodicity_code: '^R$'}, {base_code: '^S$'}]
+
+BLS_CPS_UNEMPLOYMENT_R2:
+  prefix: ln
+  release_code: empsit
+  vintage_limitation: >-
+    Seasonally adjusted series whose history is revised (annual seasonal-factor revisions) entered at the latest
+    revision with first-release availability dates (no first-print archive is cleared; Philadelphia Fed RTDSM excluded
+    on terms, research/data_licensing/ROUND2_SOURCES.md).
+  frequency: M
+  start_year: 1957
+  mapping_files: []
+  flatfile_data_regex: '^ln\.data\.1\.AllData$'
+  pin: {}
+  series:
+    CPS_UNEMPLOYMENT_RATE_SA_R2:
+      - fields: {series_title: '(?i)^\(seas\)\s*unemployment rate\s*$', periodicity_code: '^M$', seasonal: '^S$'}

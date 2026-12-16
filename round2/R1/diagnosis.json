@@ -1,0 +1,338 @@
+{
+ "wave": "R1",
+ "reads_targets": false,
+ "reads_targets_note": "no statistic uses a target; the D9 scan (checks.touched_target_windows) opens saved Round 1 files with rx* columns only to find which dates have values (ruling R1-1: not a trial)",
+ "runs": {
+  "C1": "experiments/C1/runs/20261216T033935Z",
+  "C2": "experiments/C2/runs/20261216T034055Z",
+  "C1x_h15": "experiments/C1x_h15/runs/20261216T035133Z",
+  "C2x_residual_core": "experiments/C2x_residual_core/runs/20261216T035223Z"
+ },
+ "D1_D8_power": {
+  "C1": {
+   "detectable": false,
+   "largest_simulated_population_r2": 0.6,
+   "power_at_largest": 0.419,
+   "power_target": 0.8,
+   "clauses_simulated": "one-sided Clark-West t above critical_value_used and OOS R-squared > 0",
+   "cw_size_at_nominal_critical_value": 0.0765,
+   "alpha": 0.025,
+   "critical_value_nominal": 1.9599639845400545,
+   "critical_value_used": 2.7595418092217963,
+   "source": "experiments/C1/runs/20261216T033935Z/metrics.json -> mde"
+  },
+  "C2": {
+   "detectable": false,
+   "largest_simulated_population_r2": 0.6,
+   "power_at_largest": 0.0945,
+   "power_target": 0.8,
+   "clauses_simulated": "one-sided Clark-West t above critical_value_used and OOS R-squared > 0",
+   "cw_size_at_nominal_critical_value": 0.078,
+   "alpha": 0.025,
+   "critical_value_nominal": 1.9599639845400545,
+   "critical_value_used": 2.6532544017009654,
+   "source": "experiments/C2/runs/20261216T034055Z/metrics.json -> mde"
+  }
+ },
+ "D2_D3_samples_and_baselines": {
+  "C1": {
+   "n_realized_origins": 80,
+   "n_nonoverlapping": 20,
+   "n_oos_forecasts": 39,
+   "first_training_window": 37,
+   "n_baseline_regressors": 9,
+   "predictor_on_baseline_r2": 0.3888926225409389,
+   "baseline_terms": [
+    "lag_rx12",
+    "slope_2y_3m",
+    "cp",
+    "payroll_g12",
+    "ur",
+    "cpi_g12",
+    "core_g12",
+    "med_wage_g4",
+    "C"
+   ],
+   "nonoverlapping_regression_dof": 9,
+   "oos_r2": -0.05917152798021319,
+   "source": "experiments/C1/runs/20261216T033935Z/metrics.json"
+  },
+  "C2": {
+   "n_realized_origins": 87,
+   "n_nonoverlapping": 22,
+   "n_oos_forecasts": 46,
+   "first_training_window": 37,
+   "n_baseline_regressors": 11,
+   "predictor_on_baseline_r2": 0.9015040340343644,
+   "baseline_terms": [
+    "lag_rx12",
+    "slope_2y_3m",
+    "cp",
+    "payroll_g12",
+    "ur",
+    "cpi_g12",
+    "core_g12",
+    "med_wage_g4",
+    "C",
+    "energy_g12",
+    "gap_x_K"
+   ],
+   "nonoverlapping_regression_dof": 7,
+   "oos_r2": -0.191662775220925,
+   "source": "experiments/C2/runs/20261216T034055Z/metrics.json"
+  }
+ },
+ "D4_composition": {
+  "spearman_unemployment_change_12m": 0.1519819837810797,
+  "by_subperiod": {
+   "2003_2007": {
+    "n": 20,
+    "corr_unemployment_change_12m": -0.4580279206357339
+   },
+   "2008_2012": {
+    "n": 20,
+    "corr_unemployment_change_12m": 0.11610858811449444
+   },
+   "2013_2019": {
+    "n": 28,
+    "corr_unemployment_change_12m": -0.3014438927659613
+   },
+   "2020_2023": {
+    "n": 16,
+    "corr_unemployment_change_12m": 0.8515395857364638
+   }
+  },
+  "block_bootstrap_95": [
+   -0.011424284651446206,
+   0.6440265195826811
+  ],
+  "block_length_quarters": 8,
+  "partial_corr_given_round1_macro_baseline": -0.09362157947847596,
+  "c2_predictor_on_headline_core_energy_r2": {
+   "n": 91,
+   "r2": 0.6605646647868333
+  },
+  "predictor": "C1 W_raw (decile gap, sign reversed: positive = first decile growing slower than median)",
+  "n_dates": 84,
+  "corr": {
+   "low_wage_LH_employment_growth_12m": -0.40485537288138734,
+   "unemployment_rate": 0.408778574631671,
+   "unemployment_change_12m": 0.39896980083433786
+  },
+  "employed_only": true,
+  "mechanical_cycle_flag": true,
+  "note": "W_raw > 0 means first-decile earnings of full-time employed workers grow more slowly than the median. The composition conjecture (low-wage job losses lift the first decile of the still-employed) predicts a NEGATIVE correlation of W_raw with the unemployment change.",
+  "sources": [
+   "experiments/C1/runs/20261216T033935Z/features.parquet (W_raw)",
+   "store CES_LH_ALL_EMP_SA, CPS_UNEMPLOYMENT_RATE_SA_R2"
+  ]
+ },
+ "D5_regimes": {
+  "C1": {
+   "regime_column": "C",
+   "by_value": {
+    "0.0": {
+     "n_origins": 74,
+     "n_nonoverlapping": 18,
+     "episodes": 1,
+     "interaction_allowed": false
+    },
+    "1.0": {
+     "n_origins": 6,
+     "n_nonoverlapping": 2,
+     "episodes": 1,
+     "interaction_allowed": false
+    }
+   },
+   "interaction_allowed": false
+  },
+  "C2": {
+   "regime_column": "K",
+   "by_value": {
+    "0.0": {
+     "n_origins": 81,
+     "n_nonoverlapping": 20,
+     "episodes": 1,
+     "interaction_allowed": false
+    },
+    "1.0": {
+     "n_origins": 6,
+     "n_nonoverlapping": 2,
+     "episodes": 1,
+     "interaction_allowed": false
+    }
+   },
+   "interaction_allowed": false
+  }
+ },
+ "D6_target": {
+  "C1": {
+   "mean": 0.17513000718146646,
+   "nw_se": 0.2861101217990015,
+   "nw_lags": 6,
+   "n": 80,
+   "note": "unconditional mean of rx12 over realized development origins: premium, not mispricing",
+   "source": "experiments/C1/runs/20261216T033935Z/metrics.json -> unconditional_mean_rx12"
+  },
+  "C2": {
+   "mean": 0.325199461686245,
+   "nw_se": 0.29067209756803386,
+   "nw_lags": 6,
+   "n": 87,
+   "note": "unconditional mean of rx12 over realized development origins: premium, not mispricing",
+   "source": "experiments/C2/runs/20261216T034055Z/metrics.json -> unconditional_mean_rx12"
+  }
+ },
+ "D7_timing": {
+  "series": {
+   "LE_D1_USUAL_WEEKLY_EARNINGS": {
+    "label": "CPS first-decile weekly earnings (C1 predictor, quarterly)",
+    "n_documented": 95,
+    "median_lag_days": 18.0,
+    "max_lag_days": 32.0
+   },
+   "CE_TOTAL_Q1": {
+    "label": "CE income-quintile expenditure (C2 weights, annual)",
+    "n_documented": 29,
+    "median_lag_days": 279.0,
+    "max_lag_days": 647.0
+   },
+   "CPI_U_NSA_CORE": {
+    "label": "CPI core (aggregate the Fed and market react to; C2 price inputs)",
+    "n_documented": 359,
+    "median_lag_days": 15.0,
+    "max_lag_days": 32.0
+   },
+   "CES_TOTAL_NONFARM_SA": {
+    "label": "Employment Situation payrolls (aggregate)",
+    "n_documented": 359,
+    "median_lag_days": 5.0,
+    "max_lag_days": 22.0
+   },
+   "CPS_UNEMPLOYMENT_RATE_SA": {
+    "label": "Employment Situation unemployment rate (aggregate)",
+    "n_documented": 359,
+    "median_lag_days": 5.0,
+    "max_lag_days": 22.0
+   }
+  },
+  "c1_predictor_published_after_monthly_aggregates_of_same_months": true,
+  "note": "lags are days after the end of the reference period; a quarterly series released N days after quarter end comes after the monthly aggregates for every month of that quarter"
+ },
+ "D9_contamination": {
+  "earliest_estimation_touched_window": "1984-01-31",
+  "computed_in_memory_only_from": "1959-01-31",
+  "ruling": "round2/decisions/R0_untouched_segment_ruling.md",
+  "n_saved_files_scanned": 14
+ },
+ "power_by_design_lever": [
+  {
+   "lever": "Round 1 like: quarterly 2001-2023, 12-month horizon",
+   "n_origins": 88,
+   "first_test": 40,
+   "horizon": 4,
+   "predictor_ar1": 0.68,
+   "scored_origins": 48,
+   "loco_blocks": 6,
+   "mde_incremental_population_r2": null,
+   "mde_median_oos_r2": null,
+   "mde_reached": false,
+   "scan_stop": 0.4046,
+   "power_at_scan_stop": 0.0975,
+   "binding_clause_at_scan_stop": "wf_cw",
+   "mde_one_month_equivalent_r2": null,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  },
+  {
+   "lever": "monthly 2001-2023, 12-month horizon",
+   "n_origins": 264,
+   "first_test": 120,
+   "horizon": 12,
+   "predictor_ar1": 0.9,
+   "scored_origins": 144,
+   "loco_blocks": 6,
+   "mde_incremental_population_r2": null,
+   "mde_median_oos_r2": null,
+   "mde_reached": false,
+   "scan_stop": 0.3648,
+   "power_at_scan_stop": 0.255,
+   "binding_clause_at_scan_stop": "coef_t3",
+   "mde_one_month_equivalent_r2": null,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  },
+  {
+   "lever": "monthly 2001-2023, 3-month horizon",
+   "n_origins": 273,
+   "first_test": 120,
+   "horizon": 3,
+   "predictor_ar1": 0.9,
+   "scored_origins": 153,
+   "loco_blocks": 6,
+   "mde_incremental_population_r2": 0.2578125,
+   "mde_median_oos_r2": 0.27024999415651524,
+   "mde_reached": true,
+   "scan_stop": 0.3,
+   "power_at_scan_stop": 0.895,
+   "binding_clause_at_scan_stop": "wf_cw",
+   "mde_one_month_equivalent_r2": 0.14362468858946797,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  },
+  {
+   "lever": "monthly 2001-2023, 1-month horizon",
+   "n_origins": 275,
+   "first_test": 120,
+   "horizon": 1,
+   "predictor_ar1": 0.9,
+   "scored_origins": 155,
+   "loco_blocks": 6,
+   "mde_incremental_population_r2": 0.109375,
+   "mde_median_oos_r2": 0.10070789906006272,
+   "mde_reached": true,
+   "scan_stop": 0.15,
+   "power_at_scan_stop": 0.9325,
+   "binding_clause_at_scan_stop": "loco",
+   "mde_one_month_equivalent_r2": 0.10937500000000001,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  },
+  {
+   "lever": "monthly 1972-2023, 3-month horizon",
+   "n_origins": 621,
+   "first_test": 120,
+   "horizon": 3,
+   "predictor_ar1": 0.9,
+   "scored_origins": 501,
+   "loco_blocks": 12,
+   "mde_incremental_population_r2": 0.0921875,
+   "mde_median_oos_r2": 0.08183358963128368,
+   "mde_reached": true,
+   "scan_stop": 0.1,
+   "power_at_scan_stop": 0.86,
+   "binding_clause_at_scan_stop": "coef_t3",
+   "mde_one_month_equivalent_r2": 0.041737263342681116,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  },
+  {
+   "lever": "monthly 1972-2023, 1-month horizon",
+   "n_origins": 623,
+   "first_test": 120,
+   "horizon": 1,
+   "predictor_ar1": 0.9,
+   "scored_origins": 503,
+   "loco_blocks": 12,
+   "mde_incremental_population_r2": 0.035,
+   "mde_median_oos_r2": 0.028128877824485532,
+   "mde_reached": true,
+   "scan_stop": 0.04,
+   "power_at_scan_stop": 0.89,
+   "binding_clause_at_scan_stop": "loco",
+   "mde_one_month_equivalent_r2": 0.035,
+   "n_sims": 400,
+   "simplifications": "equal LOCO blocks instead of dated cycles; full-baseline clause off; Gaussian homoskedastic shocks; three core terms and family of five (Round 2 settings, also in the Round 1 like row)"
+  }
+ ]
+}
