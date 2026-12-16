@@ -192,3 +192,142 @@ Every `{{run:...}}` and `{{lab:...}}` in the source was traced to its file and k
 - I could not open the parquet files, so the per-origin statements in finding 2 rest on the replication metrics and the date lists cited there, not on the counted run's own predictions. A per-origin table from code would confirm them directly.
 - Director-written records (checkpoint narratives, decision log, approval files) were used as the source for process claims; I checked the report against them, not them against the events.
 - I did not re-verify hashes, licences, citations or anything requiring code execution.
+
+## Round 2
+
+- Reviewer model: claude-fable-5-2. Date: 2026-12-16. Brief: `templates/report_factcheck.md` v1, second round, after the report was revised and re-linted.
+- Read this round: the revised source `reports/report_1.md` and its rendered copy, now at `reports/rendered/report_1.md` (the round-one path `reports/report_1.rendered.md` no longer exists); `risk/H-rates_front_end-01.md` and `risk/H-fiscal_inflation-02.md` (both revised since round one); `risk/outputs/C1.json` and `C2.json`; `src/risk/diagnostics.py` (state columns and the concentration block); `experiments/C1/runs/20261216T033935Z/metrics.json` (whole file) and the keys of `experiments/C2/runs/20261216T034055Z/metrics.json` behind every new or changed placeholder; the `mde` blocks of `reports/figures/*.json` and all of `C1x_h15.json`; `replication/final_H-rates_front_end-01/metrics.json`, `delta.json`, `mde.json` and the 2021 to 2022 rows of `forecasts.csv`; `replication/shadow_H-rates_front_end-01/metrics.json` and `delta.json`; `replication/final_H-fiscal_inflation-02/delta.json`, `judgment_calls.json` and the `preconditions`, `primary`, `sensitivity_sample_reading_B` and `real_time` blocks of `metrics.json`; `replication/shadow_H-fiscal_inflation-02/judgment_calls.json` and the headline keys of its `delta.json`; `research/decisions/wave4.md` (whole file, including the new decision 25); `governance/state.json`; `SPEC.md` (every line that mentions trials); the shadow-delta and conjecture sections of both C1 results reviews and the sample section of the Opus C2 results review; targeted searches of the frozen cards, `data/catalog.yaml`, `CHECKPOINT_3` and `approvals/gate_2.yaml`; a repository-wide search for the `locked` field.
+- Not read: parquet files (no tool); `risk/outputs/C1x_h15.json` and `C2x_residual_core.json` (the report does not cite them); claims the revision left unchanged and that round one already checked.
+- Same conventions as round one: numbers are quoted from code-written files with key paths, "my inference" marks anything that is not code output, and suggested wording uses placeholders or no numbers at all.
+
+### Round 2 verdict
+
+**Not release-ready as it stands.** One blocking finding (R2.1), wording only: five sentences in "Risk analysis" and "Open questions" describe the two risk memos as they were before their revision, and the memos on disk now say the opposite. No number, placeholder or result is affected. Once those sentences are corrected and the report is linted and rendered again, I have no blocking finding left and would call the report release-ready from the fact-check side; Gate 4 itself remains Arsh's decision.
+
+The headline is unchanged and still supported: both frozen tests fail every clause, the result is a non-detection, no backtest was run, the holdout is unopened, and the counter stands at four. All three round-one blocking findings and all sixteen non-blocking findings were acted on. Every new or changed placeholder resolves to the quantity the prose describes; the two imprecisions I found (R2.3, R2.4) are non-blocking, and R2.4 comes from wording I suggested in round one.
+
+Findings R2.2 to R2.8 are non-blocking. R2.2 is the one I would fix before Gate 4, because Arsh is asked to confirm the ruling it concerns.
+
+### Blocking
+
+#### R2.1 [BLOCKING] The report describes the risk memos as they were before they were revised
+
+- The memos were revised after round one. `risk/H-fiscal_inflation-02.md` now opens with "Revision: R1 and R2 were regenerated with three more state columns ... The energy statements and trap 3 below are revised", and says "Energy inflation is now measured and is third in absolute size". `risk/H-rates_front_end-01.md` now says "The open question flagged in section 2 is resolved from F1 and F2", marks the attribution "Resolved (was 'unverified')", and its closing reading says the origins that carry the loss "are C = 1 dates where the registered term is switched off. The loss there is the cost of estimating the augmented model ... not the result of a wage-compression position."
+- Report sentences that the memos on disk now contradict:
+  1. "Risk analysis", opening paragraph: "The diagnostics were regenerated after the risk memos were written; where the two differ, this section follows the current code output and says so." The memos have been brought into line with the regenerated output; the figures the report quotes no longer differ from either memo.
+  2. C1 paragraph: "The memo's conditional reading, a duration bet that lost in the 2022 tightening, is therefore not supported." The revised memo withdraws that reading itself, for the same reason.
+  3. C2 paragraph: "the memo says energy was not measured." It now says the opposite. A reader who opens the memo will find the report misquoting it.
+  4. "Limits": "Per-date tables were not available to the analyst. The memo left open whether C1's 2022 losses fall on dates where the signal is switched off". The revised memo resolves the question, and it used the final replication's per-date files (`forecasts.csv`, `panel.csv`); only the counted run's `predictions.parquet` was not opened.
+  5. Open question 8: "and the stale risk memos". They are no longer stale.
+- Sentences 1 to 4 are wording I suggested in round one or wording built on it; the memo revision overtook them. I cannot tell from this checkout (no git history) whether the memos were revised before or after the report; either way the present-tense statements are false against the files a reader will open.
+- I checked the revised memos against their sources where the report leans on them: every figure the two memos quote from `risk/outputs/C1.json` and `C2.json` matches those files, and the rows of `replication/final_H-rates_front_end-01/forecasts.csv` for 2022-01-31, 2022-04-29 and 2022-07-29 do show `C` 1.0 and `WC` -0.0, as the C1 memo says. So the report's substantive claim (the signal was off on those dates) is now supported by a per-date table from the final replication as well as by the counts cited in round one.
+- Suggested wording (no numbers needed):
+
+  > Opening paragraph: "The diagnostics were regenerated after the risk memos were first written, and both memos were then revised against the regenerated output and the final replication records. This section follows the revised memos and the current code output."
+  >
+  > C1 paragraph: "The first version of the memo read this, conditionally, as a duration bet that lost in the 2022 tightening; the revised memo withdraws that reading for the same reason."
+  >
+  > C2 paragraph: "The energy correlation was added to the diagnostics after the first version of the risk memo, which said energy was not measured; the revised memo reports it as a secondary loading. It is a single pairwise figure with no standard error, [rest unchanged]."
+  >
+  > Limits: "Per-date tables from the counted run were not available to the analyst. The first version of the memo left open whether C1's 2022 losses fall on dates where the signal is switched off; the revised memo resolves it from the replication records, including the final replication's per-date forecasts, which show that they do. A per-date table from the counted run would confirm it directly."
+  >
+  > Open question 8: delete "and the stale risk memos".
+
+### Non-blocking
+
+#### R2.2 Trial-count ruling: the report does not say that decision 25 also departs from the director's own decision 7
+
+- Report, "Uncounted replication diagnostics": the ruling is set against `SPEC.md` section 7 only.
+- `research/decisions/wave4.md`, decision 7, made before any data load: "Unrounded is a counted sensitivity trial, not the confirmatory rule." Decision 25 rules the replicators' runs uncounted and does not mention decision 7. Runs under the unrounded rule on file: both C1 replicators (`replication/final_H-rates_front_end-01/metrics.json#sensitivity_not_primary.core_cpi_unrounded_threshold_rule`; shadow `sensitivity_to_judgment_calls.core_cpi_unrounded_threshold`), where it changes nothing (`n_dates_where_C_differs_under_unrounded_rule` 0), and both C2 replications as their primary rule (final judgment call `K_rounding`; shadow judgment call 9), where on the longer sample it does matter.
+- The replicators themselves treated alternatives as trials: the shadow C2 record says its two switches "were left unused because the card counts alternatives as trials" (judgment call 29), and the frozen C2 card says "each alternative mapping is a counted trial".
+- The report's list of what was run is accurate. I checked each item: burn-in lengths (final 4 and 12 quarters; shadow 2, 4 and 12), earnings-vintage rules, the unrounded rule, Newey-West lags (final 8; shadow 8 and 12), and the shadow's forward-factor and timing variants (`cp_forward_spreads_only`, `cp_estimated_on_all_decision_dates_since_1990`, `target_exact_calendar_12m`, `same_day_release_counts_as_published`). Decision 25 names only two of these groups as examples; its ruling is general.
+- Whether the ruling stands is for Arsh, as the report says. The report should give him the conflicting record. Suggested addition after "is one for Arsh to confirm":
+
+  > "The ruling also departs from the director's own earlier decision seven in the same file, made before any data was loaded, which called the unrounded regime rule a counted sensitivity trial. Both C1 replicators ran that rule, where it reclassifies {{run:replication/final_H-rates_front_end-01/metrics.json#n_dates_where_C_differs_under_unrounded_rule}} dates, and both C2 replications used it on the longer sample, where it changes the regime on the mid-1990s dates."
+
+#### R2.3 C1 loss concentration: the three dates are the largest by absolute size and the figure nets their signs
+
+- Report, C1 risk paragraph: "three decision dates in 2022 account for {{...largest_3_sum}} of a total loss differential of {{...total_loss_differential}} ... so that loss is not the signal's own bet."
+- `src/risk/diagnostics.py` ranks by `loss_diff.abs()` and reports the plain sum of the top three, so `largest_3_sum` is a net figure and the file does not show that each of the three is a loss. The revised C1 memo makes the same point ("holds for the net ... not origin by origin"). In the final replication's own forecasts, the 2022-07-29 row has a smaller error with the term than without (`forecasts.csv`: `error_augmented` 0.3189212824787422 against `error_baseline` 0.7190577223073173); that is a different run from the one behind `risk/outputs/C1.json`, so it shows only that a gain on one of the three is possible.
+- The report's sentence is true as a net statement and its conclusion is unaffected. Suggested wording: "the three decision dates with the largest loss differentials by absolute size, all in 2022, net to {{run:risk/outputs/C1.json#concentration.largest_3_sum}} against a total of {{run:risk/outputs/C1.json#concentration.total_loss_differential}}". The same clause fits the C2 paragraph ("the first three scored dates").
+
+#### R2.4 C2 deletion row: the denominator includes decision dates with no realized target (my round-one wording)
+
+- Report, "Mechanism two": "Deleting the zero-lower-bound cycle ({{...loco.rows.5.n_dropped}} of {{...design.n_decision_dates}} decision dates) flips the full-sample coefficient".
+- `design.n_decision_dates` is 91; `design.n_realizable_targets` is 87, and the report gives 87 as the number of realized dates two bullets later. The four extra dates have no realized target and cannot enter the full-sample regression (my inference from the two keys; the Opus C2 review reads the 91 the same way). The deletion is by target window, and the cycle ends in 2015, so every dropped date is a realized one (my inference from the row's `start` and `end`).
+- Suggest `{{run:experiments/C2/runs/20261216T034055Z/metrics.json#design.n_realizable_targets}}` as the denominator and "realized decision dates" in the prose.
+
+#### R2.5 The embargo explanation of the extra forecast holds, and the replication records support it directly
+
+- Report: "Both replications score one more forecast than the counted run, which the reviews trace to the embargo rule."
+- Verified. Both C1 results reviews do say so (Opus section 9c; Fable shadow-delta table, marked "Inferred, not documented"). The replication records now settle it: shadow judgment calls J19 and J20 and final J11 admit a training date when its target is realized on or before the forecast date and start forecasting at the first date with ten non-overlapping low-inflation training dates, while the counted run requires `target_end(s) + embargo_days < t` with `embargo_days` 7 (`design.embargo_rule`). The first-origin dates differ by one quarter (`delta.json#metrics.first_oos_origin`: 2013-04-30 against 2013-01-31; final `headline.first_oos_origin` the same), and the training count at the first origin is 37 in both (`mde.design.train_sizes[0]`; shadow `n_train_at_first_oos_origin`). The C2 like-for-like run shows the same one-quarter shift (`alternative_reading.first_oos_origin`).
+- `delta.json` still does not attribute the difference, so this remains a reading of the records, not a code attribution. Optional stronger wording: "which follows from the training rule: both replicators use a training date once its target is realized, and the counted run also waits out its embargo."
+
+#### R2.6 Power paragraph: the two simulations state effect size on different scales
+
+- Report: "at a population R-squared for the signal of {{...largest_effect_on_grid}} ... reaches the target only at an incremental population R-squared of {{...population_incremental_r2}}. The two simulations disagree on the level".
+- The lab's grid axis is the population R-squared of the predictor term, not net of the baseline (`mde.labels.mde_population_r2`; `reports/figures/C1.json#mde.grid_axis`); the run defines a separate incremental measure that scales it by one minus `mde.design.baseline_r2` (`mde.labels.mde_incremental_population_r2`). The replication reports an incremental measure. The report uses the right word for each, but a reader will compare the two numbers directly.
+- Suggest one clause: "the two figures are stated on different scales (the lab's is not net of the baseline)". On a common scale the gap between the lab's grid maximum and the replication's detectable effect would be narrower than the two numbers suggest (my inference from the label formula; not code output, so do not copy it). The conclusion that the simulations disagree on power is still right: the rules differ in level and size adjustment (`mde.alpha` 0.025 and `critical_value_used` against `alpha_one_sided` 0.05 with `null_rejection_rates.oos_criterion` 0.1052).
+
+#### R2.7 "Wrong-signed in every version" is true of the full-sample coefficient only
+
+- Report, "Mechanism one" ("The coefficient's sign holds in every version on file") and the "C1 burn-in" limitation ("the coefficient is wrong-signed in every version").
+- Verified for the full-sample coefficient: negative in the counted run, the H.15 variant, both replications, every sensitivity in `sensitivity_not_primary` (final) and `sensitivity_to_judgment_calls` (shadow), and every deletion row in all three C1 records. The shadow says so itself (J08: "b_hat is negative in all of them"). "The shadow found the same pattern" is also verified (`std_min_obs_4`: `oos_r2` 0.02489355314120767, `b_hat` -0.25325659632716374; the same with a two-quarter burn-in).
+- The non-overlapping January estimate is positive in every one of those records as well (counted `nonoverlap_january.estimate` 0.09490360873006626; final `b_hat_january` 0.24245618332271482; shadow 0.24475485140610242; H.15 figure 0.022497152796569855), and the earliest subperiod is positive in all three C1 implementations. The report says this for the counted run in the paragraph above. Suggest "full-sample coefficient" in both sentences so the two statements do not read as a contradiction.
+
+#### R2.8 C2 early-sample weaknesses: one clause is the writer's inference, and one documented weakness is missing
+
+- Report: "before 2004 the expenditure shares cover complete income reporters only, which touches far more of the longer sample".
+- The record says "Quintile columns for 1984-2003 cover complete income reporters" (final `preconditions[0].caveats`; shadow judgment call 3). "Touches far more of the longer sample" is not in any file; it is a fair inference, and the same tables also feed the first years of the counted sample, which starts in 2001. No change needed if the clause is kept as is; "which also touches the first years of the counted sample" would be more exact.
+- "An earlier reviewer concern ... is not borne out: the final replication's record uses only tables with documented release dates" is verified (final judgment call `ce_publication_dates`; `preconditions[0].first_documented_publication` 1993-11-08 and `n_decision_dates_with_documented_table` 116; shadow judgment call 5 says the same).
+- The same records give a further documented weakness the report could list: survey years 1994 and 1995 have no documented release, so the 1993 shares stay in force until the release of 1998-10-09 (shadow judgment call 5; final: "makes the shares stale for some 1990s origins").
+- The other two items are verified: assumed median-earnings release dates on nine decision dates (`earn_pub_basis.conservative_lag` 9; shadow judgment call 8), and the regime-rule ambiguity (shadow judgment call 9: three of the four mid-1990s dates would switch under the one-decimal rule).
+
+### The five points the writer took from round one without an independent check
+
+| Point | Result | Evidence |
+|---|---|---|
+| Embargo explains the extra replication forecast | Holds | See R2.5: both results reviews, and the training rules in shadow J19 and J20 and final J11 against `design.embargo_rule`. |
+| Shadow C2 p-values use the normal reference | Holds | Shadow judgment call 20: "one-sided p from the standard normal". Final judgment calls `clark_west` ("normal one-sided p") and `p_value_reference_distribution`. The same is true for C1 (shadow J22, final J13), which supports "on the normal reference" in the burn-in limitation. "Would, if anything, be larger" holds by construction, since the counted rule takes the larger of the two p-values. |
+| SPEC trial wording | Holds | `SPEC.md` section 7: "Every specification run counts as a trial and is logged." Section 4.5: "only src.run increments the trial counter". The report's citation of section 7 is right. |
+| No code reads `holdout.locked` | Holds | The only occurrence of the field in any code, config or data file is `governance/state.json` itself. `src/conductor/cli.py` and `src/ingestion/guard.py` read `holdout.ingested` only. The one reader now is the report renderer, through the new `{{lab:holdout.locked}}` placeholder. |
+| One-reviewer attribution of the composition conjecture | Holds | The downturn conjecture (low-wage job losses raise the first decile among those still employed) is in the Opus C1 results review, section 6, marked "Conjecture, not tested". The Fable C1 review's conjecture is the narrower 2020 to 2021 composition shift. |
+
+### Status of round-one findings
+
+- 1 (energy sentence): resolved in substance; the new C2 wording and its five placeholders match `risk/outputs/C2.json`. The sentence about the memo is now out of date (R2.1).
+- 2 (C1 2022 attribution): resolved. The paragraph follows the suggested wording and adds the regime-flag match with the shadow (`delta.json#features.C.max_abs_diff` 0.0), which is correct. Residuals: R2.1 and R2.3.
+- 3 (sample size on the wrong quantity): resolved. Residual: R2.4.
+- 4 (uncontrolled slope): resolved; column, missing standard error, the IVX estimate and the replication standard error are all stated and match.
+- 5 (uncounted specifications): resolved by disclosure and by decision 25, which the report reports accurately and flags for Arsh in three places. Residual: R2.2.
+- 6 (regime rule and Clark-West reference on the 1994 columns): resolved; both caveats are in the report and every placeholder matches.
+- 7 (reason for preferring the 2001 sample): resolved; the documented reasons replace the reviewer premise. See R2.8.
+- 8 (C1 burn-in): resolved; new limitation bullet, values match `sensitivity_not_primary.standardization_min_obs_4`, and the H.15 sentence now carries the coefficient (`reports/figures/C1x_h15.json#terms.W_1mC.methods.newey_west.estimate` -0.2597331413938113).
+- 9 (regime flip untested out of sample): resolved in the executive summary, the evidence bullet and the limitation; the rank-deficiency count matches (47 of 47), and the report correctly says the counted run does not report the equivalent count (no such key in its `metrics.json`).
+- 10 (shadow attribution): resolved; each difference is now labelled as code-attributed, director-attributed, inferred or not compared.
+- 11 (power paragraph): resolved; grid maximum, applied target and the replication's simulation are all stated and match `reports/figures/C1.json`, `C2.json` and `mde.json`. Residual: R2.6.
+- 12 (second sign condition): resolved; standard error, the Hodrick estimate and the same-sample replication figure match.
+- 13 (premium): resolved; moved to the hidden-bet paragraph with sample, unit and standard error.
+- 14 (baseline columns): resolved.
+- 15 (Hodrick interval): resolved by the parenthesis.
+- 16 (claim level): resolved.
+- 17 (governance precision): resolved; both state-file sentences match `governance/state.json`.
+- 18 (data section): resolved; ten `status: cleared-gate1` entries confirmed again in `data/catalog.yaml`, and the curve limitation now carries both points from the run record.
+- 19 (minor wording): resolved, all four points.
+
+### New or changed claims checked and supported
+
+- Executive summary: "The regime exception could not be tested out of sample"; the power figures (`power_target` 0.8, applied target 0.8147120180916023, `max_power_on_grid` 0.419 and 0.0945, `largest_effect_on_grid` 0.6 in both figure files); the replication's simulation (`null_rejection_rates.oos_criterion` 0.1052, `mde_oos_criterion.population_incremental_r2` 0.3370083248464473, `reached` true); "the C2 card names no level"; "on the longer sample the replicators themselves chose, the squeeze coefficient has the opposite sign" (`headline.b.same_sign` false).
+- C2 table: all nine replication cells re-checked against the two `delta.json` files, including the like-for-like column.
+- C1 risk paragraph: six high-inflation test dates and the last low-inflation date (`n_oos_c1` 6; `subperiods_c0.2016-2022.last` 2021-04-30; shadow J10 names the six origins); the two low-inflation-only figures (-0.03479370077215438 and -0.0360734227484385); "The memo reads this as a long front-end, inflation-conditioned, contrarian lean" still matches the revised memo, which adds its own qualification that the report's next sentence covers.
+- C2 risk paragraph: "The memo calls this a lossy recession-state loading, not a distributional signal" still matches the revised memo.
+- Hidden-bet paragraph: `unconditional_mean_rx12.mean` 0.17513000718146646, `nw_se` 0.2861101217990015, 80 origins from 2003.
+- "Replicator sensitivities not counted as trials ... The ruling came after the fact-check raised the point": decision 25 cites the fact-check finding.
+- Rendered copy: every new placeholder I traced shows the value in its source file at the rendered precision, and the source and rendered texts are otherwise identical.
+
+### Limits of this round
+
+- No git history in this checkout, so I cannot order the memo revision and the report revision in time (R2.1 does not depend on the order).
+- The parquet files remain unreadable to me. Per-date statements about the counted run still rest on the risk outputs and the replication records; the per-date rows I did read are the final replication's.
+- I did not run the linter or the renderer; I compared the source with the rendered copy by reading both.
+- Director-written records were again used as the source for process claims.
