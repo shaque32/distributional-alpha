@@ -92,6 +92,46 @@ def test_features_are_point_in_time(synthetic_world):
         assert (full["curve_date"] <= ts).all()
 
 
+@pytest.mark.parametrize("name", ["C1", "C2"])
+def test_c_rule_uses_the_published_one_decimal_change_through_build_features(synthetic_world, name):
+    """Director decisions 8 and 9 (audit R1, R3), through build_features with each confirmatory config: a core 12-month
+    change of 3.04 gives C = 0 and 3.06 gives C = 1 (K = C for C2); an exact tie of 3.05 rounds up in decimal arithmetic
+    although the change computed in binary floating point is just below 3.05. The unrounded reading gives C = 1 for
+    3.04, so the test separates the two readings."""
+    root, world, tr = synthetic_world
+    store = C.read_store(root)
+    cfg = _cfg(name)
+    assert cfg["features"]["C"]["rounding"] == "one_decimal"
+    mapping = cfg["mapping_proposal"] if name == "C2" else None
+    dates = pd.DatetimeIndex([pd.Timestamp("2000-01-31"), pd.Timestamp("2005-01-31"), pd.Timestamp("2010-01-29")])
+    pit0 = PointInTime(store)
+    core = store["series_id"] == prices.CPI_CORE
+    for d, level in zip(dates, (103.04, 103.06, 103.05)):     # base level 100.0 twelve months earlier
+        month = prices.cpi_at(pit0, decision_ts(d))["core_month"]
+        for obs, v in ((month - pd.DateOffset(months=12), 100.0), (month, level)):
+            sel = core & (store["obs_date"] == obs)
+            assert sel.any()
+            store.loc[sel, "value"] = v
+    feats = build_features(PointInTime(store), dates, cfg, mapping)
+    assert feats["core_g12_published"].tolist() == [3.0, 3.1, 3.1]
+    assert feats["C"].tolist() == [0.0, 1.0, 1.0]
+    if name == "C2":
+        assert feats["K"].tolist() == [0.0, 1.0, 1.0]
+    tie = float(feats["core_g12"].iloc[2])
+    assert tie < 3.05 and np.floor(tie * 10.0 + 0.5) / 10.0 == 3.0     # what binary half-up would have given
+    unrounded = dict(cfg, features=dict(cfg["features"], C=dict(cfg["features"]["C"], rounding="none")))
+    assert build_features(PointInTime(store), dates, unrounded, mapping)["C"].tolist() == [1.0, 1.0, 1.0]
+
+
+def test_published_change_rounds_half_up_in_decimal_arithmetic():
+    from src.regimes.core_cpi import published_pct_change
+    assert published_pct_change(204.1, 200.0) == 2.1          # binary: 2.0499999999999963
+    assert published_pct_change(103.05, 100.0) == 3.1        # binary: 3.049999999999997
+    assert published_pct_change(103.04, 100.0) == 3.0 and published_pct_change(103.06, 100.0) == 3.1
+    assert published_pct_change(96.95, 100.0) == -3.1        # ROUND_HALF_UP: a tie goes away from zero
+    assert np.isnan(published_pct_change(np.nan, 100.0)) and np.isnan(published_pct_change(101.0, 0.0))
+
+
 def test_w_uses_only_quarters_released_before_the_decision(synthetic_world):
     root, world, tr = synthetic_world
     store = C.read_store(root)

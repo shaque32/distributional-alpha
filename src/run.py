@@ -6,13 +6,16 @@ confirmatory config's card preconditions are not all met, record the stop under 
 without counting a trial and stop; otherwise create experiments/<id>/runs/<UTC timestamp>/; increment the trial
 counter; write run_meta.json with the resolved config, git SHA, lockfile hash, seed, sha256 of every input and the
 trial number. A preflight (inputs exist, frozen card and frozen mapping present; a confirmatory config records every
-required interpretation and maps the card's preconditions to checks) refuses before anything is counted.
+required interpretation, sets features.C.rounding: one_decimal, maps the card's preconditions to checks and, where the
+first-print check is mapped, lists its ingest report among the hashed inputs; an ingest report among the inputs must
+record the store rows the run reads) refuses before anything is counted.
 
 Preconditions (audit wave4_pipeline finding 2): every precondition of the frozen card is mapped in the config
 (preconditions.card_map, matched by the sha256 of the card text) to checks run by code. For a confirmatory config a
 card precondition that failed, could not be verified, or is not mapped stops the run before any target value: no pass
-or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so) and no trial
-is counted. Exploratory configs record the same statuses and continue.
+or fail is reported, status "precondition_not_met" (or "downgraded_exploratory" where the card says so and every unmet
+card precondition is such a failure; an unverified one takes precedence, audit R10) and no trial is counted.
+Exploratory configs record the same statuses and continue.
 
 Experiment body (builder, Wave 4), run_experiment():
   1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
@@ -103,19 +106,56 @@ def _write_json(path: Path, obj) -> None:
 # ---------------------------------------------------------------------------------------------------------------
 # preflight (before a trial is counted)
 # ---------------------------------------------------------------------------------------------------------------
+DECILE_SOURCE = "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+DECILE_REPORT = f"data/store/reports/{DECILE_SOURCE}/ingest_report.json"
+FIRST_PRINT_CHECK = "decile_not_revised_or_first_prints"
+
+
+def _first_print_gated(cfg: dict) -> bool:
+    """Whether the config maps the first-print check to a card precondition (C1's first-print gate)."""
+    return any(FIRST_PRINT_CHECK in (e.get("checks") or [])
+               for e in (cfg.get("preconditions") or {}).get("card_map") or [])
+
+
+def report_store_match(rep: dict, store: pd.DataFrame) -> dict:
+    """Director decision 11: the first-print ingest report must have been written for the store rows the run reads.
+    Compares the report's store.source_rows_sha256 with the same hash of the deciles rows of `store`."""
+    from src.ingestion.common import source_rows_sha256
+    want = ((rep or {}).get("store") or {}).get("source_rows_sha256")
+    if not want:
+        return {"status": "fail", "reason": "the ingest report records no store hash (store.source_rows_sha256)"}
+    got = source_rows_sha256(store, DECILE_SOURCE)
+    return {"status": "pass" if got == want else "fail", "recorded_source_rows_sha256": want,
+            "store_source_rows_sha256": got, "recorded_store_path": rep["store"].get("path"),
+            **({} if got == want else {"reason": "the ingest report was written for other store rows than the run "
+                                                 "reads; rebuild the source"})}
+
+
 def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
     problems = []
     if cfg.get("confirmatory"):
         missing = [k for k in REQUIRED_INTERPRETATIONS if k not in (cfg.get("interpretations") or {})]
         if missing:
             problems.append(f"confirmatory config does not record the interpretations {missing}")
+        rounding = _resolve_setting(cfg, "features.C.rounding")
+        if rounding != "one_decimal":
+            problems.append(f"confirmatory config must set features.C.rounding: one_decimal (director decision 8), "
+                            f"got {rounding!r}")
         card_p = root / cfg.get("frozen_card", "")
         card = yaml.safe_load(card_p.read_text()) if card_p.is_file() else {}
         if (card or {}).get("preconditions") and not (cfg.get("preconditions") or {}).get("card_map"):
             problems.append("confirmatory config maps no card precondition to a check (preconditions.card_map)")
+        if _first_print_gated(cfg) and DECILE_REPORT not in (cfg.get("inputs") or []):
+            problems.append(f"confirmatory config maps {FIRST_PRINT_CHECK} to a card precondition but does not list "
+                            f"{DECILE_REPORT} among its hashed inputs (director decision 11)")
     for p in cfg.get("inputs", []):
         if not (root / p).exists():
             problems.append(f"input missing: {p}")
+    rep_p, store_p = root / DECILE_REPORT, root / cfg.get("store", "data/store/store.parquet")
+    if DECILE_REPORT in (cfg.get("inputs") or []) and rep_p.is_file() and store_p.is_file():
+        chk = report_store_match(json.loads(rep_p.read_text()), pd.read_parquet(store_p))
+        if chk["status"] != "pass":
+            problems.append(f"{DECILE_REPORT}: {chk['reason']} (director decision 11)")
     if not (root / cfg["frozen_card"]).exists():
         problems.append(f"frozen card missing: {cfg['frozen_card']}")
     m = cfg.get("mapping") or {}
@@ -293,14 +333,15 @@ def card_precondition_status(cfg: dict, card: dict, checks: dict) -> list[dict]:
 
 def _precondition_decision(cfg: dict, cards: list[dict], confirmatory: bool) -> tuple[str | None, str | None]:
     """(stop status or None, reason). Confirmatory: any binding card precondition failed or unverified stops the run
-    before any target value (downgrade where the card says so); exploratory: recorded only, unless the config sets
-    on_unverified: refuse."""
+    before any target value; the downgrade applies only if every unmet card precondition is a failure the card
+    downgrades, so an unverified (or refusing) one takes precedence and gives precondition_not_met, exit 1 (audit R10);
+    exploratory: recorded only, unless the config sets on_unverified: refuse."""
     bad = [c for c in cards if c["status"] in ("fail", "unverified")]
     if not bad:
         return None, None
     down = [c for c in bad if c["status"] == "fail" and c.get("on_fail") == "downgrade"]
     if confirmatory or (cfg.get("preconditions", {}) or {}).get("on_unverified", "record") == "refuse":
-        if down and confirmatory:
+        if down and confirmatory and len(down) == len(bad):
             return "downgraded_exploratory", "card precondition failed; the card downgrades the test to exploratory: " \
                 + "; ".join(c["text"][:120] for c in down)
         return "precondition_not_met", "card precondition(s) " + ", ".join(
@@ -320,7 +361,9 @@ def _resolve_setting(cfg: dict, path: str):
 def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
     """The readings of the frozen card that the config declares (config `interpretations`), each checked against the
     setting the code uses (a mismatch refuses the run before anything is counted), plus facts computed from features
-    only (no target): how many decision dates the C rounding reading decides."""
+    only (no target): how many decision dates the C rounding reading decides (core_g12 against core_g12_published,
+    both from build_features). code_constants are read from the objects the code uses (director decision 13)."""
+    from src.features import curve, labor
     from src.features.design import c_rounding
     from src.regimes.core_cpi import regime_c
     decl = dict(cfg.get("interpretations") or {})
@@ -330,18 +373,22 @@ def interpretation_record(cfg: dict, feats: pd.DataFrame | None = None) -> dict:
             if got != v["value"]:
                 raise ValueError(f"interpretation {k}: declared {v['setting']} = {v['value']!r} but the config "
                                  f"sets {got!r}")
-    facts = {"code_constants": {"hodrick_1b_dependent_variable": "r1q", "hodrick_1b_null_resid": "demean",
-                                "ivx_dependent_variable": "r1q", "ivx_regressors": "one term column, no controls",
-                                "stambaugh_dependent_variable": "rx12", "stambaugh_controls": [],
-                                "w_moments_include_current_quarter": True,
-                                "target_curve_row_tolerance_days": 5, "lag_rx12_curve_row_tolerance_days": 10}}
+    spec = persistence_spec("<term column>", 4)
+    facts = {"code_constants": {"hodrick_1b_dependent_variable": HODRICK_1B["dependent_variable"],
+                                "hodrick_1b_null_resid": HODRICK_1B["null_resid"],
+                                "ivx_dependent_variable": spec["ivx"]["dependent_variable"],
+                                "ivx_controls": spec["ivx"]["controls"],
+                                "stambaugh_dependent_variable": spec["stambaugh"]["dependent_variable"],
+                                "stambaugh_controls": spec["stambaugh"]["controls"],
+                                "w_moments_include_current_quarter": labor.W_MOMENTS_INCLUDE_CURRENT_QUARTER,
+                                "target_curve_row_tolerance_days": curve.TARGET_ROW_TOLERANCE_DAYS,
+                                "lag_rx12_curve_row_tolerance_days": curve.LAG_RX12_ROW_TOLERANCE_DAYS}}
     rounding = c_rounding(cfg)
     facts["c_rule_rounding_applied"] = rounding
-    if feats is not None and "core_g12" in feats:
+    if feats is not None and {"core_g12", "core_g12_published"} <= set(feats.columns):
         thr = float(cfg.get("features", {}).get("C", {}).get("threshold_pct", 3.0))
-        x = feats["core_g12"].to_numpy(dtype=float)
-        a = regime_c(x, thr)
-        b = regime_c(np.floor(x * 10.0 + 0.5) / 10.0, thr)
+        a = regime_c(feats["core_g12"].to_numpy(dtype=float), thr)
+        b = regime_c(feats["core_g12_published"].to_numpy(dtype=float), thr)
         ok = np.isfinite(a) & np.isfinite(b)
         facts["c_rule_dates_classified_differently_unrounded_vs_one_decimal"] = int((a[ok] != b[ok]).sum())
         facts["c_rule_dates_with_core_change"] = int(ok.sum())
@@ -699,18 +746,21 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
     kinds = cfg.get("preconditions", {}).get("checks", [])
     if "decile_history_and_revisions" in kinds:
         from src.features.labor import D1, MED
+        from src.ingestion.bls_cps_earnings import first_print_gate
         starts = {s: (pit.rows(s)["obs_date"].min() if pit.has(s) else None) for s in (D1, MED)}
-        rep_p = root / "data" / "store" / "reports" / "BLS_CPS_WEEKLY_EARNINGS_DECILES" / "ingest_report.json"
+        rep_p = root / DECILE_REPORT
         rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
         fpc = rep.get("first_print_check", {})
         revs = int(sum((pit.rows(s)["available_at_rule"] == "observed_revision").sum() for s in (D1, MED)
                        if pit.has(s)))
-        st = fpc.get("status", "unverified")
+        gate_ok, gate_why = first_print_gate(fpc)       # director decision 12
+        store_chk = report_store_match(rep, pit.store) if rep else {"status": "fail", "reason": "no ingest report"}
         checks["decile_history_start"] = {"status": "pass" if all(starts.values()) else "fail",
                                           "history_start": starts, "resolved_ids": rep.get("resolved_series")}
-        checks["decile_not_revised_or_first_prints"] = {
-            "status": "pass" if st in ("confirmed_not_revised", "revisions_found_first_prints_archived") else
-            "unverified", "first_print_check": fpc, "snapshot_revisions_observed": revs,
+        checks[FIRST_PRINT_CHECK] = {
+            "status": "pass" if gate_ok and store_chk["status"] == "pass" else "unverified",
+            "gate": gate_why, "report_store_match": store_chk, "first_print_check": fpc,
+            "snapshot_revisions_observed": revs,
             "ingest_report": str(rep_p.relative_to(root)) if rep_p.exists() else None,
             "ingest_report_sha256": _sha_file(rep_p) if rep_p.exists() else None}
     if "ce_documented_origins" in kinds:
@@ -761,6 +811,15 @@ def _mean_with_nw(y: np.ndarray, lags: int) -> dict:
 
 
 REGISTERED_METHODS = ("newey_west", "hodrick_1b", "nonoverlap_january")
+HODRICK_1B = {"dependent_variable": "r1q", "null_resid": "demean"}   # read by interpretation_record
+
+
+def persistence_spec(xcol: str, ivx_horizon: int) -> dict:
+    """Stambaugh and IVX specification used by _persistence (and quoted by interpretation_record): each regresses its
+    dependent variable on the term column alone, no controls."""
+    return {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
+            "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
+                    "horizon_periods": int(ivx_horizon)}}
 
 
 def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series | None = None) -> dict:
@@ -779,14 +838,15 @@ def coefficient_inference(cfg, data, base, preds, regime, alpha, tend: pd.Series
     methods = {}
     methods["newey_west"] = {"beta": beta, "cov": cov_nw, "dof": None}
     # Hodrick 1B on r1q over the contiguous block of complete rows with realized r1q
-    blk = data.dropna(subset=base + preds + ["r1q"])
+    hy = HODRICK_1B["dependent_variable"]
+    blk = data.dropna(subset=base + preds + [hy])
     hod = {"status": "not computed"}
-    if len(blk) > len(names) + h and _contiguous(blk.index) and blk["r1q"].notna().all():
+    if len(blk) > len(names) + h and _contiguous(blk.index) and blk[hy].notna().all():
         Xb = np.column_stack([np.ones(len(blk))] + [blk[c].to_numpy(dtype=float) for c in base + preds])
-        hr = inf.hodrick_1b(Xb, blk["r1q"].to_numpy(dtype=float), h)
+        hr = inf.hodrick_1b(Xb, blk[hy].to_numpy(dtype=float), h, null_resid=HODRICK_1B["null_resid"])
         methods["hodrick_1b"] = {"beta": hr["beta"], "cov": hr["cov"], "dof": None}
         hod = {"status": "ok", "n": hr["n"], "first": blk.index.min(), "last": blk.index.max(),
-               "null_resid": hr["null_resid"], "dependent_variable": "r1q", "regressors": names,
+               "null_resid": hr["null_resid"], "dependent_variable": hy, "regressors": names,
                "note": "target = 4-quarter sum of r1q (see src/features/curve.py for its relation to rx12); "
                        "null_resid 'demean' is the joint null that nothing predicts (Hodrick 1992); the sign test "
                        "never decides on Hodrick 1B alone (largest p across methods)"}
@@ -864,20 +924,20 @@ def _persistence(cfg, data, blk, preds, regime, terms, alpha) -> dict:
         if xcol is None or xcol not in blk:
             continue
         x = blk[xcol].to_numpy(dtype=float)
+        spec = persistence_spec(xcol, int(ic.get("ivx_horizon_periods", h)))
         r = {}
         try:
-            yv = blk["rx12"].to_numpy(dtype=float)
+            yv = blk[spec["stambaugh"]["dependent_variable"]].to_numpy(dtype=float)
             r["stambaugh"] = {k: v for k, v in inf.stambaugh_bias_correction(yv, x, h).items() if k != "phi"}
         except ValueError as exc:
             r["stambaugh"] = {"status": f"not computed: {exc}"}
         try:
-            r["ivx"] = inf.ivx_wald(blk["r1q"].to_numpy(dtype=float), x, int(ic.get("ivx_horizon_periods", h)))
+            r["ivx"] = inf.ivx_wald(blk[spec["ivx"]["dependent_variable"]].to_numpy(dtype=float), x,
+                                    spec["ivx"]["horizon_periods"])
         except ValueError as exc:
             r["ivx"] = {"status": f"not computed: {exc}"}
         r["x_column"] = xcol
-        r["specification"] = {"stambaugh": {"dependent_variable": "rx12", "regressors": [xcol], "controls": []},
-                              "ivx": {"dependent_variable": "r1q", "regressors": [xcol], "controls": [],
-                                      "horizon_periods": int(ic.get("ivx_horizon_periods", h))}}
+        r["specification"] = spec
         res[tname] = r
     out["by_term"] = res
     out["status"] = "ok"
@@ -1076,12 +1136,18 @@ def availability_summary(store: pd.DataFrame, cfg) -> dict:
 
 def limitations(avail: dict) -> list[dict]:
     """Run-level limitations derived from the store (written into every metrics.json, so a model card cannot omit
-    them): series whose revised values enter at the latest revision with first-release availability."""
+    them): series whose revised values enter at the latest revision with first-release availability (sources.yaml
+    vintage_limitation), and series whose store rows carry vintage_mode latest_only (from the rows themselves,
+    director decision 14)."""
     out = []
     for sid, a in sorted(avail.items()):
         if a.get("revised_values_at_latest_vintage"):
             out.append({"series": sid, "source": a.get("source"), "kind": "revised_series_at_latest_vintage",
                         "limitation": a.get("vintage_limitation")})
+        if any("latest_only" in str(m).split("+") for m in a.get("vintage_mode") or []):
+            out.append({"series": sid, "source": a.get("source"), "kind": "latest_only_vintage",
+                        "limitation": "store rows carry vintage_mode latest_only: values enter at the vintage of the "
+                                      "fetch, with no archive of earlier vintages"})
     return out
 
 

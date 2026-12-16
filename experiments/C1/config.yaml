@@ -12,6 +12,9 @@ inputs:
   - hypotheses/registry.csv
   - data/MANIFEST.csv
   - data/store/store.parquet
+  # first-print gate report (director decision 11): hashed into run_meta.json; preflight refuses if the store hash it
+  # records differs from the store the run reads
+  - data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json
   - governance/holdout.lock
   - governance/policy_cycles.yaml
 sources: [FRB_GSW_NOMINAL_CURVE, BLS_CPI, BLS_CPS_WEEKLY_EARNINGS_DECILES, BLS_CES_PAYROLLS, BLS_CPS_UNEMPLOYMENT]

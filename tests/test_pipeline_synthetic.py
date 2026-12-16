@@ -382,14 +382,15 @@ def ingest_bls(root: Path, transport, now: pd.Timestamp | None = None) -> dict:
 
 
 def planted_w(root: Path) -> pd.Series:
-    """W (1 - C) at decision dates, computed by the pipeline's own feature code from the ingested synthetic store."""
+    """W (1 - C) at decision dates, computed by the pipeline's own feature code from the ingested synthetic store. C uses
+    the confirmatory rule (director decisions 7 to 9): the published one-decimal core change, core_g12_published."""
     pit = PointInTime(C.read_store(root))
     dd = decision_dates("1979-01-01", "2023-12-31")
     vals = {}
     for d in dd:
         ts = decision_ts(d)
         w = labor.w_at(pit, ts)["W"]
-        c = regime_c([prices.cpi_at(pit, ts)["core_g12"]], 3.0)[0]
+        c = regime_c([prices.cpi_at(pit, ts)["core_g12_published"]], 3.0)[0]
         vals[d] = w * (1 - c) if np.isfinite(w) and np.isfinite(c) else np.nan
     return pd.Series(vals)
 

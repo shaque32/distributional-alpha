@@ -19,7 +19,7 @@ decision: {months: [1, 4, 7, 10], time_et: "16:00", sample_start: null}
 target: {name: rx12, source: h15, horizon_months: 12, horizon_periods: 4}
 features:
   W: {winsor_sd: 3.0, min_history_quarters: 8}
-  C: {threshold_pct: 3.0}
+  C: {threshold_pct: 3.0, rounding: one_decimal}    # as C1 (director decision 8)
   cp: {fwd: [f1, f2, f3, f5], aux: [rx2, rx3]}
 regime_column: C
 predictors: [W_1mC]

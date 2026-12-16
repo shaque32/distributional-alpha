@@ -18,6 +18,7 @@ from src.features.pit import PointInTime
 
 D1, MED = "LE_D1_USUAL_WEEKLY_EARNINGS", "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
 PAYROLLS, UR = "CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"
+W_MOMENTS_INCLUDE_CURRENT_QUARTER = True     # the standardizing mean and SD include W_raw(Q) itself (read by src.run)
 
 
 def lagged(s: pd.Series, months: int) -> pd.Series:
@@ -44,7 +45,8 @@ def w_at(pit: PointInTime, ts: pd.Timestamp, winsor_sd: float = 3.0, min_history
     q = hist.index.max()
     out.update({"W_raw": float(hist.loc[q, "w_raw"]), "W_quarter": q, "med_wage_g4": float(hist.loc[q, "med_g4"])})
     if len(hist) >= min_history:
-        mu, sd = float(hist["w_raw"].mean()), float(hist["w_raw"].std(ddof=1))
+        ref = hist["w_raw"] if W_MOMENTS_INCLUDE_CURRENT_QUARTER else hist["w_raw"].drop(q)
+        mu, sd = float(ref.mean()), float(ref.std(ddof=1))
         if sd > 0:
             out["W"] = float(np.clip((out["W_raw"] - mu) / sd, -winsor_sd, winsor_sd))
     return out

@@ -332,6 +332,15 @@ def test_observed_publication_lag_replaces_a_shorter_lag_rule():
     assert frb_gsw.observed_lag_days(cut, df) is None
 
 
+def test_observed_publication_lag_never_stands_in_for_a_missing_lag_rule():
+    """Director decision 10 (audit R4): with no release date, catalog lag, calendar lag or labelled assumption the
+    resolver refuses, whatever lag one fetch observed."""
+    obs = pd.DataFrame({"obs_date": pd.to_datetime(["2020-01-02"]), "period_end": pd.to_datetime(["2020-01-02"])})
+    for olag in (0, 30, 365):
+        with pytest.raises(C.AvailabilityError):
+            C.Availability("D", release_time="00:00", observed_lag_days=olag).resolve(obs)
+
+
 def test_first_seen_floor_uses_publication_time_when_later_than_the_lag_rule():
     def obs(dates):
         d = pd.to_datetime(dates)
@@ -368,7 +377,7 @@ def test_gsw_backfilled_value_is_available_only_from_its_publication(tmp_path):
     assert np.isnan(world.curve.loc[d, "BETA3"])
     world.curve.loc[d, "BETA3"] = 0.0                                  # a value the Board adds later
     later = NOW + pd.Timedelta(days=3)
-    lm2 = "Mon, 16 Dec 2026 15:00:00 GMT"
+    lm2 = "Wed, 16 Dec 2026 15:00:00 GMT"
     store = get("FRB_GSW_NOMINAL_CURVE", root=root, fetcher=fetcher(_serve_gsw(tr, headers={"Last-Modified": lm2})),
                 now=later).ingest()
     row = store[(store["series_id"] == "GSW_BETA3") & (store["obs_date"] == d)]
