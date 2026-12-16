@@ -1,0 +1,10 @@
+$ uv run pytest -q -rs -o addopts=   # pyproject addopts is -q; overriding it keeps one -q so the summary line prints (with -q -q it is suppressed)
+# 2026-12-16T02:42:30Z  git HEAD 63e00a1 + uncommitted builder changes
+........................................................................ [ 36%]
+......................s.......s......................................... [ 73%]
+....................................................                     [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_known_answer.py:78: needs published textbook Newey-West, Hodrick (1992) and Clark-West (2007) reference values, sourced and verified in Wave 4
+SKIPPED [1] tests/test_leakage.py:72: per-source schema contracts are written with each ingestor in Wave 4
+194 passed, 2 skipped in 305.71s (0:05:05)
+# exit status: 0

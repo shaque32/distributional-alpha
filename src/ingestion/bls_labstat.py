@@ -427,13 +427,17 @@ class LabstatIngestor:
             return pd.Series(dtype="datetime64[ns]")
         cal = RC.parse_archive_index(self.raw.read(rf).decode("utf-8", errors="replace"), code, self.freq,
                                      self.s.get("release_skip_regex"))
-        ser = RC.calendar_series(cal, before=C.holdout_start(self.root))
+        hs = C.holdout_start(self.root)
+        ser = RC.calendar_series(cal, before=hs)          # fails closed on an unreadable date
+        # the stored page also lists releases dated in the holdout (titles and link dates, audit wave4_live_ingestion
+        # finding 6): nothing about them leaves this function, the counts below included
+        kept = cal[pd.to_datetime(cal["release_date"]) < hs] if len(cal) else cal
         self.report["release_calendar"] = {
             "raw": rf.path, "n_periods": int(len(ser)),
             "first_period": str(ser.index.min().date()) if len(ser) else None,
             "last_period": str(ser.index.max().date()) if len(ser) else None,
-            "n_period_from_text": int((cal["period_rule"] == "text").sum()) if len(cal) else 0,
-            "n_period_inferred": int((cal["period_rule"] == "inferred").sum()) if len(cal) else 0}
+            "n_period_from_text": int((kept["period_rule"] == "text").sum()) if len(kept) else 0,
+            "n_period_inferred": int((kept["period_rule"] == "inferred").sum()) if len(kept) else 0}
         return ser
 
     def availability(self, entry: dict) -> C.Availability:
@@ -562,7 +566,9 @@ class LabstatIngestor:
         rows = self.build_rows(entry)
         C.write_source(rows, self.catalog_id, self.root, store_file)
         self.report["store"] = C.store_record(self.catalog_id, self.root, store_file)   # director decision 11
-        self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report)
+        # a rebuild into another store file (a reproduction) writes its report beside that file and leaves the hashed
+        # report of the canonical store unchanged (audit wave4_live_ingestion finding 10)
+        self.raw.write_sidecar(self.catalog_id, "ingest_report.json", self.report, store_file=store_file)
         return rows
 
     def ingest(self, end_date: dt.date | None = None) -> pd.DataFrame:

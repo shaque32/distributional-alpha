@@ -23,6 +23,19 @@ the current value of the same quarter (director decision 12, first_print_status(
   the parser is used and the C1 gate fails closed.
 first_print_gate() is the C1 precondition src.run applies to the report; it recomputes the status from the counts.
 Snapshot revisions between our own ingests are recorded as observed_revision vintages either way.
+
+Documented revisions (director decision 16; audit wave4_live_ingestion findings 1, 2 and 4). A mismatch inside a
+revision window of sources.yaml (first_print_check.documented_revisions: from, through, release_key, quote) is labelled
+documented_revision only if the window's quote appears, whitespace-normalised, in a stored archived page that
+data/MANIFEST.csv lists for this source under archive_<release_key>, whose file name is exactly
+<release_key>.<extension> (a token match, never a substring of the path) and whose bytes match the MANIFEST sha256; the
+release key must name a release of this source (<code>_<MMDDYYYY>) dated after the window's last quarter. The report
+records every configured window as applied (with the page path and sha256 and the quote's sha256) or not.
+first_print_gate() does not trust the flags: it requires the report's windows to equal those of the current
+sources.yaml and re-verifies every flag (window containing the period, page, MANIFEST listing, sha256, quote); any flag
+it cannot verify fails the gate. The report also records first-print coverage (every quarter of the archive calendar
+from the decile history start, with a current value, must have a parsed archived first print); the gate requires full
+coverage and that the compared count equals the (quarter, series) pairs of those quarters.
 """
 from __future__ import annotations
 
@@ -30,6 +43,7 @@ import datetime as dt
 import html as html_lib
 import re
 from html.parser import HTMLParser
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -59,11 +73,184 @@ def first_print_status(compared: int, matched: int, min_compared: int, documente
     return "parse_suspect"
 
 
-def first_print_gate(fpc: dict | None) -> tuple[bool, str]:
+def _norm(text) -> str:
+    return re.sub(r"\s+", " ", str(text)).strip()
+
+
+WINDOW_FIELDS = ("from", "through", "release_key", "quote")
+
+
+def window_record(w: dict) -> dict:
+    """A documented_revisions entry of sources.yaml in the canonical form the ingest report repeats (dates as
+    YYYY-MM-DD, quote whitespace-normalised)."""
+    return {"from": str(pd.Timestamp(w["from"]).date()), "through": str(pd.Timestamp(w["through"]).date()),
+            "release_key": str(w.get("release_key") or "").strip(), "quote": _norm(w.get("quote") or "")}
+
+
+def configured_windows(fp_cfg: dict | None) -> list[dict]:
+    """The documented revision windows of a first_print_check setting, canonical form."""
+    return [window_record(w) for w in (fp_cfg or {}).get("documented_revisions") or []]
+
+
+def _window_key(w: dict) -> tuple:
+    return tuple(str(w.get(k, "")) for k in WINDOW_FIELDS)
+
+
+def _in_window(period, w: dict) -> bool:
+    return pd.Timestamp(w["from"]) <= pd.Timestamp(period) <= pd.Timestamp(w["through"])
+
+
+def release_key_problem(w: dict, code: str) -> str | None:
+    """None if the window can be documented by its release: release_key is <code>_<MMDDYYYY> for this source's release
+    code, dated after the end of the window's last quarter, the window is ordered and the quote is not empty;
+    otherwise the reason."""
+    key = w["release_key"]
+    m = re.fullmatch(re.escape(str(code)) + r"_(\d{2})(\d{2})(\d{4})", key)
+    if not m:
+        return f"release_key {key!r} is not {code}_<MMDDYYYY>"
+    try:
+        rd = pd.Timestamp(int(m[3]), int(m[1]), int(m[2]))
+    except ValueError:
+        return f"release_key {key!r} does not carry a valid date"
+    if pd.Timestamp(w["from"]) > pd.Timestamp(w["through"]):
+        return f"window {w['from']}..{w['through']} is empty"
+    if rd <= C.period_end(pd.Timestamp(w["through"]), "Q"):
+        return f"release {key} is dated before the end of the window {w['from']}..{w['through']}"
+    if not w["quote"]:
+        return "the window has no quote"
+    return None
+
+
+def page_names_release(path: str, key: str) -> bool:
+    """True iff a stored raw file is the archived page of release `key`: stored under the logical name
+    archive_<key>, and its file name, after the fetch-time prefix, is exactly <key>.<htm|html|txt> (a token match, not
+    a substring of the path)."""
+    p = Path(str(path))
+    _stamp, sep, base = p.name.partition("__")
+    stem, dot, ext = base.rpartition(".")
+    return (bool(key) and sep == "__" and dot == "." and stem == key and ext.lower() in ("htm", "html", "txt")
+            and p.parent.name == f"archive_{key}")
+
+
+def find_quote_page(raw: C.RawStore, w: dict, path: str | None = None) -> tuple[C.RawFile | None, str]:
+    """The stored page that documents window w (path None: the latest such page; else exactly `path`): listed in
+    data/MANIFEST.csv for this source, named by page_names_release(), bytes equal to the MANIFEST sha256 (RawStore.read
+    verifies), and holding the window's quote in its whitespace-normalised text. Returns (file, "") or (None, reason)."""
+    key = w["release_key"]
+    pages = [rf for rf in raw.versions(CATALOG_ID, f"archive_{key}") if page_names_release(rf.path, key)]
+    if path is not None:
+        pages = [rf for rf in pages if rf.path == path]
+        if not pages:
+            return None, f"{path} is not a MANIFEST-listed page of release {key} for {CATALOG_ID}"
+    if not pages:
+        return None, f"no MANIFEST-listed page of release {key} for {CATALOG_ID}"
+    reasons = []
+    for rf in reversed(pages):
+        try:
+            text = raw.read(rf).decode("utf-8", errors="replace")
+        except (OSError, C.IngestionError) as exc:
+            reasons.append(f"{rf.path}: {exc}")
+            continue
+        if w["quote"] in _norm(text):
+            return rf, ""
+        reasons.append(f"{rf.path}: quote not found")
+    return None, "; ".join(reasons)
+
+
+def verify_documented_revisions(fpc: dict, settings: dict | None = None, root=None) -> tuple[bool, str]:
+    """Audit wave4_live_ingestion finding 1: re-verify the documented-revision exemption of a report at run time,
+    from the current sources.yaml (settings: the source settings, default C.source_settings(CATALOG_ID)) and the
+    stored raw files under `root`. Fails closed on a report whose windows differ from the current ones, and on any
+    documented_revision flag without a current window containing its period and a verifiable documenting page."""
+    settings = settings if settings is not None else C.source_settings(CATALOG_ID)
+    code = settings.get("release_code", "wkyeng")
+    current = configured_windows(settings.get("first_print_check"))
+    recorded = fpc.get("documented_windows")
+    if not isinstance(recorded, list):
+        return False, "the report records no documented-revision windows (rebuild the source)"
+    try:
+        rec_keys = sorted(_window_key(window_record(w)) for w in recorded)
+    except (KeyError, TypeError, ValueError):
+        return False, "the report's documented-revision windows are malformed"
+    if rec_keys != sorted(_window_key(w) for w in current):
+        return False, "the report's documented-revision windows differ from the current sources.yaml (rebuild the source)"
+    raw = C.RawStore(root if root is not None else C.ROOT)
+    cache: dict = {}
+
+    def check(w: dict, page: str | None) -> tuple[C.RawFile | None, str]:
+        k = (_window_key(w), page)
+        if k not in cache:
+            bad = release_key_problem(w, code)
+            cache[k] = (None, bad) if bad else find_quote_page(raw, w, page) if page else (None, "no page named")
+        return cache[k]
+
+    by_key = {_window_key(window_record(w)): w for w in recorded}
+    applied = [w for w in recorded if w.get("applied")]
+    for w in applied:
+        rf, why = check(window_record(w), w.get("page"))
+        if rf is None:
+            return False, f"documented revision window {w.get('from')}..{w.get('through')} not verified: {why}"
+        if w.get("page_sha256") != rf.sha256:
+            return False, f"documented revision window {w.get('from')}..{w.get('through')}: recorded page sha256 " \
+                          f"differs from the MANIFEST"
+    flagged = [x for x in fpc.get("mismatched") or [] if x.get("documented_revision")]
+    for x in flagged:
+        try:
+            per = pd.Timestamp(x["period"])
+        except (KeyError, TypeError, ValueError):
+            return False, "a documented_revision flag has no readable period"
+        what = f"mismatch {x.get('period')} {x.get('series')}"
+        hits = [w for w in current if _in_window(per, w)]
+        if not hits:
+            return False, f"{what} is flagged documented_revision but no window of the current sources.yaml holds it"
+        page = x.get("documented_by")
+        if not page:
+            return False, f"{what} is flagged documented_revision but names no documenting page"
+        reasons, ok = [], None
+        for w in hits:
+            rf, why = check(w, page)
+            if rf is not None:
+                ok = (w, rf)
+                break
+            reasons.append(why)
+        if ok is None:
+            return False, f"{what}: documented revision not verified ({'; '.join(reasons)})"
+        rec = by_key.get(_window_key(ok[0]))
+        if not (rec and rec.get("applied") and rec.get("page") == page and rec.get("page_sha256") == ok[1].sha256):
+            return False, f"{what}: the report does not record its window as applied with this page and sha256"
+    return True, (f"{len(flagged)} documented_revision flag(s) re-verified against {len(applied)} window(s) of the "
+                  f"current sources.yaml (quote found in the MANIFEST-listed page, sha256 verified)")
+
+
+def coverage_problem(fpc: dict) -> str | None:
+    """Audit wave4_live_ingestion finding 4: None if every quarter of the archive calendar from the decile history start
+    that has a current value has a parsed archived first print and compared counts exactly those (quarter, series)
+    pairs; otherwise the reason."""
+    cov = fpc.get("coverage")
+    if not isinstance(cov, dict):
+        return "the report records no first-print coverage (rebuild the source)"
+    try:
+        n, ok, pairs = int(cov["quarters_expected"]), int(cov["quarters_with_parsed_first_print"]), \
+            int(cov["series_quarters_expected"])
+        missing = list(cov["missing"])
+    except (KeyError, TypeError, ValueError):
+        return "the report's first-print coverage record is incomplete"
+    if missing or n != ok or n == 0:
+        head = ", ".join(f"{m.get('period')} ({m.get('reason')})" for m in missing[:5])
+        return f"first prints cover {ok} of {n} calendar quarters; missing: {head or 'none listed'}"
+    if pairs != int(fpc.get("compared", -1)):
+        return f"compared {fpc.get('compared')} differs from the {pairs} (quarter, series) pairs the coverage expects"
+    return None
+
+
+def first_print_gate(fpc: dict | None, settings: dict | None = None, root=None) -> tuple[bool, str]:
     """C1 precondition "published values are not revised, or archive first prints" on an ingest report's
-    first_print_check (director decision 12). Passes only if every compared first print matched, or fewer than
-    MAX_MISMATCH_SHARE differ and each one is listed for hand review; the status is recomputed from the counts, so a
-    status string alone cannot pass. parse_suspect, unverified and anything inconsistent fail closed."""
+    first_print_check (director decisions 12 and 16). Passes only if every compared first print matched, or fewer than
+    MAX_MISMATCH_SHARE differ apart from verified documented revisions and each one is listed for hand review; the
+    status is recomputed from the counts, so a status string alone cannot pass; first-print coverage must be complete
+    (coverage_problem); and every documented_revision flag is re-verified from the current sources.yaml and the stored
+    pages under `root` (verify_documented_revisions), so a flag alone cannot pass either. parse_suspect, unverified and
+    anything inconsistent or unverifiable fail closed."""
     fpc = fpc or {}
     st = fpc.get("status", "unverified")
     try:
@@ -82,7 +269,14 @@ def first_print_gate(fpc: dict | None) -> tuple[bool, str]:
                       f"{MAX_MISMATCH_SHARE} or more)"
     if len(listed) != n - m or (n > m and not (fpc.get("hand_review") or {}).get("required")):
         return False, f"{n - m} mismatches but {len(listed)} listed for hand review"
-    return True, f"status {st}: {n} compared, {n - m} mismatches, each listed for hand review"
+    cov = coverage_problem(fpc)
+    if cov:
+        return False, f"status {st}: {cov}"
+    ok, why = verify_documented_revisions(fpc, settings, root)
+    if not ok:
+        return False, f"status {st}: {why}"
+    return True, f"status {st}: {n} compared, {n - m} mismatches, each listed for hand review; first prints cover " \
+                 f"every calendar quarter; {why}"
 
 
 class _Tables(HTMLParser):
@@ -258,41 +452,80 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
         return pd.DataFrame(recs, columns=["period", "release_date", "d1", "median", "raw", "sha", "fetched_at"])
 
     def documented_windows(self, cfg: dict, periods: list | None = None) -> list[dict]:
-        """Revision windows from sources.yaml (director decision 16), each verified against a stored archived page:
-        the quote must appear, whitespace-normalised, in a stored raw page whose path contains release_key.
-        A window that a mismatch falls in and that cannot be verified stops ingestion (fail closed); windows no
-        mismatch falls in are skipped."""
+        """Every revision window of sources.yaml (director decision 16), canonical form (window_record), with
+        applied True for each window that a mismatch period falls in (periods None: every window). An applied window
+        must be documented by its release (release_key_problem) and its quote found in the stored page of that release
+        (find_quote_page: MANIFEST-listed under archive_<release_key>, file name exactly the key, sha256 verified);
+        otherwise ingestion stops (fail closed). An applied window records the page path and sha256 and the quote's
+        sha256; windows no mismatch falls in are recorded with applied False and nothing rests on them."""
         out = []
-        norm = lambda t: re.sub(r"\s+", " ", t).strip()
-        for w in cfg.get("documented_revisions") or []:
-            lo, hi = pd.Timestamp(w["from"]), pd.Timestamp(w["through"])
-            if periods is not None and not any(lo <= pd.Timestamp(p) <= hi for p in periods):
-                continue            # no mismatch falls in this window, so nothing rests on it
-            key, quote = str(w["release_key"]), norm(str(w["quote"]))
-            pages = [rf for rf in self.raw.versions(self.catalog_id) if key in rf.path]
-            hit = next((rf.path for rf in pages
-                        if quote in norm(self.raw.read(rf).decode("utf-8", errors="replace"))), None)
-            if hit is None:
+        for w in configured_windows(cfg):
+            rec = dict(w, applied=False)
+            if periods is not None and not any(_in_window(p, w) for p in periods):
+                out.append(rec)
+                continue
+            bad = release_key_problem(w, self.s["release_code"])
+            rf, why = (None, bad) if bad else find_quote_page(self.raw, w)
+            if rf is None:
                 raise C.IngestionError(f"{self.catalog_id}: documented revision window {w['from']}..{w['through']} "
-                                       f"not verified: quote not found in a stored page matching {key}")
-            out.append({"from": pd.Timestamp(w["from"]), "through": pd.Timestamp(w["through"]), "page": hit})
+                                       f"not verified: {why}")
+            rec.update(applied=True, page=rf.path, page_sha256=rf.sha256,
+                       quote_sha256=C.sha256_bytes(w["quote"].encode("utf-8")))
+            out.append(rec)
         return out
+
+    def first_print_coverage(self, start: pd.Timestamp | None, fp: pd.DataFrame, cur: pd.DataFrame) -> dict:
+        """Audit wave4_live_ingestion finding 4, written on every rebuild: the quarters of the archive calendar (releases
+        before the holdout) from the decile history start through the last calendar quarter that have a current value,
+        and which of them lack a parsed archived first print (no release in the calendar, no stored page (PDF-only
+        release or failed fetch), or a page not parsed). first_print_gate requires an empty list."""
+        cal = self._calendar_frame()
+        periods = pd.DatetimeIndex(cal["period"]) if len(cal) else pd.DatetimeIndex([])
+        rec = {"decile_history_start": str(start.date()) if start is not None else None, "calendar_from": None,
+               "calendar_through": None, "quarters_expected": 0, "series_quarters_expected": 0,
+               "quarters_with_parsed_first_print": 0, "missing": []}
+        if start is None or not len(periods):
+            return rec
+        lo, hi = max(start, periods.min()), periods.max()
+        rec["calendar_from"], rec["calendar_through"] = str(lo.date()), str(hi.date())
+        rel = dict(zip(periods, pd.to_datetime(cal["release_date"])))
+        stored = set(pd.DatetimeIndex(fp["period"])) if len(fp) else set()
+        parsed = set(pd.DatetimeIndex(fp.dropna(subset=["d1", "median"])["period"])) if len(fp) else set()
+        names = [c for c in (D1, MED) if c in cur.columns]
+        for q in cur.index:
+            if not lo <= q <= hi:
+                continue
+            k = int(sum(np.isfinite(cur.loc[q, c]) for c in names))
+            if not k:
+                continue
+            rec["quarters_expected"] += 1
+            rec["series_quarters_expected"] += k
+            if q in parsed:
+                rec["quarters_with_parsed_first_print"] += 1
+                continue
+            reason = ("no release listed in the archive calendar" if q not in rel else
+                      "page not parsed" if q in stored else "no stored archived page (PDF-only release or fetch error)")
+            rec["missing"].append({"period": str(q.date()),
+                                   "release_date": str(rel[q].date()) if q in rel else None, "reason": reason})
+        return rec
 
     def extra_versions(self, resolved, entry):
         cfg = self.s.get("first_print_check") or {}
-        fp = self.first_prints(self.decile_start(resolved)) if cfg.get("enabled") else pd.DataFrame()
+        start = self.decile_start(resolved)
+        fp = self.first_prints(start) if cfg.get("enabled") else pd.DataFrame()
         need = int(cfg.get("min_compared_for_confirmation", 10))
         status = {"status": "unverified", "pages_parsed": 0, "compared": 0, "matched": 0, "mismatched": [],
                   "min_compared": need, "max_mismatch_share": MAX_MISMATCH_SHARE}
         if fp.empty:
             self.report["first_print_check"] = status
             return []
+        current = self.value_versions(resolved)[-1][2]
+        cur = current.pivot_table(index="obs_date", columns="series_id", values="value", aggfunc="last")
+        status["coverage"] = self.first_print_coverage(start, fp, cur)
         status["pages_stored"] = int(len(fp))
         status["pages_unparsed"] = sorted(fp.loc[fp["d1"].isna() | fp["median"].isna(), "raw"].astype(str))
         fp = fp.dropna(subset=["d1", "median"])
         status["pages_parsed"] = int(len(fp))
-        current = self.value_versions(resolved)[-1][2]
-        cur = current.pivot_table(index="obs_date", columns="series_id", values="value", aggfunc="last")
         rows = []
         for r in fp.itertuples(index=False):
             if r.period not in cur.index:
@@ -314,11 +547,13 @@ class BlsCpsEarningsIngestor(LabstatIngestor):
                                  "release_time_et", self.s["defaults"].get("release_time_et", "10:00"))),
                              "available_at_rule": "archived_first_print"})
         windows = self.documented_windows(cfg, [x["period"] for x in status["mismatched"]])
+        status["documented_windows"] = windows
         for x in status["mismatched"]:
-            w = next((w for w in windows if w["from"] <= pd.Timestamp(x["period"]) <= w["through"]), None)
+            w = next((w for w in windows if w["applied"] and _in_window(x["period"], w)), None)
             x["documented_revision"] = bool(w)
             if w:
                 x["documented_by"] = w["page"]
+                x["documented_window"] = {k: w[k] for k in ("from", "through", "release_key")}
         n, m = status["compared"], status["matched"]
         d = sum(1 for x in status["mismatched"] if x["documented_revision"])
         status["documented_revisions"] = d

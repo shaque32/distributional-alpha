@@ -20,7 +20,9 @@ Exploratory configs record the same statuses and continue.
 Experiment body (builder, Wave 4), run_experiment():
   1. load the frozen card, the store and (C2) the frozen mapping; refuse holdout observations;
   2. build every feature through src.asof.as_of at each decision date (src/features/design.py);
-  3. preconditions (C1: decile history start and revision status, and the MDE of step 4; C2: CE tables with
+  3. preconditions (C1: decile history start and revision status, the first-print gate re-verifying every
+     documented-revision flag from the current sources.yaml and the MANIFEST-listed pages and requiring full
+     first-print coverage, and the MDE of step 4; C2: CE tables with
      documented release dates give at least ten non-overlapping origins, else the test is downgraded to exploratory
      and stops here); each card precondition is pass, fail or unverified -> preconditions.json; the readings of the
      card that no recorded decision covers (config `interpretations`) and the run's limitations go into metrics.json;
@@ -37,7 +39,9 @@ Experiment body (builder, Wave 4), run_experiment():
      threshold clause marked pass or fail -> metrics.json, predictions.parquet, features.parquet, log.txt.
 
 Reproduction: python -m src.run --reproduce <experiment id | hypothesis id> [--fetch] rebuilds the store from the raw
-files in data/MANIFEST.csv (sha256 verified; --fetch re-downloads first), reruns each matching config into
+files in data/MANIFEST.csv (sha256 verified; --fetch re-downloads first) into its own store file, whose ingest reports
+are written beside it (the canonical, hashed reports are left unchanged and the run checks them against the rebuilt
+rows; audit wave4_live_ingestion finding 10), reruns each matching config into
 experiments/<id>/reproductions/<timestamp>/ without counting a trial (it refuses configs whose hash has no counted
 run), and compares coefficient, standard error, OOS R-squared and Clark-West p with the recorded run.
 """
@@ -129,6 +133,20 @@ def report_store_match(rep: dict, store: pd.DataFrame) -> dict:
             "store_source_rows_sha256": got, "recorded_store_path": rep["store"].get("path"),
             **({} if got == want else {"reason": "the ingest report was written for other store rows than the run "
                                                  "reads; rebuild the source"})}
+
+
+def first_print_rows_match(fpc: dict, store: pd.DataFrame) -> dict:
+    """Cross-check of the first-print counts against the store rows the run reads (audit wave4_live_ingestion finding
+    1, optional part): with status revisions_found_first_prints_archived every compared first print is stored once as
+    an archived_first_print row of the deciles source; with any other status none is."""
+    fpc = fpc or {}
+    rows = store.loc[store["source"] == DECILE_SOURCE] if len(store) else store
+    got = int((rows["available_at_rule"] == "archived_first_print").sum()) if len(rows) else 0
+    want = int(fpc.get("compared", 0) or 0) if fpc.get("status") == "revisions_found_first_prints_archived" else 0
+    out = {"status": "pass" if got == want else "fail", "archived_first_print_rows": got, "expected": want}
+    if got != want:
+        out["reason"] = "the store's archived first-print rows do not match the report's compared count"
+    return out
 
 
 def preflight(cfg: dict, root: Path = ROOT) -> list[str]:
@@ -466,7 +484,9 @@ def prepare(cfg: dict, root: Path = ROOT, store: pd.DataFrame | None = None) -> 
              sample.index.max().date(), len(sample), len(dropped))
     m["interpretations"] = interpretation_record(cfg, sample)
     m["availability"] = availability_summary(store, cfg)
-    m["limitations"] = limitations(m["availability"])
+    rep_p = root / DECILE_REPORT
+    fpc = (json.loads(rep_p.read_text()).get("first_print_check") or {}) if rep_p.is_file() else {}
+    m["limitations"] = limitations(m["availability"], store, cfg, fpc)
 
     # 3. preconditions from data (no target) ------------------------------------------------------------------------
     real = realizable(pit, sample.index, cfg, hs)
@@ -746,21 +766,28 @@ def preconditions(cfg: dict, sample: pd.DataFrame, real: pd.Series, pit, root: P
     kinds = cfg.get("preconditions", {}).get("checks", [])
     if "decile_history_and_revisions" in kinds:
         from src.features.labor import D1, MED
-        from src.ingestion.bls_cps_earnings import first_print_gate
+        from src.ingestion.bls_cps_earnings import configured_windows, first_print_gate
+        from src.ingestion.common import source_settings
         starts = {s: (pit.rows(s)["obs_date"].min() if pit.has(s) else None) for s in (D1, MED)}
         rep_p = root / DECILE_REPORT
         rep = json.loads(rep_p.read_text()) if rep_p.exists() else {}
         fpc = rep.get("first_print_check", {})
         revs = int(sum((pit.rows(s)["available_at_rule"] == "observed_revision").sum() for s in (D1, MED)
                        if pit.has(s)))
-        gate_ok, gate_why = first_print_gate(fpc)       # director decision 12
+        # director decisions 12 and 16: the gate re-verifies every documented-revision flag from the current
+        # sources.yaml and the MANIFEST-listed pages under root (audit wave4_live_ingestion finding 1)
+        settings = source_settings(DECILE_SOURCE)
+        gate_ok, gate_why = first_print_gate(fpc, settings, root)
         store_chk = report_store_match(rep, pit.store) if rep else {"status": "fail", "reason": "no ingest report"}
+        rows_chk = first_print_rows_match(fpc, pit.store)
         checks["decile_history_start"] = {"status": "pass" if all(starts.values()) else "fail",
                                           "history_start": starts, "resolved_ids": rep.get("resolved_series")}
         checks[FIRST_PRINT_CHECK] = {
-            "status": "pass" if gate_ok and store_chk["status"] == "pass" else "unverified",
-            "gate": gate_why, "report_store_match": store_chk, "first_print_check": fpc,
-            "snapshot_revisions_observed": revs,
+            "status": "pass" if gate_ok and store_chk["status"] == "pass" and rows_chk["status"] == "pass"
+            else "unverified",
+            "gate": gate_why, "report_store_match": store_chk, "store_first_print_rows": rows_chk,
+            "documented_windows_current_sources_yaml": configured_windows(settings.get("first_print_check")),
+            "first_print_check": fpc, "snapshot_revisions_observed": revs,
             "ingest_report": str(rep_p.relative_to(root)) if rep_p.exists() else None,
             "ingest_report_sha256": _sha_file(rep_p) if rep_p.exists() else None}
     if "ce_documented_origins" in kinds:
@@ -1134,11 +1161,13 @@ def availability_summary(store: pd.DataFrame, cfg) -> dict:
     return out
 
 
-def limitations(avail: dict) -> list[dict]:
+def limitations(avail: dict, store: pd.DataFrame | None = None, cfg: dict | None = None,
+                fpc: dict | None = None) -> list[dict]:
     """Run-level limitations derived from the store (written into every metrics.json, so a model card cannot omit
     them): series whose revised values enter at the latest revision with first-release availability (sources.yaml
-    vintage_limitation), and series whose store rows carry vintage_mode latest_only (from the rows themselves,
-    director decision 14)."""
+    vintage_limitation), series whose store rows carry vintage_mode latest_only (from the rows themselves,
+    director decision 14), and, for a config that uses a decile-derived column, the decile quarters whose archived
+    first print is followed by a revised value that enters only at the ingest time (decile_revision_limitations)."""
     out = []
     for sid, a in sorted(avail.items()):
         if a.get("revised_values_at_latest_vintage"):
@@ -1148,6 +1177,67 @@ def limitations(avail: dict) -> list[dict]:
             out.append({"series": sid, "source": a.get("source"), "kind": "latest_only_vintage",
                         "limitation": "store rows carry vintage_mode latest_only: values enter at the vintage of the "
                                       "fetch, with no archive of earlier vintages"})
+    if store is not None and cfg is not None:
+        out += decile_revision_limitations(store, cfg, fpc)
+    return out
+
+
+DECILE_COLUMNS = ("W", "W_1mC", "med_wage_g4")        # features computed from the first decile and the median
+FIRST_PRINT_THEN_REVISED = "first_print_then_revised_at_ingest_time"
+
+
+def decile_revision_limitations(store: pd.DataFrame, cfg: dict, fpc: dict | None = None) -> list[dict]:
+    """Audit wave4_live_ingestion finding 3 (director decision 16), computed from the store rows and the ingest report:
+    for each decile series, the quarters stored as an archived first print (available at its release date) followed
+    by a revised value with available_at_rule observed_revision (available only from the ingest time). The revised
+    values are not backdated to the release that documents the revision (current values may fold in later revisions,
+    so backdating could add look-ahead); so at every decision date before the ingest time those quarters enter at the
+    first print, on the pre-revision basis, while later quarters are on the revised basis. For each applied
+    documented-revision window, the quarters whose year-earlier quarter lies in the window and which lie after it are
+    listed: W_raw and med_wage_g4 there are four-quarter log changes across the two bases. Only for a config whose
+    predictors or baseline use a decile-derived column (DECILE_COLUMNS)."""
+    from src.features.labor import D1, MED
+    uses = [c for c in list(cfg.get("predictors") or []) + list(cfg.get("baseline") or []) if c in DECILE_COLUMNS]
+    if not uses or store is None or not len(store):
+        return []
+    windows = [w for w in (fpc or {}).get("documented_windows") or [] if w.get("applied")]
+    out = []
+    for sid in (D1, MED):
+        r = store.loc[(store["source"] == DECILE_SOURCE) & (store["series_id"] == sid)]
+        fp = r.loc[r["available_at_rule"] == "archived_first_print"]
+        rev = r.loc[r["available_at_rule"] == "observed_revision"]
+        qs = sorted(set(pd.to_datetime(fp["obs_date"])) & set(pd.to_datetime(rev["obs_date"])))
+        if not qs:
+            continue
+        fpq = fp.loc[pd.to_datetime(fp["obs_date"]).isin(qs), "available_at"]
+        rvq = rev.loc[pd.to_datetime(rev["obs_date"]).isin(qs), "available_at"]
+        stored_q = set(pd.to_datetime(r["obs_date"]))
+        wins, mixed = [], []
+        for w in windows:
+            lo, hi = pd.Timestamp(w["from"]), pd.Timestamp(w["through"])
+            if not any(lo <= q <= hi for q in qs):
+                continue
+            wins.append({k: w.get(k) for k in ("from", "through", "release_key", "quote", "page", "page_sha256")})
+            mixed += [q for q in sorted(stored_q) if q > hi and lo <= q - pd.DateOffset(months=12) <= hi]
+        mixed = sorted(set(mixed))
+        d = lambda t: str(pd.Timestamp(t).date())
+        text = (f"{sid}: {len(qs)} quarters from {d(qs[0])} to {d(qs[-1])} enter as the archived first print from its "
+                f"release date (available_at {pd.Timestamp(fpq.min())} to {pd.Timestamp(fpq.max())}) and as the "
+                f"current, revised value only from {pd.Timestamp(rvq.min())} (the ingest time, rule observed_revision). ")
+        for w in wins:
+            text += (f"The revision is documented by the archived release {w['release_key']} for {w['from']} to "
+                     f"{w['through']}: \"{w['quote']}\" The current values are not backdated to that release, since "
+                     f"they may include later revisions (look-ahead). ")
+        if mixed:
+            text += (f"At every decision date before the ingest time the quarters {', '.join(d(q) for q in mixed)} are "
+                     f"on the revised basis while their year-earlier quarters are first prints on the pre-revision "
+                     f"basis, so {', '.join(uses)} for those quarters mix the two bases.")
+        out.append({"series": sid, "source": [DECILE_SOURCE], "kind": FIRST_PRINT_THEN_REVISED, "columns": uses,
+                    "quarters": [d(q) for q in qs],
+                    "first_print_available_at": [pd.Timestamp(fpq.min()), pd.Timestamp(fpq.max())],
+                    "revised_value_available_at": [pd.Timestamp(rvq.min()), pd.Timestamp(rvq.max())],
+                    "documented_windows": wins, "mixed_basis_quarters": [d(q) for q in mixed],
+                    "limitation": text.strip()})
     return out
 
 

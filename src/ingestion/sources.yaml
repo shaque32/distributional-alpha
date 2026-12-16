@@ -115,8 +115,11 @@ BLS_CPS_WEEKLY_EARNINGS_DECILES:
     max_pages: 200
     # Director decision 16: revisions documented in an archived release. Mismatches whose period falls in a window are
     # labelled documented_revision and do not count toward the parse-error share; they stay listed for hand review,
-    # and the quote must appear (whitespace-normalised) in a stored archived page whose name contains release_key,
-    # or ingestion fails closed.
+    # and the quote must appear (whitespace-normalised) in the stored archived page of release_key (MANIFEST-listed
+    # under archive_<release_key>, file name exactly <release_key>.<ext>, sha256 verified; release_key is
+    # <release_code>_<MMDDYYYY>, dated after the window), or ingestion fails closed. The ingest report repeats these
+    # windows; the C1 gate refuses a report whose windows differ from the ones here and re-verifies every flag
+    # (audit wave4_live_ingestion finding 1).
     documented_revisions:
       - from: "2000-01-01"
         through: "2002-10-01"

@@ -76,7 +76,15 @@ def test_card_precondition_rules():
         R.card_precondition_status({"preconditions": {"card_map": [{"card_index": 5, "checks": ["a"]}]}}, card, {})
 
 
-def test_confirmatory_configs_map_every_card_precondition_and_record_interpretations():
+def _cards_root(tmp_path):
+    """A root with the frozen cards and mappings only (no data): preflight's config checks without the live store or
+    ingest report (audit wave4_live_ingestion finding 9)."""
+    shutil.copytree(REPO / "hypotheses", tmp_path / "hypotheses")
+    return tmp_path
+
+
+def test_confirmatory_configs_map_every_card_precondition_and_record_interpretations(tmp_path):
+    root = _cards_root(tmp_path)
     for name, card_id in CARDS.items():
         cfg = _cfg(name)
         card = yaml.safe_load((REPO / "hypotheses" / "frozen" / f"{card_id}.yaml").read_text())
@@ -85,12 +93,12 @@ def test_confirmatory_configs_map_every_card_precondition_and_record_interpretat
             "every card precondition is mapped with a matching text hash"
         assert set(R.REQUIRED_INTERPRETATIONS) <= set(cfg["interpretations"])
         assert cfg["preconditions"]["on_unverified"] == "refuse"
-        assert R.preflight(cfg, REPO) == [] or all("input missing" in p or "frozen mapping" in p
-                                                   for p in R.preflight(cfg, REPO))
+        assert R.preflight(cfg, root) == [] or all("input missing" in p or "frozen mapping" in p
+                                                   for p in R.preflight(cfg, root))
         for drop in ("interpretations", "preconditions"):
             c2 = dict(cfg)
             c2[drop] = {} if drop == "interpretations" else {"checks": cfg["preconditions"]["checks"]}
-            assert any("interpretations" in p or "card_map" in p for p in R.preflight(c2, REPO))
+            assert any("interpretations" in p or "card_map" in p for p in R.preflight(c2, root))
     for name in ("C1x_h15", "C2x_residual_core"):
         cfg = _cfg(name)
         assert cfg["confirmatory"] is False and cfg["preconditions"]["on_unverified"] == "record"
@@ -119,17 +127,18 @@ def test_interpretations_are_checked_against_settings_and_count_the_c_rounding_b
         R.interpretation_record(bad, feats)
 
 
-def test_preflight_refuses_a_confirmatory_config_without_one_decimal_rounding():
+def test_preflight_refuses_a_confirmatory_config_without_one_decimal_rounding(tmp_path):
     """Director decision 8 (audit R2): a confirmatory config must name features.C.rounding: one_decimal."""
+    root = _cards_root(tmp_path)
     for name in ("C1", "C2"):
-        assert not [p for p in R.preflight(_cfg(name), REPO) if "rounding" in p]
+        assert not [p for p in R.preflight(_cfg(name), root) if "rounding" in p]
         for value in (None, "none", "two_decimals"):
             cfg = _cfg(name)
             if value is None:
                 del cfg["features"]["C"]["rounding"]
             else:
                 cfg["features"]["C"]["rounding"] = value
-            assert any("features.C.rounding: one_decimal" in p for p in R.preflight(cfg, REPO)), (name, value)
+            assert any("features.C.rounding: one_decimal" in p for p in R.preflight(cfg, root)), (name, value)
     for name in ("C1x_h15", "C2x_residual_core"):                   # exploratory variants use the same rule
         assert _cfg(name)["features"]["C"]["rounding"] == "one_decimal"
 
@@ -161,15 +170,24 @@ def test_first_print_gate_rule():
     assert E.first_print_status(100, 50, 10) == "parse_suspect"      # passed under the earlier half-match rule
 
     def rep(n, m, listed=None, review=True, **kw):
+        # as the ingestor writes it: with complete first-print coverage (n series-quarters) and the windows of the
+        # current sources.yaml, none applied (audit wave4_live_ingestion findings 1 and 4)
         out = {"status": E.first_print_status(n, m, 10), "compared": n, "matched": m, "min_compared": 10,
                "mismatched": [{"period": str(i)} for i in range(n - m if listed is None else listed)],
-               "hand_review": {"required": review and n > m}}
+               "hand_review": {"required": review and n > m},
+               "coverage": {"quarters_expected": n // 2, "quarters_with_parsed_first_print": n // 2,
+                            "series_quarters_expected": n, "missing": []},
+               "documented_windows": [dict(w, applied=False) for w in E.configured_windows(
+                   C.source_settings(E.CATALOG_ID)["first_print_check"])]}
         out.update(kw)
         return out
     assert E.first_print_gate(rep(100, 100))[0] and E.first_print_gate(rep(100, 91))[0]
+    gap = {"quarters_expected": 50, "quarters_with_parsed_first_print": 49, "series_quarters_expected": 100,
+           "missing": [{"period": "2010-01-01", "reason": "no stored archived page"}]}
     for bad in (rep(100, 90), rep(100, 91, listed=8), rep(100, 91, review=False), rep(9, 9),
                 rep(100, 50, status="revisions_found_first_prints_archived"), {"status": "confirmed_not_revised"},
-                {}, None):
+                {}, None, rep(100, 100, coverage=None), rep(100, 100, coverage=gap),
+                rep(100, 100, documented_windows=None), rep(100, 100, documented_windows=[])):
         assert E.first_print_gate(bad)[0] is False, bad
     assert "parse_suspect" in E.first_print_gate(rep(100, 90))[1]
 
@@ -201,7 +219,13 @@ def test_first_print_gate_on_the_ingest_report(synthetic_world, tmp_path):
     k = -(-n // 10)                                                  # ten percent or more: parse_suspect
     _set_first_print_counts(sub, k - 1)
     chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
-    assert chk["status"] == "pass", chk["gate"]
+    edited = json.loads((sub / R.DECILE_REPORT).read_text())["first_print_check"]
+    assert E.first_print_gate(edited, root=sub)[0], chk["gate"]       # under ten percent: the gate rule passes
+    # but the edited counts claim archived first prints that the store rows do not carry (audit wave4_live_ingestion
+    # finding 1, cross-check of the counts against the hashed store rows), so the precondition is not met
+    rows = chk["store_first_print_rows"]
+    assert rows["status"] == "fail" and rows["expected"] == n and rows["archived_first_print_rows"] == 0
+    assert chk["status"] == "unverified"
     _set_first_print_counts(sub, k)
     chk = R.preconditions(cfg, pd.DataFrame(), pd.Series(dtype=bool), pit, sub)["checks"][R.FIRST_PRINT_CHECK]
     assert chk["status"] == "unverified" and "parse_suspect" in chk["gate"]
