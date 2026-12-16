@@ -110,7 +110,7 @@ Trading-viability list: empty. No hypothesis reached a backtest.
 
 - The answer covers the ten designs, the free national series and the claim levels Round 2 allowed. Credit and equity prices remain untestable without a licensed price source, and cross-sectional designs were not tried.
 - Power depends on each card's plausible effect, a judgement. A true effect at or above a test's MDE would have been detected with at least the target power; `R2-fiscal_inflation-02` has no MDE on the grid.
-- The design builder read the whole store file into memory, curve rows included, and then selected only non-target series by id; no curve or return value entered any computation (code audit, finding 10).
+- The design builder read the whole store file into memory, curve rows included, and then selected only non-target series by id; no curve or return value entered any computation (code audit, last finding).
 - The simulation omits the full-baseline clause and the Stambaugh correlation, uses Gaussian shocks, ignores holidays in business-day dates, and measures spanning on the available non-target terms.
 - Open design issues the adversaries and auditor raised, for any future test of these cards: the base-year term in targets built as changes in twelve-month inflation; delinquency missing from the credit core baseline; roll-down not netted from Stage B returns; the rates cards' last target publishing after the holdout start; the lagged-outcome spanning rule (R3-8); the ten-year first-origin rule (R3-2); and a month-end date error in the design builder, corrected after the runs with negligible effect (R3-8).
 
