@@ -1,0 +1,2183 @@
+{
+  "experiment_id": "C1x_h15",
+  "hypothesis_id": "H-rates_front_end-01",
+  "confirmatory": false,
+  "status": "completed",
+  "trial_number": 3,
+  "config_sha256": "6669b124734e0e11cd261698e75d122cab8645757ce20feb24e0834419d94ceb",
+  "frozen_card": {
+    "path": "hypotheses/frozen/H-rates_front_end-01.yaml",
+    "sha256": "b85461baf8477f4c232015436987f52eea4ca642c8c489e001b0de7a478ccdd6"
+  },
+  "mapping": null,
+  "interpretations": {
+    "declared": {},
+    "facts": {
+      "code_constants": {
+        "hodrick_1b_dependent_variable": "r1q",
+        "hodrick_1b_null_resid": "demean",
+        "ivx_dependent_variable": "r1q",
+        "ivx_controls": [],
+        "stambaugh_dependent_variable": "rx12",
+        "stambaugh_controls": [],
+        "w_moments_include_current_quarter": true,
+        "target_curve_row_tolerance_days": 5,
+        "lag_rx12_curve_row_tolerance_days": 10
+      },
+      "c_rule_rounding_applied": "one_decimal",
+      "c_rule_dates_classified_differently_unrounded_vs_one_decimal": 0,
+      "c_rule_dates_with_core_change": 84
+    },
+    "note": "readings not covered by a recorded decision (audit/wave4_pipeline.md finding 7 and related findings), recorded before any target data load; changing one after target data are loaded is a new trial"
+  },
+  "availability": {
+    "CES_TOTAL_NONFARM_SA": {
+      "rules": {
+        "lag:max_observed_release_lag": 661,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CES_PAYROLLS"
+      ],
+      "source_series_id": [
+        "CES0000000001"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "Revised series (monthly revisions and annual benchmarks) entered at the latest revision with first-release availability dates (no first-print archive is cleared). The baseline payroll term therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias the baseline toward hindsight, which would make C1 and C2 harder to pass."
+    },
+    "CE_ELECTRICITY_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUELECTRICLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_ELECTRICITY_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUELECTRICLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_FOOD_HOME_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUFOODHOMELB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_FOOD_HOME_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUFOODHOMELB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_FUEL_OIL_OTHER_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUOTHRFUELLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_FUEL_OIL_OTHER_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUOTHRFUELLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_GASOLINE_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUGASOILLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_GASOLINE_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUGASOILLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_NATURAL_GAS_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUNATRLGASLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_NATURAL_GAS_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUNATRLGASLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_RENTED_DWELLINGS_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXURNTDWELLLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_RENTED_DWELLINGS_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXURNTDWELLLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_TOTAL_Q1": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUTOTALEXPLB0102M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CE_TOTAL_Q5": {
+      "rules": {
+        "lag:max_observed_release_lag": 11,
+        "release_calendar": 29
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CE_QUINTILE_SHARES"
+      ],
+      "source_series_id": [
+        "CXUTOTALEXPLB0106M"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_ALL": {
+      "rules": {
+        "lag:max_observed_release_lag": 973,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SA0"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_CORE": {
+      "rules": {
+        "lag:max_observed_release_lag": 445,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SA0L1E"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_ENERGY": {
+      "rules": {
+        "lag:max_observed_release_lag": 445,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SA0E"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_FOOD_HOME": {
+      "rules": {
+        "lag:max_observed_release_lag": 565,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SAF11"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_HH_ENERGY": {
+      "rules": {
+        "lag:max_observed_release_lag": 325,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SAH21"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_LESS_FOOD_SHELTER_ENERGY": {
+      "rules": {
+        "lag:max_observed_release_lag": 325,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SA0L12E"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_MOTOR_FUEL": {
+      "rules": {
+        "lag:max_observed_release_lag": 558,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SETB"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPI_U_NSA_RENT_PRIMARY": {
+      "rules": {
+        "lag:max_observed_release_lag": 689,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPI"
+      ],
+      "source_series_id": [
+        "CUUR0000SEHA"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "CPS_UNEMPLOYMENT_RATE_SA": {
+      "rules": {
+        "lag:max_observed_release_lag": 553,
+        "release_calendar": 359
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPS_UNEMPLOYMENT"
+      ],
+      "source_series_id": [
+        "LNS14000000"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "Seasonally adjusted series whose history is revised (annual seasonal-factor revisions) entered at the latest revision with first-release availability dates (no first-print archive is cleared). The baseline unemployment term therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias the baseline toward hindsight, which would make C1 and C2 harder to pass."
+    },
+    "GSW_BETA0": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15602
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:BETA0"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_BETA1": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15602
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:BETA1"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_BETA2": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15602
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:BETA2"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_BETA3": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15602
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:BETA3"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY01": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY01"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY02": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY02"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY03": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY03"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY04": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY04"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY05": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY05"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY06": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY06"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY07": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15601
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY07"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY08": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 13065
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY08"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY09": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 13065
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY09"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_SVENY10": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 13065
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:SVENY10"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_TAU1": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15602
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:TAU1"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "GSW_TAU2": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 10982
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "source_series_id": [
+        "feds200628:TAU2"
+      ],
+      "revised_values_at_latest_vintage": true,
+      "vintage_limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    "H15_CMT_1Y": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15485
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_H15"
+      ],
+      "source_series_id": [
+        "RIFLGFCY01_N.B"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "H15_CMT_2Y": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 11893
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_H15"
+      ],
+      "source_series_id": [
+        "RIFLGFCY02_N.B"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "H15_CMT_3M": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 10583
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_H15"
+      ],
+      "source_series_id": [
+        "RIFLGFCM03_N.B"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "H15_CMT_3Y": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15485
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_H15"
+      ],
+      "source_series_id": [
+        "RIFLGFCY03_N.B"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "H15_CMT_5Y": {
+      "rules": {
+        "lag:assumed_max_release_lag_days": 15485
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "FRB_H15"
+      ],
+      "source_series_id": [
+        "RIFLGFCY05_N.B"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "LE_D1_USUAL_WEEKLY_EARNINGS": {
+      "rules": {
+        "archived_first_print": 95,
+        "lag:max_observed_release_lag": 1,
+        "observed_revision": 8
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+      ],
+      "source_series_id": [
+        "LEU0252911200"
+      ],
+      "revised_values_at_latest_vintage": false
+    },
+    "LE_MEDIAN_USUAL_WEEKLY_EARNINGS": {
+      "rules": {
+        "archived_first_print": 95,
+        "lag:max_observed_release_lag": 69,
+        "observed_revision": 11,
+        "release_calendar": 16
+      },
+      "vintage_mode": [
+        "snapshot+reconstructed"
+      ],
+      "source": [
+        "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+      ],
+      "source_series_id": [
+        "LEU0252881500"
+      ],
+      "revised_values_at_latest_vintage": false
+    }
+  },
+  "limitations": [
+    {
+      "series": "CES_TOTAL_NONFARM_SA",
+      "source": [
+        "BLS_CES_PAYROLLS"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "Revised series (monthly revisions and annual benchmarks) entered at the latest revision with first-release availability dates (no first-print archive is cleared). The baseline payroll term therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias the baseline toward hindsight, which would make C1 and C2 harder to pass."
+    },
+    {
+      "series": "CPS_UNEMPLOYMENT_RATE_SA",
+      "source": [
+        "BLS_CPS_UNEMPLOYMENT"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "Seasonally adjusted series whose history is revised (annual seasonal-factor revisions) entered at the latest revision with first-release availability dates (no first-print archive is cleared). The baseline unemployment term therefore carries revision information that was not available at the decision date. Assumed, not shown, to bias the baseline toward hindsight, which would make C1 and C2 harder to pass."
+    },
+    {
+      "series": "GSW_BETA0",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_BETA1",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_BETA2",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_BETA3",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY01",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY02",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY03",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY04",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY05",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY06",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY07",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY08",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY09",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_SVENY10",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_TAU1",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "GSW_TAU2",
+      "source": [
+        "FRB_GSW_NOMINAL_CURVE"
+      ],
+      "kind": "revised_series_at_latest_vintage",
+      "limitation": "The Board re-fits and republishes the whole curve history without a vintage archive, so features use the latest fit. Past decision-date curves may differ slightly from what was visible then (director decision 15)."
+    },
+    {
+      "series": "LE_D1_USUAL_WEEKLY_EARNINGS",
+      "source": [
+        "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+      ],
+      "kind": "first_print_then_revised_at_ingest_time",
+      "columns": [
+        "W_1mC",
+        "med_wage_g4"
+      ],
+      "quarters": [
+        "2000-01-01",
+        "2000-04-01",
+        "2000-07-01",
+        "2000-10-01",
+        "2001-07-01",
+        "2002-04-01",
+        "2002-07-01",
+        "2002-10-01"
+      ],
+      "first_print_available_at": [
+        "2000-04-19T10:00:00",
+        "2003-01-17T10:00:00"
+      ],
+      "revised_value_available_at": [
+        "2026-12-16T01:08:54.677354",
+        "2026-12-16T01:08:54.677354"
+      ],
+      "documented_windows": [
+        {
+          "from": "2000-01-01",
+          "through": "2002-10-01",
+          "release_key": "wkyeng_04172003",
+          "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.",
+          "page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+          "page_sha256": "46456a27bf5eeb396e2e62f59a5cc29e8ef0f2b37e30335a348602a0006e1558"
+        }
+      ],
+      "mixed_basis_quarters": [
+        "2003-01-01",
+        "2003-04-01",
+        "2003-07-01",
+        "2003-10-01"
+      ],
+      "limitation": "LE_D1_USUAL_WEEKLY_EARNINGS: 8 quarters from 2000-01-01 to 2002-10-01 enter as the archived first print from its release date (available_at 2000-04-19 10:00:00 to 2003-01-17 10:00:00) and as the current, revised value only from 2026-12-16 01:08:54.677354 (the ingest time, rule observed_revision). The revision is documented by the archived release wkyeng_04172003 for 2000-01-01 to 2002-10-01: \"All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.\" The current values are not backdated to that release, since they may include later revisions (look-ahead). At every decision date before the ingest time the quarters 2003-01-01, 2003-04-01, 2003-07-01, 2003-10-01 are on the revised basis while their year-earlier quarters are first prints on the pre-revision basis, so W_1mC, med_wage_g4 for those quarters mix the two bases."
+    },
+    {
+      "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS",
+      "source": [
+        "BLS_CPS_WEEKLY_EARNINGS_DECILES"
+      ],
+      "kind": "first_print_then_revised_at_ingest_time",
+      "columns": [
+        "W_1mC",
+        "med_wage_g4"
+      ],
+      "quarters": [
+        "2000-01-01",
+        "2000-04-01",
+        "2000-07-01",
+        "2001-01-01",
+        "2001-04-01",
+        "2001-07-01",
+        "2001-10-01",
+        "2002-01-01",
+        "2002-04-01",
+        "2002-07-01",
+        "2002-10-01"
+      ],
+      "first_print_available_at": [
+        "2000-04-19T10:00:00",
+        "2003-01-17T10:00:00"
+      ],
+      "revised_value_available_at": [
+        "2026-12-16T01:08:54.677354",
+        "2026-12-16T01:08:54.677354"
+      ],
+      "documented_windows": [
+        {
+          "from": "2000-01-01",
+          "through": "2002-10-01",
+          "release_key": "wkyeng_04172003",
+          "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.",
+          "page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+          "page_sha256": "46456a27bf5eeb396e2e62f59a5cc29e8ef0f2b37e30335a348602a0006e1558"
+        }
+      ],
+      "mixed_basis_quarters": [
+        "2003-01-01",
+        "2003-04-01",
+        "2003-07-01",
+        "2003-10-01"
+      ],
+      "limitation": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS: 11 quarters from 2000-01-01 to 2002-10-01 enter as the archived first print from its release date (available_at 2000-04-19 10:00:00 to 2003-01-17 10:00:00) and as the current, revised value only from 2026-12-16 01:08:54.677354 (the ingest time, rule observed_revision). The revision is documented by the archived release wkyeng_04172003 for 2000-01-01 to 2002-10-01: \"All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.\" The current values are not backdated to that release, since they may include later revisions (look-ahead). At every decision date before the ingest time the quarters 2003-01-01, 2003-04-01, 2003-07-01, 2003-10-01 are on the revised basis while their year-earlier quarters are first prints on the pre-revision basis, so W_1mC, med_wage_g4 for those quarters mix the two bases."
+    }
+  ],
+  "design": {
+    "first_decision_date": "2003-01-31T00:00:00",
+    "last_decision_date": "2023-10-31T00:00:00",
+    "n_decision_dates": 84,
+    "n_realizable_targets": 80,
+    "last_realizable_origin": "2022-10-31T00:00:00",
+    "incomplete_dates_dropped": [],
+    "first_forecast_origin_from_dates": "2013-04-30T00:00:00",
+    "embargo_days": 7,
+    "cw_lags": 6,
+    "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t; target_end(s) = decision date horizon_months after s (shift_decision_date)",
+    "horizon_months": 12,
+    "holdout_start": "2024-01-01T00:00:00",
+    "regime_column": "C",
+    "predictors": [
+      "W_1mC"
+    ],
+    "baseline": [
+      "lag_rx12",
+      "slope_2y_3m",
+      "cp",
+      "payroll_g12",
+      "ur",
+      "cpi_g12",
+      "core_g12",
+      "med_wage_g4",
+      "C"
+    ],
+    "realized_matches_design": true
+  },
+  "preconditions": {
+    "checks": {
+      "decile_history_start": {
+        "status": "pass",
+        "history_start": {
+          "LE_D1_USUAL_WEEKLY_EARNINGS": "2000-01-01T00:00:00",
+          "LE_MEDIAN_USUAL_WEEKLY_EARNINGS": "1979-01-01T00:00:00"
+        },
+        "resolved_ids": {
+          "LE_D1_USUAL_WEEKLY_EARNINGS": {
+            "rule": "spec[0]",
+            "series_id": "LEU0252911200",
+            "title": "(unadj)- Usual weekly earnings (first decile), Employed full time, Wage and salary workers"
+          },
+          "LE_MEDIAN_USUAL_WEEKLY_EARNINGS": {
+            "rule": "spec[0]",
+            "series_id": "LEU0252881500",
+            "title": "(unadj)- Median usual weekly earnings (second quartile), Employed full time, Wage and salary workers"
+          }
+        }
+      },
+      "decile_not_revised_or_first_prints": {
+        "status": "pass",
+        "gate": "status revisions_found_first_prints_archived: 190 compared, 19 mismatches, each listed for hand review; first prints cover every calendar quarter; 19 documented_revision flag(s) re-verified against 1 window(s) of the current sources.yaml (quote found in the MANIFEST-listed page, sha256 verified)",
+        "report_store_match": {
+          "status": "pass",
+          "recorded_source_rows_sha256": "5c98273c8519f247c84849ed40b24bc33b9d3e481c2faaa00b75b6f219f8f6e2",
+          "store_source_rows_sha256": "5c98273c8519f247c84849ed40b24bc33b9d3e481c2faaa00b75b6f219f8f6e2",
+          "recorded_store_path": "data/store/store.parquet"
+        },
+        "store_first_print_rows": {
+          "status": "pass",
+          "archived_first_print_rows": 190,
+          "expected": 190
+        },
+        "documented_windows_current_sources_yaml": [
+          {
+            "from": "2000-01-01",
+            "through": "2002-10-01",
+            "release_key": "wkyeng_04172003",
+            "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey."
+          }
+        ],
+        "first_print_check": {
+          "compared": 190,
+          "coverage": {
+            "calendar_from": "2000-01-01",
+            "calendar_through": "2023-07-01",
+            "decile_history_start": "2000-01-01",
+            "missing": [],
+            "quarters_expected": 95,
+            "quarters_with_parsed_first_print": 95,
+            "series_quarters_expected": 190
+          },
+          "documented_revisions": 19,
+          "documented_windows": [
+            {
+              "applied": true,
+              "from": "2000-01-01",
+              "page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "page_sha256": "46456a27bf5eeb396e2e62f59a5cc29e8ef0f2b37e30335a348602a0006e1558",
+              "quote": "All data have been revised back to January 2000 to reflect the introduction of Census 2000-based population controls into the household survey.",
+              "quote_sha256": "06d0fc590f090b19baa18ae606b055b4114164759e8789b867e6fa8a3122c3d6",
+              "release_key": "wkyeng_04172003",
+              "through": "2002-10-01"
+            }
+          ],
+          "hand_review": {
+            "note": "each entry of mismatched (period, series, first print, current value, archived page) is listed for hand review against the archived release (director decision 12)",
+            "required": true
+          },
+          "matched": 171,
+          "max_mismatch_share": 0.1,
+          "min_compared": 10,
+          "mismatch_share": 0.1,
+          "mismatched": [
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04192000/20261216T010855317168Z__wkyeng_04192000.txt",
+              "current": 281.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 280.0,
+              "period": "2000-01-01",
+              "release_date": "2000-04-19",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04192000/20261216T010855317168Z__wkyeng_04192000.txt",
+              "current": 573.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 575.0,
+              "period": "2000-01-01",
+              "release_date": "2000-04-19",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07202000/20261216T010857481043Z__wkyeng_07202000.txt",
+              "current": 279.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 278.0,
+              "period": "2000-04-01",
+              "release_date": "2000-07-20",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07202000/20261216T010857481043Z__wkyeng_07202000.txt",
+              "current": 569.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 566.0,
+              "period": "2000-04-01",
+              "release_date": "2000-07-20",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10192000/20261216T010859530652Z__wkyeng_10192000.txt",
+              "current": 278.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 277.0,
+              "period": "2000-07-01",
+              "release_date": "2000-10-19",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10192000/20261216T010859530652Z__wkyeng_10192000.txt",
+              "current": 574.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 575.0,
+              "period": "2000-07-01",
+              "release_date": "2000-10-19",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01182001/20261216T010901481301Z__wkyeng_01182001.txt",
+              "current": 285.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 284.0,
+              "period": "2000-10-01",
+              "release_date": "2001-01-18",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04182001/20261216T010903411451Z__wkyeng_04182001.txt",
+              "current": 589.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 592.0,
+              "period": "2001-01-01",
+              "release_date": "2001-04-18",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07192001/20261216T010905603747Z__wkyeng_07192001.txt",
+              "current": 592.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 595.0,
+              "period": "2001-04-01",
+              "release_date": "2001-07-19",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10242001/20261216T010907622838Z__wkyeng_10242001.txt",
+              "current": 289.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 288.0,
+              "period": "2001-07-01",
+              "release_date": "2001-10-24",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10242001/20261216T010907622838Z__wkyeng_10242001.txt",
+              "current": 596.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 595.0,
+              "period": "2001-07-01",
+              "release_date": "2001-10-24",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172002/20261216T010909604313Z__wkyeng_01172002.txt",
+              "current": 606.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 605.0,
+              "period": "2001-10-01",
+              "release_date": "2002-01-17",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172002/20261216T010911461753Z__wkyeng_04172002.txt",
+              "current": 611.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 614.0,
+              "period": "2002-01-01",
+              "release_date": "2002-04-17",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07222002/20261216T010913569806Z__wkyeng_07222002.txt",
+              "current": 296.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 297.0,
+              "period": "2002-04-01",
+              "release_date": "2002-07-22",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_07222002/20261216T010913569806Z__wkyeng_07222002.txt",
+              "current": 605.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 608.0,
+              "period": "2002-04-01",
+              "release_date": "2002-07-22",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10212002/20261216T010915392938Z__wkyeng_10212002.txt",
+              "current": 293.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 294.0,
+              "period": "2002-07-01",
+              "release_date": "2002-10-21",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_10212002/20261216T010915392938Z__wkyeng_10212002.txt",
+              "current": 603.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 605.0,
+              "period": "2002-07-01",
+              "release_date": "2002-10-21",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172003/20261216T010917529519Z__wkyeng_01172003.txt",
+              "current": 298.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 299.0,
+              "period": "2002-10-01",
+              "release_date": "2003-01-17",
+              "series": "LE_D1_USUAL_WEEKLY_EARNINGS"
+            },
+            {
+              "archived_page": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_01172003/20261216T010917529519Z__wkyeng_01172003.txt",
+              "current": 613.0,
+              "documented_by": "data/raw/BLS_CPS_WEEKLY_EARNINGS_DECILES/archive_wkyeng_04172003/20261216T010919398950Z__wkyeng_04172003.txt",
+              "documented_revision": true,
+              "documented_window": {
+                "from": "2000-01-01",
+                "release_key": "wkyeng_04172003",
+                "through": "2002-10-01"
+              },
+              "first_print": 615.0,
+              "period": "2002-10-01",
+              "release_date": "2003-01-17",
+              "series": "LE_MEDIAN_USUAL_WEEKLY_EARNINGS"
+            }
+          ],
+          "pages_parsed": 95,
+          "pages_stored": 95,
+          "pages_unparsed": [],
+          "status": "revisions_found_first_prints_archived",
+          "undocumented_mismatch_share": 0.0
+        },
+        "snapshot_revisions_observed": 19,
+        "ingest_report": "data/store/reports/BLS_CPS_WEEKLY_EARNINGS_DECILES/ingest_report.json",
+        "ingest_report_sha256": "1fa13aed90cbd8bb8f38ec3b632aa5a008e358814eca6a93884199d352966ce5"
+      },
+      "mde_recorded_before_targets": {
+        "status": "pass",
+        "rule": "MDE simulated for this design before any target value",
+        "mde_status": "computed",
+        "detectable": false
+      }
+    },
+    "card": [
+      {
+        "card_index": 0,
+        "text": "Code confirms the decile series history start and that published values are not revised (or archives first prints).",
+        "text_sha256": "0be4c03a99eaabd6",
+        "binding": true,
+        "on_fail": "refuse",
+        "checks": [
+          "decile_history_start",
+          "decile_not_revised_or_first_prints"
+        ],
+        "check_status": {
+          "decile_history_start": "pass",
+          "decile_not_revised_or_first_prints": "pass"
+        },
+        "status": "pass"
+      },
+      {
+        "card_index": 1,
+        "text": "Code computes the minimum detectable OOS R-squared by simulation for this design and records it before the test runs.",
+        "text_sha256": "2f24ead6fd0f64d0",
+        "binding": true,
+        "on_fail": "refuse",
+        "checks": [
+          "mde_recorded_before_targets"
+        ],
+        "check_status": {
+          "mde_recorded_before_targets": "pass"
+        },
+        "status": "pass"
+      }
+    ],
+    "binding_all_pass": true,
+    "enforcement": "exploratory: preconditions recorded, not enforced",
+    "stop": null,
+    "stop_reason": null
+  },
+  "confirmatory_status": "exploratory",
+  "trial_counted": true,
+  "mde": {
+    "design": {
+      "n_origins": 80,
+      "first_test": 41,
+      "horizon": 4,
+      "predictor_ar1": 0.676516637647356,
+      "n_baseline": 9,
+      "baseline_ar1": 0.890411514388277,
+      "embargo": 0,
+      "cw_lags": 6,
+      "innov_corr": 0.0,
+      "active_mask": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "require_positive_oos_r2": true,
+      "train_sizes": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "baseline_r2": 0.3170551337127152,
+      "n_extra_predictors": 0,
+      "included": null
+    },
+    "power_target": 0.8,
+    "power_target_mc_adjusted": 0.8147120180916023,
+    "mc_confidence": 0.95,
+    "alpha": 0.025,
+    "n_sims": 2000,
+    "seed": 20261215,
+    "size": 0.025,
+    "size_nominal_critical_value": 0.0765,
+    "critical_value_nominal": 1.9599639845400545,
+    "critical_value_used": 2.734095179235665,
+    "size_adjusted": true,
+    "cw_lags": 6,
+    "grid": [
+      [
+        0.0,
+        0.025
+      ],
+      [
+        0.0025,
+        0.0235
+      ],
+      [
+        0.005,
+        0.026
+      ],
+      [
+        0.01,
+        0.029
+      ],
+      [
+        0.02,
+        0.0345
+      ],
+      [
+        0.03,
+        0.0385
+      ],
+      [
+        0.05,
+        0.0485
+      ],
+      [
+        0.075,
+        0.061
+      ],
+      [
+        0.1,
+        0.076
+      ],
+      [
+        0.15,
+        0.1035
+      ],
+      [
+        0.2,
+        0.1305
+      ],
+      [
+        0.3,
+        0.208
+      ],
+      [
+        0.4,
+        0.282
+      ],
+      [
+        0.5,
+        0.3685
+      ],
+      [
+        0.6,
+        0.4625
+      ]
+    ],
+    "labels": {
+      "mde_population_r2": "population R-squared of the predictor term, b^2 Var(x m) / (b^2 Var(x m) + 1), at the minimum detectable effect; NOT an out-of-sample R-squared",
+      "mde_incremental_population_r2": "population R-squared of the predictor term beyond the baseline regressors, (1 - baseline_r2) b^2 Var(x m) / (b^2 Var(x m) + 1), at the minimum detectable effect",
+      "median_oos_r2_at_mde": "median simulated walk-forward OOS R-squared against the nested baseline at the minimum detectable effect: the minimum detectable out-of-sample R-squared of spec section 7"
+    },
+    "detection_rule": "one-sided Clark-West t above critical_value_used and OOS R-squared > 0",
+    "limitations": [
+      "Gaussian homoskedastic shocks",
+      "innov_corr fixed at the design value",
+      "detection covers the Clark-West and OOS R-squared clauses only; the card's other clauses can only lower power, so the MDE is a lower bound for the full threshold"
+    ],
+    "mde_population_r2": null,
+    "mde_incremental_population_r2": null,
+    "mde_beta": null,
+    "power_at_mde": null,
+    "power_mc_se_at_mde": null,
+    "median_oos_r2_at_mde": null,
+    "mean_oos_r2_at_mde": null,
+    "detectable": false,
+    "predictor_term_simulated": "W",
+    "alpha_config": 0.05,
+    "holm_family_size": 2,
+    "alpha_rule": "config alpha / Holm family size (Holm's first step, the strictest level one hypothesis faces)",
+    "baseline_r2_columns": [
+      "lag_rx12",
+      "slope_2y_3m",
+      "payroll_g12",
+      "ur",
+      "cpi_g12",
+      "core_g12",
+      "med_wage_g4",
+      "C",
+      "f1",
+      "f2",
+      "f3",
+      "f5"
+    ],
+    "first_origin": "2013-04-30T00:00:00",
+    "note": "design from dates and features only: realized origins, first scored origin and every training window from src.models.walkforward.design_from_dates (embargo_days and decision-calendar target ends as in the walk-forward); predictor AR(1) at the decision-date frequency; baseline terms simulated as AR(1) with the median persistence of the real baseline columns, the first one correlated with the predictor term to match baseline_r2"
+  },
+  "effective_sample": {
+    "n_realized_origins": 80,
+    "T_over_h": 20.0,
+    "n_nonoverlapping": 20,
+    "n_nonoverlapping_regime0": 19,
+    "n_regime0_origins": 74,
+    "policy_cycles_covered": [
+      "easing_2001_2003",
+      "tightening_2004_2006",
+      "easing_zlb_2007_2015",
+      "tightening_2015_2018",
+      "easing_2019_2021",
+      "tightening_2022_2023"
+    ],
+    "n_policy_cycles_covered": 6
+  },
+  "unconditional_mean_rx12": {
+    "mean": 0.21712500000000007,
+    "nw_se": 0.29631096138525415,
+    "nw_lags": 6,
+    "n": 80,
+    "note": "unconditional mean of rx12 over realized development origins: premium, not mispricing"
+  },
+  "walk_forward": {
+    "first_origin": "2013-04-30T00:00:00",
+    "n_test": 39,
+    "oos_r2": 0.0045810057573009155,
+    "clark_west": {
+      "stat": 0.1338589517112128,
+      "t_stat": 0.7357759009793673,
+      "p_value": 0.2309335447598806,
+      "se": 0.18192896985758503,
+      "n": 39,
+      "lags": 6,
+      "mspe_restricted": 3.8875403895237937,
+      "mspe_unrestricted": 3.8697315446176455,
+      "hac_pairs": "by time position"
+    },
+    "cw_lags": 6,
+    "first_origin_matches_design": true,
+    "settings": {
+      "target": "rx12",
+      "baseline": [
+        "lag_rx12",
+        "slope_2y_3m",
+        "cp",
+        "payroll_g12",
+        "ur",
+        "cpi_g12",
+        "core_g12",
+        "med_wage_g4",
+        "C"
+      ],
+      "predictors": [
+        "W_1mC"
+      ],
+      "horizon_months": 12,
+      "embargo_days": 7,
+      "constant": true,
+      "embargo_rule": "training origin s used for test origin t iff target_end(s) + embargo_days < t",
+      "target_end_source": "explicit",
+      "oos_r2_benchmark": "restricted model (constant + baseline); the historical mean only when the baseline is empty",
+      "cw_hac_pairs": "by distance in origin periods"
+    },
+    "clark_west_size_check": {
+      "p_normal": 0.2309335447598806,
+      "p_simulated_null": 0.27636181909045476,
+      "p_conservative": 0.27636181909045476,
+      "n_sims": 2000,
+      "simulated_size": 0.117,
+      "alpha": 0.05,
+      "status": "ok",
+      "scored_forecasts_match_design": true
+    }
+  },
+  "coefficients": {
+    "n": 80,
+    "names": [
+      "const",
+      "lag_rx12",
+      "slope_2y_3m",
+      "cp",
+      "payroll_g12",
+      "ur",
+      "cpi_g12",
+      "core_g12",
+      "med_wage_g4",
+      "C",
+      "W_1mC"
+    ],
+    "ols_beta": {
+      "const": -2.8891469026554693,
+      "lag_rx12": 0.2809540092405398,
+      "slope_2y_3m": 0.23460894235302868,
+      "cp": 0.6055920604279424,
+      "payroll_g12": 0.09503217709329938,
+      "ur": 0.1368495775022333,
+      "cpi_g12": -0.26849440586398354,
+      "core_g12": 1.0272999273180647,
+      "med_wage_g4": 0.17083745879515763,
+      "C": -4.289990517266774,
+      "W_1mC": -0.2597331413938113
+    },
+    "nw_lags": 6,
+    "hodrick_1b": {
+      "status": "not computed"
+    },
+    "nonoverlap_january": {
+      "status": "ok",
+      "n": 20,
+      "dof": 9,
+      "month": 1
+    },
+    "persistence": {
+      "variable": "W",
+      "ar1": 0.6737549868742878,
+      "threshold": 0.9,
+      "required": false,
+      "ivx_always": false,
+      "status": "not computed: no contiguous one-period return series"
+    },
+    "terms": {
+      "W_1mC": {
+        "columns": [
+          "W_1mC"
+        ],
+        "direction": "positive",
+        "test": "significance",
+        "methods": {
+          "newey_west": {
+            "estimate": -0.2597331413938113,
+            "se": 0.11923732921156732,
+            "t_registered_direction": -2.1782871447326446,
+            "p_one_sided": 0.9853076671821495,
+            "reference": "standard normal"
+          },
+          "nonoverlap_january": {
+            "estimate": 0.022497152796569855,
+            "se": 0.21625063732811678,
+            "t_registered_direction": 0.10403276991241861,
+            "p_one_sided": 0.4597123860944125,
+            "reference": "Student t, 9 dof"
+          }
+        },
+        "most_conservative": {
+          "method": "hodrick_1b",
+          "p_one_sided": 1.0,
+          "t_normal_equivalent": null,
+          "t_method": null,
+          "p_by_method": {
+            "newey_west": 0.9853076671821495,
+            "hodrick_1b": null,
+            "nonoverlap_january": 0.4597123860944125
+          },
+          "missing_methods": [
+            "hodrick_1b"
+          ],
+          "rule": "largest one-sided p across the registered methods (missing p = 1); t_normal_equivalent = Phi^-1(1 - p)"
+        }
+      }
+    }
+  },
+  "subperiods": [
+    {
+      "name": "1990_2007",
+      "start": "1990-01-01",
+      "end": "2007-12-31",
+      "n_regime0": 20,
+      "spec": "baseline + term",
+      "has_data": true,
+      "beta": 0.14400215636742403,
+      "positive": true
+    },
+    {
+      "name": "2008_2015",
+      "start": "2008-01-01",
+      "end": "2015-12-31",
+      "n_regime0": 32,
+      "spec": "baseline + term",
+      "has_data": true,
+      "beta": -0.03352331171058578,
+      "positive": false
+    },
+    {
+      "name": "2016_2022",
+      "start": "2016-01-01",
+      "end": "2022-12-31",
+      "n_regime0": 22,
+      "spec": "baseline + term",
+      "has_data": true,
+      "beta": -0.5690323874735757,
+      "positive": false
+    }
+  ],
+  "loco": {
+    "drop": "window",
+    "rows": [
+      {
+        "cycle": "easing_1990_1993",
+        "start": "1990-07-01T00:00:00",
+        "end": "1993-12-31T00:00:00",
+        "n_dropped": 0,
+        "n_remaining": 84,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 39,
+        "oos_r2": 0.0045810057573009155,
+        "cw_stat": 0.1338589517112128,
+        "cw_t": 0.7357759009793673,
+        "cw_p": 0.27636181909045476,
+        "beta_W_1mC": -0.2597331413938113,
+        "cw_p_normal": 0.2309335447598806,
+        "cw_p_simulated_null": 0.27636181909045476,
+        "survives": false
+      },
+      {
+        "cycle": "tightening_1994_1995",
+        "start": "1994-01-01T00:00:00",
+        "end": "1995-06-30T00:00:00",
+        "n_dropped": 0,
+        "n_remaining": 84,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 39,
+        "oos_r2": 0.0045810057573009155,
+        "cw_stat": 0.1338589517112128,
+        "cw_t": 0.7357759009793673,
+        "cw_p": 0.27636181909045476,
+        "beta_W_1mC": -0.2597331413938113,
+        "cw_p_normal": 0.2309335447598806,
+        "cw_p_simulated_null": 0.27636181909045476,
+        "survives": false
+      },
+      {
+        "cycle": "mid_1995_2000",
+        "start": "1995-07-01T00:00:00",
+        "end": "2000-12-31T00:00:00",
+        "n_dropped": 0,
+        "n_remaining": 84,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 39,
+        "oos_r2": 0.0045810057573009155,
+        "cw_stat": 0.1338589517112128,
+        "cw_t": 0.7357759009793673,
+        "cw_p": 0.27636181909045476,
+        "beta_W_1mC": -0.2597331413938113,
+        "cw_p_normal": 0.2309335447598806,
+        "cw_p_simulated_null": 0.27636181909045476,
+        "survives": false
+      },
+      {
+        "cycle": "easing_2001_2003",
+        "start": "2001-01-01T00:00:00",
+        "end": "2004-05-31T00:00:00",
+        "n_dropped": 6,
+        "n_remaining": 78,
+        "status": "ok",
+        "first_origin": "2014-10-31T00:00:00",
+        "n_test": 33,
+        "oos_r2": -0.030844992935632698,
+        "cw_stat": -0.02540044674375745,
+        "cw_t": -0.23839580957578516,
+        "cw_p": 0.5942129413865932,
+        "beta_W_1mC": -0.24049471902539485,
+        "cw_p_normal": 0.5942129413865932,
+        "cw_p_simulated_null": 0.5222388805597201,
+        "survives": false
+      },
+      {
+        "cycle": "tightening_2004_2006",
+        "start": "2004-06-01T00:00:00",
+        "end": "2007-08-31T00:00:00",
+        "n_dropped": 17,
+        "n_remaining": 67,
+        "status": "ok",
+        "first_origin": "2017-01-31T00:00:00",
+        "n_test": 24,
+        "oos_r2": 0.061537024342304236,
+        "cw_stat": 0.3702572780803021,
+        "cw_t": 3.4968747830731917,
+        "cw_p": 0.015492253873063468,
+        "beta_W_1mC": -0.2639691922728325,
+        "cw_p_normal": 0.00023537136790552276,
+        "cw_p_simulated_null": 0.015492253873063468,
+        "survives": false
+      },
+      {
+        "cycle": "easing_zlb_2007_2015",
+        "start": "2007-09-01T00:00:00",
+        "end": "2015-11-30T00:00:00",
+        "n_dropped": 37,
+        "n_remaining": 47,
+        "status": "ok",
+        "first_origin": "2022-04-29T00:00:00",
+        "n_test": 3,
+        "oos_r2": -1.805853521815823,
+        "cw_stat": -6.125915518265774,
+        "cw_t": -6.4720308940010485,
+        "cw_p": 0.9999999999516528,
+        "beta_W_1mC": -0.5341071061759074,
+        "cw_p_normal": 0.9999999999516528,
+        "cw_p_simulated_null": 0.8755622188905547,
+        "survives": false
+      },
+      {
+        "cycle": "tightening_2015_2018",
+        "start": "2015-12-01T00:00:00",
+        "end": "2019-06-30T00:00:00",
+        "n_dropped": 18,
+        "n_remaining": 66,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 21,
+        "oos_r2": -0.09627639168088131,
+        "cw_stat": -0.5466466954038647,
+        "cw_t": -1.051376334193893,
+        "cw_p": 0.8534571096661926,
+        "beta_W_1mC": -0.1957869825576586,
+        "cw_p_normal": 0.8534571096661926,
+        "cw_p_simulated_null": 0.7221389305347327,
+        "survives": false
+      },
+      {
+        "cycle": "easing_2019_2021",
+        "start": "2019-07-01T00:00:00",
+        "end": "2022-02-28T00:00:00",
+        "n_dropped": 15,
+        "n_remaining": 69,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 24,
+        "oos_r2": -0.05148189107377843,
+        "cw_stat": 0.0208117279740981,
+        "cw_t": 0.0883719258938168,
+        "cw_p": 0.4647905369345076,
+        "beta_W_1mC": -0.15721402766751028,
+        "cw_p_normal": 0.4647905369345076,
+        "cw_p_simulated_null": 0.447776111944028,
+        "survives": false
+      },
+      {
+        "cycle": "tightening_2022_2023",
+        "start": "2022-03-01T00:00:00",
+        "end": "2023-12-31T00:00:00",
+        "n_dropped": 11,
+        "n_remaining": 73,
+        "status": "ok",
+        "first_origin": "2013-04-30T00:00:00",
+        "n_test": 32,
+        "oos_r2": 0.08905790714803108,
+        "cw_stat": 0.24033052114657089,
+        "cw_t": 1.551984111522659,
+        "cw_p": 0.13993003498250875,
+        "beta_W_1mC": -0.22522081917695086,
+        "cw_p_normal": 0.0603330126821953,
+        "cw_p_simulated_null": 0.13993003498250875,
+        "survives": false
+      }
+    ],
+    "all_survive": false,
+    "rule": "each deletion keeps OOS R2 > 0, Clark-West p < alpha (p = max(normal p, p under the simulated null of the reduced design); a deletion whose null cannot be simulated counts as p = 1) and every registered sign (full-sample OLS on the reduced data); a deletion that leaves no forecast counts as not surviving"
+  },
+  "threshold": {
+    "kind": "C1",
+    "alpha": 0.05,
+    "clauses": {
+      "oos_r2_positive": {
+        "pass": true,
+        "value": 0.0045810057573009155,
+        "rule": "OOS R2 > 0"
+      },
+      "clark_west": {
+        "pass": false,
+        "value": 0.27636181909045476,
+        "p_normal": 0.2309335447598806,
+        "rule": "one-sided Clark-West p < 0.05, p = max(normal p, p under the simulated null of this design) (src.evaluation.inference.size_adjusted_cw_p)"
+      },
+      "sign_W_1mC": {
+        "pass": false,
+        "value": 1.0,
+        "most_conservative_method": "hodrick_1b",
+        "rule": "positive at one-sided 0.05: largest one-sided p across Newey-West, Hodrick 1B, non-overlapping January"
+      },
+      "subperiod_signs": {
+        "pass": false,
+        "value": {
+          "1990_2007": 0.14400215636742403,
+          "2008_2015": -0.03352331171058578,
+          "2016_2022": -0.5690323874735757
+        },
+        "rule": "point estimate > 0 on regime-0 dates of each subperiod that has data"
+      },
+      "t_above_promotion": {
+        "pass": false,
+        "value": null,
+        "rule": "normal-equivalent t of the most conservative one-sided p > 3.0 (spec promotion gate; never above any single method's t)"
+      },
+      "loco": {
+        "pass": false,
+        "value": {
+          "easing_1990_1993": false,
+          "tightening_1994_1995": false,
+          "mid_1995_2000": false,
+          "easing_2001_2003": false,
+          "tightening_2004_2006": false,
+          "easing_zlb_2007_2015": false,
+          "tightening_2015_2018": false,
+          "easing_2019_2021": false,
+          "tightening_2022_2023": false
+        },
+        "rule": "each deletion keeps OOS R2 > 0, Clark-West p < alpha (p = max(normal p, p under the simulated null of the reduced design); a deletion whose null cannot be simulated counts as p = 1) and every registered sign (full-sample OLS on the reduced data); a deletion that leaves no forecast counts as not surviving"
+      },
+      "holm": {
+        "pass": null,
+        "value": 1.0,
+        "rule": "Holm-adjusted family p < 0.05 across hypotheses/registry.csv (missing results enter as p = 1)"
+      }
+    },
+    "pass": false
+  },
+  "holm": {
+    "pvalue_definition": "iut_max",
+    "own_family_p": 1.0,
+    "family": {
+      "ids": [
+        "H-rates_front_end-01",
+        "H-fiscal_inflation-02"
+      ],
+      "pvalues": [
+        1.0,
+        1.0
+      ],
+      "sources": {
+        "H-rates_front_end-01": "this run",
+        "H-fiscal_inflation-02": "/home/user/distributional-alpha/experiments/C2/runs/20261216T034055Z"
+      },
+      "complete": true
+    },
+    "adjusted": {
+      "H-rates_front_end-01": 1.0,
+      "H-fiscal_inflation-02": 1.0
+    },
+    "own_adjusted_p": 1.0,
+    "provisional": false
+  },
+  "promotion_gate_spec7": {
+    "t_above_3": {
+      "W_1mC": false
+    },
+    "subperiod_signs_stable": false,
+    "deflated_sharpe": "not computed: no strategy returns before Gate 2",
+    "note": "informational; the card's threshold clauses decide pass or fail"
+  }
+}
