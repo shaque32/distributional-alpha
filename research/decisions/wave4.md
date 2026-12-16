@@ -8,3 +8,14 @@ Answers to the builder's open questions (Wave 4 builder B report) and audit foll
 5. Stricter inference (max of normal and simulated-null p-values for Clark-West and LOCO): accepted. It is more conservative than registered and cannot create a pass.
 6. C2 mapping frozen at hypotheses/frozen/H-fiscal_inflation-02.mapping.yaml (unchanged from the builder's proposal, which matches the referee's registered list).
 7. C rule rounding (before data load): the frozen card says "latest published 12-month NSA core CPI-U change", and BLS publishes that figure to one decimal, so C uses the one-decimal published value (C = 1 if it exceeds 3.0). Set features.C.rounding: one_decimal in experiments/C1 and C2 configs. Unrounded is a counted sensitivity trial, not the confirmatory rule.
+
+# Director decisions, Wave 4 resume (2026-12-16), before any data load
+
+Answers to the pipeline re-audit (audit/wave4_pipeline_recheck.md):
+8. R1, R2: confirmatory configs must name `features.C.rounding: one_decimal`; preflight refuses a confirmatory config that omits it or names another value. Exploratory variants C1x_h15 and C2x_residual_core also use one_decimal, so each differs from its confirmatory test only in its stated variation. A test drives build_features with core changes 3.04 and 3.06 for both confirmatory configs; the synthetic fixture computes C with the same rule.
+9. R3: round half-up in decimal arithmetic (Decimal of the repr of the published value), not binary floating point.
+10. R4: keep the refusal when no rule lag exists; an observed lag may only move available_at later than a rule lag, never stand in for one.
+11. R5: the C1 first-print gate reads an ingest report that records the store sha256; the report is a hashed input of the run and preflight refuses if the recorded store hash differs from the store the run reads.
+12. R6: the first-print gate passes only if every compared first print matches the archived release, or mismatches are under 10 percent and each is listed for hand review in the ingest report; at 10 percent or more the status is `parse_suspect` and the gate fails closed.
+13. R7: the interpretation choices recorded in the C1 and C2 configs are confirmed as registered. Code constants quoted in interpretation records must be read from the code objects, not retyped.
+14. R8 to R11: the limitations list also flags any source whose store rows carry vintage_mode latest_only; R9 time-zone note goes in the docstring; R10 status reports `unverified` ahead of `downgraded_exploratory` with nonzero exit; R11 fixture comment corrected.
