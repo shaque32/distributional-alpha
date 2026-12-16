@@ -117,7 +117,8 @@ def test_run_records_interpretations_limitations_and_card_preconditions(c1_run):
     assert spec["stambaugh"]["controls"] == [] and spec["ivx"]["dependent_variable"] == "r1q"
     assert all("spec" in s for s in m["subperiods"] if s.get("has_data"))
     lim = {x["series"] for x in m["limitations"]}
-    assert lim == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
+    assert {s for s in lim if not s.startswith("GSW_")} == {"CES_TOTAL_NONFARM_SA", "CPS_UNEMPLOYMENT_RATE_SA"}
+    assert any(s.startswith("GSW_") for s in lim)   # decision 15: the Board curve is listed
     av = m["availability"]
     assert av["CES_TOTAL_NONFARM_SA"]["revised_values_at_latest_vintage"] is True
     assert av["CPI_U_NSA_CORE"]["revised_values_at_latest_vintage"] is False

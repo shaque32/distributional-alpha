@@ -1,0 +1,7 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+{"source": "BLS_CES_PAYROLLS", "error": "ResolutionError: series resolution failed: CES_TOTAL_NONFARM_SA: 3 candidates"}
+{"source": "BLS_CE_QUINTILE_SHARES", "error": "FetchError: https://www.bls.gov/bls/news-release/cesan.htm: HTTP 404; not retried"}
+{"source": "BLS_CPI", "error": "FetchError: BLS API status REQUEST_NOT_PROCESSED: ['Request could not be serviced, as the daily threshold for total number of requests allocated to the user with registration key  has been reached.']"}
+{"source": "BLS_CPS_UNEMPLOYMENT", "error": "ResolutionError: series resolution failed: CPS_UNEMPLOYMENT_RATE_SA: 2 candidates"}
+{"source": "BLS_CPS_WEEKLY_EARNINGS_DECILES", "error": "ResolutionError: series resolution failed: LE_D1_USUAL_WEEKLY_EARNINGS: no match; LE_MEDIAN_USUAL_WEEKLY_EARNINGS: no match"}
+{"source": "FRB_H15", "error": "SchemaDriftError: FRB_H15: DDP CSV without 'Series Description' or 'Time Period' rows"}

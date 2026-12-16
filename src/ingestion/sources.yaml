@@ -193,7 +193,7 @@ FRB_H15:
   # The Data Download Program package URL is built on the Board's DDP page; it was not fetched in this container.
   # Paste the CSV package URL here (it must request label=include, layout=seriescolumn, filetype=csv); the
   # ingestor substitutes {from} and {to} (MM/DD/YYYY), so responses never extend into the holdout.
-  package_url: null
+  package_url: "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78&lastobs=&from={from}&to={to}&filetype=csv&label=include&layout=seriescolumn&type=package"
   frequency: D
   release_time_et: "00:00"
   # ASSUMPTION (director to confirm): H.15 daily rates are published with a lag of days, not weeks; 7 days is a
