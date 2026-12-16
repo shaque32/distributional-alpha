@@ -52,6 +52,15 @@ def test_reversed_sign_c1_card_allowed_as_author_informed():
     assert r["refused"]
 
 
+def test_reversed_sign_needs_normalised_opposite_sign():
+    for sg in ("Positive", "zero", ""):
+        r = closed_hypothesis_check(_card("cps_low_decile_weekly_earnings_growth_gap",
+                                          "treasury_zero_excess_return_2y_over_1y", 12,
+                                          reversed_sign_of="H-rates_front_end-01", author_informed=True, sign=sg,
+                                          reparameterisation_statement="x"))
+        assert r["refused"]
+
+
 def test_reversed_sign_of_c2_refused():
     r = closed_hypothesis_check(_card("income_weighted_cpi_squeeze_q1_minus_q5", "treasury_zero_excess_return_2y_over_1y",
                                       12, reversed_sign_of="H-fiscal_inflation-02", author_informed=True,
@@ -80,7 +89,7 @@ def test_reversed_sign_needs_author_informed_label():
     c["round2"]["confirmatory_candidate"] = True
     assert closed_hypothesis_check(c)["refused"]
     c["round2"]["sample_end"] = "1975-12-31"
-    assert not closed_hypothesis_check(c)["refused"]
+    assert closed_hypothesis_check(c)["refused"]      # forward data only (ruling R0-1 addendum)
 
 
 def test_closed_list_has_all_four_round1_trials():
