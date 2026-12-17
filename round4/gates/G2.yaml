@@ -1,0 +1,22 @@
+# Written by `python -m src.round4.gate record`. Director-auto record, not owner approval.
+gate_id: G2
+gate_type: G2
+approval_strength: director-auto
+test_ids:
+- round4
+recorded_utc: '2026-12-17T06:49:17Z'
+rules_sha256: 958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d
+base_commit: b266e35046f6009c07ae29ff82b041dea01379f6
+decision: stop
+summary: Round 4 ends at outcome 2. No design passed its gate; nothing frozen or registered.
+  Free public data cannot test the AI-incidence question at market level, nor the
+  labour-market incidence leg with power within 36 months. Programme stop rule in
+  force; a further search round needs a written owner instruction.
+outcome: 2
+report: reports/report_4.md
+evidence:
+- reports/report_4.md
+- reports/rendered/report_4.md
+- round4/gates/G_power_R4-L.yaml
+- round4/decisions/D1_no_further_design_versions.md
+- round4/report_facts.json
