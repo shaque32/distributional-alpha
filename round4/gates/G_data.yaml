@@ -1,0 +1,41 @@
+# Written by `python -m src.round4.gate record`. Director-auto record, not owner approval.
+gate_id: G_data
+gate_type: G_data
+approval_strength: director-auto
+test_ids:
+- R4-L
+- R4-M
+- R4-F
+recorded_utc: '2026-12-17T04:56:25Z'
+rules_sha256: 958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d
+base_commit: 6aa3804ee56c10be7fde38a1f6aa72338c2dd22f
+decision: pass
+summary: 'Licence records written for 11 sources. Cleared: O*NET 27.0 (CC BY 4.0),
+  Felten-Raj-Seamans 2023 LM-AIOE (arXiv CC BY 4.0, published March 2023, no labour-market
+  outcomes in the score), BLS OEWS May 2022, BLS SOC crosswalk, Census QWI (latest
+  vintage only; no first-print archive, C11), Ken French library (local use only,
+  no redistribution). Excluded: Eloundou et al. scores (only on GitHub, licence unreadable
+  here), Felten AIOE 2021 (GitHub), BEA PCE bridge (robots), SEC EDGAR (no owner-approved
+  contact for sec.gov). R4-L buildable. R4-M buildable for power analysis on French
+  industry returns (local use). R4-F not buildable: its outcome source (EDGAR) and
+  its customer-exposure mapping (BEA bridge) are both excluded.'
+licence_records:
+- data/licences/README.md
+buildable:
+  R4-L: true
+  R4-M: true
+  R4-F: false
+primary_exposure: Felten-Raj-Seamans 2023 LM-AIOE (occupation), aggregated to NAICS4
+  with OEWS May 2022 employment weights
+secondary_exposure: none cleared (Eloundou et al. excluded by licence)
+exposure_vintage_note: Score published 2023-03-02/18, after 2022-11-30 but built from
+  ability-application links and 2021 wages with no labour-market or price outcomes
+  after 2022-11-30 (SPEC_R4 s5.7 allows this; preference for pre-2022-11 score cannot
+  be met with cleared data).
+substitution_augmentation_split: not available from cleared sources (Felten score
+  is agnostic; O*NET has none; Eloundou excluded)
+evidence:
+- data/licences/README.md
+- round4/exposure/README.md
+- round4/exposure/summary.json
+- round4/facts/c11_first_print.json
