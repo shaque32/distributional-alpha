@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-17T07:25:28Z",
- "commit": "5a808c8089a8461764e8d470711865025ab7039e",
+ "written_utc": "2026-12-17T07:30:23Z",
+ "commit": "e5bed1562227cd59bfee27ad2d3cc0d78b16076a",
  "generator": "python -m src.closeout.effective_units",
  "predictor_only": true,
  "data_loaded": "none",
@@ -378,6 +378,109 @@
    "sd4pct": 468.41152342789115,
    "sd6pct": 1053.9259277127555,
    "sd7pct": 1434.5102904979171
+  },
+  "anchor_units_needed_rounded_count": {
+   "sd4pct": 470,
+   "sd6pct": 1050,
+   "sd7pct": 1430
+  },
+  "b_floors_quarterly_pct": {
+   "sd4pct": {
+    "normal_floor": 4.86,
+    "t_bar": 6.3
+   },
+   "sd6pct": {
+    "normal_floor": 7.29,
+    "t_bar": 9.44
+   },
+   "sd7pct": {
+    "normal_floor": 8.5,
+    "t_bar": 11.02
+   }
+  },
+  "b_floors_monthly_pct": {
+   "sd4pct": {
+    "normal_floor": 2.64,
+    "t_bar": 2.81
+   },
+   "sd6pct": {
+    "normal_floor": 3.95,
+    "t_bar": 4.22
+   },
+   "sd7pct": {
+    "normal_floor": 4.61,
+    "t_bar": 4.92
+   }
+  },
+  "e_floors_at_150_pct": {
+   "sd4pct": {
+    "normal_floor": 1.25,
+    "t_bar": 1.27
+   },
+   "sd6pct": {
+    "normal_floor": 1.88,
+    "t_bar": 1.91
+   },
+   "sd7pct": {
+    "normal_floor": 2.2,
+    "t_bar": 2.23
+   }
+  },
+  "a_floors_at_10_pct": {
+   "sd4pct": {
+    "normal_floor": 4.86,
+    "t_bar": 6.3
+   },
+   "sd6pct": {
+    "normal_floor": 7.29,
+    "t_bar": 9.44
+   },
+   "sd7pct": {
+    "normal_floor": 8.5,
+    "t_bar": 11.02
+   }
+  },
+  "a_floors_at_20_pct": {
+   "sd4pct": {
+    "normal_floor": 3.44,
+    "t_bar": 3.85
+   },
+   "sd6pct": {
+    "normal_floor": 5.15,
+    "t_bar": 5.78
+   },
+   "sd7pct": {
+    "normal_floor": 6.01,
+    "t_bar": 6.74
+   }
+  },
+  "bars_at_200_pct": {
+   "sd4pct": {
+    "normal_floor": 1.09,
+    "t_bar": 1.1
+   },
+   "sd6pct": {
+    "normal_floor": 1.63,
+    "t_bar": 1.65
+   },
+   "sd7pct": {
+    "normal_floor": 1.9,
+    "t_bar": 1.92
+   }
+  },
+  "bars_at_30_pct": {
+   "sd4pct": {
+    "normal_floor": 2.81,
+    "t_bar": 3.02
+   },
+   "sd6pct": {
+    "normal_floor": 4.21,
+    "t_bar": 4.53
+   },
+   "sd7pct": {
+    "normal_floor": 4.91,
+    "t_bar": 5.28
+   }
   },
   "b_floors_quarterly": {
    "sd4pct": {

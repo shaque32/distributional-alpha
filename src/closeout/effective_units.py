@@ -175,8 +175,20 @@ def _aliases(res: dict) -> dict:
     c = res["candidates"]
 
     def sd(d):
-        return None if d is None else {f"sd{round(float(k) * 100)}pct": v for k, v in d.items()}
-    return {"anchor_units_needed": sd(res["anchor"]["units_needed_normal_floor_equals_anchor"]),
+        return None if d is None else {f"sd{round(float(k) * 100)}pct": v for k, v in d.items() if k != "n"}
+
+    def pct(d):
+        return None if d is None else {k: {kk: round(vv * 100, 2) for kk, vv in v.items()} for k, v in sd(d).items()}
+    need = res["anchor"]["units_needed_normal_floor_equals_anchor"]
+    return {"anchor_units_needed": sd(need),
+            "anchor_units_needed_rounded_count": {k: int(round(v, -1)) for k, v in sd(need).items()},
+            "b_floors_quarterly_pct": pct(c["b"].get("floors_at_quarterly_units")),
+            "b_floors_monthly_pct": pct(c["b"].get("floors_at_monthly_units_upper_bound")),
+            "e_floors_at_150_pct": pct(c["e"].get("floors_at_150")),
+            "a_floors_at_10_pct": pct(c["a"]["illustrative_units_unverified"]["10"]),
+            "a_floors_at_20_pct": pct(c["a"]["illustrative_units_unverified"]["20"]),
+            "bars_at_200_pct": pct(res["bars"]["200"]) if "200" in res["bars"] else None,
+            "bars_at_30_pct": pct(res["bars"]["30"]) if "30" in res["bars"] else None,
             "b_floors_quarterly": sd(c["b"].get("floors_at_quarterly_units")),
             "e_floors_at_150": sd(c["e"].get("floors_at_150"))}
 
