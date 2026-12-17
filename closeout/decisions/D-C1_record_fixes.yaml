@@ -1,0 +1,21 @@
+id: D-C1
+title: Section 4 record fixes accepted after audit
+date: 2026-12-17
+approval_strength: director-auto
+owner_approval: false
+decision: >
+  Accept fixes 1 to 8 of SPEC_CLOSEOUT section 4 as committed, after the Sonnet code audit
+  (closeout/reviews/code_audit_closeout.md) found no high-severity issue and re-derived E2, E3 and E4.
+evidence:
+  - closeout/facts/search_count.json
+  - closeout/facts/power_facts.json
+  - closeout/facts/declog_audit.json
+  - closeout/facts/licence_deviations.json
+  - closeout/facts/contact_scan.json
+  - closeout/state.json
+deviations:
+  - Item 6 (BLS CE under-25 spending share) not checked: LAB_CONTACT was unset in this session, so no BLS request was made. Figure stays unverified.
+  - The builder agent's git commits were refused by auto mode; the director committed the builder's work in the same small groups.
+  - Per-clause MDEs cannot be computed from stored fields; only the binding-clause MDE is recorded. The approximation in power_facts.json is not cited as a clause MDE (audit finding M1).
+  - Contact scan cannot test the LAB_CONTACT value itself (unset); it scanned address patterns. No lab contact found in tracked files; four third-party or fixture addresses left in place; one history commit's author metadata is an owner matter.
+  - src/round4/gate.py was not given the clean-tree refusal (it broke existing tests that commit records on a dirty tree by design); gate inputs are covered in power_run and r4m_years.

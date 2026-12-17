@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-17T07:23:29Z",
- "commit": "dd8f552dcc48357f78cc0bfcce26134e3951204b",
+ "written_utc": "2026-12-17T07:25:28Z",
+ "commit": "5a808c8089a8461764e8d470711865025ab7039e",
  "generator": "python -m src.closeout.effective_units",
  "predictor_only": true,
  "data_loaded": "none",
@@ -372,5 +372,40 @@
    "0.07": 1434.5102904979171
   },
   "units_needed_note": "N such that 3.8416 x sigma / sqrt(N) = 0.0071; the t-based bar needs somewhat more"
+ },
+ "render_aliases": {
+  "anchor_units_needed": {
+   "sd4pct": 468.41152342789115,
+   "sd6pct": 1053.9259277127555,
+   "sd7pct": 1434.5102904979171
+  },
+  "b_floors_quarterly": {
+   "sd4pct": {
+    "normal_floor": 0.04859282343721138,
+    "t_bar": 0.06296232266836542
+   },
+   "sd6pct": {
+    "normal_floor": 0.07288923515581708,
+    "t_bar": 0.09444348400254814
+   },
+   "sd7pct": {
+    "normal_floor": 0.08503744101511992,
+    "t_bar": 0.11018406466963951
+   }
+  },
+  "e_floors_at_150": {
+   "sd4pct": {
+    "normal_floor": 0.012546613061167809,
+    "t_bar": 0.012721467098340749
+   },
+   "sd6pct": {
+    "normal_floor": 0.018819919591751715,
+    "t_bar": 0.01908220064751112
+   },
+   "sd7pct": {
+    "normal_floor": 0.02195657285704367,
+    "t_bar": 0.022262567422096317
+   }
+  }
  }
 }
