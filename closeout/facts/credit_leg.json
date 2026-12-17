@@ -1,0 +1,54 @@
+{
+ "written_utc": "2026-12-17T07:22:14Z",
+ "commit": "329cad11fcce2954c077e1544df40c6456249236",
+ "generator": "python -m src.closeout.credit_leg",
+ "round1_credit_cards": [
+  "H-consumer_credit-01.yaml",
+  "H-consumer_credit-02.yaml",
+  "H-consumer_credit-03.yaml",
+  "H-consumer_credit-04.yaml",
+  "H-consumer_credit-05.yaml"
+ ],
+ "round2_credit_cards": [
+  "R2-credit-01",
+  "R2-credit-02"
+ ],
+ "round3_round4_credit_cards": [],
+ "round1_tests_run_for_credit_cards": [],
+ "round2_credit_power_tests": [
+  {
+   "card": "R2-credit-01",
+   "test_id": "R2-credit-01:stage_a",
+   "version": 1,
+   "record": "round2/power/R2-credit-01/v1.json",
+   "in_power_log": true,
+   "plausible_oos_r2": 0.03,
+   "power_at_plausible": 0.177,
+   "required_power": 0.8208059355150223,
+   "mde_median_oos_r2": 0.15224258891514553,
+   "passes_power_gate": false,
+   "reads_targets": false
+  },
+  {
+   "card": "R2-credit-02",
+   "test_id": "R2-credit-02:stage_a",
+   "version": 1,
+   "record": "round2/power/R2-credit-02/v1.json",
+   "in_power_log": true,
+   "plausible_oos_r2": 0.02,
+   "power_at_plausible": 0.165,
+   "required_power": 0.8208059355150223,
+   "mde_median_oos_r2": 0.12397817563285723,
+   "passes_power_gate": false,
+   "reads_targets": false
+  }
+ ],
+ "credit_cards_reaching_a_power_gate": [
+  "R2-credit-01",
+  "R2-credit-02"
+ ],
+ "credit_cards_passing_a_power_gate": [],
+ "credit_trials_in_ledger": [],
+ "market_level_or_outcome_tests_on_credit": 0,
+ "note": "power records are simulated-design records; no outcome was read (reads_targets false)"
+}
