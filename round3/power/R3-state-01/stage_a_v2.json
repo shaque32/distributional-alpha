@@ -1,0 +1,330 @@
+{
+ "design": {
+  "horizon": 3,
+  "first_test": 60,
+  "division": [
+   36,
+   49,
+   48,
+   37,
+   49,
+   48,
+   11,
+   35,
+   35,
+   35,
+   35,
+   49,
+   48,
+   23,
+   23,
+   24,
+   24,
+   36,
+   37,
+   11,
+   35,
+   11,
+   23,
+   24,
+   36,
+   24,
+   48,
+   24,
+   48,
+   11,
+   12,
+   48,
+   12,
+   35,
+   24,
+   23,
+   37,
+   49,
+   12,
+   11,
+   35,
+   24,
+   36,
+   37,
+   48,
+   11,
+   35,
+   49,
+   35,
+   23,
+   48
+  ],
+  "region": [
+   3,
+   4,
+   4,
+   3,
+   4,
+   4,
+   1,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   3,
+   1,
+   2,
+   2,
+   3,
+   2,
+   4,
+   2,
+   4,
+   1,
+   1,
+   4,
+   1,
+   3,
+   2,
+   2,
+   3,
+   4,
+   1,
+   1,
+   3,
+   2,
+   3,
+   3,
+   4,
+   1,
+   3,
+   4,
+   3,
+   2,
+   4
+  ],
+  "n_baseline": 3,
+  "baseline_ar1": 0.6,
+  "spanning": 0.3,
+  "g_common": 0.15,
+  "d_division": 0.25,
+  "rho": 0.3,
+  "cycles": [
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    45
+   ],
+   [
+    45,
+    63
+   ],
+   [
+    63,
+    129
+   ],
+   [
+    129,
+    170
+   ],
+   [
+    170,
+    209
+   ],
+   [
+    209,
+    308
+   ],
+   [
+    308,
+    351
+   ],
+   [
+    351,
+    383
+   ],
+   [
+    383,
+    402
+   ]
+  ],
+  "subperiods": [
+   [
+    0,
+    141
+   ],
+   [
+    141,
+    261
+   ],
+   [
+    261,
+    402
+   ]
+  ],
+  "family_size": 5,
+  "alpha": 0.05,
+  "t_promotion": 3.0,
+  "coef_only": false,
+  "sign": -1,
+  "het_share": 0.5,
+  "T": 402,
+  "N": 51,
+  "n_obs": 19533
+ },
+ "n_sims": 1000,
+ "seed": 20261217,
+ "required_power": 0.8208059355150223,
+ "target_power": 0.8,
+ "null": {
+  "crit": 2.3263478740408408,
+  "crit_loco": [
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729
+  ],
+  "null_rejection_at_normal_crit": 0.007
+ },
+ "plausible_oos_r2": 0.01,
+ "at_plausible": {
+  "note": "plausible OOS R-squared above what the scanned grid produced",
+  "r2_incremental_population": 0.005,
+  "b": 0.08481889296799709,
+  "power": 0.975,
+  "power_coef_only": 0.989,
+  "clause_rates": {
+   "wf_cw": 0.998,
+   "coef_t3": 0.989,
+   "subperiods": 0.999,
+   "loco": 0.983,
+   "loro": 1.0
+  },
+  "median_oos_r2": 0.00468253698627541
+ },
+ "power_at_plausible": 0.975,
+ "curve": [
+  {
+   "r2_incremental_population": 0.0,
+   "b": 0.0,
+   "power": 0.0,
+   "power_coef_only": 0.0,
+   "clause_rates": {
+    "wf_cw": 0.01,
+    "coef_t3": 0.0,
+    "subperiods": 0.111,
+    "loco": 0.003,
+    "loro": 0.259
+   },
+   "median_oos_r2": -0.0002535281888983443
+  },
+  {
+   "r2_incremental_population": 0.001,
+   "b": 0.037823473723611695,
+   "power": 0.172,
+   "power_coef_only": 0.226,
+   "clause_rates": {
+    "wf_cw": 0.542,
+    "coef_t3": 0.226,
+    "subperiods": 0.84,
+    "loco": 0.401,
+    "loro": 0.977
+   },
+   "median_oos_r2": 0.0006654155629884362
+  },
+  {
+   "r2_incremental_population": 0.0025,
+   "b": 0.05986843400892497,
+   "power": 0.687,
+   "power_coef_only": 0.74,
+   "clause_rates": {
+    "wf_cw": 0.928,
+    "coef_t3": 0.74,
+    "subperiods": 0.984,
+    "loco": 0.854,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.0021772119954651115
+  },
+  {
+   "r2_incremental_population": 0.005,
+   "b": 0.08481889296799709,
+   "power": 0.975,
+   "power_coef_only": 0.989,
+   "clause_rates": {
+    "wf_cw": 0.998,
+    "coef_t3": 0.989,
+    "subperiods": 0.999,
+    "loco": 0.983,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.00468253698627541
+  }
+ ],
+ "mde_incremental_population_r2": 0.005,
+ "mde_median_oos_r2": 0.00468253698627541,
+ "equivalence_bound_incremental_population_r2": 0.005,
+ "grid_top_reached": null,
+ "passes": true,
+ "card_id": "R3-state-01",
+ "test_id": "R3-state-01:stage_a",
+ "version": "v2",
+ "provenance": {
+  "origins": "1990-04-01..2023-09-01",
+  "T": 402,
+  "N": 51,
+  "unit_months": 19533,
+  "covid_origins_excluded": 19,
+  "winsor_1_99": [
+   -0.019898506683322097,
+   0.030397646688337995
+  ],
+  "cycle_names": [
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    "1990-04-01",
+    "2001-12-01"
+   ],
+   [
+    "2002-01-01",
+    "2011-12-01"
+   ],
+   [
+    "2012-01-01",
+    "2023-09-01"
+   ]
+  ],
+  "predictor_lag_h_autocorr": 0.057950251466153624,
+  "first_scored_origin": "1995-04-01",
+  "x_sha256": "5ec6af911a09ef259c5f6dc5f3169907abd9f8ac8f9efd66bdb1678299c4c1e9",
+  "reads_outcomes": false,
+  "measured_spanning_nonoutcome_term": 0.0004918544255969604
+ },
+ "plausible_justification": "Author judgement. Labour-market flow data forecast national unemployment beyond its own lags (Barnichon and Nekarda 2012, Brookings Papers), and state business cycles share a large common component (Hamilton and Owyang 2012, Review of Economics and Statistics), which the time fixed effect removes. No published study tests this predictor on relative state unemployment out of sample; 0.01 is below the national flow-based gains and is a judgement.",
+ "seconds": 129.2
+}

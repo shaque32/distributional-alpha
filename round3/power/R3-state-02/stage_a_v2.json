@@ -1,0 +1,454 @@
+{
+ "design": {
+  "horizon": 3,
+  "first_test": 60,
+  "division": [
+   36,
+   49,
+   48,
+   37,
+   49,
+   48,
+   11,
+   35,
+   35,
+   35,
+   35,
+   49,
+   48,
+   23,
+   23,
+   24,
+   24,
+   36,
+   37,
+   11,
+   35,
+   11,
+   23,
+   24,
+   36,
+   24,
+   48,
+   24,
+   48,
+   11,
+   12,
+   48,
+   12,
+   35,
+   24,
+   23,
+   37,
+   49,
+   12,
+   11,
+   35,
+   24,
+   36,
+   37,
+   48,
+   11,
+   35,
+   49,
+   35,
+   23,
+   48
+  ],
+  "region": [
+   3,
+   4,
+   4,
+   3,
+   4,
+   4,
+   1,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   3,
+   1,
+   2,
+   2,
+   3,
+   2,
+   4,
+   2,
+   4,
+   1,
+   1,
+   4,
+   1,
+   3,
+   2,
+   2,
+   3,
+   4,
+   1,
+   1,
+   3,
+   2,
+   3,
+   3,
+   4,
+   1,
+   3,
+   4,
+   3,
+   2,
+   4
+  ],
+  "n_baseline": 3,
+  "baseline_ar1": 0.6,
+  "spanning": 0.3,
+  "g_common": 0.15,
+  "d_division": 0.25,
+  "rho": 0.3,
+  "cycles": [
+   [
+    0,
+    95
+   ],
+   [
+    95,
+    138
+   ],
+   [
+    138,
+    170
+   ],
+   [
+    170,
+    189
+   ]
+  ],
+  "subperiods": [
+   [
+    0,
+    96
+   ],
+   [
+    96,
+    189
+   ]
+  ],
+  "family_size": 5,
+  "alpha": 0.05,
+  "t_promotion": 3.0,
+  "coef_only": false,
+  "sign": 1,
+  "het_share": 0.5,
+  "T": 189,
+  "N": 51,
+  "n_obs": 8670
+ },
+ "n_sims": 1000,
+ "seed": 20261217,
+ "required_power": 0.8208059355150223,
+ "target_power": 0.8,
+ "null": {
+  "crit": 2.438895487253106,
+  "crit_loco": [
+   1.6534078595808586,
+   1.8965086333077243,
+   1.8252604653351336,
+   1.7771974070846086
+  ],
+  "null_rejection_at_normal_crit": 0.015
+ },
+ "plausible_oos_r2": 0.01,
+ "at_plausible": {
+  "r2_incremental_population": 0.010723,
+  "b": 0.12472722483678333,
+  "power": 0.81,
+  "power_coef_only": 0.957,
+  "clause_rates": {
+   "wf_cw": 0.967,
+   "coef_t3": 0.957,
+   "subperiods": 0.999,
+   "loco": 0.822,
+   "loro": 1.0
+  },
+  "median_oos_r2": 0.01001073341060632
+ },
+ "power_at_plausible": 0.81,
+ "curve": [
+  {
+   "r2_incremental_population": 0.0,
+   "b": 0.0,
+   "power": 0.0,
+   "power_coef_only": 0.002,
+   "clause_rates": {
+    "wf_cw": 0.01,
+    "coef_t3": 0.002,
+    "subperiods": 0.24,
+    "loco": 0.0,
+    "loro": 0.256
+   },
+   "median_oos_r2": -0.0004583111803742046
+  },
+  {
+   "r2_incremental_population": 0.001,
+   "b": 0.037823473723611695,
+   "power": 0.035,
+   "power_coef_only": 0.08,
+   "clause_rates": {
+    "wf_cw": 0.145,
+    "coef_t3": 0.08,
+    "subperiods": 0.735,
+    "loco": 0.054,
+    "loro": 0.797
+   },
+   "median_oos_r2": 0.0001359832877455558
+  },
+  {
+   "r2_incremental_population": 0.0025,
+   "b": 0.05986843400892497,
+   "power": 0.141,
+   "power_coef_only": 0.262,
+   "clause_rates": {
+    "wf_cw": 0.369,
+    "coef_t3": 0.262,
+    "subperiods": 0.919,
+    "loco": 0.2,
+    "loro": 0.948
+   },
+   "median_oos_r2": 0.0015750948205862647
+  },
+  {
+   "r2_incremental_population": 0.005,
+   "b": 0.08481889296799709,
+   "power": 0.378,
+   "power_coef_only": 0.615,
+   "clause_rates": {
+    "wf_cw": 0.7,
+    "coef_t3": 0.615,
+    "subperiods": 0.985,
+    "loco": 0.445,
+    "loro": 0.996
+   },
+   "median_oos_r2": 0.00415220625242213
+  },
+  {
+   "r2_incremental_population": 0.0075,
+   "b": 0.10406884697039404,
+   "power": 0.606,
+   "power_coef_only": 0.837,
+   "clause_rates": {
+    "wf_cw": 0.872,
+    "coef_t3": 0.837,
+    "subperiods": 0.998,
+    "loco": 0.645,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.006716418136823221
+  },
+  {
+   "r2_incremental_population": 0.009375,
+   "b": 0.1165103456070926,
+   "power": 0.738,
+   "power_coef_only": 0.93,
+   "clause_rates": {
+    "wf_cw": 0.941,
+    "coef_t3": 0.93,
+    "subperiods": 0.999,
+    "loco": 0.752,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.008627431439671096
+  },
+  {
+   "r2_incremental_population": 0.01,
+   "b": 0.12038585308576921,
+   "power": 0.782,
+   "power_coef_only": 0.948,
+   "clause_rates": {
+    "wf_cw": 0.957,
+    "coef_t3": 0.948,
+    "subperiods": 0.999,
+    "loco": 0.795,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.009264618459141005
+  },
+  {
+   "r2_incremental_population": 0.010312,
+   "b": 0.12227709638209822,
+   "power": 0.798,
+   "power_coef_only": 0.951,
+   "clause_rates": {
+    "wf_cw": 0.964,
+    "coef_t3": 0.951,
+    "subperiods": 0.999,
+    "loco": 0.808,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.009583796770723463
+  },
+  {
+   "r2_incremental_population": 0.010547,
+   "b": 0.1236836064381781,
+   "power": 0.806,
+   "power_coef_only": 0.954,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.954,
+    "subperiods": 0.999,
+    "loco": 0.818,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.009827538131037095
+  },
+  {
+   "r2_incremental_population": 0.010664,
+   "b": 0.12437829190520076,
+   "power": 0.808,
+   "power_coef_only": 0.955,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.955,
+    "subperiods": 0.999,
+    "loco": 0.82,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.00994896375957377
+  },
+  {
+   "r2_incremental_population": 0.010693,
+   "b": 0.12454991600677334,
+   "power": 0.808,
+   "power_coef_only": 0.955,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.955,
+    "subperiods": 0.999,
+    "loco": 0.82,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.009979068167939753
+  },
+  {
+   "r2_incremental_population": 0.010708,
+   "b": 0.12463860002211237,
+   "power": 0.808,
+   "power_coef_only": 0.955,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.955,
+    "subperiods": 0.999,
+    "loco": 0.82,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.009994640569504276
+  },
+  {
+   "r2_incremental_population": 0.010723,
+   "b": 0.12472722483678333,
+   "power": 0.81,
+   "power_coef_only": 0.957,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.957,
+    "subperiods": 0.999,
+    "loco": 0.822,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.01001073341060632
+  },
+  {
+   "r2_incremental_population": 0.010781,
+   "b": 0.12506935276009964,
+   "power": 0.812,
+   "power_coef_only": 0.958,
+   "clause_rates": {
+    "wf_cw": 0.967,
+    "coef_t3": 0.958,
+    "subperiods": 0.999,
+    "loco": 0.825,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.01007340040943161
+  },
+  {
+   "r2_incremental_population": 0.01125,
+   "b": 0.12780429685269148,
+   "power": 0.832,
+   "power_coef_only": 0.967,
+   "clause_rates": {
+    "wf_cw": 0.969,
+    "coef_t3": 0.967,
+    "subperiods": 0.999,
+    "loco": 0.841,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.010574532412636117
+  },
+  {
+   "r2_incremental_population": 0.015,
+   "b": 0.14797908710009702,
+   "power": 0.93,
+   "power_coef_only": 0.997,
+   "clause_rates": {
+    "wf_cw": 0.991,
+    "coef_t3": 0.997,
+    "subperiods": 1.0,
+    "loco": 0.931,
+    "loro": 1.0
+   },
+   "median_oos_r2": 0.014448529152826461
+  }
+ ],
+ "mde_incremental_population_r2": 0.015,
+ "mde_median_oos_r2": 0.014448529152826461,
+ "equivalence_bound_incremental_population_r2": 0.015,
+ "grid_top_reached": null,
+ "passes": false,
+ "card_id": "R3-state-02",
+ "test_id": "R3-state-02:stage_a",
+ "version": "v2",
+ "provenance": {
+  "origins": "2008-01-01..2023-09-01",
+  "T": 189,
+  "N": 51,
+  "unit_months": 8670,
+  "covid_origins_excluded": 19,
+  "winsor_1_99": [
+   -0.09504587468874463,
+   0.22023705697990648
+  ],
+  "cycle_names": [
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    "2008-01-01",
+    "2015-12-01"
+   ],
+   [
+    "2016-01-01",
+    "2023-09-01"
+   ]
+  ],
+  "predictor_lag_h_autocorr": 0.7767870020028607,
+  "first_scored_origin": "2013-01-01",
+  "x_sha256": "03bc3b983828ffe5217f6b9d08ec4107fe8aa513e277d21a7d1bc379fec8946c",
+  "reads_outcomes": false,
+  "measured_spanning_nonoutcome_term": 0.13620836010799553,
+  "units_dropped_no_hourly_earnings": []
+ },
+ "plausible_justification": "Author judgement anchored on Mian and Sufi (2014, Econometrica), where county household demand shocks move non-tradable (retail and restaurant) employment, and Mian, Rao and Sufi (2013, QJE) on higher spending responses of poorer households. Those are cross-sectional in-sample results over one episode; an out-of-sample monthly gain of 0.01 is a judgement.",
+ "seconds": 144.7
+}

@@ -4,7 +4,7 @@ lineage: Video demand channel (income flowing to asset owners); Round 2 rent car
 claim_level: 3
 stage: A (panel, cross-sectional)
 unit: CPI metro areas with rent of primary residence published continuously 1997 to 2023 (code verifies the list)
-decision_dates: monthly; metro CPI is bimonthly for most areas, so a metro enters only in months its index is published
+decision_dates: monthly (all 14 metros have monthly rent indexes in the store; a metro enters only in months with a published index)
 predictor:
   name: metro_rent_gap
   construction: 12-month log change in metro CPI rent of primary residence minus the US city average, demeaned across metros.
@@ -15,7 +15,7 @@ outcome:
   loaded: only after Gate 1
 sign: negative (relative rent squeeze predicts relatively weaker job growth)
 horizon_months: 6
-core_baseline: [lagged 6-month metro employment growth (relative), lagged 12-month metro employment growth (relative)]
+core_baseline: [lagged 6-month metro employment growth (relative), lagged 36-month metro employment growth (relative; stands in for a unit trend, per the card adversary)]
 spanning_rule: assumed 0.3
 information_timing: Metro CPI is published mid-month after the reference month; SAE metro employment later.
 plausible_oos_r2: 0.01

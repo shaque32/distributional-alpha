@@ -1,0 +1,657 @@
+{
+ "design": {
+  "n_origins": 237,
+  "first_test": 40,
+  "horizon": 1,
+  "predictor_ar1": 0.626,
+  "nonoverlap_step": 1,
+  "n_baseline": 3,
+  "baseline_ar1": 0.9,
+  "baseline_r2": 0.2,
+  "cycles": [
+   [
+    0,
+    26
+   ],
+   [
+    26,
+    43
+   ],
+   [
+    43,
+    65
+   ],
+   [
+    65,
+    74
+   ],
+   [
+    74,
+    104
+   ],
+   [
+    104,
+    118
+   ],
+   [
+    118,
+    124
+   ],
+   [
+    124,
+    146
+   ],
+   [
+    146,
+    160
+   ],
+   [
+    160,
+    173
+   ],
+   [
+    173,
+    206
+   ],
+   [
+    206,
+    220
+   ],
+   [
+    220,
+    231
+   ],
+   [
+    231,
+    237
+   ]
+  ],
+  "subperiods": [
+   [
+    0,
+    79
+   ],
+   [
+    79,
+    158
+   ],
+   [
+    158,
+    237
+   ]
+  ],
+  "family_size": 5,
+  "n_full_extra": 0,
+  "full_extra_ar1": 0.9,
+  "full_extra_r2": 0.0,
+  "min_train": null,
+  "alpha": 0.05,
+  "t_promotion": 3.0,
+  "innov_corr": 0.0,
+  "nonoverlap_offset": 0,
+  "ivx": null,
+  "cycle_names": [
+   "nber_1961_1970",
+   "nber_1970_1975",
+   "nber_1975_1980",
+   "nber_1980_1982",
+   "nber_1982_1990",
+   "easing_1990_1993",
+   "tightening_1994_1995",
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiod_names": [
+   "1964-07-01..1984-01-01",
+   "1984-04-01..2003-10-01",
+   "2004-01-01..2023-07-01"
+  ],
+  "notes": {}
+ },
+ "n_sims": 1000,
+ "seed": 20261217,
+ "power_target": 0.8,
+ "power_target_mc_adjusted": 0.8208059355150223,
+ "mc_confidence": 0.95,
+ "critical_values": {
+  "full": {
+   "alpha": 0.01,
+   "nominal": 2.3263478740408408,
+   "used": 2.3263478740408408,
+   "size_nominal": 0.007,
+   "size_used": 0.007,
+   "size_adjusted": false,
+   "holm_family_size": 5
+  },
+  "nber_1961_1970": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.038,
+   "size_used": 0.035,
+   "size_adjusted": false
+  },
+  "nber_1970_1975": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.032,
+   "size_used": 0.03,
+   "size_adjusted": false
+  },
+  "nber_1975_1980": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.03,
+   "size_used": 0.03,
+   "size_adjusted": false
+  },
+  "nber_1980_1982": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.033,
+   "size_used": 0.031,
+   "size_adjusted": false
+  },
+  "nber_1982_1990": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.036,
+   "size_used": 0.034,
+   "size_adjusted": false
+  },
+  "easing_1990_1993": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.039,
+   "size_used": 0.039,
+   "size_adjusted": false
+  },
+  "tightening_1994_1995": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.044,
+   "size_used": 0.042,
+   "size_adjusted": false
+  },
+  "mid_1995_2000": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.036,
+   "size_used": 0.035,
+   "size_adjusted": false
+  },
+  "easing_2001_2003": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.041,
+   "size_used": 0.039,
+   "size_adjusted": false
+  },
+  "tightening_2004_2006": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.035,
+   "size_used": 0.033,
+   "size_adjusted": false
+  },
+  "easing_zlb_2007_2015": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.034,
+   "size_used": 0.033,
+   "size_adjusted": false
+  },
+  "tightening_2015_2018": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.037,
+   "size_used": 0.036,
+   "size_adjusted": false
+  },
+  "easing_2019_2021": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.043,
+   "size_used": 0.041,
+   "size_adjusted": false
+  },
+  "tightening_2022_2023": {
+   "alpha": 0.05,
+   "nominal": 1.6448536269514729,
+   "used": 1.6448536269514729,
+   "size_nominal": 0.036,
+   "size_used": 0.035,
+   "size_adjusted": false
+  }
+ },
+ "effect_map": {
+  "Vz": 1.6452639755370018,
+  "Ve": 0.9966532743004886,
+  "Cze": 0.0009516585189796278,
+  "qz_u": 1.6452639755370029,
+  "qz_r": 0.32226717954899964,
+  "qze_u": 0.0009516585189795661,
+  "qze_r": -0.00017898885501974816,
+  "qe_u": 3.830023025368571e-06,
+  "qe_r": 2.863769210842903e-06,
+  "T": 200000,
+  "seed": 7
+ },
+ "plausible_oos_r2": 0.01,
+ "at_plausible": {
+  "incremental_population_r2": 0.027933178710937503,
+  "beta": 0.14678427607589373,
+  "power_all": 0.204,
+  "power_wf_cw": 0.305,
+  "power_coef_t3": 0.292,
+  "power_subperiods": 0.715,
+  "power_loco": 0.259,
+  "power_full_baseline": 1.0,
+  "median_oos_r2": 0.010029416537940983,
+  "mean_oos_r2": 0.01515462203486262,
+  "loco_by_cycle": {
+   "nber_1961_1970": 0.473,
+   "nber_1970_1975": 0.495,
+   "nber_1975_1980": 0.463,
+   "nber_1980_1982": 0.497,
+   "nber_1982_1990": 0.447,
+   "easing_1990_1993": 0.485,
+   "tightening_1994_1995": 0.499,
+   "mid_1995_2000": 0.478,
+   "easing_2001_2003": 0.474,
+   "tightening_2004_2006": 0.487,
+   "easing_zlb_2007_2015": 0.443,
+   "tightening_2015_2018": 0.487,
+   "easing_2019_2021": 0.474,
+   "tightening_2022_2023": 0.484
+  }
+ },
+ "power_at_plausible": 0.204,
+ "passes_power_gate": false,
+ "pass_rule": "power at the plausible effect >= power_target_mc_adjusted",
+ "power_at_population_r2_equal_to_plausible": 0.041,
+ "mde": {
+  "incremental_population_r2": 0.0875,
+  "beta": 0.2710762907769826,
+  "power_all": 0.822,
+  "power_wf_cw": 0.906,
+  "power_coef_t3": 0.898,
+  "power_subperiods": 0.966,
+  "power_loco": 0.853,
+  "power_full_baseline": 1.0,
+  "median_oos_r2": 0.0718953707828539,
+  "mean_oos_r2": 0.07676010907131882,
+  "loco_by_cycle": {
+   "nber_1961_1970": 0.937,
+   "nber_1970_1975": 0.949,
+   "nber_1975_1980": 0.943,
+   "nber_1980_1982": 0.958,
+   "nber_1982_1990": 0.923,
+   "easing_1990_1993": 0.954,
+   "tightening_1994_1995": 0.96,
+   "mid_1995_2000": 0.955,
+   "easing_2001_2003": 0.956,
+   "tightening_2004_2006": 0.961,
+   "easing_zlb_2007_2015": 0.937,
+   "tightening_2015_2018": 0.956,
+   "easing_2019_2021": 0.957,
+   "tightening_2022_2023": 0.958
+  }
+ },
+ "mde_incremental_population_r2": 0.0875,
+ "mde_median_oos_r2": 0.0718953707828539,
+ "mde_reached": true,
+ "grid_top": 0.8001,
+ "equivalence_bound_incremental_population_r2": 0.0875,
+ "equivalence_bound_median_oos_r2": 0.0718953707828539,
+ "size_full_threshold": 0.003,
+ "scanned": [
+  {
+   "incremental_population_r2": 0.0,
+   "beta": 0.0,
+   "power_all": 0.003,
+   "power_wf_cw": 0.007,
+   "power_coef_t3": 0.003,
+   "power_subperiods": 0.133,
+   "power_loco": 0.003,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": -0.01179071559446987,
+   "mean_oos_r2": -0.012413880938404889,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.018,
+    "nber_1970_1975": 0.016,
+    "nber_1975_1980": 0.013,
+    "nber_1980_1982": 0.018,
+    "nber_1982_1990": 0.015,
+    "easing_1990_1993": 0.019,
+    "tightening_1994_1995": 0.02,
+    "mid_1995_2000": 0.017,
+    "easing_2001_2003": 0.017,
+    "tightening_2004_2006": 0.017,
+    "easing_zlb_2007_2015": 0.016,
+    "tightening_2015_2018": 0.017,
+    "easing_2019_2021": 0.021,
+    "tightening_2022_2023": 0.018
+   }
+  },
+  {
+   "incremental_population_r2": 0.0025,
+   "beta": 0.042609431540044304,
+   "power_all": 0.008,
+   "power_wf_cw": 0.022,
+   "power_coef_t3": 0.014,
+   "power_subperiods": 0.282,
+   "power_loco": 0.015,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": -0.010923827613920523,
+   "mean_oos_r2": -0.010196182963275785,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.07,
+    "nber_1970_1975": 0.07,
+    "nber_1975_1980": 0.066,
+    "nber_1980_1982": 0.062,
+    "nber_1982_1990": 0.062,
+    "easing_1990_1993": 0.069,
+    "tightening_1994_1995": 0.074,
+    "mid_1995_2000": 0.067,
+    "easing_2001_2003": 0.075,
+    "tightening_2004_2006": 0.074,
+    "easing_zlb_2007_2015": 0.066,
+    "tightening_2015_2018": 0.069,
+    "easing_2019_2021": 0.071,
+    "tightening_2022_2023": 0.075
+   }
+  },
+  {
+   "incremental_population_r2": 0.005,
+   "beta": 0.060708392301013436,
+   "power_all": 0.019,
+   "power_wf_cw": 0.039,
+   "power_coef_t3": 0.027,
+   "power_subperiods": 0.345,
+   "power_loco": 0.032,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": -0.009338755412951705,
+   "mean_oos_r2": -0.0077811971887364745,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.11,
+    "nber_1970_1975": 0.116,
+    "nber_1975_1980": 0.105,
+    "nber_1980_1982": 0.104,
+    "nber_1982_1990": 0.107,
+    "easing_1990_1993": 0.12,
+    "tightening_1994_1995": 0.113,
+    "mid_1995_2000": 0.105,
+    "easing_2001_2003": 0.116,
+    "tightening_2004_2006": 0.119,
+    "easing_zlb_2007_2015": 0.107,
+    "tightening_2015_2018": 0.112,
+    "easing_2019_2021": 0.115,
+    "tightening_2022_2023": 0.113
+   }
+  },
+  {
+   "incremental_population_r2": 0.01,
+   "beta": 0.08648125234607587,
+   "power_all": 0.041,
+   "power_wf_cw": 0.091,
+   "power_coef_t3": 0.063,
+   "power_subperiods": 0.464,
+   "power_loco": 0.065,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": -0.006474478242082471,
+   "mean_oos_r2": -0.002859008955813991,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.186,
+    "nber_1970_1975": 0.198,
+    "nber_1975_1980": 0.183,
+    "nber_1980_1982": 0.202,
+    "nber_1982_1990": 0.181,
+    "easing_1990_1993": 0.199,
+    "tightening_1994_1995": 0.191,
+    "mid_1995_2000": 0.184,
+    "easing_2001_2003": 0.196,
+    "tightening_2004_2006": 0.195,
+    "easing_zlb_2007_2015": 0.177,
+    "tightening_2015_2018": 0.194,
+    "easing_2019_2021": 0.187,
+    "tightening_2022_2023": 0.193
+   }
+  },
+  {
+   "incremental_population_r2": 0.015,
+   "beta": 0.10644689749435551,
+   "power_all": 0.085,
+   "power_wf_cw": 0.153,
+   "power_coef_t3": 0.122,
+   "power_subperiods": 0.541,
+   "power_loco": 0.116,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": -0.0022601219544480244,
+   "mean_oos_r2": 0.0021220228524867126,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.275,
+    "nber_1970_1975": 0.269,
+    "nber_1975_1980": 0.258,
+    "nber_1980_1982": 0.274,
+    "nber_1982_1990": 0.254,
+    "easing_1990_1993": 0.278,
+    "tightening_1994_1995": 0.277,
+    "mid_1995_2000": 0.247,
+    "easing_2001_2003": 0.263,
+    "tightening_2004_2006": 0.276,
+    "easing_zlb_2007_2015": 0.254,
+    "tightening_2015_2018": 0.268,
+    "easing_2019_2021": 0.279,
+    "tightening_2022_2023": 0.275
+   }
+  },
+  {
+   "incremental_population_r2": 0.02,
+   "beta": 0.12343993794405853,
+   "power_all": 0.132,
+   "power_wf_cw": 0.206,
+   "power_coef_t3": 0.182,
+   "power_subperiods": 0.614,
+   "power_loco": 0.173,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.0022340416843296684,
+   "mean_oos_r2": 0.0071393391862151975,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.359,
+    "nber_1970_1975": 0.354,
+    "nber_1975_1980": 0.341,
+    "nber_1980_1982": 0.36,
+    "nber_1982_1990": 0.333,
+    "easing_1990_1993": 0.356,
+    "tightening_1994_1995": 0.361,
+    "mid_1995_2000": 0.335,
+    "easing_2001_2003": 0.356,
+    "tightening_2004_2006": 0.367,
+    "easing_zlb_2007_2015": 0.313,
+    "tightening_2015_2018": 0.357,
+    "easing_2019_2021": 0.349,
+    "tightening_2022_2023": 0.349
+   }
+  },
+  {
+   "incremental_population_r2": 0.03,
+   "beta": 0.15235255973268308,
+   "power_all": 0.229,
+   "power_wf_cw": 0.347,
+   "power_coef_t3": 0.328,
+   "power_subperiods": 0.732,
+   "power_loco": 0.28,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.012076965312612598,
+   "mean_oos_r2": 0.017252119555658495,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.501,
+    "nber_1970_1975": 0.524,
+    "nber_1975_1980": 0.504,
+    "nber_1980_1982": 0.532,
+    "nber_1982_1990": 0.47,
+    "easing_1990_1993": 0.511,
+    "tightening_1994_1995": 0.532,
+    "mid_1995_2000": 0.514,
+    "easing_2001_2003": 0.511,
+    "tightening_2004_2006": 0.514,
+    "easing_zlb_2007_2015": 0.478,
+    "tightening_2015_2018": 0.513,
+    "easing_2019_2021": 0.515,
+    "tightening_2022_2023": 0.519
+   }
+  },
+  {
+   "incremental_population_r2": 0.04,
+   "beta": 0.17720559993444396,
+   "power_all": 0.338,
+   "power_wf_cw": 0.48,
+   "power_coef_t3": 0.437,
+   "power_subperiods": 0.815,
+   "power_loco": 0.404,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.02180277365643918,
+   "mean_oos_r2": 0.027447508359630043,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.632,
+    "nber_1970_1975": 0.653,
+    "nber_1975_1980": 0.648,
+    "nber_1980_1982": 0.671,
+    "nber_1982_1990": 0.609,
+    "easing_1990_1993": 0.655,
+    "tightening_1994_1995": 0.679,
+    "mid_1995_2000": 0.655,
+    "easing_2001_2003": 0.661,
+    "tightening_2004_2006": 0.662,
+    "easing_zlb_2007_2015": 0.621,
+    "tightening_2015_2018": 0.655,
+    "easing_2019_2021": 0.65,
+    "tightening_2022_2023": 0.666
+   }
+  },
+  {
+   "incremental_population_r2": 0.05,
+   "beta": 0.19953629339535556,
+   "power_all": 0.459,
+   "power_wf_cw": 0.604,
+   "power_coef_t3": 0.589,
+   "power_subperiods": 0.866,
+   "power_loco": 0.521,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.03218031489467543,
+   "mean_oos_r2": 0.037713349041442926,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.73,
+    "nber_1970_1975": 0.773,
+    "nber_1975_1980": 0.753,
+    "nber_1980_1982": 0.767,
+    "nber_1982_1990": 0.709,
+    "easing_1990_1993": 0.764,
+    "tightening_1994_1995": 0.796,
+    "mid_1995_2000": 0.755,
+    "easing_2001_2003": 0.767,
+    "tightening_2004_2006": 0.778,
+    "easing_zlb_2007_2015": 0.741,
+    "tightening_2015_2018": 0.767,
+    "easing_2019_2021": 0.774,
+    "tightening_2022_2023": 0.781
+   }
+  },
+  {
+   "incremental_population_r2": 0.075,
+   "beta": 0.24873963616508238,
+   "power_all": 0.726,
+   "power_wf_cw": 0.848,
+   "power_coef_t3": 0.83,
+   "power_subperiods": 0.947,
+   "power_loco": 0.772,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.058637566984379996,
+   "mean_oos_r2": 0.06365251022954294,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.892,
+    "nber_1970_1975": 0.918,
+    "nber_1975_1980": 0.912,
+    "nber_1980_1982": 0.93,
+    "nber_1982_1990": 0.879,
+    "easing_1990_1993": 0.916,
+    "tightening_1994_1995": 0.926,
+    "mid_1995_2000": 0.912,
+    "easing_2001_2003": 0.917,
+    "tightening_2004_2006": 0.924,
+    "easing_zlb_2007_2015": 0.903,
+    "tightening_2015_2018": 0.914,
+    "easing_2019_2021": 0.915,
+    "tightening_2022_2023": 0.922
+   }
+  },
+  {
+   "incremental_population_r2": 0.1,
+   "beta": 0.2924179342455452,
+   "power_all": 0.878,
+   "power_wf_cw": 0.946,
+   "power_coef_t3": 0.943,
+   "power_subperiods": 0.98,
+   "power_loco": 0.902,
+   "power_full_baseline": 1.0,
+   "median_oos_r2": 0.08581584894173055,
+   "mean_oos_r2": 0.08995658104416773,
+   "loco_by_cycle": {
+    "nber_1961_1970": 0.966,
+    "nber_1970_1975": 0.973,
+    "nber_1975_1980": 0.967,
+    "nber_1980_1982": 0.977,
+    "nber_1982_1990": 0.952,
+    "easing_1990_1993": 0.972,
+    "tightening_1994_1995": 0.98,
+    "mid_1995_2000": 0.97,
+    "easing_2001_2003": 0.973,
+    "tightening_2004_2006": 0.978,
+    "easing_zlb_2007_2015": 0.968,
+    "tightening_2015_2018": 0.979,
+    "easing_2019_2021": 0.978,
+    "tightening_2022_2023": 0.976
+   }
+  }
+ ],
+ "labels": {
+  "incremental_population_r2": "R2(y | 1, core baseline, x) - R2(y | 1, core baseline) in the population",
+  "median_oos_r2": "median simulated walk-forward OOS R-squared against the nested core baseline",
+  "equivalence_bound": "the MDE: a fail rules out effects at or above it with probability >= 0.8"
+ },
+ "limitations": [
+  "Gaussian homoskedastic shocks",
+  "baseline terms have zero true coefficients",
+  "IVX enters for rho_x > 0.9 on the univariate one-period form (as in Round 1)"
+ ],
+ "card_id": "R3-national-01",
+ "test_id": "R3-national-01:stage_b",
+ "version": "v1",
+ "provenance": {
+  "builder": "src/round3/gate.py (Round 2 gate)",
+  "reads_targets": false,
+  "origins": "1964-07-01..2023-07-01 (quarterly)",
+  "predictor": "4-quarter log change, BLS PRS85006173",
+  "first_test_rule": "40 quarters (Round 2 ten-year rule)",
+  "spanning": "assumed 0.2 (no outcome loaded)"
+ },
+ "seconds": 21.7
+}
