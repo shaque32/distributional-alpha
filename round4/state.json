@@ -1,7 +1,7 @@
 {
  "schema": "round4-state-v1",
- "written_utc": "2026-12-17T04:46:23Z",
- "commit": "510500961d64b8810645182972296b220eacec6a",
+ "written_utc": "2026-12-17T06:49:16Z",
+ "commit": "2fe60a0307ee363d09bc5c26b4df68083df835cc",
  "ledgers_read": [
   "round2/trial_ledger.csv"
  ],

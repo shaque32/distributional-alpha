@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-17T04:45:49Z",
- "commit": "e348407f4113aacee9ba3b5617b5359a3f76fd90",
+ "written_utc": "2026-12-17T06:46:07Z",
+ "commit": "2fe60a0307ee363d09bc5c26b4df68083df835cc",
  "generator": "python -m src.round4.search_count",
  "by_round": {
   "1": {
@@ -99,13 +99,17 @@
    ]
   },
   "4": {
-   "cards_written": 0,
-   "card_files": [],
+   "cards_written": 3,
+   "card_files": [
+    "round4/cards/R4-F.yaml",
+    "round4/cards/R4-L.yaml",
+    "round4/cards/R4-M.yaml"
+   ],
    "power_tests": {
-    "power_log_rows": 0,
-    "power_record_files": 0,
+    "power_log_rows": 3,
+    "power_record_files": 5,
     "sensitivity_files": 0,
-    "power_record_dirs": 0,
+    "power_record_dirs": 2,
     "experiment_mde_files": 0
    },
    "trials": 0,
@@ -113,14 +117,16 @@
   }
  },
  "totals": {
-  "cards_written": 41,
-  "cards_written_incl_archived_versions": 53,
-  "power_tests_run": 23,
+  "cards_written": 44,
+  "cards_written_incl_archived_versions": 56,
+  "power_tests_run": 28,
   "trials": 5,
-  "card_tests_reaching_a_power_gate": 23,
-  "distinct_cards_or_experiments_reaching_a_power_gate": 18
+  "card_tests_reaching_a_power_gate": 26,
+  "distinct_cards_or_experiments_reaching_a_power_gate": 21
  },
  "card_tests_reaching_a_power_gate": [
+  "2026-12-17T05:32:57Z",
+  "2026-12-17T06:45:35Z",
   "C1",
   "C1x_h15",
   "C2",
@@ -143,9 +149,10 @@
   "R3-national-01:stage_a",
   "R3-national-01:stage_b",
   "R3-state-01:stage_a",
-  "R3-state-02:stage_a"
+  "R3-state-02:stage_a",
+  "utc"
  ],
- "deflated_sharpe_trial_count": 23,
+ "deflated_sharpe_trial_count": 26,
  "notes": [
   "power_tests_run per round = max(power_log rows, record files) + Round 1 MDE files; sensitivity files are not counted as separate power tests",
   "the card adversary's Round 3 power runs are not logged anywhere (correction C5) and are not counted"
