@@ -1,3 +1,5 @@
+status: rejected before the power gate (card adversary; spec v4 5.3 regime rule: about three non-overlapping post-shock
+  development observations in one episode, against a minimum of ten across two; ruling G1-2)
 id: R3-state-03
 title: AI exposure and state unemployment after November 2022
 lineage: Video idea "AI displaces junior workers"; dated shock = public release of ChatGPT, 30 November 2022
@@ -26,7 +28,8 @@ structural_problem: >-
   scores only those months. The gate is run anyway so the report can state the power with numbers.
 plausible_oos_r2: 0.005
 plausible_justification: >-
-  Brynjolfsson, Chandar and Chen (2025, Stanford Digital Economy Lab working paper) report a relative employment
+  Brynjolfsson, Chandar and Chen (2025, Stanford Digital Economy Lab working paper) report (2025 version; a later
+  2026 revision reports a larger figure, about 19 percent) a descriptive relative employment
   decline of about 13 percent for workers aged 22 to 25 in the most AI-exposed occupations, with little effect on
   older workers. Aggregated to all-age state unemployment the effect is diluted by the young-worker share and the
   cross-state spread of exposure; 0.005 is a judgement and likely generous.

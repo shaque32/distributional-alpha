@@ -167,6 +167,7 @@ def meta(rs: C.RawStore, prefix: str, names: list[str]) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("phase", choices=["predictors", "outcomes"])
+    ap.add_argument("--sae-outcomes", action="store_true", help="also fetch SAE retail and metro employment outcomes")
     a = ap.parse_args(argv)
     if a.phase == "outcomes" and not OUTCOME_FLAG.exists():
         raise SystemExit("outcomes refused: no Gate 1 freeze record (round3/decisions/G1_freeze.md)")
@@ -184,9 +185,10 @@ def main(argv=None) -> int:
         frames.append(single(rs, "pr", "pr.data.1.AllData", lambda s: s == LABOR_SHARE, "BLS_PR_R3",
                              LABOR_SHARE).assign(source="BLS_PR"))
     else:
-        frames.append(sae(rs, "outcomes").assign(source="BLS_SAE"))
+        if a.sae_outcomes:
+            frames.append(sae(rs, "outcomes").assign(source="BLS_SAE"))
         meta(rs, "la", ["la.series", "la.area"])
-        frames.append(single(rs, "la", "la.data.3.AllStatewide",
+        frames.append(single(rs, "la", "la.data.3.AllStatesS",
                              lambda s: bool(re.fullmatch(r"LASST\d{2}0000000000003", s)), "BLS_LAUS_R3",
                              "statewide SA unemployment rate").assign(source="BLS_LAUS"))
     df = pd.concat(frames, ignore_index=True)

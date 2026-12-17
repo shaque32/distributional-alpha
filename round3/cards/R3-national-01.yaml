@@ -20,8 +20,9 @@ core_baseline: [lagged outcome, GSW slope (Stage B) or lagged 12-month unemploym
 spanning_rule: measured spanning not available without outcome series; assumed 0.2
 plausible_justification: >-
   Author judgement. Lettau, Ludvigson and Ma (2019, Journal of Finance) find capital-share growth prices equity
-  returns, not bond returns. For bonds, Round 2's anchors apply: single macro predictors give little or negative
-  out-of-sample R-squared for short-horizon Treasury returns (Gargano, Pettenuzzo and Timmermann). 0.01 is generous.
+  returns and some non-equity asset classes; they do not forecast short-horizon Treasury returns. For bonds, Round 2's anchors apply: single macro predictors give little or negative
+  out-of-sample R-squared for short-horizon Treasury returns (Gargano, Pettenuzzo and Timmermann, Management Science 2019, working-paper Table 3 as verified in Round 2; their
+  headline gains come from a Bayesian multi-factor model, not single OLS predictors). 0.01 is generous.
 why_not_priced: >-
   The labour share is published with productivity data after GDP and payrolls; any information it carries about
   demand is likely already in the aggregates. Included because the video names it, expected to fail the gate.

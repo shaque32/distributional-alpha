@@ -36,5 +36,8 @@ plausible_justification: >-
   non-tradable (retail and restaurant) employment, and Mian, Rao and Sufi (2013, QJE) on higher spending responses
   of poorer households. Those are cross-sectional in-sample results over one episode; an out-of-sample monthly gain of
   0.01 is a judgement.
-closed_check: No closed test uses a wage-bill gap or a retail employment target. Shares a concept family with R2-rates-03 (national wage bill), which was never run.
+closed_check: >-
+  Discloses overlap: about half the predictor's variance is the low-wage hourly-earnings gap, which
+  round2/closed_hypotheses.yaml lists as a related concept of C1. Not a re-parameterisation: the target (state retail
+  jobs) and horizon (3 months) differ, and the measure is a wage bill. No closed test uses a wage-bill gap or a retail employment target. Shares a concept family with R2-rates-03 (national wage bill), which was never run.
 exploratory_runs: none pre-listed

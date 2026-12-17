@@ -1,0 +1,40 @@
+{
+ "rows": [
+  {
+   "test_id": "R3-metro-01:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.323,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.04,
+   "mde_median_oos_r2": 0.037618392407493983,
+   "n_sims": 1000,
+   "record": "round3/power/R3-metro-01/stage_a_v2.json"
+  },
+  {
+   "test_id": "R3-national-01:stage_a",
+   "version": "v1",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.219,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.065625,
+   "mde_median_oos_r2": 0.054576324192287806,
+   "n_sims": 1000,
+   "record": "round3/power/R3-national-01/stage_a_v1.json"
+  },
+  {
+   "test_id": "R3-national-01:stage_b",
+   "version": "v1",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.204,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.0875,
+   "mde_median_oos_r2": 0.0718953707828539,
+   "n_sims": 1000,
+   "record": "round3/power/R3-national-01/stage_b_v1.json"
+  }
+ ]
+}

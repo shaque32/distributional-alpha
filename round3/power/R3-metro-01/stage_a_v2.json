@@ -1,0 +1,442 @@
+{
+ "design": {
+  "horizon": 6,
+  "first_test": 60,
+  "division": [
+   11,
+   12,
+   12,
+   23,
+   23,
+   35,
+   35,
+   35,
+   35,
+   37,
+   37,
+   49,
+   49,
+   49
+  ],
+  "region": [
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4
+  ],
+  "n_baseline": 2,
+  "baseline_ar1": 0.6,
+  "spanning": 0.3,
+  "g_common": 0.15,
+  "d_division": 0.25,
+  "rho": 0.3,
+  "cycles": [
+   [
+    0,
+    36
+   ],
+   [
+    36,
+    77
+   ],
+   [
+    77,
+    116
+   ],
+   [
+    116,
+    215
+   ],
+   [
+    215,
+    258
+   ],
+   [
+    258,
+    290
+   ],
+   [
+    290,
+    306
+   ]
+  ],
+  "subperiods": [
+   [
+    0,
+    156
+   ],
+   [
+    156,
+    306
+   ]
+  ],
+  "family_size": 5,
+  "alpha": 0.05,
+  "t_promotion": 3.0,
+  "coef_only": false,
+  "sign": -1,
+  "het_share": 0.5,
+  "T": 306,
+  "N": 14,
+  "n_obs": 3930
+ },
+ "n_sims": 1000,
+ "seed": 20261217,
+ "required_power": 0.8208059355150223,
+ "target_power": 0.8,
+ "null": {
+  "crit": 2.3263478740408408,
+  "crit_loco": [
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.7284129532397152,
+   1.6448536269514729,
+   1.6448536269514729,
+   1.6448536269514729
+  ],
+  "null_rejection_at_normal_crit": 0.01
+ },
+ "plausible_oos_r2": 0.01,
+ "at_plausible": {
+  "r2_incremental_population": 0.014609,
+  "b": 0.1459960298294121,
+  "power": 0.323,
+  "power_coef_only": 0.385,
+  "clause_rates": {
+   "wf_cw": 0.633,
+   "coef_t3": 0.385,
+   "subperiods": 0.965,
+   "loco": 0.461,
+   "loro": 0.974
+  },
+  "median_oos_r2": 0.010038575009419515
+ },
+ "power_at_plausible": 0.323,
+ "curve": [
+  {
+   "r2_incremental_population": 0.0,
+   "b": 0.0,
+   "power": 0.0,
+   "power_coef_only": 0.0,
+   "clause_rates": {
+    "wf_cw": 0.018,
+    "coef_t3": 0.0,
+    "subperiods": 0.251,
+    "loco": 0.003,
+    "loro": 0.279
+   },
+   "median_oos_r2": -0.0034084389122623904
+  },
+  {
+   "r2_incremental_population": 0.001,
+   "b": 0.037823473723611695,
+   "power": 0.008,
+   "power_coef_only": 0.009,
+   "clause_rates": {
+    "wf_cw": 0.055,
+    "coef_t3": 0.009,
+    "subperiods": 0.488,
+    "loco": 0.023,
+    "loro": 0.53
+   },
+   "median_oos_r2": -0.003029708612372395
+  },
+  {
+   "r2_incremental_population": 0.0025,
+   "b": 0.05986843400892497,
+   "power": 0.022,
+   "power_coef_only": 0.032,
+   "clause_rates": {
+    "wf_cw": 0.119,
+    "coef_t3": 0.032,
+    "subperiods": 0.636,
+    "loco": 0.062,
+    "loro": 0.691
+   },
+   "median_oos_r2": -0.002091642718007325
+  },
+  {
+   "r2_incremental_population": 0.005,
+   "b": 0.08481889296799709,
+   "power": 0.064,
+   "power_coef_only": 0.085,
+   "clause_rates": {
+    "wf_cw": 0.236,
+    "coef_t3": 0.085,
+    "subperiods": 0.782,
+    "loco": 0.14,
+    "loro": 0.824
+   },
+   "median_oos_r2": 1.304828817660919e-06
+  },
+  {
+   "r2_incremental_population": 0.0075,
+   "b": 0.10406884697039404,
+   "power": 0.122,
+   "power_coef_only": 0.153,
+   "clause_rates": {
+    "wf_cw": 0.345,
+    "coef_t3": 0.153,
+    "subperiods": 0.866,
+    "loco": 0.23,
+    "loro": 0.894
+   },
+   "median_oos_r2": 0.0025711016231997896
+  },
+  {
+   "r2_incremental_population": 0.01,
+   "b": 0.12038585308576921,
+   "power": 0.191,
+   "power_coef_only": 0.236,
+   "clause_rates": {
+    "wf_cw": 0.451,
+    "coef_t3": 0.236,
+    "subperiods": 0.928,
+    "loco": 0.307,
+    "loro": 0.942
+   },
+   "median_oos_r2": 0.005173877949363859
+  },
+  {
+   "r2_incremental_population": 0.0125,
+   "b": 0.13483997249264842,
+   "power": 0.251,
+   "power_coef_only": 0.31,
+   "clause_rates": {
+    "wf_cw": 0.555,
+    "coef_t3": 0.31,
+    "subperiods": 0.953,
+    "loco": 0.384,
+    "loro": 0.963
+   },
+   "median_oos_r2": 0.007835341258886686
+  },
+  {
+   "r2_incremental_population": 0.01375,
+   "b": 0.1415500966884002,
+   "power": 0.293,
+   "power_coef_only": 0.352,
+   "clause_rates": {
+    "wf_cw": 0.6,
+    "coef_t3": 0.352,
+    "subperiods": 0.961,
+    "loco": 0.427,
+    "loro": 0.971
+   },
+   "median_oos_r2": 0.009084400870609355
+  },
+  {
+   "r2_incremental_population": 0.014375,
+   "b": 0.14479734683327047,
+   "power": 0.311,
+   "power_coef_only": 0.373,
+   "clause_rates": {
+    "wf_cw": 0.628,
+    "coef_t3": 0.373,
+    "subperiods": 0.963,
+    "loco": 0.445,
+    "loro": 0.973
+   },
+   "median_oos_r2": 0.009795842478596661
+  },
+  {
+   "r2_incremental_population": 0.014531,
+   "b": 0.1455974745362645,
+   "power": 0.32,
+   "power_coef_only": 0.382,
+   "clause_rates": {
+    "wf_cw": 0.632,
+    "coef_t3": 0.382,
+    "subperiods": 0.964,
+    "loco": 0.459,
+    "loro": 0.974
+   },
+   "median_oos_r2": 0.009959056731195515
+  },
+  {
+   "r2_incremental_population": 0.01457,
+   "b": 0.14579687703231967,
+   "power": 0.321,
+   "power_coef_only": 0.383,
+   "clause_rates": {
+    "wf_cw": 0.632,
+    "coef_t3": 0.383,
+    "subperiods": 0.964,
+    "loco": 0.461,
+    "loro": 0.974
+   },
+   "median_oos_r2": 0.009999612933387525
+  },
+  {
+   "r2_incremental_population": 0.014609,
+   "b": 0.1459960298294121,
+   "power": 0.323,
+   "power_coef_only": 0.385,
+   "clause_rates": {
+    "wf_cw": 0.633,
+    "coef_t3": 0.385,
+    "subperiods": 0.965,
+    "loco": 0.461,
+    "loro": 0.974
+   },
+   "median_oos_r2": 0.010038575009419515
+  },
+  {
+   "r2_incremental_population": 0.014687,
+   "b": 0.14639359041711866,
+   "power": 0.327,
+   "power_coef_only": 0.386,
+   "clause_rates": {
+    "wf_cw": 0.637,
+    "coef_t3": 0.386,
+    "subperiods": 0.966,
+    "loco": 0.465,
+    "loro": 0.975
+   },
+   "median_oos_r2": 0.010116514925544162
+  },
+  {
+   "r2_incremental_population": 0.015,
+   "b": 0.14797908710009702,
+   "power": 0.335,
+   "power_coef_only": 0.396,
+   "clause_rates": {
+    "wf_cw": 0.643,
+    "coef_t3": 0.396,
+    "subperiods": 0.97,
+    "loco": 0.475,
+    "loro": 0.977
+   },
+   "median_oos_r2": 0.010455014029696064
+  },
+  {
+   "r2_incremental_population": 0.02,
+   "b": 0.17149858514250885,
+   "power": 0.49,
+   "power_coef_only": 0.566,
+   "clause_rates": {
+    "wf_cw": 0.786,
+    "coef_t3": 0.566,
+    "subperiods": 0.986,
+    "loco": 0.629,
+    "loro": 0.992
+   },
+   "median_oos_r2": 0.015935770892819667
+  },
+  {
+   "r2_incremental_population": 0.03,
+   "b": 0.21160368475757949,
+   "power": 0.74,
+   "power_coef_only": 0.814,
+   "clause_rates": {
+    "wf_cw": 0.921,
+    "coef_t3": 0.814,
+    "subperiods": 0.996,
+    "loco": 0.81,
+    "loro": 0.996
+   },
+   "median_oos_r2": 0.026556023022560493
+  },
+  {
+   "r2_incremental_population": 0.04,
+   "b": 0.24618298195866548,
+   "power": 0.881,
+   "power_coef_only": 0.933,
+   "clause_rates": {
+    "wf_cw": 0.98,
+    "coef_t3": 0.933,
+    "subperiods": 0.999,
+    "loco": 0.913,
+    "loro": 0.999
+   },
+   "median_oos_r2": 0.037618392407493983
+  }
+ ],
+ "mde_incremental_population_r2": 0.04,
+ "mde_median_oos_r2": 0.037618392407493983,
+ "equivalence_bound_incremental_population_r2": 0.04,
+ "grid_top_reached": null,
+ "passes": false,
+ "card_id": "R3-metro-01",
+ "test_id": "R3-metro-01:stage_a",
+ "version": "v2",
+ "provenance": {
+  "origins": "1998-01-01..2023-06-01",
+  "T": 306,
+  "N": 14,
+  "unit_months": 3930,
+  "covid_origins_excluded": 22,
+  "winsor_1_99": [
+   -0.044922498961576254,
+   0.04679468041920477
+  ],
+  "cycle_names": [
+   "mid_1995_2000",
+   "easing_2001_2003",
+   "tightening_2004_2006",
+   "easing_zlb_2007_2015",
+   "tightening_2015_2018",
+   "easing_2019_2021",
+   "tightening_2022_2023"
+  ],
+  "subperiods": [
+   [
+    "1998-01-01",
+    "2010-12-01"
+   ],
+   [
+    "2011-01-01",
+    "2023-06-01"
+   ]
+  ],
+  "predictor_lag_h_autocorr": 0.7652818969434857,
+  "first_scored_origin": "2003-01-01",
+  "x_sha256": "0c9a19e0c6afdbaf0f1a7b74f64029b780a4d04e68ebda93f05427d455cf141c",
+  "reads_outcomes": false,
+  "metros": [
+   "S11A",
+   "S12A",
+   "S12B",
+   "S23A",
+   "S23B",
+   "S35A",
+   "S35B",
+   "S35C",
+   "S35E",
+   "S37A",
+   "S37B",
+   "S49A",
+   "S49B",
+   "S49D"
+  ],
+  "coverage_by_metro": {
+   "S11A": 284,
+   "S12A": 284,
+   "S12B": 284,
+   "S23A": 284,
+   "S23B": 284,
+   "S35A": 272,
+   "S35B": 284,
+   "S35C": 273,
+   "S35E": 272,
+   "S37A": 284,
+   "S37B": 284,
+   "S49A": 284,
+   "S49B": 284,
+   "S49D": 273
+  }
+ },
+ "plausible_justification": "Author judgement. Rent burdens reduce renters' non-housing spending in household data, but no published study forecasts relative metro job growth from relative rent inflation out of sample.",
+ "seconds": 122.3
+}

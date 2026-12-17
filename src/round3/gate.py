@@ -36,7 +36,7 @@ def _json(o):
 def run_panel(cid: str, n_sims: int) -> dict:
     c = card(cid)
     v, des, prov = D.BUILDERS[cid](D.load())
-    des.spanning = max(0.3, round(prov["measured_spanning_nonoutcome_term"], 4))
+    des.spanning = max(0.3, round(prov.get("measured_spanning_nonoutcome_term", 0.0), 4))
     t = time.time()
     res = power_gate(v, des, float(c["plausible_oos_r2"]), n_sims=n_sims)
     res.update({"card_id": cid, "test_id": f"{cid}:stage_a", "version": VERSION, "provenance": prov,

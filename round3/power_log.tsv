@@ -1,1 +1,6 @@
 test_id	version	plausible_oos_r2	power_at_plausible	required_power	passes	mde_incremental_population_r2	mde_median_oos_r2	n_sims	record
+R3-state-01:stage_a	v2	0.01	0.975	0.8208059355150223	True	0.005	0.00468253698627541	1000	round3/power/R3-state-01/stage_a_v2.json
+R3-state-02:stage_a	v2	0.01	0.81	0.8208059355150223	False	0.015	0.014448529152826461	1000	round3/power/R3-state-02/stage_a_v2.json
+R3-metro-01:stage_a	v2	0.01	0.323	0.8208059355150223	False	0.04	0.037618392407493983	1000	round3/power/R3-metro-01/stage_a_v2.json
+R3-national-01:stage_a	v1	0.01	0.219	0.8208059355150223	False	0.065625	0.054576324192287806	1000	round3/power/R3-national-01/stage_a_v1.json
+R3-national-01:stage_b	v1	0.01	0.204	0.8208059355150223	False	0.0875	0.0718953707828539	1000	round3/power/R3-national-01/stage_b_v1.json
