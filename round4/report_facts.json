@@ -1,0 +1,235 @@
+{
+ "trial_count_total": 5,
+ "trial_count_round4": 0,
+ "holdout_lock_sha256": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+ "r4l": {
+  "plausible": 0.02,
+  "required_power": 0.821,
+  "power_at_plausible": 0.0,
+  "power_at_0_03": 0.012,
+  "power_at_0_015": 0.0,
+  "mde": 0.1023,
+  "mde_ratio": 5.1,
+  "sd_effect": 0.0098,
+  "sensitivity": {
+   "registered": 0.0,
+   "student_t4": 0.001,
+   "block_bootstrap_predictor": 0.039,
+   "persistent_baseline": 0.0,
+   "sign_flip_third": 0.0
+  },
+  "n_sims": 1000,
+  "effective_units": 8.1,
+  "units": 242,
+  "states": 49,
+  "n_cells": 8788,
+  "df_twoway": 6.0,
+  "df_unit": 7.7,
+  "df_naics3": 3.4,
+  "tcrit_twoway": -4.88,
+  "tcrit_unit": -4.35,
+  "tcrit_naics3": -7.81,
+  "top_unit_title": "Business Support Services",
+  "top_unit_share": 0.32,
+  "verdict_date": "2029-12-10",
+  "passes": false,
+  "commit_at_run": "bd5e0310f5bdbcd9dc450937a62c7217f23453b7",
+  "run_contract": "builder may not commit: the tree was dirty (new uncommitted code), so the s5.9 run contract (clean tree, test record for HEAD) was not met; the director should commit and re-run with the same seed to obtain a contract-clean record"
+ },
+ "r4m": {
+  "card": "R4-M",
+  "kind": "years_needed (exposure-free covariance read; data read, not a trial)",
+  "generated_utc": "2026-12-17T05:10:14Z",
+  "date_filter": {
+   "last_month_read": 202210,
+   "rows_after_cutoff_skipped_unparsed": 48
+  },
+  "consumer_set": [
+   "Food",
+   "Soda",
+   "Beer",
+   "Smoke",
+   "Toys",
+   "Fun",
+   "Hshld",
+   "Clths",
+   "Autos",
+   "PerSv",
+   "Rtail",
+   "Meals"
+  ],
+  "n_spreads": 9240,
+  "formula": "years = 14.8 / SR^2, SR = annual spread / annual volatility (z > 3.0, 80% power, SPEC_R4 s5.3 r3)",
+  "horizon_cap_years": 3.0,
+  "sharpe_needed_within_cap": 2.2211108331943574,
+  "full_sample": {
+   "months": "196307-202210",
+   "n_months": 712,
+   "vol_annual": {
+    "min": 0.07396624575593963,
+    "median": 0.11539703610252114,
+    "max": 0.1883217436507261
+   },
+   "gross_2pct": {
+    "min": {
+     "sharpe": 0.2703936071866127,
+     "years_needed": 202.42720391543816
+    },
+    "median": {
+     "sharpe": 0.1733146766631994,
+     "years_needed": 492.70960982612297
+    },
+    "max": {
+     "sharpe": 0.10620122569114121,
+     "years_needed": 1312.2079278710423
+    }
+   },
+   "after_decay_and_cost": {
+    "spread": 0.004200000000000001,
+    "rule": "2% x (1 - 0.58) x 0.5",
+    "min": {
+     "sharpe": 0.05678265750918868,
+     "years_needed": 4590.186029828528
+    },
+    "median": {
+     "sharpe": 0.03639608209927188,
+     "years_needed": 11172.553510796439
+    },
+    "max": {
+     "sharpe": 0.022302257395139656,
+     "years_needed": 29755.28181113474
+    }
+   }
+  },
+  "last_30_years": {
+   "months": "199211-202210",
+   "n_months": 360,
+   "vol_annual": {
+    "min": 0.07597884482357066,
+    "median": 0.12666048677716701,
+    "max": 0.22070161557824775
+   },
+   "gross_2pct": {
+    "min": {
+     "sharpe": 0.2632311671287146,
+     "years_needed": 213.59303984679656
+    },
+    "median": {
+     "sharpe": 0.15790244068133003,
+     "years_needed": 593.5865196932692
+    },
+    "max": {
+     "sharpe": 0.09062008879091862,
+     "years_needed": 1802.2405153974
+    }
+   },
+   "after_decay_and_cost": {
+    "spread": 0.004200000000000001,
+    "rule": "2% x (1 - 0.58) x 0.5",
+    "min": {
+     "sharpe": 0.05527854509703007,
+     "years_needed": 4843.379588362732
+    },
+    "median": {
+     "sharpe": 0.03315951254307931,
+     "years_needed": 13460.01178442787
+    },
+    "max": {
+     "sharpe": 0.019030218646092913,
+     "years_needed": 40867.13186842176
+    }
+   }
+  },
+  "note": "Gross 2% is the card's smallest effect of interest. The second line applies the s5.3 rule 1 return haircuts (58% decay cut, then halved for costs) as instructed; the card had no published estimate."
+ },
+ "search": {
+  "cards_written": 44,
+  "cards_written_incl_archived_versions": 56,
+  "power_tests_run": 28,
+  "trials": 5,
+  "card_tests_reaching_a_power_gate": 26,
+  "distinct_cards_or_experiments_reaching_a_power_gate": 21
+ },
+ "exposure": {
+  "naics4_units": 247,
+  "variance_kept": 0.388,
+  "coverage": 0.977
+ },
+ "controls": {
+  "corr_rti": -0.81,
+  "sector_r2": 0.78
+ },
+ "search_corrected": {
+  "pre_round4_cards": 41,
+  "pre_round4_card_tests": 23,
+  "round4_cards": 2,
+  "round4_power_tests": 1,
+  "cards_total": 43,
+  "card_tests_total": 24,
+  "deflated_sharpe_trial_count": 24
+ },
+ "calibration": {
+  "card": "R4-L",
+  "design_version": 1,
+  "kind": "target-free calibration read (no exposure; tests nothing; not a trial, not a design version)",
+  "generated_utc": "2026-12-17T05:19:03Z",
+  "qwi_release": "R2026Q4 (latest vintage; post-2023 revisions to pre-2024 rows)",
+  "qwi_manifest_sha256": "413b74f8d7fce8fb4cf92e36c048e199c31e07790b94f52ab113a67349fd8505",
+  "years_read": "2005Q1..2019Q4 only (stream-filtered)",
+  "method": "(state FE, sector FE, RTI, log median wage, log base Emp(A03), log base Emp(A05+A06)), weighted as the\ncard weights, and estimates the residual dependence structure by weighted pair moments:\n\n  c_unit  = cov over pairs in the same exposure unit, different state      (= unit + NAICS3 components)\n  c_n3    = cov over pairs in the same NAICS3, different unit and state    (= NAICS3 component)\n  c_state = cov over pairs in the same state, different NAICS3             (= state component after state FE)\n  idio    = total variance - c_unit - c_state\n\nfor Y, P, D and the Y x P cross moments.",
+  "note": "Moments are weighted (card weights) pair averages of baseline residuals; they are variance components under an additive unit + NAICS3 + state + idiosyncratic model. A negative component estimate means the pair covariance is below zero (e.g. state FE absorbing the state mean)."
+ },
+ "corrections_verified": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10"
+ ],
+ "r3_bound": {
+  "check": "audit finding 5 states the in-memory bound; no committed Round 3 JSON output holds a bound key; bound recomputed here from stored coefficient and z",
+  "values": {
+   "audit_text_has_0.0001-0.0002": true,
+   "round3_json_with_bound_key": [],
+   "realised_bound": {
+    "status": "replication from stored outputs; not a trial; no data loaded; ledger unchanged",
+    "inputs": {
+     "round3/runs/R3-state-01/result.json": "4e4fb3c9dc13931cbe1929c4b4932f474064f539163223c9700457e1be8bbd4c",
+     "round3/power/R3-state-01/stage_a_v2.json": "f705b1dc81303641798166d77f59a723382fc166b315985f4616b440a77052c0"
+    },
+    "coef_registered_sign_scale": -0.006597566724754501,
+    "z_stored": -1.2157116377357533,
+    "z_stored_is": "Driscoll-Kraay (larger one-sided p)",
+    "in_sample_incremental_r2": 0.0008784573580085109,
+    "r2_per_coef_squared": 20.181484212947257,
+    "bounds": {
+     "driscoll_kraay_from_stored_z": {
+      "se": 0.00542691746954268,
+      "quantile": 1.6448536269514722,
+      "upper_bound_coef": 0.0023289181581890818,
+      "upper_bound_effect": 0.00010946154067553498
+     },
+     "non_overlapping_from_audit_prose_t": {
+      "se": 0.0070941577685532265,
+      "quantile": 1.6574394994074138,
+      "upper_bound_coef": 0.005160570575873573,
+      "upper_bound_effect": 0.0005374629681320717,
+      "df": 122
+     }
+    },
+    "effect_units": "incremental R2 (in-sample, Frisch-Waugh scaling of the stored in-sample incremental R2); a bound at or below zero coefficient maps to 0",
+    "non_overlapping_note": "non-overlapping SE is not stored in any committed output; the secondary row uses the audit's prose t (2 significant digits) and is lower provenance",
+    "design_mde_incremental_population_r2_upper_bound": 0.005,
+    "plausible_oos_r2": 0.01,
+    "both_below_plausible": true,
+    "audit_in_memory_claim": "about 0.0001 to 0.0002 incremental R2 (audit finding 5)"
+   }
+  },
+  "verified": true
+ }
+}
