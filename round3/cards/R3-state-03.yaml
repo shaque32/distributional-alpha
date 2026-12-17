@@ -1,0 +1,34 @@
+id: R3-state-03
+title: AI exposure and state unemployment after November 2022
+lineage: Video idea "AI displaces junior workers"; dated shock = public release of ChatGPT, 30 November 2022
+claim_level: 3
+stage: A (panel difference in differences)
+unit: 50 states and DC
+decision_dates: monthly
+predictor:
+  name: ai_exposure_x_post
+  construction: >-
+    Standardised state exposure (employment-weighted occupational AI exposure) times an indicator for months from
+    December 2022. The exposure measure is NOT loaded in Round 3: the power gate uses a standard normal placeholder
+    across states, which is target-free and only fixes the design's shape.
+outcome:
+  name: state_unemployment_change_3m_relative
+  construction: as R3-state-01 (LAUS, all ages; monthly youth unemployment by state is not published by BLS).
+sign: positive (more exposed states see relative unemployment rises)
+horizon_months: 3
+core_baseline: [lagged 3-month unemployment change, lagged 12-month unemployment change, 3-month total private employment growth]
+spanning_rule: assumed 0.0 (favours passing)
+information_timing: n/a (event design)
+why_it_matters: Directly tests the video's displacement story at the state level.
+structural_problem: >-
+  The development sample ends with targets realised by December 2023, so at most ten post-shock origins exist and
+  every later month is inside the sealed 2024 holdout. The registered walk-forward with a five-year training rule
+  scores only those months. The gate is run anyway so the report can state the power with numbers.
+plausible_oos_r2: 0.005
+plausible_justification: >-
+  Brynjolfsson, Chandar and Chen (2025, Stanford Digital Economy Lab working paper) report a relative employment
+  decline of about 13 percent for workers aged 22 to 25 in the most AI-exposed occupations, with little effect on
+  older workers. Aggregated to all-age state unemployment the effect is diluted by the young-worker share and the
+  cross-state spread of exposure; 0.005 is a judgement and likely generous.
+closed_check: unrelated to C1 and C2
+exploratory_runs: none

@@ -1,0 +1,8 @@
+{
+  "phase": "predictors",
+  "rows": 239352,
+  "series": 317,
+  "max_obs_date": "2023-12-01",
+  "min_obs_date": "1947-01-01",
+  "store_sha256": "5140770be4b45cead693ba9f78efa6a445de09174338712ded03a2089b61d631"
+}
