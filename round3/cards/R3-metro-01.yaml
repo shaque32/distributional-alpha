@@ -1,0 +1,26 @@
+id: R3-metro-01
+title: Metro rent squeeze and local job growth
+lineage: Video demand channel (income flowing to asset owners); Round 2 rent cards moved to a metro panel
+claim_level: 3
+stage: A (panel, cross-sectional)
+unit: CPI metro areas with rent of primary residence published continuously 1997 to 2023 (code verifies the list)
+decision_dates: monthly; metro CPI is bimonthly for most areas, so a metro enters only in months its index is published
+predictor:
+  name: metro_rent_gap
+  construction: 12-month log change in metro CPI rent of primary residence minus the US city average, demeaned across metros.
+  vintage: CPI not revised
+outcome:
+  name: metro_employment_growth_6m_relative
+  construction: 6-month log change in metro total nonfarm employment (SAE, metro area matched to the CPI area by the core city's MSA), demeaned across metros.
+  loaded: only after Gate 1
+sign: negative (relative rent squeeze predicts relatively weaker job growth)
+horizon_months: 6
+core_baseline: [lagged 6-month metro employment growth (relative), lagged 12-month metro employment growth (relative)]
+spanning_rule: assumed 0.3
+information_timing: Metro CPI is published mid-month after the reference month; SAE metro employment later.
+plausible_oos_r2: 0.01
+plausible_justification: >-
+  Author judgement. Rent burdens reduce renters' non-housing spending in household data, but no published study
+  forecasts relative metro job growth from relative rent inflation out of sample.
+closed_check: unrelated predictor and target to C1 and C2
+exploratory_runs: none

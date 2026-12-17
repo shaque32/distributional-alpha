@@ -1,0 +1,40 @@
+id: R3-state-02
+title: Low-wage pay squeeze and local consumer demand
+lineage: Video idea "falling worker income share weakens demand", localised; Mian and Sufi local demand channel
+claim_level: 3
+stage: A (panel, cross-sectional)
+unit: 50 states and DC
+decision_dates: monthly, State Employment and Unemployment release for month t
+predictor:
+  name: low_wage_wage_bill_gap_state
+  construction: >-
+    12-month log change in the leisure and hospitality wage bill (employment times average hourly earnings) minus
+    the 12-month log change in the total private wage bill, statewide; demeaned across states each month. Hourly
+    earnings are not seasonally adjusted, so 12-month changes are used. Available from 2007 (state hourly earnings start).
+  vintage: latest
+outcome:
+  name: state_retail_employment_growth_3m_relative
+  construction: 3-month log change in statewide retail trade employment (SA) from t to t+3, demeaned across states.
+  loaded: only after Gate 1
+sign: positive (relative low-wage income gains predict relative retail job growth)
+horizon_months: 3
+core_baseline:
+  - lagged 3-month log change in state retail employment (relative)
+  - 3-month log change in state total private employment (relative)
+  - 12-month log change in state total private wage bill (relative)
+spanning_rule: Assumed 0.3, or the measured R-squared on the two non-outcome terms if larger.
+composition: >-
+  Wage bill (jobs times pay) per the spec v4 composition rule, so job losses at the bottom lower it rather than
+  raising average pay. Sector-mix caveat as R3-state-01.
+information_timing: Same state release; retail employment for t+3 is published three months later.
+why_it_matters: >-
+  The video's demand argument says income moving away from workers with a high propensity to consume weakens
+  spending. Retail jobs are a local consumer-demand outcome available monthly for every state.
+plausible_oos_r2: 0.01
+plausible_justification: >-
+  Author judgement anchored on Mian and Sufi (2014, Econometrica), where county household demand shocks move
+  non-tradable (retail and restaurant) employment, and Mian, Rao and Sufi (2013, QJE) on higher spending responses
+  of poorer households. Those are cross-sectional in-sample results over one episode; an out-of-sample monthly gain of
+  0.01 is a judgement.
+closed_check: No closed test uses a wage-bill gap or a retail employment target. Shares a concept family with R2-rates-03 (national wage bill), which was never run.
+exploratory_runs: none pre-listed

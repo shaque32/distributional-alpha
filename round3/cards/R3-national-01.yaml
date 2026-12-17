@@ -1,0 +1,29 @@
+id: R3-national-01
+title: Falling labour share and the rates front end
+lineage: Video demand channel stated at the national level (labour share falls, demand weakens, rates fall)
+claim_level: Stage A 3, Stage B 4
+unit: United States, quarterly (BLS nonfarm business labour share, from 1947)
+decision_dates: quarterly, after the preliminary Productivity and Costs release (about five weeks after quarter end)
+predictor:
+  name: labor_share_change_4q
+  construction: 4-quarter log change in the BLS nonfarm business labour share index (PRS85006173).
+  vintage: latest (revised with GDP); labelled latest-vintage
+stage_a:
+  outcome: change in the national unemployment rate over the next quarter
+  sign: negative (a falling labour share predicts rising unemployment)
+  plausible_oos_r2: 0.01
+stage_b:
+  outcome: 3-month excess return of the 2-year Treasury zero over the 3-month bill (GSW curve)
+  sign: negative (a falling labour share predicts positive excess returns as rates fall)
+  plausible_oos_r2: 0.01
+core_baseline: [lagged outcome, GSW slope (Stage B) or lagged 12-month unemployment change (Stage A), lagged 4-quarter core CPI change]
+spanning_rule: measured spanning not available without outcome series; assumed 0.2
+plausible_justification: >-
+  Author judgement. Lettau, Ludvigson and Ma (2019, Journal of Finance) find capital-share growth prices equity
+  returns, not bond returns. For bonds, Round 2's anchors apply: single macro predictors give little or negative
+  out-of-sample R-squared for short-horizon Treasury returns (Gargano, Pettenuzzo and Timmermann). 0.01 is generous.
+why_not_priced: >-
+  The labour share is published with productivity data after GDP and payrolls; any information it carries about
+  demand is likely already in the aggregates. Included because the video names it, expected to fail the gate.
+closed_check: unrelated predictor concept to C1 and C2
+exploratory_runs: none

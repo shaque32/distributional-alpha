@@ -1,0 +1,47 @@
+id: R3-state-01
+title: Low-wage job gap leads state unemployment
+lineage: Round 2 seed 1 and R2-rates-03 moved to a state panel; video idea "junior and low-wage workers go first"
+claim_level: 3
+stage: A (panel, cross-sectional; no market stage)
+unit: 50 states and DC (BLS State and Area Employment, statewide)
+decision_dates: monthly, the State Employment and Unemployment release for month t (about three weeks after month end)
+predictor:
+  name: low_wage_job_gap_state
+  construction: >-
+    3-month log change in leisure and hospitality employment minus 3-month log change in total private employment,
+    seasonally adjusted, statewide, for month t; demeaned across states each month (time fixed effect).
+  vintage: latest (annual benchmark revisions; no free first-print archive). Labelled latest-vintage.
+outcome:
+  name: state_unemployment_change_3m_relative
+  construction: LAUS statewide seasonally adjusted unemployment rate, u(t+3) minus u(t), demeaned across states each month.
+  loaded: only after Gate 1 (src/round3/ingest.py refuses before the freeze record)
+sign: negative (a lagging low-wage job gap predicts a relative rise in unemployment)
+horizon_months: 3
+core_baseline:
+  - lagged 3-month change in the state unemployment rate (relative)
+  - 3-month log change in state total private employment (relative)
+  - lagged 12-month change in the state unemployment rate (relative)
+spanning_rule: >-
+  Assumed spanning 0.3 in the power gate (the two unemployment terms are outcome series and are not loaded before
+  the gate); the measured R-squared of the predictor on the one non-outcome term (total private employment growth)
+  is reported, and the larger of the two is used.
+composition: >-
+  Employment-based, so it is a quantity measure and does not suffer the CPS first-decile composition effect (Round 1
+  D4). It is a sector-mix measure: leisure and hospitality is the lowest-paid supersector, not the low-wage workforce.
+information_timing: >-
+  Published in the same state release as the LAUS unemployment rate for month t; the claim is about the following
+  three months, so there is no timing disadvantage, but national payrolls for month t+1 arrive before state data for
+  month t+1.
+why_it_matters: >-
+  Tests the video's claim that the bottom of the labour market absorbs shocks first, with 51 units instead of one
+  national series. It is a claim-level-3 result about which states' labour markets weaken, not a market error.
+plausible_oos_r2: 0.01
+plausible_justification: >-
+  Author judgement. Labour-market flow data forecast national unemployment beyond its own lags (Barnichon and Nekarda
+  2012, Brookings Papers), and state business cycles share a large common component (Hamilton and Owyang 2012,
+  Review of Economics and Statistics), which the time fixed effect removes. No published study tests this predictor
+  on relative state unemployment out of sample; 0.01 is below the national flow-based gains and is a judgement.
+closed_check: >-
+  Not a re-parameterisation of C1: different predictor concept (employment quantity, not CPS weekly earnings),
+  different target (state unemployment, not Treasury returns), different horizon (3 months, not 12), cross-sectional.
+exploratory_runs: none pre-listed
