@@ -1,0 +1,50 @@
+# Written by `python -m src.round4.gate record`. Director-auto record, not owner approval.
+gate_id: G0
+gate_type: G0
+approval_strength: director-auto
+test_ids:
+- round4
+recorded_utc: '2026-12-17T04:46:37Z'
+rules_sha256: 958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d
+base_commit: e1aff73fff8cb028a12db1ac9e281c0cea7a6a9c
+search_count_file: round4/facts/search_count.json
+trial_count: 5
+programme_stop_rule: Round 4 is the last search round under the current hard limits
+  (SPEC_R4 s7). After it the lab writes no new cards, opens no new theme and runs
+  no variants. Registered forward tests keep running under their own rules. A further
+  search round needs a written owner instruction naming the theme and accepting the
+  cumulative search count below, or changing a hard limit.
+cumulative_search:
+  cards_written: 41
+  archived_card_versions: 12
+  power_tests: 23
+  trials: 5
+  deflated_sharpe_trial_count: 23
+corrections_file: round4/facts/r3_corrections.json
+corrections_verified:
+- C1
+- C2
+- C3
+- C4
+- C5
+- C6
+- C7
+- C8
+- C9
+- C10
+known_defects:
+- governance/state.json stale (trial_count 4); round4/state.json reconciled to ledger
+  (5) is used this round
+- R3 audit non-overlapping SE never stored; realised bound for it uses audit prose
+  t = -0.93 (lower provenance)
+- Round 3 adversary power runs unlogged (C5); not counted
+director_note: Self-approved by the Round 4 director under the owner's no-human-in-the-loop
+  rule. Not owner approval.
+decision: pass
+summary: Round 4 setup complete. Trial count 5 reconciled, corrections C1 to C10 verified
+  by code, cumulative search counted, programme-stop rule recorded.
+evidence:
+- round4/facts/search_count.json
+- round4/facts/r3_corrections.json
+- round4/state.json
+- SPEC_R4.md
