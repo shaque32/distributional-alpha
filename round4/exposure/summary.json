@@ -1,0 +1,213 @@
+{
+ "generated_utc": "2026-12-17T04:55:27Z",
+ "gate": {
+  "gate_id": "G0",
+  "test_id": "round4",
+  "commit": "d6f0ad1f6df06a2bb6694e58b8f0167c4a0b2d71",
+  "file_sha256": "55898d179bfaa671c8d5776c22ab1836bc80caaf00531554e438188db0282e8c"
+ },
+ "outcome_series_loaded": false,
+ "naics4": {
+  "n_units": 247,
+  "n_with_exposure": 247,
+  "coverage_overall": 0.9768638114462032,
+  "coverage_min": 0.45162858531842487,
+  "coverage_median": 0.9734122712594188,
+  "n_coverage_below_0_8": 7,
+  "known_share_overall": 0.9892022284451808,
+  "variance_kept": {
+   "total_variance": 0.8785374599177602,
+   "between_variance": 0.34050205108714987,
+   "within_variance": 0.5380354088306103,
+   "variance_kept": 0.3875782953171106,
+   "n_units": 247,
+   "employment": 144464550.0
+  }
+ },
+ "naics3": {
+  "n_units": 85,
+  "n_with_exposure": 85,
+  "coverage_overall": 0.9813682836779681,
+  "coverage_min": 0.6447963800904978,
+  "coverage_median": 0.984087921921754,
+  "n_coverage_below_0_8": 1,
+  "known_share_overall": 0.9939698822065646,
+  "variance_kept": {
+   "total_variance": 0.8788225458614385,
+   "between_variance": 0.2948121205347372,
+   "within_variance": 0.5840104253267013,
+   "variance_kept": 0.33546262772054486,
+   "n_units": 85,
+   "employment": 145130630.0
+  }
+ },
+ "sector": {
+  "n_units": 20,
+  "n_with_exposure": 20,
+  "coverage_overall": 0.9825907117644672,
+  "coverage_min": 0.9478803165320066,
+  "coverage_median": 0.9815632423752119,
+  "n_coverage_below_0_8": 0,
+  "known_share_overall": 0.995398955952558,
+  "variance_kept": {
+   "total_variance": 0.878928821323199,
+   "between_variance": 0.2674225234508569,
+   "within_variance": 0.6115062978723422,
+   "variance_kept": 0.3042595907234682,
+   "n_units": 20,
+   "employment": 145311410.0
+  }
+ },
+ "variance_kept_rule": "between-industry / total, occupation-level exposure, weights = OEWS May 2022 industry-by-occupation employment (frozen), suppressed cells (**) excluded",
+ "controls_naics4": {
+  "n_industries": 247,
+  "corr_exposure_rti_empw": -0.8102184805581782,
+  "corr_exposure_rti_unw": -0.8422494272493917,
+  "corr_exposure_log_median_wage_empw": 0.571722752164488,
+  "corr_exposure_log_median_wage_unw": 0.43017714244986727,
+  "corr_rti_log_median_wage_empw": -0.5556730146058902,
+  "r2_exposure_on_sector_effects_empw": 0.7797536361005099,
+  "n_sectors": 20
+ },
+ "occupation_level": {
+  "felten_rows": 774,
+  "felten_not_in_crosswalk": [
+   "19-1020"
+  ],
+  "crosswalk_pairs": 900,
+  "crosswalk_relations": {
+   "1:1": 766,
+   "split": 70,
+   "split+merge": 32,
+   "merge": 32
+  },
+  "soc2018_codes_scored": 800,
+  "oews_detailed_codes": 830,
+  "oews_codes_scored": 783,
+  "oews_code_map_types": {
+   "exact": 818,
+   "oews_aggregate": 12
+  },
+  "oews_codes_unscored": [
+   "11-1031",
+   "15-2051",
+   "17-3019",
+   "19-1099",
+   "21-1019",
+   "21-1029",
+   "21-1099",
+   "21-2099",
+   "23-2099",
+   "25-1069",
+   "25-1199",
+   "25-9099",
+   "27-1019",
+   "27-1029",
+   "27-2091",
+   "27-2099",
+   "27-4015",
+   "27-4099",
+   "29-1029",
+   "29-1129",
+   "33-1091",
+   "33-1099",
+   "35-2019",
+   "35-9099",
+   "37-2019",
+   "37-3019",
+   "39-3019",
+   "39-3099",
+   "39-4012",
+   "39-9099",
+   "41-9099",
+   "43-3099",
+   "43-4199",
+   "43-9199",
+   "45-2099",
+   "45-4029",
+   "47-3019",
+   "47-5099",
+   "49-9069",
+   "51-3099",
+   "51-4199",
+   "51-6099",
+   "51-7099",
+   "53-3099",
+   "53-4099",
+   "53-6032",
+   "53-6099"
+  ],
+  "rti": {
+   "onet_6digit_codes": 759,
+   "share_onet_6digit_in_crosswalk_2018": 0.997364953886693,
+   "oews_codes_with_rti": 748
+  },
+  "corr_score_rti_occ_natemp": -0.6110151580889913
+ },
+ "incidence_gradient": {
+  "n_detailed_occ": 830,
+  "n_with_wage_and_emp": 830,
+  "n_topcoded": 11,
+  "n_hourly_only_annualised": 5,
+  "corr_score_log_median_wage_empw": 0.4875414032288521,
+  "deciles": "employment-weighted deciles of occupation median annual wage (each ~10% of employment)",
+  "table": "round4/exposure/incidence_gradient_wage_decile.csv",
+  "written_before_any_outcome": true
+ },
+ "concordance": {
+  "oews_units": 247,
+  "matched_units": 244,
+  "unmatched_units": [
+   "999100",
+   "999200",
+   "999300"
+  ],
+  "map_types": {
+   "4digit": 224,
+   "oews_aggregate_to_4digit_set": 14,
+   "oews_3digit_to_3digit": 6,
+   "oes_government_designation": 3
+  },
+  "one_to_one_4digit_title_identical": 223,
+  "one_to_one_4digit": 224,
+  "one_to_one_title_differs": [
+   [
+    "491100",
+    "4911"
+   ]
+  ],
+  "qwi_4digit_codes": 308,
+  "qwi_4digit_not_covered_by_any_oews_unit": [
+   "1111",
+   "1112",
+   "1113",
+   "1114",
+   "1119",
+   "1121",
+   "1122",
+   "1123",
+   "1124",
+   "1125",
+   "1129",
+   "1131",
+   "1132",
+   "1141",
+   "1142",
+   "1153",
+   "8141",
+   "9211",
+   "9221",
+   "9231",
+   "9241",
+   "9251",
+   "9261",
+   "9271",
+   "9281"
+  ],
+  "vintage_note": "OEWS May 2022 industry titles and codes follow 2022 NAICS (e.g. 455000 General Merchandise Retailers, 513200 Software Publishers, 516200); QWI uses 2022 NAICS for all years. Checked by title equality above, not assumed."
+ },
+ "substitution_augmentation": {
+  "feasible_from_cleared_sources": false,
+  "reason": "Felten, Raj and Seamans (2023) define exposure as agnostic between substitution and augmentation (PDF text: 'agnostic as to the effects of AI on the occupation, which could involve substitution or augmentation') and publish no split; O*NET has no substitution/augmentation field; Eloundou et al. is excluded by licence. RTI is a control, not a substitution measure."
+ }
+}

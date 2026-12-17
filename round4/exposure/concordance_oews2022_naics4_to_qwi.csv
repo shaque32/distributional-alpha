@@ -1,0 +1,275 @@
+oews_naics,oews_title,map_type,qwi_industry,qwi_ind_level,in_qwi_labels,qwi_label_equals_oews_title
+113300,Logging,4digit,1133,4,True,True
+115100,Support Activities for Crop Production,4digit,1151,4,True,True
+115200,Support Activities for Animal Production,4digit,1152,4,True,True
+211100,Oil and Gas Extraction,4digit,2111,4,True,True
+212100,Coal Mining,4digit,2121,4,True,True
+212200,Metal Ore Mining,4digit,2122,4,True,True
+212300,Nonmetallic Mineral Mining and Quarrying,4digit,2123,4,True,True
+213100,Support Activities for Mining,4digit,2131,4,True,True
+221100,"Electric Power Generation, Transmission and Distribution",4digit,2211,4,True,True
+221200,Natural Gas Distribution,4digit,2212,4,True,True
+221300,"Water, Sewage and Other Systems",4digit,2213,4,True,True
+236100,Residential Building Construction,4digit,2361,4,True,True
+236200,Nonresidential Building Construction,4digit,2362,4,True,True
+237100,Utility System Construction,4digit,2371,4,True,True
+237200,Land Subdivision,4digit,2372,4,True,True
+237300,"Highway, Street, and Bridge Construction",4digit,2373,4,True,True
+237900,Other Heavy and Civil Engineering Construction,4digit,2379,4,True,True
+238100,"Foundation, Structure, and Building Exterior Contractors",4digit,2381,4,True,True
+238200,Building Equipment Contractors,4digit,2382,4,True,True
+238300,Building Finishing Contractors,4digit,2383,4,True,True
+238900,Other Specialty Trade Contractors,4digit,2389,4,True,True
+311100,Animal Food Manufacturing,4digit,3111,4,True,True
+311200,Grain and Oilseed Milling,4digit,3112,4,True,True
+311300,Sugar and Confectionery Product Manufacturing,4digit,3113,4,True,True
+311400,Fruit and Vegetable Preserving and Specialty Food Manufacturing,4digit,3114,4,True,True
+311500,Dairy Product Manufacturing,4digit,3115,4,True,True
+311600,Animal Slaughtering and Processing,4digit,3116,4,True,True
+311700,Seafood Product Preparation and Packaging,4digit,3117,4,True,True
+311800,Bakeries and Tortilla Manufacturing,4digit,3118,4,True,True
+311900,Other Food Manufacturing,4digit,3119,4,True,True
+312100,Beverage Manufacturing,4digit,3121,4,True,True
+312200,Tobacco Manufacturing,4digit,3122,4,True,True
+313100,"Fiber, Yarn, and Thread Mills",4digit,3131,4,True,True
+313200,Fabric Mills,4digit,3132,4,True,True
+313300,Textile and Fabric Finishing and Fabric Coating Mills,4digit,3133,4,True,True
+314100,Textile Furnishings Mills,4digit,3141,4,True,True
+314900,Other Textile Product Mills,4digit,3149,4,True,True
+315100,Apparel Knitting Mills,4digit,3151,4,True,True
+315200,Cut and Sew Apparel Manufacturing,4digit,3152,4,True,True
+315900,Apparel Accessories and Other Apparel Manufacturing,4digit,3159,4,True,True
+316100,Leather and Hide Tanning and Finishing,4digit,3161,4,True,True
+316200,Footwear Manufacturing,4digit,3162,4,True,True
+316900,Other Leather and Allied Product Manufacturing,4digit,3169,4,True,True
+321100,Sawmills and Wood Preservation,4digit,3211,4,True,True
+321200,"Veneer, Plywood, and Engineered Wood Product Manufacturing",4digit,3212,4,True,True
+321900,Other Wood Product Manufacturing,4digit,3219,4,True,True
+322100,"Pulp, Paper, and Paperboard Mills",4digit,3221,4,True,True
+322200,Converted Paper Product Manufacturing,4digit,3222,4,True,True
+323100,Printing and Related Support Activities,4digit,3231,4,True,True
+324100,Petroleum and Coal Products Manufacturing,4digit,3241,4,True,True
+325400,Pharmaceutical and Medicine Manufacturing,4digit,3254,4,True,True
+326100,Plastics Product Manufacturing,4digit,3261,4,True,True
+326200,Rubber Product Manufacturing,4digit,3262,4,True,True
+327000,Nonmetallic Mineral Product Manufacturing,oews_3digit_to_3digit,327,3,True,True
+331100,Iron and Steel Mills and Ferroalloy Manufacturing,4digit,3311,4,True,True
+331200,Steel Product Manufacturing from Purchased Steel,4digit,3312,4,True,True
+331300,Alumina and Aluminum Production and Processing,4digit,3313,4,True,True
+331400,Nonferrous Metal (except Aluminum) Production and Processing,4digit,3314,4,True,True
+331500,Foundries,4digit,3315,4,True,True
+332700,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",4digit,3327,4,True,True
+332800,"Coating, Engraving, Heat Treating, and Allied Activities",4digit,3328,4,True,True
+333300,Commercial and Service Industry Machinery Manufacturing,4digit,3333,4,True,True
+333500,Metalworking Machinery Manufacturing,4digit,3335,4,True,True
+333600,"Engine, Turbine, and Power Transmission Equipment Manufacturing",4digit,3336,4,True,True
+334100,Computer and Peripheral Equipment Manufacturing,4digit,3341,4,True,True
+334200,Communications Equipment Manufacturing,4digit,3342,4,True,True
+334300,Audio and Video Equipment Manufacturing,4digit,3343,4,True,True
+334400,Semiconductor and Other Electronic Component Manufacturing,4digit,3344,4,True,True
+334500,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",4digit,3345,4,True,True
+334600,Manufacturing and Reproducing Magnetic and Optical Media,4digit,3346,4,True,True
+335100,Electric Lighting Equipment Manufacturing,4digit,3351,4,True,True
+335200,Household Appliance Manufacturing,4digit,3352,4,True,True
+335300,Electrical Equipment Manufacturing,4digit,3353,4,True,True
+335900,Other Electrical Equipment and Component Manufacturing,4digit,3359,4,True,True
+336100,Motor Vehicle Manufacturing,4digit,3361,4,True,True
+336200,Motor Vehicle Body and Trailer Manufacturing,4digit,3362,4,True,True
+336300,Motor Vehicle Parts Manufacturing,4digit,3363,4,True,True
+336400,Aerospace Product and Parts Manufacturing,4digit,3364,4,True,True
+336500,Railroad Rolling Stock Manufacturing,4digit,3365,4,True,True
+336600,Ship and Boat Building,4digit,3366,4,True,True
+336900,Other Transportation Equipment Manufacturing,4digit,3369,4,True,True
+337900,Other Furniture Related Product Manufacturing,4digit,3379,4,True,True
+339100,Medical Equipment and Supplies Manufacturing,4digit,3391,4,True,True
+339900,Other Miscellaneous Manufacturing,4digit,3399,4,True,True
+423100,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,4digit,4231,4,True,True
+423400,Professional and Commercial Equipment and Supplies Merchant Wholesalers,4digit,4234,4,True,True
+423800,"Machinery, Equipment, and Supplies Merchant Wholesalers",4digit,4238,4,True,True
+424300,"Apparel, Piece Goods, and Notions Merchant Wholesalers",4digit,4243,4,True,True
+424500,Farm Product Raw Material Merchant Wholesalers,4digit,4245,4,True,True
+425100,Wholesale Trade Agents and Brokers,4digit,4251,4,True,True
+441100,Automobile Dealers,4digit,4411,4,True,True
+441200,Other Motor Vehicle Dealers,4digit,4412,4,True,True
+441300,"Automotive Parts, Accessories, and Tire Retailers",4digit,4413,4,True,True
+444100,Building Material and Supplies Dealers,4digit,4441,4,True,True
+444200,Lawn and Garden Equipment and Supplies Retailers,4digit,4442,4,True,True
+445300,"Beer, Wine, and Liquor Retailers",4digit,4453,4,True,True
+449100,Furniture and Home Furnishings Retailers,4digit,4491,4,True,True
+449200,Electronics and Appliance Retailers,4digit,4492,4,True,True
+455000,General Merchandise Retailers,oews_3digit_to_3digit,455,3,True,True
+456100,Health and Personal Care Retailers,4digit,4561,4,True,True
+457100,Gasoline Stations,4digit,4571,4,True,True
+457200,Fuel Dealers,4digit,4572,4,True,True
+458100,Clothing and Clothing Accessories Retailers,4digit,4581,4,True,True
+458200,Shoe Retailers,4digit,4582,4,True,True
+458300,"Jewelry, Luggage, and Leather Goods Retailers",4digit,4583,4,True,True
+459100,"Sporting Goods, Hobby, and Musical Instrument Retailers",4digit,4591,4,True,True
+459200,Book Retailers and News Dealers,4digit,4592,4,True,True
+459300,Florists,4digit,4593,4,True,True
+459900,Other Miscellaneous Retailers,4digit,4599,4,True,True
+481100,Scheduled Air Transportation,4digit,4811,4,True,True
+481200,Nonscheduled Air Transportation,4digit,4812,4,True,True
+482100,Rail Transportation,4digit,4821,4,True,True
+483100,"Deep Sea, Coastal, and Great Lakes Water Transportation",4digit,4831,4,True,True
+483200,Inland Water Transportation,4digit,4832,4,True,True
+484000,Truck Transportation,oews_3digit_to_3digit,484,3,True,True
+485100,Urban Transit Systems,4digit,4851,4,True,True
+485200,Interurban and Rural Bus Transportation,4digit,4852,4,True,True
+485300,Taxi and Limousine Service,4digit,4853,4,True,True
+485400,School and Employee Bus Transportation,4digit,4854,4,True,True
+485500,Charter Bus Industry,4digit,4855,4,True,True
+485900,Other Transit and Ground Passenger Transportation,4digit,4859,4,True,True
+486100,Pipeline Transportation of Crude Oil,4digit,4861,4,True,True
+486200,Pipeline Transportation of Natural Gas,4digit,4862,4,True,True
+486900,Other Pipeline Transportation,4digit,4869,4,True,True
+487100,"Scenic and Sightseeing Transportation, Land",4digit,4871,4,True,True
+487200,"Scenic and Sightseeing Transportation, Water",4digit,4872,4,True,True
+487900,"Scenic and Sightseeing Transportation, Other",4digit,4879,4,True,True
+488100,Support Activities for Air Transportation,4digit,4881,4,True,True
+488200,Support Activities for Rail Transportation,4digit,4882,4,True,True
+488300,Support Activities for Water Transportation,4digit,4883,4,True,True
+488400,Support Activities for Road Transportation,4digit,4884,4,True,True
+488500,Freight Transportation Arrangement,4digit,4885,4,True,True
+488900,Other Support Activities for Transportation,4digit,4889,4,True,True
+491100,Postal Service (federal government),4digit,4911,4,True,False
+492100,Couriers and Express Delivery Services,4digit,4921,4,True,True
+492200,Local Messengers and Local Delivery,4digit,4922,4,True,True
+493100,Warehousing and Storage,4digit,4931,4,True,True
+512100,Motion Picture and Video Industries,4digit,5121,4,True,True
+512200,Sound Recording Industries,4digit,5122,4,True,True
+513100,"Newspaper, Periodical, Book, and Directory Publishers",4digit,5131,4,True,True
+513200,Software Publishers,4digit,5132,4,True,True
+516100,Radio and Television Broadcasting Stations,4digit,5161,4,True,True
+516200,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",4digit,5162,4,True,True
+517000,Telecommunications,oews_3digit_to_3digit,517,3,True,True
+518200,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",4digit,5182,4,True,True
+519200,"Web Search Portals, Libraries, Archives, and Other Information Services",4digit,5192,4,True,True
+521100,Monetary Authorities-Central Bank,4digit,5211,4,True,True
+522200,Nondepository Credit Intermediation,4digit,5222,4,True,True
+523000,"Securities, Commodity Contracts, and Other Financial Investments and Related Activities",oews_3digit_to_3digit,523,3,True,True
+524100,Insurance Carriers,4digit,5241,4,True,True
+524200,"Agencies, Brokerages, and Other Insurance Related Activities",4digit,5242,4,True,True
+525100,Insurance and Employee Benefit Funds,4digit,5251,4,True,True
+525900,Other Investment Pools and Funds,4digit,5259,4,True,True
+531000,Real Estate,oews_3digit_to_3digit,531,3,True,True
+532100,Automotive Equipment Rental and Leasing,4digit,5321,4,True,True
+533100,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),4digit,5331,4,True,True
+541100,Legal Services,4digit,5411,4,True,True
+541200,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",4digit,5412,4,True,True
+541300,"Architectural, Engineering, and Related Services",4digit,5413,4,True,True
+541400,Specialized Design Services,4digit,5414,4,True,True
+541500,Computer Systems Design and Related Services,4digit,5415,4,True,True
+541600,"Management, Scientific, and Technical Consulting Services",4digit,5416,4,True,True
+541700,Scientific Research and Development Services,4digit,5417,4,True,True
+541800,"Advertising, Public Relations, and Related Services",4digit,5418,4,True,True
+541900,"Other Professional, Scientific, and Technical Services",4digit,5419,4,True,True
+551100,Management of Companies and Enterprises,4digit,5511,4,True,True
+561100,Office Administrative Services,4digit,5611,4,True,True
+561200,Facilities Support Services,4digit,5612,4,True,True
+561300,Employment Services,4digit,5613,4,True,True
+561400,Business Support Services,4digit,5614,4,True,True
+561500,Travel Arrangement and Reservation Services,4digit,5615,4,True,True
+561600,Investigation and Security Services,4digit,5616,4,True,True
+561700,Services to Buildings and Dwellings,4digit,5617,4,True,True
+561900,Other Support Services,4digit,5619,4,True,True
+562100,Waste Collection,4digit,5621,4,True,True
+562200,Waste Treatment and Disposal,4digit,5622,4,True,True
+562900,Remediation and Other Waste Management Services,4digit,5629,4,True,True
+611100,Elementary and Secondary Schools,4digit,6111,4,True,True
+611200,Junior Colleges,4digit,6112,4,True,True
+611300,"Colleges, Universities, and Professional Schools",4digit,6113,4,True,True
+611400,Business Schools and Computer and Management Training,4digit,6114,4,True,True
+611500,Technical and Trade Schools,4digit,6115,4,True,True
+611600,Other Schools and Instruction,4digit,6116,4,True,True
+611700,Educational Support Services,4digit,6117,4,True,True
+621100,Offices of Physicians,4digit,6211,4,True,True
+621200,Offices of Dentists,4digit,6212,4,True,True
+621300,Offices of Other Health Practitioners,4digit,6213,4,True,True
+621400,Outpatient Care Centers,4digit,6214,4,True,True
+621500,Medical and Diagnostic Laboratories,4digit,6215,4,True,True
+621600,Home Health Care Services,4digit,6216,4,True,True
+621900,Other Ambulatory Health Care Services,4digit,6219,4,True,True
+622100,General Medical and Surgical Hospitals,4digit,6221,4,True,True
+622200,Psychiatric and Substance Abuse Hospitals,4digit,6222,4,True,True
+622300,Specialty (except Psychiatric and Substance Abuse) Hospitals,4digit,6223,4,True,True
+623100,Nursing Care Facilities (Skilled Nursing Facilities),4digit,6231,4,True,True
+623200,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",4digit,6232,4,True,True
+623300,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,4digit,6233,4,True,True
+623900,Other Residential Care Facilities,4digit,6239,4,True,True
+624100,Individual and Family Services,4digit,6241,4,True,True
+624200,"Community Food and Housing, and Emergency and Other Relief Services",4digit,6242,4,True,True
+624300,Vocational Rehabilitation Services,4digit,6243,4,True,True
+624400,Child Care Services,4digit,6244,4,True,True
+711100,Performing Arts Companies,4digit,7111,4,True,True
+711200,Spectator Sports,4digit,7112,4,True,True
+711300,"Promoters of Performing Arts, Sports, and Similar Events",4digit,7113,4,True,True
+711400,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",4digit,7114,4,True,True
+711500,"Independent Artists, Writers, and Performers",4digit,7115,4,True,True
+712100,"Museums, Historical Sites, and Similar Institutions",4digit,7121,4,True,True
+713100,Amusement Parks and Arcades,4digit,7131,4,True,True
+713200,Gambling Industries,4digit,7132,4,True,True
+713900,Other Amusement and Recreation Industries,4digit,7139,4,True,True
+721100,Traveler Accommodation,4digit,7211,4,True,True
+721200,RV (Recreational Vehicle) Parks and Recreational Camps,4digit,7212,4,True,True
+721300,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",4digit,7213,4,True,True
+722300,Special Food Services,4digit,7223,4,True,True
+722400,Drinking Places (Alcoholic Beverages),4digit,7224,4,True,True
+722500,Restaurants and Other Eating Places,4digit,7225,4,True,True
+811100,Automotive Repair and Maintenance,4digit,8111,4,True,True
+811200,Electronic and Precision Equipment Repair and Maintenance,4digit,8112,4,True,True
+811300,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,4digit,8113,4,True,True
+811400,Personal and Household Goods Repair and Maintenance,4digit,8114,4,True,True
+812100,Personal Care Services,4digit,8121,4,True,True
+812200,Death Care Services,4digit,8122,4,True,True
+812300,Drycleaning and Laundry Services,4digit,8123,4,True,True
+812900,Other Personal Services,4digit,8129,4,True,True
+813100,Religious Organizations,4digit,8131,4,True,True
+813200,Grantmaking and Giving Services,4digit,8132,4,True,True
+813300,Social Advocacy Organizations,4digit,8133,4,True,True
+813400,Civic and Social Organizations,4digit,8134,4,True,True
+813900,"Business, Professional, Labor, Political, and Similar Organizations",4digit,8139,4,True,True
+999100,Federal Executive Branch (OES Designation),oes_government_designation,,,False,False
+999200,"State Government, excluding schools and hospitals (OES Designation)",oes_government_designation,,,False,False
+999300,"Local Government, excluding schools and hospitals (OES Designation)",oes_government_designation,,,False,False
+3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",oews_aggregate_to_4digit_set,3251,4,True,False
+3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",oews_aggregate_to_4digit_set,3252,4,True,False
+3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",oews_aggregate_to_4digit_set,3253,4,True,False
+3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",oews_aggregate_to_4digit_set,3259,4,True,False
+3250A2,Chemical Manufacturing (3255 and 3256 only),oews_aggregate_to_4digit_set,3255,4,True,False
+3250A2,Chemical Manufacturing (3255 and 3256 only),oews_aggregate_to_4digit_set,3256,4,True,False
+3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",oews_aggregate_to_4digit_set,3321,4,True,False
+3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",oews_aggregate_to_4digit_set,3322,4,True,False
+3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",oews_aggregate_to_4digit_set,3325,4,True,False
+3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",oews_aggregate_to_4digit_set,3326,4,True,False
+3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",oews_aggregate_to_4digit_set,3329,4,True,False
+3320A2,Fabricated Metal Product Manufacturing (3323 and 3324 only),oews_aggregate_to_4digit_set,3323,4,True,False
+3320A2,Fabricated Metal Product Manufacturing (3323 and 3324 only),oews_aggregate_to_4digit_set,3324,4,True,False
+3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",oews_aggregate_to_4digit_set,3331,4,True,False
+3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",oews_aggregate_to_4digit_set,3332,4,True,False
+3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",oews_aggregate_to_4digit_set,3334,4,True,False
+3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",oews_aggregate_to_4digit_set,3339,4,True,False
+3370A1,Furniture and Related Product Manufacturing (3371 and 3372 only),oews_aggregate_to_4digit_set,3371,4,True,False
+3370A1,Furniture and Related Product Manufacturing (3371 and 3372 only),oews_aggregate_to_4digit_set,3372,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4232,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4233,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4235,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4236,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4237,4,True,False
+4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",oews_aggregate_to_4digit_set,4239,4,True,False
+4240A1,"Merchant Wholesalers, Nondurable Goods (4244 and 4248 only)",oews_aggregate_to_4digit_set,4244,4,True,False
+4240A1,"Merchant Wholesalers, Nondurable Goods (4244 and 4248 only)",oews_aggregate_to_4digit_set,4248,4,True,False
+4240A2,"Merchant Wholesalers, Nondurable Goods (4242 and 4246 only)",oews_aggregate_to_4digit_set,4242,4,True,False
+4240A2,"Merchant Wholesalers, Nondurable Goods (4242 and 4246 only)",oews_aggregate_to_4digit_set,4246,4,True,False
+4240A3,"Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only)",oews_aggregate_to_4digit_set,4241,4,True,False
+4240A3,"Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only)",oews_aggregate_to_4digit_set,4247,4,True,False
+4240A3,"Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only)",oews_aggregate_to_4digit_set,4249,4,True,False
+4450A1,Food and Beverage Retailers (4451 and 4452 only),oews_aggregate_to_4digit_set,4451,4,True,False
+4450A1,Food and Beverage Retailers (4451 and 4452 only),oews_aggregate_to_4digit_set,4452,4,True,False
+4590A1,Miscellaneous Store Retailers (4594 and 4595 only),oews_aggregate_to_4digit_set,4594,4,True,False
+4590A1,Miscellaneous Store Retailers (4594 and 4595 only),oews_aggregate_to_4digit_set,4595,4,True,False
+5220A1,Credit Intermediation and Related Activities (5221 And 5223 only),oews_aggregate_to_4digit_set,5221,4,True,False
+5220A1,Credit Intermediation and Related Activities (5221 And 5223 only),oews_aggregate_to_4digit_set,5223,4,True,False
+5320A1,"Rental and Leasing Services (5322, 5323, and 5324 only)",oews_aggregate_to_4digit_set,5322,4,True,False
+5320A1,"Rental and Leasing Services (5322, 5323, and 5324 only)",oews_aggregate_to_4digit_set,5323,4,True,False
+5320A1,"Rental and Leasing Services (5322, 5323, and 5324 only)",oews_aggregate_to_4digit_set,5324,4,True,False

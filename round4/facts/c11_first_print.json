@@ -1,0 +1,31 @@
+{
+ "check": "C11 first-print archive for QWI",
+ "retrieved_utc": "2026-12-17T04:53:30Z",
+ "user_agent": "distributional-alpha research lab",
+ "index_url": "https://lehd.ces.census.gov/data/qwi/",
+ "index_http_status": 200,
+ "index_sha256": "3ff716d5e315635dba2469a30d0911c9a3e09440d54a5d3319f0fc4f3ce9a930",
+ "release_directories_listed": [
+  "R2026Q2",
+  "R2026Q3",
+  "R2026Q4"
+ ],
+ "release_directory_dates": {
+  "R2026Q2": "2026-07-13 12:38",
+  "R2026Q3": "2026-09-08 09:14",
+  "R2026Q4": "2026-11-30 09:04"
+ },
+ "other_directories_listed": [
+  "latest_release"
+ ],
+ "probe_http_status": {
+  "https://lehd.ces.census.gov/data/qwi/R2026Q1/": 404,
+  "https://lehd.ces.census.gov/data/qwi/R2025Q4/": 404,
+  "https://lehd.ces.census.gov/data/qwi/R2024Q1/": 404,
+  "https://lehd.ces.census.gov/data/qwi/R2023Q1/": 404,
+  "https://lehd.ces.census.gov/data/qwi/R2019Q1/": 404,
+  "https://lehd.ces.census.gov/data/qwi/archive/": 404
+ },
+ "finding": "The QWI data directory lists only the most recent releases (R2026Q2, R2026Q3, R2026Q4) plus latest_release/; older release directories probed return the statuses above (404 = not kept). No archive of earlier QWI releases was found on lehd.ces.census.gov, so first prints of pre-2024 quarters cannot be read from the agency. Any QWI extract is latest-vintage (full series recalculated each release) and must carry its release id; first-print values are unavailable from this source.",
+ "qwi_values_downloaded": false
+}

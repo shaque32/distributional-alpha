@@ -1,0 +1,129 @@
+{
+ "generated_utc": "2026-12-17T04:55:28Z",
+ "head_commit_at_generation": "3f7ee8f4682009d18084d157aac4d77dab5c9380",
+ "code": {
+  "src/round4/exposure/__init__.py": "3fe7e428a6431fe86ddbde7de0fde3d812f8dc3508a1b288cf18abcb510a1cf0",
+  "src/round4/exposure/build.py": "979e91bb22e204c60633c852f02ec59db67ff82380c13458d52d2538a0cda095",
+  "src/round4/exposure/c11.py": "b78abbed50637bdac6d90f9697738cc03032c2e30f9760037f6e6b6b0b13a3a1",
+  "src/round4/exposure/core.py": "094e0369e3b2e9131ef160de433fe7145b168af49feb05945674872c85adf613",
+  "src/round4/exposure/felten.py": "42b3951ed6c3df985c8d7d191e0a1f266575567c6ba0a9b7e7d712b522062732",
+  "src/round4/exposure/fetch.py": "57a2760401a3f1a66c45dc0f68c84ae95d162e8e36a7b3687a8cd6b3a463f888",
+  "src/round4/exposure/manifest.py": "30a1b8d9ef802130bd54c854dc959baccaea6210ee429115ed9518e561cdd51b"
+ },
+ "inputs": [
+  {
+   "url": "https://arxiv.org/pdf/2303.01157v2",
+   "path": "data/raw/felten_2303.01157/2303.01157v2.pdf",
+   "sha256": "8ecd70d65e875b817cded2b13bb4e668d196a4ef737c2411ddda32f56a17ad2b",
+   "expected_sha256": "8ecd70d65e875b817cded2b13bb4e668d196a4ef737c2411ddda32f56a17ad2b",
+   "retrieved_utc": "2026-12-17 (licence clerk; time not recorded)",
+   "licence": "CC BY 4.0 (data/licences/felten_lm_aioe.md)"
+  },
+  {
+   "bytes": 31356007,
+   "path": "data/raw/oews_2022/oesm22in4.zip",
+   "retrieved_utc": "2026-12-17T04:48:25Z",
+   "sha256": "1388356a909e878922a1a8b22005f86ecd91d83ac3a7fb53d9a0d14da80a880a",
+   "status": 200,
+   "url": "https://www.bls.gov/oes/special-requests/oesm22in4.zip",
+   "user_agent": "contact",
+   "licence": "BLS public domain (data/licences/bls_oews.md)"
+  },
+  {
+   "bytes": 266448,
+   "path": "data/raw/oews_2022/oesm22nat.zip",
+   "retrieved_utc": "2026-12-17T04:48:30Z",
+   "sha256": "725348e28b50bf6a58b3beed88175efea9ad1235c09d1f498feae5b15c315fd1",
+   "status": 200,
+   "url": "https://www.bls.gov/oes/special-requests/oesm22nat.zip",
+   "user_agent": "contact",
+   "licence": "BLS public domain (data/licences/bls_oews.md)"
+  },
+  {
+   "bytes": 11460235,
+   "path": "data/raw/onet_27_0/db_27_0_text.zip",
+   "retrieved_utc": "2026-12-17T04:49:38Z",
+   "sha256": "b5b29984e51803df347aa867a5bec3d8b99f7110a2db8366354c120d92821e6f",
+   "status": 200,
+   "url": "https://www.onetcenter.org/dl_files/database/db_27_0_text.zip",
+   "user_agent": "generic",
+   "licence": "O*NET 27.0 Database, CC BY 4.0 (data/licences/onet.md)"
+  },
+  {
+   "bytes": 104184,
+   "path": "data/raw/qwi_labels/label_industry.csv",
+   "retrieved_utc": "2026-12-17T04:49:26Z",
+   "sha256": "7897dcc8a4a03b2e509f892f0cb47e2691688fa10870c6c8a36a84c0f9f96440",
+   "status": 200,
+   "url": "https://lehd.ces.census.gov/data/schema/V4.14.1/label_industry.csv",
+   "user_agent": "generic",
+   "licence": "Census, codes and labels only (data/licences/census_qwi.md)"
+  },
+  {
+   "bytes": 46630,
+   "path": "data/raw/soc_crosswalk/soc_2010_to_2018_crosswalk.xlsx",
+   "retrieved_utc": "2026-12-17T04:48:31Z",
+   "sha256": "f3a847561562d3e5a30eb848f2902a5f7b02e9c48b3d7f2cc8879899fbc242a7",
+   "status": 200,
+   "url": "https://www.bls.gov/soc/2018/soc_2010_to_2018_crosswalk.xlsx",
+   "user_agent": "contact",
+   "licence": "BLS public domain (data/licences/crosswalks.md)"
+  }
+ ],
+ "files_used_after_unzip": {
+  "felten_csv": {
+   "path": "round4/exposure/felten_lm_aioe_occ.csv",
+   "sha256": "38be4bfd7a434ed80cf31c02cb66ce41ee200f8c1ea5f518803a8b8af37c4eec"
+  },
+  "soc_xwalk": {
+   "path": "data/raw/soc_crosswalk/soc_2010_to_2018_crosswalk.xlsx",
+   "sha256": "f3a847561562d3e5a30eb848f2902a5f7b02e9c48b3d7f2cc8879899fbc242a7"
+  },
+  "oews_4d": {
+   "path": "data/raw/oews_2022/x/oesm22in4/nat4d_M2022_dl.xlsx",
+   "sha256": "97ff0c6a9d725a022ca704f110f3a079d038dfd0d1272d7bcc001bf9c56860b2"
+  },
+  "oews_3d": {
+   "path": "data/raw/oews_2022/x/oesm22in4/nat3d_M2022_dl.xlsx",
+   "sha256": "ebe6d0de6fe257e1418c85929fa11ae5425215344ec4cc9efa36fdf881244c09"
+  },
+  "oews_sector": {
+   "path": "data/raw/oews_2022/x/oesm22in4/natsector_M2022_dl.xlsx",
+   "sha256": "161b0612b250258288b4dd1a5da04e14f6b371341f808a1cf77764719858388b"
+  },
+  "oews_national": {
+   "path": "data/raw/oews_2022/x/oesm22nat/national_M2022_dl.xlsx",
+   "sha256": "19aadce804696b04d3df63215b89e112a9956c7ea3da7d5e23bd4ab1ad8d6a99"
+  },
+  "onet_wa": {
+   "path": "data/raw/onet_27_0/x/db_27_0_text/Work Activities.txt",
+   "sha256": "6383e2a82f1818e6d454d382c50abc5af074939d1fa3072ce51403876406db88"
+  },
+  "onet_wc": {
+   "path": "data/raw/onet_27_0/x/db_27_0_text/Work Context.txt",
+   "sha256": "38cc78d265be5b68734b4aa336c45270dd0f4f03b4c3d6570d5437c130d14e2a"
+  },
+  "qwi_labels": {
+   "path": "data/raw/qwi_labels/label_industry.csv",
+   "sha256": "7897dcc8a4a03b2e509f892f0cb47e2691688fa10870c6c8a36a84c0f9f96440"
+  }
+ },
+ "outputs": {
+  "round4/exposure/README.md": "58853380574870454f37cd85601a2275f3640fc7e67b92dc7e13c89c15b64e98",
+  "round4/exposure/concordance_oews2022_naics4_to_qwi.csv": "aa9e7cc5de9550ca106be2a3e7fb9303223c96551028772f18a84ad117ff8d9a",
+  "round4/exposure/felten_lm_aioe_occ.csv": "38be4bfd7a434ed80cf31c02cb66ce41ee200f8c1ea5f518803a8b8af37c4eec",
+  "round4/exposure/fetch_log.jsonl": "95a19ab2ce73829fad0e87795044ee2fdcda9c4c34e826b2558b3cf808437665",
+  "round4/exposure/incidence_gradient_wage_decile.csv": "06f946b95a982192067a705fb0603a958d1255e3a8a10b9ba0d4176659351f6a",
+  "round4/exposure/industry_exposure_naics3.csv": "11fc8d4e4c2e458d760e9b1299888fa5cc466500e43eadd35ef6cff70c6931b6",
+  "round4/exposure/industry_exposure_naics4.csv": "3f6f02d8cfda79ecbf1cfac6df07bae6450f8afe5731a579f67c75b1c784d9ef",
+  "round4/exposure/industry_exposure_sector.csv": "57324755fecf006389f1460eeee6ed9ba8b5bfb623a0318a808246815ae61c80",
+  "round4/exposure/lm_aioe_soc2018.csv": "54c4c124d2bfc90fd660d2fa0e1429de389b7f9f76d9d14ced02cb1f895c0f6a",
+  "round4/exposure/occupation_scores_oews2022.csv": "fd05570edfa4eaf3f9e7a08966f6c42adc2e8c9d2963b7a2c9907cfaa5ee0b4a",
+  "round4/exposure/oews_occ_to_soc2018_map.csv": "55e3371cfbc48a205bd2721cb946f05e0186d3a14f1c4183a294f11294f427ac",
+  "round4/exposure/soc2010_2018_split_weights.csv": "6f9c63b7675ad0b8533229badaff003da9e40ef00f44b13327559d3b068c483f",
+  "round4/exposure/summary.json": "385a7ddc46d857c863e889e63fb918a12a7d9744b6134e7197086478e4a93fc8",
+  "round4/facts/c11_first_print.json": "9e0c493832c8d46ea9c203043ed34f0d3e0cd56ccd0db67a66ae1d12596b76c0"
+ },
+ "outcome_series_loaded": false,
+ "byte_level_replication": "raw files are gitignored; hashes above; release-asset archive not made"
+}
