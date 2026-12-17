@@ -1,0 +1,44 @@
+id: R4-M
+title: Customer-exposure industry spread (consumer industries selling to young households)
+family: R4 AI incidence (one family)
+slot: slot5 candidate (scored only if R4-L passes by then)
+claim_level: 4
+stage: market
+mission_chain:
+  ai_shock: as R4-L.
+  whose_labour_income_falls: workers aged 22 to 24 in AI-exposed industries (R4-L).
+  whose_spending_changes: households with young reference persons cut spending on the categories where their budget share is high.
+  which_price_fails: >-
+    Equity returns of consumer industries whose sales skew to young households, relative to industries whose sales
+    skew to older households, fail to anticipate the demand shortfall.
+  why_not_priced: >-
+    The published AI factor (Eisfeldt, Schubert and Zhang, NBER w31222) is employer-side; analysts follow
+    firm-level AI exposure, not the age incidence of their customers' income. This is a hypothesis, not a fact.
+unit: Ken French 49 industry portfolios, value weighted, monthly (local use only; no redistribution).
+form: monthly spread (one registered form; no event windows).
+predictor:
+  name: young_customer_share
+  construction: >-
+    Share of each consumer industry's household spending from reference persons under 25 (and 25-34 as registered
+    secondary contrast), BLS Consumer Expenditure 2022 tables by age, mapped by a frozen hand concordance from CE
+    categories to French 49 industries. Mapping quality unverified (BEA bridge excluded by robots); author mapping
+    disclosed and adversary-reviewed.
+sign: negative (young-skewed consumer industries underperform old-skewed ones)
+spanning_set: [CAPM, FF5 + momentum, large-technology industry return, equity-duration proxy, employer-side exposure sort]
+distributional_content:
+  a_group_contrast: industries selling to households headed by under-25s versus 55+.
+  b_unit_and_ecological_steps: CE category budget shares by age -> industry by concordance -> portfolio. Industry characteristic.
+  c_variance_kept: not applicable (no occupation crosswalk); concordance coverage reported.
+  d_incidence_gradient: inherits R4-L.
+  e_placebo: employer-side exposure sort (industries employing exposed workers) as control and placebo.
+  f_why_round3_null_does_not_cover: Round 3 tested no market price.
+plausible_effect:
+  anchor_type: smallest effect of interest; no published estimate for this sort
+  value: annual spread 2 percent before costs, annualised volatility from the covariance read
+  note: >-
+    s5.3 rule 3 arithmetic: at z > 3 and 80 percent power a spread needs about 14.8 / SR^2 years. With a 36-month
+    horizon cap the card can pass only if its Sharpe ratio exceeds about 2.2. The power gate computes this from the
+    pre-2022-11 French covariance (no exposure input).
+closed_check: not a re-parameterisation of any closed test.
+why_sign_could_flip: young households' spending is small; staples and discount retail can gain from trading down; the spread loads on size and value.
+forward_horizon: monthly, French library updated monthly; verdict date = T_reg + needed months; must be within 36 months.

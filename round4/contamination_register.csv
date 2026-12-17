@@ -1,0 +1,3 @@
+source,data_period,status,use
+"Brynjolfsson, Chandar and Chen (2025), Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence, Stanford Digital Economy Lab working paper",2022-2025 payroll data (ADP),context only (post-2024 data; author-known),not an anchor; cited only as motivation for R4-L
+"Eisfeldt, Schubert and Zhang (2023), Generative AI and Firm Values, NBER w31222",returns around Nov 2022 - Mar 2023,published employer-side factor; known and priced,control and placebo only
