@@ -1,0 +1,153 @@
+{
+ "written_utc": "2026-12-17T04:45:49Z",
+ "commit": "e348407f4113aacee9ba3b5617b5359a3f76fd90",
+ "generator": "python -m src.round4.search_count",
+ "by_round": {
+  "1": {
+   "cards_written": 26,
+   "card_files": [
+    "hypotheses/H-automation_history-01.yaml",
+    "hypotheses/H-automation_history-02.yaml",
+    "hypotheses/H-automation_history-03.yaml",
+    "hypotheses/H-consumer_credit-01.yaml",
+    "hypotheses/H-consumer_credit-02.yaml",
+    "hypotheses/H-consumer_credit-03.yaml",
+    "hypotheses/H-consumer_credit-04.yaml",
+    "hypotheses/H-consumer_credit-05.yaml",
+    "hypotheses/H-equities_kshape-01.yaml",
+    "hypotheses/H-equities_kshape-02.yaml",
+    "hypotheses/H-equities_kshape-03.yaml",
+    "hypotheses/H-equities_kshape-04.yaml",
+    "hypotheses/H-fiscal_inflation-01.yaml",
+    "hypotheses/H-fiscal_inflation-02.yaml",
+    "hypotheses/H-fiscal_inflation-03.yaml",
+    "hypotheses/H-fiscal_inflation-04.yaml",
+    "hypotheses/H-housing-01.yaml",
+    "hypotheses/H-housing-02.yaml",
+    "hypotheses/H-housing-03.yaml",
+    "hypotheses/H-international-01.yaml",
+    "hypotheses/H-international-02.yaml",
+    "hypotheses/H-international-03.yaml",
+    "hypotheses/H-rates_front_end-01.yaml",
+    "hypotheses/H-rates_front_end-02.yaml",
+    "hypotheses/H-rates_front_end-03.yaml",
+    "hypotheses/H-rates_front_end-04.yaml"
+   ],
+   "archived_earlier_versions": 12,
+   "power_tests": {
+    "power_log_rows": 0,
+    "power_record_files": 0,
+    "experiment_mde_files": 4,
+    "files": [
+     "experiments/C1/runs/20261216T033935Z/mde.json",
+     "experiments/C1x_h15/runs/20261216T035133Z/mde.json",
+     "experiments/C2/runs/20261216T034055Z/mde.json",
+     "experiments/C2x_residual_core/runs/20261216T035223Z/mde.json"
+    ]
+   },
+   "trials": 4,
+   "trial_ids": [
+    "C1",
+    "C2",
+    "C1x_h15",
+    "C2x_residual_core"
+   ]
+  },
+  "2": {
+   "cards_written": 10,
+   "card_files": [
+    "round2/cards/R2-credit-01.yaml",
+    "round2/cards/R2-credit-02.yaml",
+    "round2/cards/R2-fiscal_inflation-01.yaml",
+    "round2/cards/R2-fiscal_inflation-02.yaml",
+    "round2/cards/R2-fiscal_inflation-03.yaml",
+    "round2/cards/R2-fiscal_inflation-04.yaml",
+    "round2/cards/R2-rates-01.yaml",
+    "round2/cards/R2-rates-02.yaml",
+    "round2/cards/R2-rates-03.yaml",
+    "round2/cards/R2-rates-04.yaml"
+   ],
+   "power_tests": {
+    "power_log_rows": 14,
+    "power_record_files": 14,
+    "sensitivity_files": 0,
+    "power_record_dirs": 10,
+    "experiment_mde_files": 0
+   },
+   "trials": 0,
+   "trial_ids": []
+  },
+  "3": {
+   "cards_written": 5,
+   "card_files": [
+    "round3/cards/R3-metro-01.yaml",
+    "round3/cards/R3-national-01.yaml",
+    "round3/cards/R3-state-01.yaml",
+    "round3/cards/R3-state-02.yaml",
+    "round3/cards/R3-state-03.yaml"
+   ],
+   "power_tests": {
+    "power_log_rows": 5,
+    "power_record_files": 5,
+    "sensitivity_files": 1,
+    "power_record_dirs": 4,
+    "experiment_mde_files": 0
+   },
+   "trials": 1,
+   "trial_ids": [
+    "R3-state-01"
+   ]
+  },
+  "4": {
+   "cards_written": 0,
+   "card_files": [],
+   "power_tests": {
+    "power_log_rows": 0,
+    "power_record_files": 0,
+    "sensitivity_files": 0,
+    "power_record_dirs": 0,
+    "experiment_mde_files": 0
+   },
+   "trials": 0,
+   "trial_ids": []
+  }
+ },
+ "totals": {
+  "cards_written": 41,
+  "cards_written_incl_archived_versions": 53,
+  "power_tests_run": 23,
+  "trials": 5,
+  "card_tests_reaching_a_power_gate": 23,
+  "distinct_cards_or_experiments_reaching_a_power_gate": 18
+ },
+ "card_tests_reaching_a_power_gate": [
+  "C1",
+  "C1x_h15",
+  "C2",
+  "C2x_residual_core",
+  "R2-credit-01:stage_a",
+  "R2-credit-02:stage_a",
+  "R2-fiscal_inflation-01:stage_a",
+  "R2-fiscal_inflation-01:stage_b",
+  "R2-fiscal_inflation-02:stage_a",
+  "R2-fiscal_inflation-03:stage_a",
+  "R2-fiscal_inflation-04:stage_a",
+  "R2-rates-01:stage_a",
+  "R2-rates-01:stage_b",
+  "R2-rates-02:stage_a",
+  "R2-rates-02:stage_b",
+  "R2-rates-03:stage_a",
+  "R2-rates-03:stage_b",
+  "R2-rates-04:stage_a",
+  "R3-metro-01:stage_a",
+  "R3-national-01:stage_a",
+  "R3-national-01:stage_b",
+  "R3-state-01:stage_a",
+  "R3-state-02:stage_a"
+ ],
+ "deflated_sharpe_trial_count": 23,
+ "notes": [
+  "power_tests_run per round = max(power_log rows, record files) + Round 1 MDE files; sensitivity files are not counted as separate power tests",
+  "the card adversary's Round 3 power runs are not logged anywhere (correction C5) and are not counted"
+ ]
+}

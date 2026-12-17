@@ -1,0 +1,235 @@
+{
+ "written_utc": "2026-12-17T04:45:49Z",
+ "commit": "e348407f4113aacee9ba3b5617b5359a3f76fd90",
+ "spec": "SPEC_R4.md section 3",
+ "generator": "python -m src.round4.corrections",
+ "items": {
+  "C1": {
+   "check": "R3-state-01 power record: at_plausible carries the out-of-grid note, sits at population 0.005 with median OOS R2 below the plausible 0.01; the grid scan breaks at the first pass; R3-state-02's point has no note",
+   "values": {
+    "at_plausible.note": "plausible OOS R-squared above what the scanned grid produced",
+    "at_plausible.r2_incremental_population": 0.005,
+    "at_plausible.median_oos_r2": 0.00468253698627541,
+    "plausible_oos_r2": 0.01,
+    "power_at_plausible": 0.975,
+    "note_line_in_panel_power.py": 330,
+    "scan_breaks_at_first_pass": true,
+    "R3-state-02.at_plausible_has_note": false,
+    "R3-state-02.power_at_plausible": 0.81,
+    "R3-state-02.median_oos_r2_at_plausible": 0.01001073341060632
+   },
+   "verified": true
+  },
+  "C2": {
+   "check": "MDE is a grid point and the previous grid point fails: the true MDE lies in (0.0025, 0.005], so 0.005 is an upper bound",
+   "values": {
+    "mde": 0.005,
+    "mde_on_grid": true,
+    "power_at_0.0025": 0.687,
+    "required_power": 0.8208059355150223,
+    "grid_neighbours": [
+     0.0025
+    ]
+   },
+   "verified": true
+  },
+  "C3": {
+   "check": "audit finding 5 states the in-memory bound; no committed Round 3 JSON output holds a bound key; bound recomputed here from stored coefficient and z",
+   "values": {
+    "audit_text_has_0.0001-0.0002": true,
+    "round3_json_with_bound_key": [],
+    "realised_bound": {
+     "status": "replication from stored outputs; not a trial; no data loaded; ledger unchanged",
+     "inputs": {
+      "round3/runs/R3-state-01/result.json": "4e4fb3c9dc13931cbe1929c4b4932f474064f539163223c9700457e1be8bbd4c",
+      "round3/power/R3-state-01/stage_a_v2.json": "f705b1dc81303641798166d77f59a723382fc166b315985f4616b440a77052c0"
+     },
+     "coef_registered_sign_scale": -0.006597566724754501,
+     "z_stored": -1.2157116377357533,
+     "z_stored_is": "Driscoll-Kraay (larger one-sided p)",
+     "in_sample_incremental_r2": 0.0008784573580085109,
+     "r2_per_coef_squared": 20.181484212947257,
+     "bounds": {
+      "driscoll_kraay_from_stored_z": {
+       "se": 0.00542691746954268,
+       "quantile": 1.6448536269514722,
+       "upper_bound_coef": 0.0023289181581890818,
+       "upper_bound_effect": 0.00010946154067553498
+      },
+      "non_overlapping_from_audit_prose_t": {
+       "se": 0.0070941577685532265,
+       "quantile": 1.6574394994074138,
+       "upper_bound_coef": 0.005160570575873573,
+       "upper_bound_effect": 0.0005374629681320717,
+       "df": 122
+      }
+     },
+     "effect_units": "incremental R2 (in-sample, Frisch-Waugh scaling of the stored in-sample incremental R2); a bound at or below zero coefficient maps to 0",
+     "non_overlapping_note": "non-overlapping SE is not stored in any committed output; the secondary row uses the audit's prose t (2 significant digits) and is lower provenance",
+     "design_mde_incremental_population_r2_upper_bound": 0.005,
+     "plausible_oos_r2": 0.01,
+     "both_below_plausible": true,
+     "audit_in_memory_claim": "about 0.0001 to 0.0002 incremental R2 (audit finding 5)"
+    }
+   },
+   "verified": true
+  },
+  "C4": {
+   "check": "sensitivity.json has 300 draws, varies no tail/spanning/baseline-persistence parameter, was first committed with the run result (not with the gate record); 2002-2011 subperiod coefficient is the only negative one",
+   "values": {
+    "sensitivity_n_sims": 300,
+    "scenarios": [
+     "registered",
+     "persistent_clustered",
+     "fully_heteroskedastic"
+    ],
+    "parameters_varied": [
+     "d_division",
+     "g_common",
+     "het_share",
+     "rho"
+    ],
+    "tails_or_spanning_or_baseline_persistence_varied": false,
+    "sensitivity_added_in_commit": [
+     "630f4f04160f0e83284e89623c8567f40bda6273",
+     "2026-12-17T02:59:51+00:00"
+    ],
+    "run_added_in_commit": [
+     "630f4f04160f0e83284e89623c8567f40bda6273",
+     "2026-12-17T02:59:51+00:00"
+    ],
+    "gate_record_added_in_commit": [
+     "ff41851bbae5bd5c9481d1df68e4c07dda622271",
+     "2026-12-17T02:55:16+00:00"
+    ],
+    "subperiod_coefs": {
+     "1990-04-01..2001-12-01": 0.0022112878836011837,
+     "2002-01-01..2011-12-01": -0.034646454672483326,
+     "2012-01-01..2023-09-01": 0.0014717207265156323
+    },
+    "result_timestamp": "20261217T025523Z"
+   },
+   "verified": true
+  },
+  "C5": {
+   "check": "het assumption cost little after COVID exclusion (0.975 gate vs 0.953 fully heteroskedastic at 300 draws); adversary power runs appear in its review but not in round3/power_log.tsv",
+   "values": {
+    "gate_power": 0.975,
+    "sens_registered_300": 0.97,
+    "sens_fully_heteroskedastic_300": 0.9533333333333334,
+    "power_log_rows": [
+     "R3-state-01:stage_a:v2",
+     "R3-state-02:stage_a:v2",
+     "R3-metro-01:stage_a:v2",
+     "R3-national-01:stage_a:v1",
+     "R3-national-01:stage_b:v1"
+    ],
+    "power_log_has_adversary_rows": false,
+    "card_adversary_reports_power_numbers": true
+   },
+   "verified": true
+  },
+  "C6": {
+   "check": "the tested concept is a 3-month relative state unemployment change on a sector-mix predictor, claim level 3, no market stage, no AI content (adopted as a reporting rule)",
+   "values": {
+    "outcome": "state_unemployment_change_3m_relative",
+    "horizon_months": 3,
+    "predictor": "low_wage_job_gap_state",
+    "claim_level": 3,
+    "mentions_ai": false,
+    "market_stage": "A (panel, cross-sectional; no market stage)"
+   },
+   "verified": true
+  },
+  "C7": {
+   "check": "governance/state.json is stale against the ledger; reports/CHECKPOINT_R3.md was generated by the Round 2 checkpoint command",
+   "values": {
+    "governance.trial_count": 4,
+    "governance.current_wave": "6",
+    "governance.holdout.locked": false,
+    "ledger_rows": 5,
+    "checkpoint_R3_generated_by": "python -m src.round2.checkpoint 3",
+    "checkpoint_R3_trial_count_line": "- Trial count (both rounds): 4; Round 2 trials: 0",
+    "reports_R4_checkpoints": []
+   },
+   "verified": true
+  },
+  "C8": {
+   "check": "run gate is a substring test on prose; ingest gate only checks a file exists; freeze and outcome-ingest commits are seconds apart (client-set local times)",
+   "values": {
+    "run.py:121": "if not FREEZE.exists() or a.card not in FREEZE.read_text():",
+    "ingest.py:172": "if a.phase == \"outcomes\" and not OUTCOME_FLAG.exists():",
+    "commits": {
+     "freeze_commit": [
+      "ff41851bbae5bd5c9481d1df68e4c07dda622271",
+      "2026-12-17T02:55:16+00:00"
+     ],
+     "ingest_report_commit": [
+      "1459105b42c5333eec054e9959b1a875bfd57d6b",
+      "2026-12-17T02:55:22+00:00"
+     ],
+     "run_commit": [
+      "630f4f04160f0e83284e89623c8567f40bda6273",
+      "2026-12-17T02:59:51+00:00"
+     ]
+    },
+    "seconds_freeze_to_ingest": 6.0,
+    "seconds_ingest_to_run_commit": 269.0
+   },
+   "verified": true
+  },
+  "C9": {
+   "check": "result.json has no lockfile hash, seed or input hashes; raw data and stores are gitignored",
+   "values": {
+    "result_keys": [
+     "baseline",
+     "card_id",
+     "clauses",
+     "coef_note",
+     "coef_on_registered_sign_scale",
+     "coef_per_sd_raw_sign",
+     "cw_crit_size_adjusted",
+     "cw_t",
+     "equivalence_bound_incremental_population_r2",
+     "git_sha",
+     "in_sample_incremental_r2",
+     "loco",
+     "loro_coefs",
+     "n_periods",
+     "n_unit_months",
+     "oos_r2_incremental",
+     "passes",
+     "power_record",
+     "registered_sign",
+     "subperiod_coefs",
+     "t_promotion",
+     "test_id",
+     "timestamp",
+     "z_conservative"
+    ],
+    "keys_matching_lock_seed_input_hash": [],
+    "gitignore_raw": true,
+    "gitignore_store": true,
+    "round3_store_present_locally": false
+   },
+   "verified": true
+  },
+  "C10": {
+   "check": "agent commits authored with an approver email (shaque32, listed in approvers.yaml); logs/ledger.csv ends on 2026-12-15",
+   "values": {
+    "commits_by_approver_email": 87,
+    "commits_total": 102,
+    "round3_commits_by_approver_email": 4,
+    "shaque32_is_approver": true,
+    "logs_ledger_last_row_utc": "2026-12-15T12:03:46Z"
+   },
+   "verified": true
+  },
+  "C11": {
+   "check": "skipped: data check for Wave R1 (first-print archives)",
+   "values": {},
+   "verified": null
+  }
+ },
+ "all_verified_C1_C10": true
+}
