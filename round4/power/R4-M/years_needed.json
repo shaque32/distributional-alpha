@@ -1,0 +1,115 @@
+{
+ "card": "R4-M",
+ "kind": "years_needed (exposure-free covariance read; data read, not a trial)",
+ "generated_utc": "2026-12-17T05:10:14Z",
+ "source": {
+  "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_CSV.zip",
+  "zip": "data/raw/kfrench_49ind/20261217T051011Z__49_Industry_Portfolios_CSV.zip",
+  "zip_sha256": "13935b0f6e099f8c37561e111a9c4c4e8658b9be53e52db540f96ff3c8c1522e",
+  "member": "49_Industry_Portfolios.csv",
+  "section": "Average Value Weighted Returns -- Monthly",
+  "licence": "data/licences/ken_french.md (local use; no redistribution: only aggregate statistics here)"
+ },
+ "date_filter": {
+  "last_month_read": 202210,
+  "rows_after_cutoff_skipped_unparsed": 48
+ },
+ "consumer_set": [
+  "Food",
+  "Soda",
+  "Beer",
+  "Smoke",
+  "Toys",
+  "Fun",
+  "Hshld",
+  "Clths",
+  "Autos",
+  "PerSv",
+  "Rtail",
+  "Meals"
+ ],
+ "consumer_rule": "(written before any return is read): the French 49 industries whose output is sold mainly to\nhouseholds as final consumption, in the categories food, beverages, tobacco, household and recreational consumer\ngoods, apparel, retail, restaurants/hotels/motels, entertainment, autos and personal services:\nFood, Soda, Beer, Smoke, Toys, Fun, Hshld, Clths, Autos, PerSv, Rtail, Meals (12 industries). Books (printing and\npublishing, much of it business printing) and Hlth/Drugs/MedEq (health care, paid mainly by insurers) are excluded.",
+ "n_spreads": 9240,
+ "formula": "years = 14.8 / SR^2, SR = annual spread / annual volatility (z > 3.0, 80% power, SPEC_R4 s5.3 r3)",
+ "horizon_cap_years": 3.0,
+ "sharpe_needed_within_cap": 2.2211108331943574,
+ "full_sample": {
+  "months": "196307-202210",
+  "n_months": 712,
+  "vol_annual": {
+   "min": 0.07396624575593963,
+   "median": 0.11539703610252114,
+   "max": 0.1883217436507261
+  },
+  "gross_2pct": {
+   "min": {
+    "sharpe": 0.2703936071866127,
+    "years_needed": 202.42720391543816
+   },
+   "median": {
+    "sharpe": 0.1733146766631994,
+    "years_needed": 492.70960982612297
+   },
+   "max": {
+    "sharpe": 0.10620122569114121,
+    "years_needed": 1312.2079278710423
+   }
+  },
+  "after_decay_and_cost": {
+   "spread": 0.004200000000000001,
+   "rule": "2% x (1 - 0.58) x 0.5",
+   "min": {
+    "sharpe": 0.05678265750918868,
+    "years_needed": 4590.186029828528
+   },
+   "median": {
+    "sharpe": 0.03639608209927188,
+    "years_needed": 11172.553510796439
+   },
+   "max": {
+    "sharpe": 0.022302257395139656,
+    "years_needed": 29755.28181113474
+   }
+  }
+ },
+ "last_30_years": {
+  "months": "199211-202210",
+  "n_months": 360,
+  "vol_annual": {
+   "min": 0.07597884482357066,
+   "median": 0.12666048677716701,
+   "max": 0.22070161557824775
+  },
+  "gross_2pct": {
+   "min": {
+    "sharpe": 0.2632311671287146,
+    "years_needed": 213.59303984679656
+   },
+   "median": {
+    "sharpe": 0.15790244068133003,
+    "years_needed": 593.5865196932692
+   },
+   "max": {
+    "sharpe": 0.09062008879091862,
+    "years_needed": 1802.2405153974
+   }
+  },
+  "after_decay_and_cost": {
+   "spread": 0.004200000000000001,
+   "rule": "2% x (1 - 0.58) x 0.5",
+   "min": {
+    "sharpe": 0.05527854509703007,
+    "years_needed": 4843.379588362732
+   },
+   "median": {
+    "sharpe": 0.03315951254307931,
+    "years_needed": 13460.01178442787
+   },
+   "max": {
+    "sharpe": 0.019030218646092913,
+    "years_needed": 40867.13186842176
+   }
+  }
+ },
+ "note": "Gross 2% is the card's smallest effect of interest. The second line applies the s5.3 rule 1 return haircuts (58% decay cut, then halved for costs) as instructed; the card had no published estimate."
+}

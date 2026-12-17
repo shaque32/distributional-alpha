@@ -1,0 +1,736 @@
+{
+ "card": "R4-L",
+ "design_version": 1,
+ "kind": "r4l_cr2_cross_section",
+ "n_sims": 1000,
+ "seed": 20261217,
+ "generated_utc": "2026-12-17T05:32:57Z",
+ "gate": {
+  "gate_id": "G_cards",
+  "test_id": "R4-L",
+  "commit": "f6cc1e4b1a5693822b8f898bda95f17027029a8a",
+  "file_sha256": "d7ec4550ef2f765488b0a0e3721ce9392be5c79c5a7cc00e7a82f0cb7d2f473e"
+ },
+ "elapsed_seconds": 553.8,
+ "plausible": 0.02,
+ "required_power": 0.8208059355150223,
+ "at_plausible": {
+  "theta": 0.020703125,
+  "power": 0.0,
+  "median_effect": 0.020033969365711318,
+  "mean_effect": 0.020505184469702478,
+  "sd_effect": 0.009817892264650244,
+  "clause_rates": {
+   "main": 0.0,
+   "p": 0.081,
+   "loo": 0.186
+  },
+  "n_draws": 1000
+ },
+ "power_at_plausible": 0.0,
+ "plausible_search": {
+  "converged": true,
+  "lo": 0.020664062499999997,
+  "hi": 0.020703124999999996,
+  "tol": 5e-05,
+  "iterations": 7,
+  "scanned": [
+   0.0025,
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.025
+  ],
+  "median_effect_lo": 0.01999490686571134
+ },
+ "mde": {
+  "theta": 0.10234375,
+  "power": 0.822,
+  "median_effect": 0.10167459436571552,
+  "mean_effect": 0.10214580946970662,
+  "sd_effect": 0.009817892264650229,
+  "clause_rates": {
+   "main": 0.822,
+   "p": 1.0,
+   "loo": 1.0
+  },
+  "n_draws": 1000
+ },
+ "mde_theta": 0.10234375,
+ "mde_search": {
+  "converged": true,
+  "lo": 0.10187500000000001,
+  "hi": 0.10234375000000001,
+  "tol": 0.0005,
+  "iterations": 6,
+  "scanned": [
+   0.0025,
+   0.005,
+   0.01,
+   0.015,
+   0.02,
+   0.025,
+   0.03,
+   0.04,
+   0.05,
+   0.06,
+   0.08,
+   0.1,
+   0.13
+  ],
+  "power_at_lo": 0.817
+ },
+ "curve": [
+  {
+   "theta": 0.0025,
+   "power": 0.0,
+   "median_effect": 0.0018308443657104163,
+   "mean_effect": 0.0023020594697015467,
+   "sd_effect": 0.009817892264650243,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.0,
+    "loo": 0.01
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.005,
+   "power": 0.0,
+   "median_effect": 0.004330844365710546,
+   "mean_effect": 0.004802059469701676,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.002,
+    "loo": 0.017
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.01,
+   "power": 0.0,
+   "median_effect": 0.009330844365710796,
+   "mean_effect": 0.00980205946970193,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.015,
+    "loo": 0.043
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.015,
+   "power": 0.0,
+   "median_effect": 0.014330844365711061,
+   "mean_effect": 0.014802059469702181,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.035,
+    "loo": 0.077
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.02,
+   "power": 0.0,
+   "median_effect": 0.0193308443657113,
+   "mean_effect": 0.01980205946970244,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.075,
+    "loo": 0.163
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.020625,
+   "power": 0.0,
+   "median_effect": 0.019955844365711344,
+   "mean_effect": 0.020427059469702472,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.081,
+    "loo": 0.183
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.0206640625,
+   "power": 0.0,
+   "median_effect": 0.01999490686571134,
+   "mean_effect": 0.02046612196970247,
+   "sd_effect": 0.00981789226465024,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.081,
+    "loo": 0.185
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.020703125,
+   "power": 0.0,
+   "median_effect": 0.020033969365711318,
+   "mean_effect": 0.020505184469702478,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.081,
+    "loo": 0.186
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.02078125,
+   "power": 0.0,
+   "median_effect": 0.020112094365711347,
+   "mean_effect": 0.02058330946970248,
+   "sd_effect": 0.00981789226465024,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.082,
+    "loo": 0.187
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.0209375,
+   "power": 0.0,
+   "median_effect": 0.02026834436571137,
+   "mean_effect": 0.020739559469702486,
+   "sd_effect": 0.009817892264650241,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.083,
+    "loo": 0.193
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.02125,
+   "power": 0.0,
+   "median_effect": 0.020580844365711372,
+   "mean_effect": 0.021052059469702507,
+   "sd_effect": 0.009817892264650246,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.088,
+    "loo": 0.2
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.0225,
+   "power": 0.0,
+   "median_effect": 0.02183084436571142,
+   "mean_effect": 0.02230205946970257,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.105,
+    "loo": 0.215
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.025,
+   "power": 0.001,
+   "median_effect": 0.024330844365711573,
+   "mean_effect": 0.024802059469702698,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.001,
+    "p": 0.139,
+    "loo": 0.279
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.03,
+   "power": 0.012,
+   "median_effect": 0.029330844365711775,
+   "mean_effect": 0.029802059469702945,
+   "sd_effect": 0.009817892264650243,
+   "clause_rates": {
+    "main": 0.012,
+    "p": 0.212,
+    "loo": 0.431
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.04,
+   "power": 0.037,
+   "median_effect": 0.039330844365712325,
+   "mean_effect": 0.03980205946970345,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.037,
+    "p": 0.421,
+    "loo": 0.751
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.05,
+   "power": 0.117,
+   "median_effect": 0.04933084436571285,
+   "mean_effect": 0.049802059469703966,
+   "sd_effect": 0.009817892264650241,
+   "clause_rates": {
+    "main": 0.117,
+    "p": 0.696,
+    "loo": 0.916
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.06,
+   "power": 0.212,
+   "median_effect": 0.059330844365713356,
+   "mean_effect": 0.059802059469704474,
+   "sd_effect": 0.009817892264650255,
+   "clause_rates": {
+    "main": 0.212,
+    "p": 0.89,
+    "loo": 0.973
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.08,
+   "power": 0.526,
+   "median_effect": 0.07933084436571441,
+   "mean_effect": 0.0798020594697055,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.526,
+    "p": 0.978,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.1,
+   "power": 0.801,
+   "median_effect": 0.09933084436571551,
+   "mean_effect": 0.09980205946970654,
+   "sd_effect": 0.009817892264650251,
+   "clause_rates": {
+    "main": 0.801,
+    "p": 0.999,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.101875,
+   "power": 0.817,
+   "median_effect": 0.10120584436571545,
+   "mean_effect": 0.10167705946970663,
+   "sd_effect": 0.009817892264650255,
+   "clause_rates": {
+    "main": 0.817,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.10234375,
+   "power": 0.822,
+   "median_effect": 0.10167459436571552,
+   "mean_effect": 0.10214580946970662,
+   "sd_effect": 0.009817892264650229,
+   "clause_rates": {
+    "main": 0.822,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.1028125,
+   "power": 0.827,
+   "median_effect": 0.10214334436571557,
+   "mean_effect": 0.10261455946970671,
+   "sd_effect": 0.009817892264650248,
+   "clause_rates": {
+    "main": 0.827,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.10375,
+   "power": 0.833,
+   "median_effect": 0.10308084436571541,
+   "mean_effect": 0.10355205946970668,
+   "sd_effect": 0.00981789226465024,
+   "clause_rates": {
+    "main": 0.833,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.1075,
+   "power": 0.861,
+   "median_effect": 0.10683084436571572,
+   "mean_effect": 0.10730205946970688,
+   "sd_effect": 0.009817892264650251,
+   "clause_rates": {
+    "main": 0.861,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.115,
+   "power": 0.907,
+   "median_effect": 0.11433084436571614,
+   "mean_effect": 0.11480205946970728,
+   "sd_effect": 0.00981789226465025,
+   "clause_rates": {
+    "main": 0.907,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  },
+  {
+   "theta": 0.13,
+   "power": 0.959,
+   "median_effect": 0.1293308443657168,
+   "mean_effect": 0.12980205946970808,
+   "sd_effect": 0.009817892264650232,
+   "clause_rates": {
+    "main": 0.959,
+    "p": 1.0,
+    "loo": 1.0
+   },
+   "n_draws": 1000
+  }
+ ],
+ "power_monotone_on_curve": true,
+ "power_at_effects": {
+  "0.020": {
+   "power": 0.0,
+   "median_effect": 0.0193308443657113,
+   "mean_effect": 0.01980205946970244,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.075,
+    "loo": 0.163
+   },
+   "n_draws": 1000
+  },
+  "0.030": {
+   "power": 0.012,
+   "median_effect": 0.029330844365711775,
+   "mean_effect": 0.029802059469702945,
+   "sd_effect": 0.009817892264650243,
+   "clause_rates": {
+    "main": 0.012,
+    "p": 0.212,
+    "loo": 0.431
+   },
+   "n_draws": 1000
+  },
+  "0.015": {
+   "power": 0.0,
+   "median_effect": 0.014330844365711061,
+   "mean_effect": 0.014802059469702181,
+   "sd_effect": 0.009817892264650244,
+   "clause_rates": {
+    "main": 0.0,
+    "p": 0.035,
+    "loo": 0.077
+   },
+   "n_draws": 1000
+  }
+ },
+ "sensitivity": {
+  "scenarios": {
+   "registered": {
+    "theta": 0.020703125,
+    "power": 0.0,
+    "median_effect": 0.020033969365711318,
+    "mean_effect": 0.020505184469702478,
+    "sd_effect": 0.009817892264650244,
+    "clause_rates": {
+     "main": 0.0,
+     "p": 0.081,
+     "loo": 0.186
+    },
+    "n_draws": 1000,
+    "description": "as registered (NAICS3-block Rademacher wild bootstrap of real residuals)",
+    "gating": true
+   },
+   "student_t4": {
+    "power": 0.001,
+    "median_effect": 0.02054842407657805,
+    "mean_effect": 0.020464107875637932,
+    "sd_effect": 0.010320464787506091,
+    "clause_rates": {
+     "main": 0.001,
+     "p": 0.132,
+     "loo": 0.353
+    },
+    "n_draws": 1000,
+    "description": "NAICS3-block multipliers Student t, 4 df, unit variance (fat-tailed block shocks) on the real residuals",
+    "gating": true
+   },
+   "block_bootstrap_predictor": {
+    "power": 0.039,
+    "n_draws": 1000,
+    "median_effect": 0.01994919709810144,
+    "eff_units_median": 27.47148625630208,
+    "df_twoway_median": 12.275539869982193,
+    "description": "sector-block bootstrap of the residual of the real unit exposure on sector FE, RTI and log wage, added to its fitted part and restandardised; design, df, leverage list and leave-out set rebuilt per draw",
+    "gating": true
+   },
+   "persistent_baseline": {
+    "power": 0.0,
+    "median_effect": 0.020645665144145783,
+    "mean_effect": 0.02076151929133441,
+    "sd_effect": 0.005716888083207166,
+    "clause_rates": {
+     "main": 0.0,
+     "p": 0.217,
+     "loo": 0.474
+    },
+    "n_draws": 1000,
+    "description": "the most recent real residual cross-section (base 2017Q1 -> 2019Q1) persists into the forward window (no window mixing), NAICS3-block Rademacher signs",
+    "gating": false
+   },
+   "sign_flip_third": {
+    "power": 0.0,
+    "median_effect": 0.007389026565840836,
+    "mean_effect": 0.007422785265576399,
+    "sd_effect": 0.012167248732514912,
+    "clause_rates": {
+     "main": 0.0,
+     "p": 0.011,
+     "loo": 0.022
+    },
+    "n_draws": 1000,
+    "description": "effect sign flipped for a random third of exposure units each draw",
+    "gating": false
+   }
+  },
+  "gating": [
+   "registered",
+   "student_t4",
+   "block_bootstrap_predictor"
+  ],
+  "min_power_non_registered": 0.7,
+  "passes": false
+ },
+ "effect_units": "theta = effect magnitude in log points per 1 SD of exposure on the registered (negative) sign scale; the card's plausible -0.02 is theta 0.02",
+ "design": {
+  "proxy": "2017Q1 base cells and weights as proxy for the 2027Q1 universe (base filter only)",
+  "states_excluded": {
+   "02": "AK (latest quarter 2016Q2 in R2026Q4)",
+   "26": "MI (latest quarter 2021Q4 in R2026Q4)"
+  },
+  "excluded_states_share_of_base_A03": 0.032430876432917186,
+  "base_year": 2017,
+  "cells_matched": 12825,
+  "cells_pass_base_filter": 8788,
+  "cells_end_dropped": 4,
+  "states": 49,
+  "units": 242,
+  "n_cells": 8788,
+  "n_regressors": 72,
+  "clusters": {
+   "twoway": [
+    242,
+    49,
+    8020
+   ],
+   "unit": [
+    242
+   ],
+   "naics3": [
+    83
+   ]
+  },
+  "satterthwaite_df": {
+   "twoway": 6.043193698994407,
+   "unit": 7.6573756108851745,
+   "naics3": 3.4183848411126103
+  },
+  "t_crit_0.00135": {
+   "twoway": -4.884217759784525,
+   "unit": -4.353565552840433,
+   "naics3": -7.8113544427128145
+  },
+  "effective_independent_units": 8.07587368580235,
+  "effective_units_rule": "1 / sum of squared exposure-unit shares of weighted residual exposure variation (exposure residualised on the core baseline, card weights)",
+  "top_leverage_units": [
+   {
+    "unit": "561400",
+    "title": "Business Support Services",
+    "share": 0.32016054668192007
+   },
+   {
+    "unit": "561700",
+    "title": "Services to Buildings and Dwellings",
+    "share": 0.10374658841757112
+   },
+   {
+    "unit": "541100",
+    "title": "Legal Services",
+    "share": 0.051718988445833475
+   },
+   {
+    "unit": "621100",
+    "title": "Offices of Physicians",
+    "share": 0.04137887855869296
+   },
+   {
+    "unit": "561600",
+    "title": "Investigation and Security Services",
+    "share": 0.03839525726755747
+   },
+   {
+    "unit": "541200",
+    "title": "Accounting, Tax Preparation, Bookkeeping, and Payroll Services",
+    "share": 0.024189181735823427
+   },
+   {
+    "unit": "488500",
+    "title": "Freight Transportation Arrangement",
+    "share": 0.023147916142737576
+   },
+   {
+    "unit": "441100",
+    "title": "Automobile Dealers",
+    "share": 0.022586128012432358
+   },
+   {
+    "unit": "441300",
+    "title": "Automotive Parts, Accessories, and Tire Retailers",
+    "share": 0.02194234884305683
+   },
+   {
+    "unit": "561100",
+    "title": "Office Administrative Services",
+    "share": 0.017898293334751493
+   }
+  ],
+  "leave_out_units": [
+   "561400",
+   "561700",
+   "541100",
+   "621100",
+   "561600"
+  ],
+  "max_unit_weight_share": 0.05000000000000004
+ },
+ "noise": {
+  "method": "NAICS3-block wild (Rademacher) bootstrap of real D residuals from a random historical window (base 2005..2017), residualised on the core baseline without exposure",
+  "windows": [
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "observed_share": 0.9528290325968979,
+  "cells_never_observed": 1,
+  "calibration": "round4/power/R4-L/calibration.json"
+ },
+ "statistic_equivalence": {
+  "claim": "stacked (Y,P) fully interacted regression == regression of D = Y - P (coefficient, CR2 SEs and Satterthwaite df identical)",
+  "states": [
+   "01",
+   "04",
+   "05",
+   "06",
+   "08",
+   "09",
+   "10",
+   "11"
+  ],
+  "n_cells": 1386,
+  "n_draws": 5,
+  "max_abs_diff_b": 1.7467550843253132e-12,
+  "max_rel_diff": {
+   "se_twoway": 4.391820240812194e-11,
+   "se_unit": 2.7775115540862316e-11,
+   "se_naics3": 1.3601564319287718e-11,
+   "df_twoway": 2.084998840246044e-13,
+   "df_unit": 3.115840918610502e-12,
+   "df_naics3": 5.406342040714662e-12
+  },
+  "agree": true
+ },
+ "pass_rule": {
+  "t_quantile": 0.00135,
+  "p_one_sided": 0.01,
+  "loo_t": -2.0,
+  "n_loo": 5,
+  "ses": [
+   "twoway",
+   "unit",
+   "naics3"
+  ]
+ },
+ "forward": {
+  "periods_needed_quarters": 8,
+  "base": "2027Q1",
+  "end": "2029Q1",
+  "publication_lag": "three quarters (QWI 101); 2029Q1 expected in R2029Q4 (Oct-Dec 2029)",
+  "verdict_date_if_t_reg_2026_12_17": "2029-12-10",
+  "release_facts": "round4/facts/qwi_release_lags.json"
+ },
+ "inputs_sha256": {
+  "round4/cards/R4-L.yaml": "3f2b39afa2a072ddca285b56c2f686811208d751fd4885023430984a27d22117",
+  "round4/exposure/industry_exposure_naics4.csv": "3f6f02d8cfda79ecbf1cfac6df07bae6450f8afe5731a579f67c75b1c784d9ef",
+  "round4/exposure/concordance_oews2022_naics4_to_qwi.csv": "aa9e7cc5de9550ca106be2a3e7fb9303223c96551028772f18a84ad117ff8d9a",
+  "round4/power/R4-L/qwi_manifest.json": "413b74f8d7fce8fb4cf92e36c048e199c31e07790b94f52ab113a67349fd8505",
+  "round4/power/R4-L/calibration.json": "ff331798b57ac80dabf9fcff071ec241021878f4f729d3f422c3ddb30a17f6ec",
+  "data/cache/r4l/calibration_residuals.parquet": "e9b2d48a4bec272dfbae32a0fc026d644715a95dfa7ae7d7c23a307ed656604c",
+  "round4/rules.yaml": "958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d",
+  "uv.lock": "3843c66508132c18cca51dfe6cf6349653fdd0d91b1f5b3b4f67ed196735c49a",
+  "src/round4/r4l/power_run.py": "3fe75c5275eccc4244af5ef94d2c875eb86f13bbfcc4b19f333e796e98ee07fb",
+  "src/round4/r4l/cr2.py": "b7b0be067dea748017e02e5d7282348b8dad8bba999c8a1c277dcd7226465639",
+  "src/round4/r4l/cells.py": "bee3e01ffabd0dda0e16784e69fbfb322309bbfa1f0c3b2c8407fff7a011073e",
+  "src/round4/r4l/calib.py": "65afb93a2b0262570bbbaaa08062113c893c755c29e38da28353728c0de2505c",
+  "src/round4/power.py": "54df8c917fa4c723d4f3a4df7ae0d08ffe1de890837483b522e814ebda42e76a"
+ },
+ "commit_at_run": "8517dda407bef32359fd7d549ba0f8901ad0028b",
+ "run_contract": "builder may not commit: the tree was dirty (new uncommitted code), so the s5.9 run contract (clean tree, test record for HEAD) was not met; the director should commit and re-run with the same seed to obtain a contract-clean record",
+ "gate_check": {
+  "passes": false,
+  "problems": [
+   "power at plausible below required",
+   "sensitivity registered power 0.0 below 0.8208059355150223",
+   "sensitivity student_t4 power 0.001 below 0.7",
+   "sensitivity block_bootstrap_predictor power 0.039 below 0.7"
+  ],
+  "required_power": 0.8208059355150223,
+  "power_at_plausible": 0.0
+ },
+ "passes": false
+}
