@@ -1,0 +1,834 @@
+{
+ "generated_utc": "2026-12-17T05:12:29Z",
+ "values_downloaded": false,
+ "source": {
+  "index": "https://lehd.ces.census.gov/data/qwi/",
+  "index_http": 200,
+  "files_read": "version_qwi.txt per state and release; R2026Q4 state directory listings",
+  "user_agent": "distributional-alpha research lab"
+ },
+ "release_directory_dates": {
+  "R2026Q2": "2026-07-13 12:38",
+  "R2026Q3": "2026-09-08 09:14",
+  "R2026Q4": "2026-11-30 09:04"
+ },
+ "census_cadence_text": "The QWI are produced on a quarterly schedule. The latest available data is three quarters behind the production quarter. For example, the QWI data released in the fourth quarter of 2013 will contain QWI up to the first quarter of 2013. States are released separately on a rolling basis throughout the calendar quarter, with production expected to be completed by the last day of the quarter. In the event that data submission or data quality issues are encountered, QWI production for a state may be skipped for one or several quarters, until the issue can be resolved.",
+ "census_cadence_source": "https://lehd.ces.census.gov/doc/QWI_101.pdf (section 'QWI Data Releases')",
+ "current_release": "R2026Q4",
+ "modal_latest_quarter_R2026Q4": "2026Q1",
+ "lag_quarters_rule": "release RyyyyQq holds data through the quarter three quarters earlier (R2026Q4 -> 2026Q1), verified on version files",
+ "states_behind_modal": {
+  "ak": "2016Q2",
+  "az": "2025Q4",
+  "mi": "2021Q4",
+  "pr": "2025Q4"
+ },
+ "per_release_advance_quarters": {
+  "note": "latest quarter advance R2026Q2->Q3, Q3->Q4 (1 = on cadence)",
+  "counts": {
+   "0": 6,
+   "1": 98
+  }
+ },
+ "R2026Q4_state_file_posting_dates": {
+  "min": "2026-11-03 16:59",
+  "max": "2026-11-23 12:06",
+  "n": 52
+ },
+ "states": {
+  "ak": {
+   "latest_quarter_R2026Q4": "2016Q2",
+   "first_quarter": "2000Q1",
+   "latest_by_release": {
+    "R2026Q2": "2016Q2",
+    "R2026Q3": "2016Q2",
+    "R2026Q4": "2016Q2"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 12:01",
+   "version_sha256": {
+    "R2026Q2": "3ba3dca9b5503ced9bdcd8fdc7dbd659da49ca6daa3fd2b58a2e2308fd2a7127",
+    "R2026Q3": "c3a8caaae50819e21eefaa722d557b61a07895a97a6e3610cc63125b57ed98d5",
+    "R2026Q4": "3dc9b0d5ccfb53f21dcdf55ceeafc0dcde75a388749af07830e342b589e908f6"
+   }
+  },
+  "al": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2001Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 12:42",
+   "version_sha256": {
+    "R2026Q2": "382b8f4ceb7081c8f68c098f1640ff0c3cc5e7326552c0a8ff4b6bae5d58ef9a",
+    "R2026Q3": "0bbf97f7a70414843530508fdaabb64cb7ca49d70771164dd23c64496a6bc30a",
+    "R2026Q4": "caf1f74b6d4e8ed73ce0f96a10d4b6973772b7aa36b127bcb0107992b6ab96b5"
+   }
+  },
+  "ar": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2002Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 11:04",
+   "version_sha256": {
+    "R2026Q2": "d2e3a7c03ec633c6d0a3488550d8d4f2f4a9d01a1c887b9fc68174c20cbc9441",
+    "R2026Q3": "f5d091c5d48d205483cb106e00152c9346559e07990d5bd8c555f8d3e5af12bc",
+    "R2026Q4": "f176c265ee6c88d8eb026d5285567a8a7498ae2d5c58299a064afc355d4d2407"
+   }
+  },
+  "az": {
+   "latest_quarter_R2026Q4": "2025Q4",
+   "first_quarter": "2004Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2025Q4"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-18 18:26",
+   "version_sha256": {
+    "R2026Q2": "39dbf79127d6eb6583d73ea9868ccb05d8e46cef700b3d9b838a9c89dde55ce3",
+    "R2026Q3": "ebe279e91e50d66c01bb16b991ae4b6714d8f2448054c96342f33a934cfafe1f",
+    "R2026Q4": "e3a2baf8658dba9a8649aff74c3dd44886436b4ca320fbf1acd20836192961ef"
+   }
+  },
+  "ca": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1991Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 09:39",
+   "version_sha256": {
+    "R2026Q2": "108e7265f1b5c2f8a3243f14df8b5b2e1603e80b9b1719d493313cb8a2d6e2bb",
+    "R2026Q3": "3ad6c292a946ed58b5f66b22abf96afc4b34f84144d94632ca2e755f9aae0b93",
+    "R2026Q4": "d7654e09dfe6840cacaf2776675211f14c49edfd94e3f4a4211d38e917aaf2df"
+   }
+  },
+  "co": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1993Q2",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 11:33",
+   "version_sha256": {
+    "R2026Q2": "fcf8ee74e54d69ba67ecfc16d0eba85e80c9fbc1deca2937e145a6222042f3ae",
+    "R2026Q3": "044184b2755778cc583109056b8ce7cda781dbf6618d23f7767b29034fbdc15a",
+    "R2026Q4": "366d68c4c3cc18246152c0780837a4c32789091722f51efe4d7227fa45d29d58"
+   }
+  },
+  "ct": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1996Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 11:53",
+   "version_sha256": {
+    "R2026Q2": "3b6fd554c71553dbf4b23c3b3a84414155b11abced1b58e2348619793b9c8cd8",
+    "R2026Q3": "48567ffc2163f23266bc6aaeb02ea3c6b31dcc07fff02563dd73d1dfdcd2d828",
+    "R2026Q4": "1cc3117107b395d77e6687f7e55e2c5da89f12a0b14ed24f5cc3c5324e43e768"
+   }
+  },
+  "dc": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2005Q2",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-03 16:59",
+   "version_sha256": {
+    "R2026Q2": "194766f3ba5a1cba568f1300f1e932a36a4da3b7639eb86d599a35dce654a99d",
+    "R2026Q3": "697b3d839060c559c4867b6020ab2fce224fe950d35a0cb1570c30722fdedb0e",
+    "R2026Q4": "ed2edc28c06660636af029c5347b6e1261240663e9dc7f45096b1977aaf6252a"
+   }
+  },
+  "de": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-03 17:09",
+   "version_sha256": {
+    "R2026Q2": "4e1cf42bf2b6a383efaec27fb7d605e929e755a044f06ac67d0b5e05ed58712c",
+    "R2026Q3": "61535931afd776898a8dae94ab8a305e1b94ef0aad2ea10e48c081f0901169af",
+    "R2026Q4": "2262a83f197786dd36c90510a91910f00b71c975c00b7891cf94636dec82d398"
+   }
+  },
+  "fl": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1997Q4",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 09:06",
+   "version_sha256": {
+    "R2026Q2": "18e0afe83586807ef528072490c6667f570938594bbc21ec37bb7bf80fb22d3c",
+    "R2026Q3": "70398868c3f98dd94bb8af758151d0d0e494321a34a8de9478f6564080c49d89",
+    "R2026Q4": "d8b5a3fda28212b57460a8bd68b66ea09e1efed2f9cc059ce35ce48310b7c859"
+   }
+  },
+  "ga": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 11:23",
+   "version_sha256": {
+    "R2026Q2": "719483107cc58f29af46212b55a26f1b9108e0ba3272b1d6b97622529ecda4eb",
+    "R2026Q3": "b2aa6418643853557a40b616cc092025876b9cd3166a7e7a7b6ac5fbb62f2e1c",
+    "R2026Q4": "93457ff1e1f2e3b306688468b331143b503b027e375e780197f7cebcd19eb990"
+   }
+  },
+  "hi": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q4",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 08:57",
+   "version_sha256": {
+    "R2026Q2": "3cd59ba573bae1557d117292ac54dcdf0686d1e84d6f2c1eb0d9f29b6ac7428c",
+    "R2026Q3": "c7112ae9b576370f9850848540eefac41ced818373bd9ab4b0916fe103cb7dac",
+    "R2026Q4": "69595bc10ecbb095737b5110b6ca3e188af31752e2689ee9e9082be0392a24fe"
+   }
+  },
+  "ia": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q4",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 09:51",
+   "version_sha256": {
+    "R2026Q2": "49943fadc8c926b76b0f5e93baeddd2bf8df3879d1db9741362331928be4fdc3",
+    "R2026Q3": "b0847af8cbbbf0b28aad474102202e2d628ddbdc7ed6a16762e3e5ff7d49e25c",
+    "R2026Q4": "cb270ae7320483c3a024ff35f7693160eb227c4bde0e1b3edf6c8531a9f1b6d7"
+   }
+  },
+  "id": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1991Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-03 17:27",
+   "version_sha256": {
+    "R2026Q2": "31c2925b801ab3c6431c0bbefda42e1cf4ffabc99b6455f4ef1c82c94b86ed1b",
+    "R2026Q3": "ad2dbfd84dfd04fd95c039cd37d711484a9399f4029270cf7ba82d23f29ca1d3",
+    "R2026Q4": "c926d4c7f614f285fd85785c48b548a8d76c2ce728848fa6742033649165a238"
+   }
+  },
+  "il": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1993Q2",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 09:09",
+   "version_sha256": {
+    "R2026Q2": "67d1f684ee2156bc267acb07faff419e64ccb303b9aecdd52e6832a2bf11475d",
+    "R2026Q3": "51873fa1464a496bedb3c908cfa65969b99e216ba51bc8d42790d2c62327b8ed",
+    "R2026Q4": "ff37501e33fb74c9439b9f9554daeadcd3d13f3c3dd5757c75a7b6491a371f5b"
+   }
+  },
+  "in": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 11:11",
+   "version_sha256": {
+    "R2026Q2": "dc01335160628f647deda10e20bc4b909c8499622c94e622522e57c5e98a4fed",
+    "R2026Q3": "48f63badce6b03a8de36f971dafce4c3c94d5ce71f5ffd9c5a2c02e8251788b2",
+    "R2026Q4": "7a05dded408bc8f8905b876a056505eb10f53a1e32e712b496710559946dfde5"
+   }
+  },
+  "ks": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1993Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 13:09",
+   "version_sha256": {
+    "R2026Q2": "5c7f5a9910a09cf71c69694663698fe7941bf42ceb36fb04511cff4f073bd26d",
+    "R2026Q3": "c7dc76d34fde4ecc3acd688d082035ae65ce0176124ea2fe81ffe6cc6b3bcd52",
+    "R2026Q4": "ecf26ae836cf320c02043b6728deec28a9742b45153e7bf2847c884b466bade5"
+   }
+  },
+  "ky": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2001Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 09:55",
+   "version_sha256": {
+    "R2026Q2": "261a1d9daffef9edcaac8a741923e47bb01b9e52cea059ed79ec88071b902f63",
+    "R2026Q3": "cabb9e6ca895dbded9fcf8e83ef71b1073ae370296781a6c7d6672aa0dbe78bf",
+    "R2026Q4": "2d0ebab9a6778428d5e0ce7580142985c482345013f733e3700b9a27ad00f0e0"
+   }
+  },
+  "la": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 16:46",
+   "version_sha256": {
+    "R2026Q2": "b129fab9477034145b6e197c1b73c2b5dde27a34487f0a154f47760037daa175",
+    "R2026Q3": "632e0bd83fa441759b0ea40c6053b91cabbef80750381f762388164e57b71e4b",
+    "R2026Q4": "609f101fd510a50a5a89dc62cfa1fa6b2938bccdaa2231456d941672560c12c9"
+   }
+  },
+  "ma": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2010Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-04 08:04",
+   "version_sha256": {
+    "R2026Q2": "5f45d324be85afbf0570125b98cf3402a0e54e2b42b8761956f3294f2a661d5b",
+    "R2026Q3": "70f2f190774d06191eae69b0b32ccf5dd433cf4a2b490bc4ca7b1eb3a5793950",
+    "R2026Q4": "55abc31c190270aaf571c72d953c4e7053b1aadb546773b324c9f8a687aee99e"
+   }
+  },
+  "md": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1990Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 11:53",
+   "version_sha256": {
+    "R2026Q2": "4e6640e75d0b2804e1d5293865601d41693bc2470a2fa8e4df8b8d7c12952cc1",
+    "R2026Q3": "a812c9f974207379d40752bf5e1d78edfb2ce69d9cfb21bdfe6626d9d20b1336",
+    "R2026Q4": "576c41915199e166afe3f4f17a2960e8302244c26063713a31b808e3ad0a713a"
+   }
+  },
+  "me": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1996Q2",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-04 08:40",
+   "version_sha256": {
+    "R2026Q2": "22c0fd6a720ee3cb38a8d9f2a982dfb4e9fe1149b62243cb260adb2eef918159",
+    "R2026Q3": "f50cc4520381f8c9163473ad1c2151c6b394c982382dbf825651f0f87ed51f38",
+    "R2026Q4": "700c96935b31e0b7db4ce879a8d736f121b896ba616cb30bd4a526befadd9738"
+   }
+  },
+  "mi": {
+   "latest_quarter_R2026Q4": "2021Q4",
+   "first_quarter": "2000Q3",
+   "latest_by_release": {
+    "R2026Q2": "2021Q4",
+    "R2026Q3": "2021Q4",
+    "R2026Q4": "2021Q4"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 14:02",
+   "version_sha256": {
+    "R2026Q2": "a005e2e1e79bfbc6b64b69663f31232599a801d3177ff473266acb4e93331a20",
+    "R2026Q3": "4101f4f05a2fd421cfd4a6bd55a5b7572c8536311a25f5d4d1a8f4c5926b6325",
+    "R2026Q4": "6ae597970b4b3a818dd2bced9f476a6852d14e6496a5f2c9b0ad15799cb1ecfa"
+   }
+  },
+  "mn": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1994Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 10:46",
+   "version_sha256": {
+    "R2026Q2": "eb68363ffd3d959d7c759571215de16331dce53a3215e25688478b86a0ec10c3",
+    "R2026Q3": "2b01cfbcad64c6ca45dacb898dae6a73eb475a4dd6a033be382afb7f5c98fca7",
+    "R2026Q4": "59ef32fb0664c60859f49c07a86c67127a404f2b8ae50a97d51576d1f72ed9c1"
+   }
+  },
+  "mo": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 14:26",
+   "version_sha256": {
+    "R2026Q2": "25ee2154bb9fc2b08325fb32006d30aa959504137b9e0fa681d9037e123acbf7",
+    "R2026Q3": "46031969db06a28618c459eccb6004f6df2548ab4154164c7da86f06a6fe8133",
+    "R2026Q4": "f93c27155fcf7ef5dcb3fe1fb8dbd784285d9114485fc4268b8db0bb3b2c3385"
+   }
+  },
+  "ms": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2003Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-04 09:15",
+   "version_sha256": {
+    "R2026Q2": "a02fae9d7b40e489cb4e4d539c32ed9a9126af5f6d1eb8a90deb9915bccf2e14",
+    "R2026Q3": "3946be60d4ea82c6cd73af2c67ed12888d9fa928751e77a0d3e2c6784b0b6702",
+    "R2026Q4": "4cf204efcb9ebe6dcd7fb2e285ee5195f2d5a0aaa10c6f4337188350e7307a6a"
+   }
+  },
+  "mt": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1993Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 17:55",
+   "version_sha256": {
+    "R2026Q2": "840d2b17a9d73bfce0838dc70af01fd42baea7b2a02b5e6f3d1b645db604ced5",
+    "R2026Q3": "245f4ae86f258b1b0a18b2a9c0da0bca7a2be4088ca19a4c1f4c320625e79aa6",
+    "R2026Q4": "079afb08755452340a9944ba09169e6477a25c0394cd4dae8434a45af8e77994"
+   }
+  },
+  "nc": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1992Q4",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 08:07",
+   "version_sha256": {
+    "R2026Q2": "294c5403ad729fd4432a908d69e571e6cbefb1f3c2af2eb56bcb44de3b900030",
+    "R2026Q3": "cb230a3a5d939d34b6b1967d6ce89be0f8af66842b6b48cc78f18206e73f23ec",
+    "R2026Q4": "d6c166de34750796179ec1512396c336ff343c334c755d406d12c8e24d5327fd"
+   }
+  },
+  "nd": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 08:33",
+   "version_sha256": {
+    "R2026Q2": "1c505feb1dbd6f740459cb7d4de71ed49adfa13b9a3f28c64a7a9716248b6abc",
+    "R2026Q3": "004ccdcf7f87fa08f538c3789686abdcf838220d2d82092ddb815d33b6783bad",
+    "R2026Q4": "d79dc7e158667999195b5dd75cd76b5ac86e44054a540040769efef20db5c743"
+   }
+  },
+  "ne": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1999Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 13:40",
+   "version_sha256": {
+    "R2026Q2": "dd5f52ff43f3b70692b757f04e58015d905a9528318c07e3617b10446d378ee0",
+    "R2026Q3": "d29cf5d597d30a7c643fcddb335518d988070524f871160fb67769ca106d990b",
+    "R2026Q4": "124433c22510a800ee03b138fd96f5a5b93bfffb7deb8e2c7231decd79f58935"
+   }
+  },
+  "nh": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2003Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 14:50",
+   "version_sha256": {
+    "R2026Q2": "8976fbdf9d8045ea72df7b5a3aab28f98f60a6dace30ebf52182f92e87463030",
+    "R2026Q3": "ad72ec2eca3223cba2eff49915cc9b024deefb1e9c72642575b6da16b9c9785c",
+    "R2026Q4": "9b7feaffaa883e1cfc3616ea9f9ebf364491adc4843cae561361c870825b3c53"
+   }
+  },
+  "nj": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1996Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 14:30",
+   "version_sha256": {
+    "R2026Q2": "d783808fe01a131ee4810639ec20c3ef83c32035fefb5a707f6f8f5ac9a55cd3",
+    "R2026Q3": "b4587408303b5a46e76eaf9caa5e55f08ea8ef28bcd6e00b08b86ff647c65ad6",
+    "R2026Q4": "0ede032069853b751d2f669c6c3de85ad8782b125966b3fb38d5b538a026b3eb"
+   }
+  },
+  "nm": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 10:16",
+   "version_sha256": {
+    "R2026Q2": "7256c114b4e3cd4ea539a94bcdfc927cbcd3c630d72209a680b9b8dcae95a313",
+    "R2026Q3": "38b1950d7f14e3202377bfbe16ebdd35fde4a955d64f5d7bfb83ce78bb71d11a",
+    "R2026Q4": "588ec198d9b7e0d9648971a0a730b47a493479d2330f4ac7369a40b8f78aa636"
+   }
+  },
+  "nv": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 15:02",
+   "version_sha256": {
+    "R2026Q2": "2189a90fc3376b95abb2c8faf3844ae4a0be23c69e704c217f11d521a815a269",
+    "R2026Q3": "170e823b0a3302f0462a1ea302414122fe7cb6d80e853180d72d9ba12e5b72fb",
+    "R2026Q4": "0856e600c4f62e9acbb574f54c33004f3da841de33c8af5c52313f9b59d7e2a3"
+   }
+  },
+  "ny": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2000Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 09:31",
+   "version_sha256": {
+    "R2026Q2": "b86e4099ef4e9e89034e436d56fd0988f4513690df6d3283283444d8d1cec47a",
+    "R2026Q3": "d22701fdf52ae09bb72033f6fba6ec67e4c6ba7ae5327bb3771be1cfcad3e433",
+    "R2026Q4": "005ad1d5214c98a8255a5ca7e76ff9bca3c75c97a03eb3dd06d60e285915466d"
+   }
+  },
+  "oh": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2000Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 17:22",
+   "version_sha256": {
+    "R2026Q2": "ee91b52f6d3dce469e75b2d3d812f8c375bb7b5b1463fca5c01d8764d5834cd9",
+    "R2026Q3": "678ee7a53aeab39a83fe134521a37514e1acd203b9088f97dd0e0202226bbdf8",
+    "R2026Q4": "55e58b23ada4e076e35dfe4e40b72979dd139db3420cd508fa187d0ca5dd08b6"
+   }
+  },
+  "ok": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2000Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 11:10",
+   "version_sha256": {
+    "R2026Q2": "1692d5f217d3f245c42d54c8bc125c85182c26e3a55a3acd8f18f2d14f9f3efe",
+    "R2026Q3": "f13b4fe9f0d197a0412e6d66b4cd72af5efaa5049f2575d4470570c8193362c5",
+    "R2026Q4": "9b46783c9aece8449b50a7b2c58eb93fd173403acf74f9336cc96ad124a2a544"
+   }
+  },
+  "or": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1991Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-13 11:43",
+   "version_sha256": {
+    "R2026Q2": "2c86b7eb35cff2afe9df2d23932e3c8495d1dc51950abec4d29762eeba95ad16",
+    "R2026Q3": "90b8f71a07e553ddd60ef5d549730f5e511a64fb7ae0b1f8eac6ddc6d8bd24cd",
+    "R2026Q4": "816c68d0abcf010dadcc3788f0bb4fcee7ade5953da6d6defd7ea7869d72bc0e"
+   }
+  },
+  "pa": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1997Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 08:43",
+   "version_sha256": {
+    "R2026Q2": "ef404356c7109791fa232f1769751f9d1905200664fae10173656c08a8dd4bd4",
+    "R2026Q3": "f184c0ce4f7e0333696ee267a79b3603c056dd704572fa5b4c9158d843d9b9a6",
+    "R2026Q4": "923fed2404a1129ad36f2c70730b7a18d981f5b796a35f85c9ed9e32a30ebe8a"
+   }
+  },
+  "pr": {
+   "latest_quarter_R2026Q4": "2025Q4",
+   "first_quarter": "2010Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2025Q4"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 10:29",
+   "version_sha256": {
+    "R2026Q2": "a64244ac9970c21661563bca7987b54d6faec0026c3bac6ce5d7e56637e79244",
+    "R2026Q3": "68a08bec6456beaf040b8294f4bc0cc772e7968d7036e7a93ce4bc6c616a869d",
+    "R2026Q4": "18b210ade730fccc80b9879650ed7d2e1727247b1f1512ace3ab26a1b66e0290"
+   }
+  },
+  "ri": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 12:06",
+   "version_sha256": {
+    "R2026Q2": "048358960dfad18d306bb88e4506b93618c6b84c7df4214fa470636e4f0bf0fe",
+    "R2026Q3": "474c0aeb23fb66097ed9970a0f9b5a95609a289bbe6dc9ad5b4d25883f266c7e",
+    "R2026Q4": "e51ab91e5acac178eaeeaca3d96d5a62fb686f4527e0d15f29d86cccfdd86bb3"
+   }
+  },
+  "sc": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-23 10:44",
+   "version_sha256": {
+    "R2026Q2": "9ec47e41a359bb390b48b0867a37bd03e2f49c7820b4a533a656bbccfe315b26",
+    "R2026Q3": "4496dca22ccbb7d9462b5491a089ec378e58216f8723b421ddb706321ca4117d",
+    "R2026Q4": "862569100204f547735fe4fc3058386ec8423468d0a7b0ac821c50a8b6df48cf"
+   }
+  },
+  "sd": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 09:48",
+   "version_sha256": {
+    "R2026Q2": "69e5ad3c1774dddb7fcde66d12443f1d5a83a56bc1d4fcdc111147b9a5568be8",
+    "R2026Q3": "e0157a944198db66bfbe1836a3fee67b77b9c63eb65062e18fbd652dfe629a5a",
+    "R2026Q4": "d64f85b8357426d9ada6d3d8910ce8c51c270963ca588cd9732c858518add512"
+   }
+  },
+  "tn": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 10:19",
+   "version_sha256": {
+    "R2026Q2": "4801d2ae23858ef614f5c9a20633cc9293e160c389106b36da3d43aee193f2f7",
+    "R2026Q3": "13e2a1b27f97763ba7620d7e9f7afdb409af4d1aa29d584499482cc01f3ea91c",
+    "R2026Q4": "ad74c7b43a65b1ca04c0368564784b5934ac6c36acf9583f61d5f50bdefb40a0"
+   }
+  },
+  "tx": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1995Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 10:12",
+   "version_sha256": {
+    "R2026Q2": "f65696d92d8a2309b4fc3e3b9993593928f291f1d92d49945b1a54beede363b1",
+    "R2026Q3": "04719d772ea4d5006ba73eb4a67a00d0a677ccbdf287658a2d761c9603e09305",
+    "R2026Q4": "2efb7239e561dd645833f919f3258f5ee4643488547b3bb8358f5cde88d4a464"
+   }
+  },
+  "ut": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1999Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 15:28",
+   "version_sha256": {
+    "R2026Q2": "eba116bab920d5c8f45df2198ba36a97e58e451592ceedc1adf7db3d8dcc14be",
+    "R2026Q3": "6769cef606f1c852bee1126429ee10c93a8bcc129c44868b96d93b375be898cb",
+    "R2026Q4": "6ffb55077260b183ca305470f0bca78d6e4735247d4f5dc50a3be14e0a0f9167"
+   }
+  },
+  "va": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1998Q3",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 12:13",
+   "version_sha256": {
+    "R2026Q2": "b08174611b207cac55d4e2aba6237a770cffcf7efb181d6a4ac3f0290df5501c",
+    "R2026Q3": "93736bbef63e6e4bf23954389bdfa84a3f6d67aadf9ab3d110ecce1be4d33b6d",
+    "R2026Q4": "5971dd6a5d5c0dbeb84bb7dac5c0b8bdd8d530015d3b59283b1e3fede0d33ddc"
+   }
+  },
+  "vt": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2000Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-06 15:58",
+   "version_sha256": {
+    "R2026Q2": "86d42032929707fab470f8b199be643e7fa2ef05a9e59192f72d60b64d98608f",
+    "R2026Q3": "8505453559ea5ad9a0575683238fd4afa876b1f74352b2f98c81dd166f26335a",
+    "R2026Q4": "287b6541b2e5c8d76f6098e92d862874873ce61c98c5c73f55aff69a8380167d"
+   }
+  },
+  "wa": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1990Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-13 13:11",
+   "version_sha256": {
+    "R2026Q2": "bba31e5eda6807c06017f19ec49ff4d01e9037d011f6db1e63b4b77393f3ac3e",
+    "R2026Q3": "e0925291569e98bb0ed345411e1e1a510e1de9975f5d837d7c6f14c613d21479",
+    "R2026Q4": "9b57c946430753d97e276e0b3804cd40eb28cf3dc0f1f59af301124e2ffafa53"
+   }
+  },
+  "wi": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1990Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 15:46",
+   "version_sha256": {
+    "R2026Q2": "caaefeda2ae13c1b133d4fa97530baf03c603109426ca6729854921cb82a2678",
+    "R2026Q3": "f21c8a5803416626460069dabd9b091a5d6d75a15aae9c8ac18de22a626ec743",
+    "R2026Q4": "397d75e6ccfc853579b4e39f5e9cc38557da547900bc8aac4b6066cf37ce201e"
+   }
+  },
+  "wv": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "1997Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-12 16:04",
+   "version_sha256": {
+    "R2026Q2": "8f3510621359e6304bc65d245787733edab877382d35d5ba4182cb95dca02e93",
+    "R2026Q3": "bf91ae413f42d25003c971a13fef3935394d1bc19dd470b266f76fe6f3f1a58a",
+    "R2026Q4": "906bca70d112177d36897a8b0cc6131fd24dc908c825752d4ccb3b656171cc0a"
+   }
+  },
+  "wy": {
+   "latest_quarter_R2026Q4": "2026Q1",
+   "first_quarter": "2001Q1",
+   "latest_by_release": {
+    "R2026Q2": "2025Q3",
+    "R2026Q3": "2025Q4",
+    "R2026Q4": "2026Q1"
+   },
+   "R2026Q4_sa_n4_file_posted": "2026-11-05 11:01",
+   "version_sha256": {
+    "R2026Q2": "97402358c7b6f6f29cf62065ff2a222ec26b02af5c34b79b8a10b92453f5ef17",
+    "R2026Q3": "95eaf165ebf5e972c058828325469e3ce89e3dfcc2f93bfe91574e62ab66e66a",
+    "R2026Q4": "68a4536cac4ef052de57fc879704396f5a0602e1da1183b29889461d2b37592c"
+   }
+  }
+ },
+ "forward_window_check": {
+  "t_reg_assumed": "2026-12-17",
+  "verdict_date": "2029-12-10",
+  "end_quarter": "2029Q1",
+  "release_expected_to_contain_end_quarter": "R2029Q4",
+  "release_calendar_window": [
+   "2029-10-01",
+   "2029-12-31"
+  ],
+  "census_completion_date": "2029-12-31",
+  "days_verdict_before_census_completion": 21,
+  "precedent": "R2026Q4 state sa/n4 files posted 2026-11-03 16:59 to 2026-11-23 12:06; release directory dated 2026-11-30 09:04",
+  "expected_within_verdict_date": "not guaranteed: Census's stated cadence puts 2029Q1 in R2029Q4, produced on a rolling basis with completion expected by 2029-12-31, which is 21 days after the verdict date 2029-12-10. On the R2026Q4 precedent (all current states posted by 2026-11-23) states on cadence would be in before the verdict date; states behind cadence (now AK 2016Q2, AZ 2025Q4, MI 2021Q4, PR 2025Q4) would be dropped under the card's 85 percent base-weight rule."
+ }
+}
