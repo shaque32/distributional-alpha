@@ -1,0 +1,141 @@
+{
+ "n_tests_gated": 5,
+ "n_pass": 1,
+ "required_power": 0.8208059355150223,
+ "trial_count_total": 5,
+ "trial_count_round3": 1,
+ "holdout_lock_sha256": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+ "gate": {
+  "R3-metro-01_stage_a": {
+   "test_id": "R3-metro-01:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.323,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.04,
+   "mde_median_oos_r2": 0.037618392407493983,
+   "n_sims": 1000,
+   "record": "round3/power/R3-metro-01/stage_a_v2.json"
+  },
+  "R3-national-01_stage_a": {
+   "test_id": "R3-national-01:stage_a",
+   "version": "v1",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.219,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.065625,
+   "mde_median_oos_r2": 0.054576324192287806,
+   "n_sims": 1000,
+   "record": "round3/power/R3-national-01/stage_a_v1.json"
+  },
+  "R3-national-01_stage_b": {
+   "test_id": "R3-national-01:stage_b",
+   "version": "v1",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.204,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.0875,
+   "mde_median_oos_r2": 0.0718953707828539,
+   "n_sims": 1000,
+   "record": "round3/power/R3-national-01/stage_b_v1.json"
+  },
+  "R3-state-01_stage_a": {
+   "test_id": "R3-state-01:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.975,
+   "required_power": 0.8208059355150223,
+   "passes": true,
+   "mde_incremental_population_r2": 0.005,
+   "mde_median_oos_r2": 0.00468253698627541,
+   "n_sims": 1000,
+   "record": "round3/power/R3-state-01/stage_a_v2.json"
+  },
+  "R3-state-02_stage_a": {
+   "test_id": "R3-state-02:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.81,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.015,
+   "mde_median_oos_r2": 0.014448529152826461,
+   "n_sims": 1000,
+   "record": "round3/power/R3-state-02/stage_a_v2.json"
+  }
+ },
+ "run": {
+  "card_id": "R3-state-01",
+  "test_id": "R3-state-01:stage_a",
+  "registered_sign": "negative",
+  "coef_on_registered_sign_scale": -0.006597566724754501,
+  "coef_note": "x standardised and multiplied by the registered sign (-1): positive = registered sign",
+  "coef_per_sd_raw_sign": 0.006597566724754501,
+  "z_conservative": -1.2157116377357533,
+  "t_promotion": 3.0,
+  "cw_t": 0.6356444265607961,
+  "cw_crit_size_adjusted": 2.3263478740408408,
+  "oos_r2_incremental": -8.285359472903764e-05,
+  "subperiod_coefs": {
+   "1990-04-01..2001-12-01": 0.0022112878836011837,
+   "2002-01-01..2011-12-01": -0.034646454672483326,
+   "2012-01-01..2023-09-01": 0.0014717207265156323
+  },
+  "loro_coefs": {
+   "region_1": -0.008557756935900027,
+   "region_2": -0.007535828031182344,
+   "region_3": -0.002479592136574381,
+   "region_4": -0.004481176631701971
+  },
+  "clauses": {
+   "wf_cw": false,
+   "coef_t3": false,
+   "subperiods": false,
+   "loco": false,
+   "loro": false
+  },
+  "passes": false,
+  "in_sample_incremental_r2": 0.0008784573580085109,
+  "n_unit_months": 19533,
+  "n_periods": 383,
+  "equivalence_bound_incremental_population_r2": 0.005,
+  "power_record": "round3/power/R3-state-01/stage_a_v2.json",
+  "baseline": [
+   "lagged 3-month unemployment change",
+   "3-month total private job growth",
+   "lagged 12-month unemployment change"
+  ],
+  "git_sha": "1459105b42c5333eec054e9959b1a875bfd57d6b",
+  "timestamp": "20261217T025523Z"
+ },
+ "run_loco_cycles_passed": 0,
+ "run_loco_cycles": 10,
+ "run_loco_wrong_sign": 10,
+ "sensitivity": {
+  "registered": {
+   "power_at_plausible": 0.97,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {}
+  },
+  "persistent_clustered": {
+   "power_at_plausible": 0.9566666666666667,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {
+    "rho": 0.7,
+    "g_common": 0.3,
+    "d_division": 0.5
+   }
+  },
+  "fully_heteroskedastic": {
+   "power_at_plausible": 0.9533333333333334,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {
+    "het_share": 1.0
+   }
+  }
+ },
+ "sensitivity_n_sims": 300
+}

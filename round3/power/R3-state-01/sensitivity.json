@@ -1,0 +1,27 @@
+{
+ "n_sims": 300,
+ "note": "sensitivity of the R3-state-01 gate to simulation assumptions; not the gate",
+ "rows": {
+  "registered": {
+   "power_at_plausible": 0.97,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {}
+  },
+  "persistent_clustered": {
+   "power_at_plausible": 0.9566666666666667,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {
+    "rho": 0.7,
+    "g_common": 0.3,
+    "d_division": 0.5
+   }
+  },
+  "fully_heteroskedastic": {
+   "power_at_plausible": 0.9533333333333334,
+   "mde_incremental_population_r2": 0.005,
+   "kw": {
+    "het_share": 1.0
+   }
+  }
+ }
+}
