@@ -1,0 +1,58 @@
+{
+ "schema": "closeout-state-v1",
+ "written_utc": "2026-12-17T07:18:39Z",
+ "commit": "957b8da7926664e731d38795bfd8b03a6294b869",
+ "generator": "python -m src.closeout.state",
+ "programme_status": "closed on free data",
+ "ledger": {
+  "files": [
+   "round2/trial_ledger.csv"
+  ],
+  "sha256": {
+   "round2/trial_ledger.csv": "54e13abd570647d8538cff926ae3abcf8cc015b3c4e282b423d3a2afff00abde"
+  }
+ },
+ "trials": 5,
+ "slots": {
+  "total": 5,
+  "spent": [
+   "C1",
+   "C2",
+   "R3-state-01"
+  ],
+  "slot_4": "reserved, unspent",
+  "slot_5": "reserved, unspent",
+  "spent_count": 3,
+  "reserved_unspent_count": 2
+ },
+ "holdout": {
+  "lock_file_sha256": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+  "sealed_start": "2024-01-01",
+  "status": "sealed; no forward test registered"
+ },
+ "known_defects": [
+  "governance/state.json trial_count 4 != ledger 5 (stale; conductor-owned, not edited; SPEC_R4 C7)",
+  "governance/state.json holdout.locked is false although governance/holdout.lock is committed (stale)",
+  "governance/state.json current_wave '6' is a Round 1 wave label",
+  "governance/holdout.lock says holdout_end: present; owner decision ends it at T_reg (owner action to amend the wording)"
+ ],
+ "known_defects_source": "round4/state.json known_defects",
+ "governance_state_stale": {
+  "file": "governance/state.json",
+  "edited": false,
+  "owner_action": true,
+  "stale": true,
+  "mismatches": [
+   {
+    "field": "trial_count",
+    "governance_value": 4,
+    "ledger_value": 5
+   },
+   {
+    "field": "holdout.locked",
+    "governance_value": false,
+    "actual": "governance/holdout.lock is committed (sealed)"
+   }
+  ]
+ }
+}
