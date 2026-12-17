@@ -1,0 +1,67 @@
+# Round 4 rules read by code (SPEC_R4 s5.9). Director-owned config. Changing a value after a gate record names it
+# is a logged design change.
+round: 4
+spec: SPEC_R4.md
+spec_v5_sha256: 1d01072415daee61858d52f9c0be272f9e11943af4cd2ed8cb43a11843fd385b
+holdout:
+  sealed_start: "2024-01-01"
+  sealed_end: T_reg            # owner decision 2026-12-16 (round4/decisions/owner_holdout_amendment.md)
+  ai_family_outcome_cutoff: "2022-12-01"   # s5.4: no AI-family return/price/fundamental outcome on/after this for design
+  placebo_outcome_end: "2019-12-31"        # s5.3 rule 8, QWI through 2019Q4 only
+alpha:
+  lifetime_fwer: 0.05
+  slot_alpha: 0.01
+  slots_total: 5
+  slots_spent: [C1, C2, R3-state-01]
+  slots_round4: [slot4, slot5]
+  slot4: R4-L
+  slot5_order: [R4-M, R4-F]
+  z_min: 3.0
+trials:
+  ledger_expected_start: 5
+  confirmatory_max: 2
+  exploratory_outcome_max: 8
+  placebo_date_runs_per_version: 3
+power:
+  target: 0.80
+  n_sims: 1000
+  mc_confidence: 0.95
+  sensitivity_draws: 1000
+  sensitivity_min_power: 0.70
+  sensitivity_scenarios: [registered, student_t4, block_bootstrap_predictor, persistent_baseline, sign_flip_third]
+  sensitivity_gating: [registered, student_t4, block_bootstrap_predictor]
+  design_versions_max_per_card: 3
+  mde_tolerance: 0.0005
+  return_decay_cut: 0.58
+  return_cost_haircut: 0.5
+  max_horizon_months: 36
+  coarse_variance_share: 0.25
+forward:
+  looks: [futility_halfway, verdict]
+  futility_rule: "cumulative estimate wrong-signed with t < -1.0"
+  r4m_kill_drawdown_x_vol: 1.5
+  r4m_kill_corr: 0.6
+cards:
+  max: 3
+  ids: [R4-L, R4-F, R4-M]
+gates:
+  dir: round4/gates
+  chain: round4/gates/chain.jsonl
+  approval_strength: director-auto
+logs:
+  decisions: logs/decisions.jsonl
+models:
+  director: {model: claude-opus-5-5, effort: high}
+  builder: {model: claude-opus-5-5, effort: xhigh}
+  card_adversary: {model: claude-fable-5-2}
+  freeze_adversary: {model: claude-fable-5-2}
+  second_card_reader: {model: claude-opus-5-5}
+  code_auditor: {model: claude-sonnet-5-5}
+  shadow_replicator: {model: claude-sonnet-5-5}
+  licence_clerk: {model: claude-sonnet-5-5}
+  routine_checks: {model: claude-haiku-5-5}
+  fable_launch_cap: 3
+data:
+  excluded_domains: [fred.stlouisfed.org, alfred.stlouisfed.org, fraser.stlouisfed.org, sca.isr.umich.edu, atlantafed.org, oecd.org, bis.org, finance.yahoo.com, stooq.com]
+  bls_contact_env: LAB_CONTACT   # approved for BLS only; never committed
+  sec_contact: not_approved      # SEC EDGAR contact not approved by owner: R4-F outcome cannot be fetched this round
