@@ -3,3 +3,4 @@ trial,round,run_id,hypothesis_id,kind,confirmatory,reads_targets,git_sha,timesta
 2,1,C2,H-fiscal_inflation-02,confirmatory,True,True,,,experiments/C2/runs/20261216T034055Z,Round 1 (seeded)
 3,1,C1x_h15,H-rates_front_end-01,exploratory,False,True,,,experiments/C1x_h15/runs/20261216T035133Z,Round 1 (seeded)
 4,1,C2x_residual_core,H-fiscal_inflation-02,exploratory,False,True,,,experiments/C2x_residual_core/runs/20261216T035223Z,Round 1 (seeded)
+5,3,R3-state-01,R3-state-01,confirmatory,True,True,1459105b42c5333eec054e9959b1a875bfd57d6b,20261217T025523Z,round3/runs/R3-state-01,"Round 3 panel, Stage A"

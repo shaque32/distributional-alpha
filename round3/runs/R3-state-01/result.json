@@ -1,0 +1,126 @@
+{
+ "card_id": "R3-state-01",
+ "test_id": "R3-state-01:stage_a",
+ "registered_sign": "negative",
+ "coef_on_registered_sign_scale": -0.006597566724754501,
+ "coef_note": "x standardised and multiplied by the registered sign (-1): positive = registered sign",
+ "coef_per_sd_raw_sign": 0.006597566724754501,
+ "z_conservative": -1.2157116377357533,
+ "t_promotion": 3.0,
+ "cw_t": 0.6356444265607961,
+ "cw_crit_size_adjusted": 2.3263478740408408,
+ "oos_r2_incremental": -8.285359472903764e-05,
+ "subperiod_coefs": {
+  "1990-04-01..2001-12-01": 0.0022112878836011837,
+  "2002-01-01..2011-12-01": -0.034646454672483326,
+  "2012-01-01..2023-09-01": 0.0014717207265156323
+ },
+ "loco": [
+  {
+   "cycle": "nber_1982_1990",
+   "cw": 0.8469411438965052,
+   "crit": 1.6448536269514729,
+   "oos_r2": 9.698772348931683e-05,
+   "coef": -0.007287783942543028,
+   "ok": false
+  },
+  {
+   "cycle": "easing_1990_1993",
+   "cw": 1.2583436917836202,
+   "crit": 1.6448536269514729,
+   "oos_r2": 0.000498645539363185,
+   "coef": -0.010343561818736897,
+   "ok": false
+  },
+  {
+   "cycle": "tightening_1994_1995",
+   "cw": 0.4266665815387254,
+   "crit": 1.6448536269514729,
+   "oos_r2": -0.00048559582332030615,
+   "coef": -0.006511609652335625,
+   "ok": false
+  },
+  {
+   "cycle": "mid_1995_2000",
+   "cw": 1.2778483548927415,
+   "crit": 1.6448536269514729,
+   "oos_r2": 0.0004954199942281967,
+   "coef": -0.009912949287225846,
+   "ok": false
+  },
+  {
+   "cycle": "easing_2001_2003",
+   "cw": 0.06690164436114156,
+   "crit": 1.6448536269514729,
+   "oos_r2": -0.0004422275534496922,
+   "coef": -0.005130811346667308,
+   "ok": false
+  },
+  {
+   "cycle": "tightening_2004_2006",
+   "cw": -0.38849495442573506,
+   "crit": 1.6448536269514729,
+   "oos_r2": -0.0005759989407299049,
+   "coef": -0.0007639566010536767,
+   "ok": false
+  },
+  {
+   "cycle": "easing_zlb_2007_2015",
+   "cw": -0.9811323536104192,
+   "crit": 1.6448536269514729,
+   "oos_r2": -0.0010963749559398384,
+   "coef": -0.0031649637264478947,
+   "ok": false
+  },
+  {
+   "cycle": "tightening_2015_2018",
+   "cw": 0.39688115686104725,
+   "crit": 1.6448536269514729,
+   "oos_r2": -0.00019895801037428384,
+   "coef": -0.006472907561361736,
+   "ok": false
+  },
+  {
+   "cycle": "easing_2019_2021",
+   "cw": 2.0462791478674873,
+   "crit": 1.6448536269514729,
+   "oos_r2": 0.000845748775128663,
+   "coef": -0.009174663539030745,
+   "ok": false
+  },
+  {
+   "cycle": "tightening_2022_2023",
+   "cw": 0.7261664948341855,
+   "crit": 1.6448536269514729,
+   "oos_r2": 3.5940676007539807e-06,
+   "coef": -0.006960547786775864,
+   "ok": false
+  }
+ ],
+ "loro_coefs": {
+  "region_1": -0.008557756935900027,
+  "region_2": -0.007535828031182344,
+  "region_3": -0.002479592136574381,
+  "region_4": -0.004481176631701971
+ },
+ "clauses": {
+  "wf_cw": false,
+  "coef_t3": false,
+  "subperiods": false,
+  "loco": false,
+  "loro": false
+ },
+ "passes": false,
+ "in_sample_incremental_r2": 0.0008784573580085109,
+ "n_unit_months": 19533,
+ "n_periods": 383,
+ "equivalence_bound_incremental_population_r2": 0.005,
+ "power_record": "round3/power/R3-state-01/stage_a_v2.json",
+ "baseline": [
+  "lagged 3-month unemployment change",
+  "3-month total private job growth",
+  "lagged 12-month unemployment change"
+ ],
+ "git_sha": "1459105b42c5333eec054e9959b1a875bfd57d6b",
+ "timestamp": "20261217T025523Z"
+}

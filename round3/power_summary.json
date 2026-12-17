@@ -35,6 +35,30 @@
    "mde_median_oos_r2": 0.0718953707828539,
    "n_sims": 1000,
    "record": "round3/power/R3-national-01/stage_b_v1.json"
+  },
+  {
+   "test_id": "R3-state-01:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.975,
+   "required_power": 0.8208059355150223,
+   "passes": true,
+   "mde_incremental_population_r2": 0.005,
+   "mde_median_oos_r2": 0.00468253698627541,
+   "n_sims": 1000,
+   "record": "round3/power/R3-state-01/stage_a_v2.json"
+  },
+  {
+   "test_id": "R3-state-02:stage_a",
+   "version": "v2",
+   "plausible_oos_r2": 0.01,
+   "power_at_plausible": 0.81,
+   "required_power": 0.8208059355150223,
+   "passes": false,
+   "mde_incremental_population_r2": 0.015,
+   "mde_median_oos_r2": 0.014448529152826461,
+   "n_sims": 1000,
+   "record": "round3/power/R3-state-02/stage_a_v2.json"
   }
  ]
 }
