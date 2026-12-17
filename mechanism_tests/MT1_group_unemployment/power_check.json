@@ -1,0 +1,38 @@
+{
+ "reps": 400,
+ "n_oos": 262,
+ "seed": 20261217,
+ "table": {
+  "0.0": {
+   "PASS": 0.0,
+   "CLEAR FAIL": 0.9675,
+   "INCONCLUSIVE": 0.0325
+  },
+  "0.15": {
+   "PASS": 0.2075,
+   "CLEAR FAIL": 0.2525,
+   "INCONCLUSIVE": 0.54
+  },
+  "0.2": {
+   "PASS": 0.475,
+   "CLEAR FAIL": 0.05,
+   "INCONCLUSIVE": 0.475
+  },
+  "0.25": {
+   "PASS": 0.8125,
+   "CLEAR FAIL": 0.0,
+   "INCONCLUSIVE": 0.1875
+  },
+  "0.3": {
+   "PASS": 0.9275,
+   "CLEAR FAIL": 0.0,
+   "INCONCLUSIVE": 0.0725
+  }
+ },
+ "gate": {
+  "false_pass_at_0": true,
+  "clear_fail_at_0": true,
+  "pass_at_0.30": true
+ },
+ "gate_passed": true
+}
