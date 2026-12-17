@@ -1,0 +1,53 @@
+{
+ "written_utc": "2026-12-17T07:18:23Z",
+ "generator": "python -m src.closeout.launch audit",
+ "row_count": 23,
+ "chain_verified": true,
+ "chain_problems": [],
+ "retrospective_rows": [
+  {
+   "row": 14,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "builder_R0",
+   "event": "agent_launch"
+  },
+  {
+   "row": 15,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "licence_clerk",
+   "event": "agent_launch"
+  },
+  {
+   "row": 16,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "builder_R1",
+   "event": "agent_launch"
+  },
+  {
+   "row": 17,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "card_adversary",
+   "event": "agent_launch"
+  },
+  {
+   "row": 18,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "builder_R3",
+   "event": "agent_launch"
+  },
+  {
+   "row": 19,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "code_auditor",
+   "event": "agent_launch"
+  },
+  {
+   "row": 20,
+   "utc": "2026-12-17T06:48:56Z",
+   "role": "fact_checker",
+   "event": "agent_launch"
+  }
+ ],
+ "retrospective_row_count": 7,
+ "disclosure": "These rows were written after the agents started; they are disclosed, not rewritten. From the close-out on, a retrospective row blocks any freeze (freeze-check)."
+}
