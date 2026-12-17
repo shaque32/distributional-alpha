@@ -1,0 +1,25 @@
+# Written by `python -m src.round4.gate record`. Director-auto record, not owner approval.
+gate_id: G_cards
+gate_type: G_cards
+approval_strength: director-auto
+test_ids:
+- R4-L
+- R4-M
+- R4-F
+recorded_utc: '2026-12-17T05:03:02Z'
+rules_sha256: 958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d
+base_commit: 4a047c51a2ae5743d7c26fb7d45fd7363d5d9e76
+decision: pass
+summary: One card proceeds (R4-L, version 1, slot 4 candidate). R4-M dropped at card
+  review (cannot pass a 36-month horizon; no AI term). R4-F dropped at the data gate
+  (EDGAR and BEA bridge excluded). Slot 5 stays unused.
+cards:
+- R4-L
+dropped:
+- R4-M
+- R4-F
+evidence:
+- round4/reviews/card_adversary.md
+- round4/cards/R4-L.yaml
+- round4/cards/R4-M.yaml
+- round4/cards/R4-F.yaml
