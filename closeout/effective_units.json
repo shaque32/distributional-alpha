@@ -1,0 +1,376 @@
+{
+ "written_utc": "2026-12-17T07:19:56Z",
+ "commit": "957b8da7926664e731d38795bfd8b03a6294b869",
+ "generator": "python -m src.closeout.effective_units",
+ "predictor_only": true,
+ "data_loaded": "none",
+ "not_a_trial": true,
+ "sigma_label": "assumed 3-day announcement-window SD, from reviewers, not measured",
+ "sigmas": [
+  0.04,
+  0.06,
+  0.07
+ ],
+ "formulas": {
+  "normal_floor": "b = 3.8416 x sigma / sqrt(N)",
+  "t_bar": "(t_0.99865(df = N - 1) + t_0.80(df = N - 1)) x sigma / sqrt(N)"
+ },
+ "bars": {
+  "10": {
+   "n": 10,
+   "0.04": {
+    "normal_floor": 0.04859282343721138,
+    "t_bar": 0.06296232266836542
+   },
+   "0.06": {
+    "normal_floor": 0.07288923515581708,
+    "t_bar": 0.09444348400254814
+   },
+   "0.07": {
+    "normal_floor": 0.08503744101511992,
+    "t_bar": 0.11018406466963951
+   }
+  },
+  "12": {
+   "n": 12,
+   "0.04": {
+    "normal_floor": 0.044358975882377326,
+    "t_bar": 0.05456448085054619
+   },
+   "0.06": {
+    "normal_floor": 0.066538463823566,
+    "t_bar": 0.08184672127581928
+   },
+   "0.07": {
+    "normal_floor": 0.07762820779416034,
+    "t_bar": 0.09548784148845584
+   }
+  },
+  "15": {
+   "n": 15,
+   "0.04": {
+    "normal_floor": 0.039675874194107764,
+    "t_bar": 0.04651522866893216
+   },
+   "0.06": {
+    "normal_floor": 0.05951381129116165,
+    "t_bar": 0.06977284300339824
+   },
+   "0.07": {
+    "normal_floor": 0.0694327798396886,
+    "t_bar": 0.08140165017063129
+   }
+  },
+  "20": {
+   "n": 20,
+   "0.04": {
+    "normal_floor": 0.034360314969452764,
+    "t_bar": 0.03853326825489384
+   },
+   "0.06": {
+    "normal_floor": 0.05154047245417915,
+    "t_bar": 0.05779990238234075
+   },
+   "0.07": {
+    "normal_floor": 0.06013055119654235,
+    "t_bar": 0.06743321944606423
+   }
+  },
+  "30": {
+   "n": 30,
+   "0.04": {
+    "normal_floor": 0.028055079692157946,
+    "t_bar": 0.030194767068917716
+   },
+   "0.06": {
+    "normal_floor": 0.04208261953823692,
+    "t_bar": 0.04529215060337658
+   },
+   "0.07": {
+    "normal_floor": 0.04909638946127642,
+    "t_bar": 0.05284084237060602
+   }
+  },
+  "34": {
+   "n": 34,
+   "0.04": {
+    "normal_floor": 0.026353158587338475,
+    "t_bar": 0.028102494879264677
+   },
+   "0.06": {
+    "normal_floor": 0.039529737881007714,
+    "t_bar": 0.042153742318897014
+   },
+   "0.07": {
+    "normal_floor": 0.04611802752784234,
+    "t_bar": 0.04917936603871319
+   }
+  },
+  "100": {
+   "n": 100,
+   "0.04": {
+    "normal_floor": 0.015366399999999999,
+    "t_bar": 0.015691165814683584
+   },
+   "0.06": {
+    "normal_floor": 0.0230496,
+    "t_bar": 0.023536748722025377
+   },
+   "0.07": {
+    "normal_floor": 0.026891200000000004,
+    "t_bar": 0.027459540175696278
+   }
+  },
+  "150": {
+   "n": 150,
+   "0.04": {
+    "normal_floor": 0.012546613061167809,
+    "t_bar": 0.012721467098340749
+   },
+   "0.06": {
+    "normal_floor": 0.018819919591751715,
+    "t_bar": 0.01908220064751112
+   },
+   "0.07": {
+    "normal_floor": 0.02195657285704367,
+    "t_bar": 0.022262567422096317
+   }
+  },
+  "200": {
+   "n": 200,
+   "0.04": {
+    "normal_floor": 0.010865685642424964,
+    "t_bar": 0.010978639617554908
+   },
+   "0.06": {
+    "normal_floor": 0.016298528463637444,
+    "t_bar": 0.016467959426332363
+   },
+   "0.07": {
+    "normal_floor": 0.019014949874243688,
+    "t_bar": 0.01921261933072109
+   }
+  }
+ },
+ "candidates": {
+  "a": {
+   "name": "customer-income exposure by spending category (BLS CE income-quintile tables)",
+   "exposure_varies_at": "spending category (capped by the number of categories after a broad-sector effect)",
+   "effective_units": null,
+   "status": "not computed: needs the BLS CE income-quintile tables, and no BLS request is allowed without LAB_CONTACT (unset); reviewer range 10 to 20 categories (unverified) shown for illustration",
+   "illustrative_units_unverified": {
+    "10": {
+     "0.04": {
+      "normal_floor": 0.04859282343721138,
+      "t_bar": 0.06296232266836542
+     },
+     "0.06": {
+      "normal_floor": 0.07288923515581708,
+      "t_bar": 0.09444348400254814
+     },
+     "0.07": {
+      "normal_floor": 0.08503744101511992,
+      "t_bar": 0.11018406466963951
+     }
+    },
+    "15": {
+     "0.04": {
+      "normal_floor": 0.039675874194107764,
+      "t_bar": 0.04651522866893216
+     },
+     "0.06": {
+      "normal_floor": 0.05951381129116165,
+      "t_bar": 0.06977284300339824
+     },
+     "0.07": {
+      "normal_floor": 0.0694327798396886,
+      "t_bar": 0.08140165017063129
+     }
+    },
+    "20": {
+     "0.04": {
+      "normal_floor": 0.034360314969452764,
+      "t_bar": 0.03853326825489384
+     },
+     "0.06": {
+      "normal_floor": 0.05154047245417915,
+      "t_bar": 0.05779990238234075
+     },
+     "0.07": {
+      "normal_floor": 0.06013055119654235,
+      "t_bar": 0.06743321944606423
+     }
+    }
+   },
+   "external_anchor": "none public for categories at announcements",
+   "verdict": null
+  },
+  "b": {
+   "name": "time-identified designs (forward quarters and monthly releases in 36 months)",
+   "exposure_varies_at": "date (one national signal)",
+   "effective_units": 10,
+   "effective_units_note": "units equal the number of dates; quarters used as the conservative count",
+   "arithmetic": {
+    "assumptions": [
+     "registration assumed 2027-01-15 (an assumption, not a scheduled date)",
+     "horizon 36 months, ending 2030-01-15",
+     "data periods must start after registration (only post-registration periods are evidence)",
+     "quarterly data: publication lag about 1 quarter after quarter end",
+     "monthly releases: publication lag about 1 month after month end"
+    ],
+    "horizon_end": "2030-01-15",
+    "forward_quarters": 10,
+    "first_quarter": "2027Q2",
+    "last_quarter": "2029Q3",
+    "monthly_releases": 34,
+    "first_month": "2027-02",
+    "last_month": "2029-11",
+    "flag": "identification may not rest on fewer than 12 time periods: quarterly count 10 is below 12; monthly count 34 is 12 or more, but a monthly signal in one national series is one autocorrelated time series, not 34 independent units",
+    "effective_units_quarterly": 10,
+    "effective_units_monthly_upper_bound": 34
+   },
+   "floors_at_quarterly_units": {
+    "0.04": {
+     "normal_floor": 0.04859282343721138,
+     "t_bar": 0.06296232266836542
+    },
+    "0.06": {
+     "normal_floor": 0.07288923515581708,
+     "t_bar": 0.09444348400254814
+    },
+    "0.07": {
+     "normal_floor": 0.08503744101511992,
+     "t_bar": 0.11018406466963951
+    }
+   },
+   "floors_at_monthly_units_upper_bound": {
+    "0.04": {
+     "normal_floor": 0.026353158587338475,
+     "t_bar": 0.028102494879264677
+    },
+    "0.06": {
+     "normal_floor": 0.039529737881007714,
+     "t_bar": 0.042153742318897014
+    },
+    "0.07": {
+     "normal_floor": 0.04611802752784234,
+     "t_bar": 0.04917936603871319
+    }
+   },
+   "external_anchor": "none",
+   "verdict": null
+  },
+  "c": {
+   "name": "dispersion of state low-wage earnings shocks before 2020",
+   "exposure_varies_at": "state",
+   "effective_units": null,
+   "status": "not computed: no pre-2020 state earnings files on disk; a new load is not allowed",
+   "external_anchor": "not assessed",
+   "verdict": null
+  },
+  "d": {
+   "name": "retailer and restaurant store footprints by state (10-K disclosures)",
+   "exposure_varies_at": "firm (store footprint across states)",
+   "effective_units": null,
+   "status": "not computable without an approved sec.gov contact",
+   "illustrative_units_unverified": {
+    "30": {
+     "0.04": {
+      "normal_floor": 0.028055079692157946,
+      "t_bar": 0.030194767068917716
+     },
+     "0.06": {
+      "normal_floor": 0.04208261953823692,
+      "t_bar": 0.04529215060337658
+     },
+     "0.07": {
+      "normal_floor": 0.04909638946127642,
+      "t_bar": 0.05284084237060602
+     }
+    },
+    "100": {
+     "0.04": {
+      "normal_floor": 0.015366399999999999,
+      "t_bar": 0.015691165814683584
+     },
+     "0.06": {
+      "normal_floor": 0.0230496,
+      "t_bar": 0.023536748722025377
+     },
+     "0.07": {
+      "normal_floor": 0.026891200000000004,
+      "t_bar": 0.027459540175696278
+     }
+    },
+    "200": {
+     "0.04": {
+      "normal_floor": 0.010865685642424964,
+      "t_bar": 0.010978639617554908
+     },
+     "0.06": {
+      "normal_floor": 0.016298528463637444,
+      "t_bar": 0.016467959426332363
+     },
+     "0.07": {
+      "normal_floor": 0.019014949874243688,
+      "t_bar": 0.01921261933072109
+     }
+    }
+   },
+   "illustrative_label": "reviewer guesses, tens to 200 effective firms (unverified)",
+   "external_anchor": "none",
+   "verdict": null
+  },
+  "e": {
+   "name": "auto-loan ABS sponsors (Regulation AB II data on sec.gov)",
+   "exposure_varies_at": "sponsor-month",
+   "effective_units": null,
+   "reviewer_effective_sponsor_months_unverified": 150,
+   "status": "about 6 listed sponsors on one reviewer's list and about 150 effective sponsor-months (unverified reviewer figures); sec.gov contact not approved",
+   "floors_at_150": {
+    "0.04": {
+     "normal_floor": 0.012546613061167809,
+     "t_bar": 0.012721467098340749
+    },
+    "0.06": {
+     "normal_floor": 0.018819919591751715,
+     "t_bar": 0.01908220064751112
+    },
+    "0.07": {
+     "normal_floor": 0.02195657285704367,
+     "t_bar": 0.022262567422096317
+    }
+   },
+   "floor_at_0_04_percent": 1.2546613061167808,
+   "external_anchor": "none; mechanism test only",
+   "verdict": null
+  },
+  "f": {
+   "name": "bank branch-deposit footprints (FDIC)",
+   "exposure_varies_at": "bank (branch footprint)",
+   "effective_units": null,
+   "status": "not computable: host not cleared, no licence record, no external effect anchor",
+   "external_anchor": "none",
+   "verdict": null
+  },
+  "g": {
+   "name": "firm-level customer-income or card-panel data",
+   "exposure_varies_at": "firm",
+   "effective_units": null,
+   "status": "not computable: price not public; no sample available",
+   "external_anchor": "none public",
+   "verdict": null
+  }
+ },
+ "anchor": {
+  "source": "NBER w22366, reviewer reading: 0.71 percent after haircuts (unverified; the paper was not read)",
+  "effect": 0.0071,
+  "concerns": "a proprietary firm-level real-time sales proxy and announcement returns, not a public state-level or category-level signal",
+  "units_needed_normal_floor_equals_anchor": {
+   "0.04": 468.41152342789115,
+   "0.06": 1053.9259277127555,
+   "0.07": 1434.5102904979171
+  },
+  "units_needed_note": "N such that 3.8416 x sigma / sqrt(N) = 0.0071; the t-based bar needs somewhat more"
+ }
+}
