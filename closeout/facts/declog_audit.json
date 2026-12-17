@@ -1,7 +1,7 @@
 {
- "written_utc": "2026-12-17T07:18:23Z",
+ "written_utc": "2026-12-17T07:23:29Z",
  "generator": "python -m src.closeout.launch audit",
- "row_count": 23,
+ "row_count": 26,
  "chain_verified": true,
  "chain_problems": [],
  "retrospective_rows": [
