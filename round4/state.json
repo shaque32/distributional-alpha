@@ -1,0 +1,60 @@
+{
+ "schema": "round4-state-v1",
+ "written_utc": "2026-12-17T04:45:49Z",
+ "commit": "e348407f4113aacee9ba3b5617b5359a3f76fd90",
+ "ledgers_read": [
+  "round2/trial_ledger.csv"
+ ],
+ "ledger_sha256": {
+  "round2/trial_ledger.csv": "54e13abd570647d8538cff926ae3abcf8cc015b3c4e282b423d3a2afff00abde"
+ },
+ "trial_count": 5,
+ "trials_by_round": {
+  "1": 4,
+  "3": 1
+ },
+ "trial_5_recorded_in": "round2/trial_ledger.csv",
+ "confirmatory_trials": 3,
+ "slots": {
+  "total": 5,
+  "slot_alpha": 0.01,
+  "spent": [
+   "C1",
+   "C2",
+   "R3-state-01"
+  ],
+  "remaining": 2,
+  "round4_assignment": {
+   "slot4": "R4-L",
+   "slot5_order": [
+    "R4-M",
+    "R4-F"
+   ]
+  }
+ },
+ "round4_trials": {
+  "confirmatory": 0,
+  "exploratory_outcome": 0,
+  "caps": {
+   "confirmatory": 2,
+   "exploratory_outcome": 8
+  }
+ },
+ "holdout": {
+  "lock_file_sha256": "48e3c8b84c0de754909c70ca4be4d9dddd0e7de977c62d9bc731cf32bc9a9c1e",
+  "sealed_start": "2024-01-01",
+  "sealed_end": "T_reg",
+  "t_reg": null,
+  "status": "sealed from 2024-01-01; no forward test registered",
+  "owner_decision": "round4/decisions/owner_holdout_amendment.md",
+  "owner_decision_sha256": "a8b646699774c2dd9c8e5a0258421c04a740b9d8d07a16861079258cd84960b0"
+ },
+ "known_defects": [
+  "governance/state.json trial_count 4 != ledger 5 (stale; conductor-owned, not edited; SPEC_R4 C7)",
+  "governance/state.json holdout.locked is false although governance/holdout.lock is committed (stale)",
+  "governance/state.json current_wave '6' is a Round 1 wave label",
+  "governance/holdout.lock says holdout_end: present; owner decision ends it at T_reg (owner action to amend the wording)"
+ ],
+ "reconciled": true,
+ "problems": []
+}
