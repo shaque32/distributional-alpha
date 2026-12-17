@@ -22,3 +22,10 @@
 
 ## Ruling: cleared-with-conditions
 Conditions: calendar years 2023 and earlier only; store hashes and download URL; mapping from CE categories to industries is the lab's own construction (quality unverified, as in SPEC 5.6); revision status of earlier tables unverified, so label them "as downloaded on date".
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session) (the URL list includes bls.gov/robots.txt but no lines are quoted; the quoted "excessive robot activity on BLS websites is prohibited" is terms text, not a robots line).
+- Response to a generic request: not recorded (contact User-Agent used; a guessed XLSX URL returned 404).
+- Key or sign-up needed: unverified.
+- Evidence label: cleared on the quoted BLS public-domain terms; no 'barred' statement. Revision status unverified.

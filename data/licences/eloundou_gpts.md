@@ -19,3 +19,10 @@
 
 ## Ruling: excluded as an exposure source
 Reason: the paper does not contain the full occupation scores, and the data repository's licence could not be read from this environment (a repository with no verified licence is not used). The paper may be cited. Owner action: ask the authors for permission, or confirm the repository licence by hand.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: not recorded (arXiv pages read).
+- Key or sign-up needed: unverified (none recorded).
+- Evidence label: 'excluded' rests on missing scores and an unread repository licence; it is not a 'barred' finding. Licence for the paper text: CC BY-SA 4.0 per the abs page link, verified for the paper only.

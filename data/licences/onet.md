@@ -26,3 +26,10 @@
 
 ## Ruling: cleared-with-conditions
 Conditions: (1) record the exact version used (for pre-2024 freezing use 28.3 May 2024 or earlier, e.g. 27.3 May 2023; 28.x/29.x released after 2024-01-01 are not used); (2) every output that uses the data carries the attribution text with the version number; (3) any modification is stated; (4) the O*NET trademark is shown as O*NET®, used as an adjective.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: not recorded (User-Agent "distributional-alpha research lab" was sent).
+- Key or sign-up needed: unverified (none recorded).
+- Evidence label: cleared on the quoted CC BY 4.0 licence text, which covers downloadable files on the pages listed.

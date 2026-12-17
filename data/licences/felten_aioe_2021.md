@@ -11,3 +11,10 @@
 
 ## Ruling: excluded
 Reason: no verified licence. A repository with no stated (readable) licence is not used. The 2023 language-modelling variant in the arXiv paper (felten_lm_aioe) covers all 774 occupations and is the substitute. Owner action: confirm the repository licence by hand, or ask the authors.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: not recorded; no fetch was made.
+- Key or sign-up needed: unverified.
+- Evidence label: excluded, no licence verified (treated as barred, unverified); nothing was read from the repository.

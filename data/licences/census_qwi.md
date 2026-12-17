@@ -37,3 +37,10 @@
 
 ## Ruling: cleared-with-conditions
 Conditions: (1) store raw files gitignored, commit hashes and aggregates only; (2) one release id per analysis, never mix releases; (3) ingest filters rows dated 2024Q1 and later while streaming; (4) no re-identification; cite Census; (5) label every extract with its release id (R2026Q4 data contain post-2023 revisions to pre-2024 rows: development data labelled latest-vintage, not first-print); (6) keep cell suppressions and flags (5, 9) as missing, never fill; (7) age cells A03 vs A05+A06 are noisy and suppressed in small industry-by-state cells, which the power gate must reflect; (8) respect API limits.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: User-Agent "distributional-alpha research lab" was sent; bulk file fetches returned HTTP 200 (qwi_manifest.json); https://www.census.gov/naics/ returned HTTP 403.
+- Key or sign-up needed: no key, no login for bulk files, as recorded.
+- Evidence label: cleared on the quoted API terms ("retrieve", "analyze"); **redistribution flag unverified** (no sentence on redistribution of raw files was found; "treat as no"). Use in code (src/round4/qwi/ingest.py): bulk CSV streamed for 51 state codes, rows outside 2005-2019 skipped before parsing, raw files not retained, filtered extracts gitignored, only hashes committed. Disclosed deviation: used while the redistribution flag was unverified; no raw values published (aggregates and hashes only).

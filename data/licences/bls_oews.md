@@ -25,3 +25,10 @@
 
 ## Ruling: cleared-with-conditions
 Conditions: May 2022 and earlier only; low request rate with the approved UA; record the file hash and URL; treat adjacent years as overlapping panels (not for time-series changes without care); SOC and NAICS vintages recorded per year; cite BLS.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session) (the record paraphrases that robots.txt does not disallow /oes/; no lines quoted).
+- Response to a generic request: not recorded (approved contact User-Agent used).
+- Key or sign-up needed: unverified (none recorded).
+- Evidence label: cleared on the quoted BLS public-domain terms; robots permission for /oes/ is paraphrased, so verified only as far as the quoted terms.
