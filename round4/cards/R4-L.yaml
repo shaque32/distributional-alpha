@@ -6,91 +6,96 @@ claim_level: 3
 stage: incidence (mechanism); no market stage
 mission_chain:
   ai_shock: Large language model capability released to the public from 2022-11-30 and diffusing through firms.
-  whose_labour_income_falls: >-
-    Workers aged 22 to 24 (entry cohort) in industries whose occupation mix is exposed to language modelling, relative
-    to workers aged 35 to 54 in the same industry and state. Mechanism: firms cut or slow entry hiring into exposed
-    tasks before they shed incumbents (seniority, firm-specific capital, contracts).
-  whose_spending_changes: >-
-    Young households' labour income and spending; young households are a large share of spending in specific
-    consumer industries (tested only by R4-M, and only if R4-L passes).
+  whose_labour_income_falls: 'Workers aged 22 to 24 (entry cohort) in industries whose occupation mix is exposed to language modelling, relative
+    to workers aged 35 to 54 in the same industry and state. Mechanism: firms cut or slow entry hiring into exposed tasks before they shed incumbents
+    (seniority, firm-specific capital, contracts).'
+  whose_spending_changes: Young households' labour income and spending; young households are a large share of spending in specific consumer industries
+    (tested only by R4-M, and only if R4-L passes).
   which_price_fails: none at this stage (claim level 3). The market leg is R4-M.
   why_not_priced: not applicable at claim level 3.
-unit: >-
-  NAICS 4-digit industry x state cell, private ownership, all firm ages and sizes, Census QWI (latest vintage; no
-  first-print archive exists, C11). 244 of 247 OEWS NAICS4 units match QWI codes.
+unit: NAICS 4-digit industry x state cell, private ownership, all firm ages and sizes, Census QWI (latest vintage; no first-print archive exists,
+  C11). 244 of 247 OEWS NAICS4 units match QWI codes.
 outcome:
   name: young_minus_prime_emp_change
-  construction: >-
-    Y_cs = [ln Emp(A03) - ln Emp(A05+A06)] at end quarter minus the same at base quarter, Emp = QWI beginning-of-quarter
-    employment, not seasonally adjusted, same quarter of year at base and end (removes seasonality). A03 = ages 22 to
-    24, A05+A06 = ages 35 to 54. One registered choice: employment, not hires.
-  forward_window: base = first quarter that starts after T_reg (expected 2027Q1); end = base + 8 quarters (2029Q1).
-  cell_filter: >-
-    Base-quarter Emp(A03) >= 30 and Emp(A05+A06) >= 100, both cells unflagged (QWI status flag 1); filter uses base
-    quarter only (no end-quarter information). Cells with end-quarter suppression are dropped and counted.
-  weights: base-quarter Emp(A03) (precision proxy), winsorised at the 99th percentile.
+  construction: 'Y_cs = [ln Emp(A03) - ln Emp(A05+A06)] at end quarter minus the same at base quarter, Emp = QWI beginning-of-quarter employment,
+    not seasonally adjusted, same quarter of year at base and end (removes seasonality). A03 = ages 22 to 24, A05+A06 = ages 35 to 54. One registered
+    choice: employment, not hires.'
+  forward_window: base = first quarter that starts after T_reg (2027Q1); end = base + 8 quarters (2029Q1). T_reg must fall before 2027-01-01;
+    otherwise the base slides to 2027Q2, the card is untestable within 36 months and is not frozen.
+  cell_filter: Base-quarter Emp(A03) >= 30 and Emp(A05+A06) >= 100, both cells unflagged (QWI status flag 1); filter uses base quarter only (no
+    end-quarter information). Cells with end-quarter suppression are dropped and counted. Report the end-quarter drop rate by exposure tercile,
+    and the statistic with dropped cells assigned the 10th and the 90th percentile of observed Y; if the two bounds differ in sign the verdict
+    is labelled attrition-sensitive.
+  weights: base-quarter Emp(A03), winsorised at the 99th percentile, then rescaled so that no exposure unit holds more than 5 percent of total
+    weight.
+  vintage_rule: Base and end quarter are both taken from the verdict-date release. The cell universe, filter and weights come from the first release
+    that contains 2027Q1, stored with its hash at a registered universe-read date (base quarter only, no outcome). Emp(2027Q1) is a stock dated
+    2027-01-01 whose definition uses 2026Q4 earnings; this is recorded at Gate 1.
 predictor:
   name: lm_aioe_naics4_std
-  construction: >-
-    Felten, Raj and Seamans (2023) language-modelling AIOE by occupation (arXiv 2303.01157 v2, CC BY 4.0), SOC 2010 to
-    2018 equal split, aggregated to NAICS4 with OEWS May 2022 employment weights; standardised to employment-weighted
-    mean 0, SD 1 across 247 units. Industry characteristic, not a worker, firm or household signal.
+  construction: Felten, Raj and Seamans (2023) language-modelling AIOE by occupation (arXiv 2303.01157 v2, CC BY 4.0), SOC 2010 to 2018 equal
+    split, aggregated to NAICS4 with OEWS May 2022 employment weights; standardised to employment-weighted mean 0, SD 1 across 247 units. Industry
+    characteristic, not a worker, firm or household signal. Standardisation uses the 244 private-sector units (government designations 9991-9993
+    excluded).
   vintage: frozen file round4/exposure/industry_exposure_naics4.csv (sha256 in freeze package)
 sign: negative
 core_baseline:
-  - state fixed effects (state-wide shocks to youth employment)
-  - sector (NAICS 2-digit) fixed effects
-  - industry routine-task intensity (O*NET 27.0, Acemoglu-Autor elements; corr with exposure -0.81)
-  - log industry median annual wage (OEWS May 2022; corr with exposure 0.57)
-primary_statistic: >-
-  beta_young - beta_placebo, from a stacked regression on the same cells of (i) Y_cs and (ii) the placebo outcome
-  P_cs = [ln Emp(A05) - ln Emp(A06)] change over the same window on exposure plus the core baseline; standard errors
-  two-way clustered by industry and state. Test passes only if the difference is negative with z < -3.0 under the
-  most conservative registered SE (two-way cluster; industry-only cluster) and one-sided p < 0.01 (slot alpha).
-effective_independent_units: number of NAICS4 industries in the estimation sample (about 240), not cells.
+- state fixed effects (state-wide shocks to youth employment)
+- sector (NAICS 2-digit) fixed effects
+- industry routine-task intensity (O*NET 27.0, Acemoglu-Autor elements; corr with exposure -0.81)
+- log industry median annual wage (OEWS May 2022; corr with exposure 0.57)
+- log base-quarter Emp(A03) and log base-quarter Emp(A05+A06) of the cell (mean reversion from the base filter)
+primary_statistic: 'beta_young - beta_placebo from a stacked regression on the same cells of (i) Y_cs and (ii) P_cs = change in [ln Emp(A05) -
+  ln Emp(A06)] over the same window, on exposure plus the core baseline; fixed effects and all controls fully interacted with the outcome-equation
+  indicator. Cluster unit is the OEWS exposure unit (244), never the QWI code. Registered SEs: (a) two-way exposure unit and state, (b) exposure
+  unit only, (c) NAICS 3-digit subsector; all CR2. Pass needs t below the 0.00135 quantile of a t distribution with Satterthwaite (Imbens-Kolesar)
+  degrees of freedom under the most conservative of the three (the z < -3.0 rule in t form), one-sided p < 0.01, and t < -2.0 when each of the
+  five industries with the largest weighted leverage is dropped in turn (list fixed by rule from the frozen exposure file and base weights).'
+effective_independent_units: 'inverse-Herfindahl count of industries'' shares of weighted residual exposure variation, computed by the gate from
+  weights (target-free proxy with OEWS weights: 14 weighted, 35 unweighted), reported beside the cluster count. Not 240.'
 distributional_content:
   a_group_contrast: ages 22 to 24 versus ages 35 to 54 in the same industry and state.
-  b_unit_and_ecological_steps: >-
-    Occupation score -> industry (OEWS staffing weights, May 2022) is an ecological step; the outcome is a cell-level
+  b_unit_and_ecological_steps: Occupation score -> industry (OEWS staffing weights, May 2022) is an ecological step; the outcome is a cell-level
     age contrast, so the claim is about industries whose occupation mix is exposed, never about individual workers.
-  c_variance_kept: 0.388 at NAICS4 (between-industry share of employment-weighted occupation variance); not coarse.
-    After sector fixed effects about 22 percent of the industry exposure variance remains (sector R2 0.78); the power
-    gate simulates with the real residualised exposure vector.
-  d_incidence_gradient: >-
-    Exposure rises with wage (employment-weighted decile means -0.41 ... 0.94; corr with log wage 0.49), written
-    before any outcome (round4/exposure/incidence_gradient_wage_decile.csv). Age gradient of exposure cannot be
-    measured from OEWS; QWI age shares by industry are read only in the target-free calibration. Exposure is not
-    displacement: no substitution/augmentation split is available from cleared sources (Felten score is agnostic;
-    Eloundou et al. excluded by licence). The card proceeds without it because the group contrast in the outcome
-    (entry versus prime-age within the cell) is the displacement-specific part: augmentation that raises all ages'
-    employment does not produce a negative young-minus-prime gap.
-  e_placebo: >-
-    Same regression with the 35-44 minus 45-54 contrast. The registered statistic is the difference from the
-    placebo (beats placebo, not just zero). The employer-side exposure level is the predictor itself, so the age
-    contrast is the distributional content.
-  f_why_round3_null_does_not_cover: >-
-    Round 3 tested a sector-mix indicator on all-age state unemployment at 3 months, pre-2024. This card tests an
-    age contrast within industry-by-state cells, on employment, over 8 forward quarters after an AI shock.
+  c_variance_kept: 0.388 at NAICS4 (between-industry share of employment-weighted occupation variance); not coarse. After sector effects, RTI
+    and log wage, 12 percent of exposure variance remains (residual SD 0.36 SD); the power gate simulates with the real residualised exposure
+    vector.
+  d_incidence_gradient: 'Exposure rises with wage (employment-weighted decile means -0.41 ... 0.94; corr with log wage 0.49), written before any
+    outcome (round4/exposure/incidence_gradient_wage_decile.csv). Age gradient of exposure cannot be measured from OEWS; QWI age shares by industry
+    are read only in the target-free calibration. Exposure is not displacement: no substitution/augmentation split is available from cleared sources
+    (Felten score is agnostic; Eloundou et al. excluded by licence). The card proceeds without it because the group contrast in the outcome (entry
+    versus prime-age within the cell) is the displacement-specific part: augmentation that raises all ages'' employment does not produce a negative
+    young-minus-prime gap.'
+  e_placebo: Same regression with the 35-44 minus 45-54 contrast. The registered statistic is the difference from the placebo (beats placebo,
+    not just zero). The employer-side exposure level is the predictor itself, so the age contrast is the distributional content.
+  f_why_round3_null_does_not_cover: Round 3 tested a sector-mix indicator on all-age state unemployment at 3 months, pre-2024. This card tests
+    an age contrast within industry-by-state cells, on employment, over 8 forward quarters after an AI shock.
 plausible_effect:
-  anchor_type: smallest effect of interest (s5.3 rule 1 ii); no verified pre-2024 published estimate of this effect
-  value: -0.03 log points per 1 SD of exposure over 8 quarters (difference from placebo)
-  arithmetic: >-
-    Top and bottom employment-weighted exposure quartiles of NAICS4 industries sit about 2.7 SD apart (code:
-    round4/exposure, quartile means -1.50, -0.76, -0.05, +1.18 SD). At -0.03 per SD the implied relative fall in
-    entry employment between them is about 8 percent over two years. Below that, the group income loss confined to
-    the 22-24 cohort in the most exposed quarter of industries is a few tenths of a percent of all under-25 labour
-    income, too small for the consumer-demand leg (R4-M) to matter at any horizon the programme can test. The
-    adversary checks this arithmetic.
-  contamination: Post-2024 estimates of young-worker employment declines in AI-exposed occupations exist; they are in round4/contamination_register.csv as context only and were not used.
-closed_check: >-
-  Not a re-parameterisation of any closed test: different outcome (age contrast in industry-state employment, not
-  unemployment rates or Treasury returns), different predictor (AI exposure), forward data only.
-placebo_dates: >-
-  Three fake shock dates on pre-2020 QWI, same construction: base 2012Q1 -> 2014Q1, 2014Q1 -> 2016Q1,
-  2016Q1 -> 2018Q1 (end quarters before 2020). Any placebo with the registered statistic z < -2.326 (one-sided at
-  slot alpha) rejects; also reported two-sided.
-why_sign_could_flip: >-
-  Exposed industries may hire more juniors who use AI tools cheaply (augmentation favouring cheap entry labour);
-  exposed white-collar industries grew young employment faster in the 2010s (pre-trend), which the placebo dates
-  test; a recession hitting cyclical low-exposure industries' youth first would bias toward zero or positive.
-forward_horizon: QWI publication lag about three quarters; 2029Q1 data expected about 2029Q4. Verdict date fixed at gate from that schedule; must fall within 36 months of T_reg.
+  anchor_type: smallest effect of interest (s5.3 rule 1 ii); no verified pre-2024 published estimate
+  value: -0.02 log points per 1 SD of exposure over 8 quarters (difference from placebo). The gate also reports power at -0.03 and -0.015; only
+    -0.02 gates. A pass only at -0.03 is a near miss.
+  arithmetic: 'Employment-weighted exposure quartile means are -1.23, -0.45, +0.32, +1.37 SD (gap 2.60; to be written by gate code). The smallest
+    effect of interest is a 5 percent relative fall in entry employment between top and bottom quartile over two years, net of the placebo contrast:
+    0.05 / 2.60 = 0.019, registered as -0.02. The demand leg does not pin this value. Post-2024 literature is context only and is not used to
+    set it.'
+  contamination: round4/contamination_register.csv (context only)
+closed_check: 'Not a re-parameterisation of any closed test: different outcome (age contrast in industry-state employment, not unemployment rates
+  or Treasury returns), different predictor (AI exposure), forward data only. Not a redesign of R3-state-03 or R3-state-02: unit is industry by
+  state, not state; outcome is an age contrast in employment, not all-age unemployment; no state exposure index.'
+placebo_dates: 'base 2007Q1 -> 2009Q1, 2012Q1 -> 2014Q1, 2016Q1 -> 2018Q1, states available in each window. A placebo rejects if |t| > 2.576 under
+  any registered SE (two-sided), or if the mean of the three point estimates is outside +/- 0.007 (one third of the plausible effect). Any rejection:
+  revise once (logged version, three fresh runs) or drop.'
+why_sign_could_flip: Exposed industries may hire more juniors who use AI tools cheaply (augmentation favouring cheap entry labour); exposed white-collar
+  industries grew young employment faster in the 2010s (pre-trend), which the placebo dates test; a recession hitting cyclical low-exposure industries'
+  youth first would bias toward zero or positive.
+forward_horizon: 'Verdict date = T_reg + 36 months - 7 days, scored on the latest QWI release at that date. States whose 2029Q1 is absent are
+  dropped and counted; if retained states hold less than 85 percent of base weight the result is "fail: not scored, data", labelled not evidence.
+  Before the gate, release metadata only (no values) is read for the latest quarter per state. Futility date: halfway, scored on 2028Q1 (base
+  + 4 quarters) from the release then current.'
+design_version: 1
+revision_note: Version 1 = adversary-revised card (round4/reviews/card_adversary.md, changes 1-13 adopted by the director). No power run preceded
+  this revision.
+secondary_statistic: the same statistic with the cell change in ln Emp(A05+A06) as an added control; a positive sign on the secondary at the verdict
+  is a fail.
+interpretation_limit: A pass shows that exposure predicts a relative fall in entry employment over 2027 to 2029. It does not separate AI from
+  a continuing post-2022 white-collar hiring slump (no pre-trend control is possible because 2024 to T_reg is sealed), and exposure is not displacement.
