@@ -1,0 +1,24 @@
+# Written by `python -m src.round4.gate record`. Director-auto record, not owner approval.
+gate_id: G_power_R4-L
+gate_type: G_power
+approval_strength: director-auto
+test_ids:
+- R4-L
+recorded_utc: '2026-12-17T06:46:07Z'
+rules_sha256: 958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d
+base_commit: 94d22ce4d7a99a8bf587bdece232bb4d17b973e0
+decision: fail
+summary: R4-L design version 1 fails its power gate on every gating clause (power
+  0.000 at -0.02 vs 0.821 required; MDE 0.102; effective industries 8.1). No further
+  design versions (round4/decisions/D1_no_further_design_versions.md). Nothing frozen.
+card_id: R4-L
+power_record: round4/power/R4-L/v1_power.json
+required_power: 0.8208059355150223
+power_at_plausible: 0.0
+passes: false
+design_version: 1
+evidence:
+- round4/power/R4-L/v1_power.json
+- round4/power/R4-L/v1_run_manifest.json
+- round4/reviews/code_audit.md
+- round4/decisions/D1_no_further_design_versions.md
