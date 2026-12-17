@@ -1,2 +1,3 @@
 utc	card	design_version	kind	record	n_sims	seed	power_at_plausible	required_power	mde	passes	commit	note
 2026-12-17T05:32:57Z	R4-L	1	r4l_cr2_cross_section	round4/power/R4-L/v1_power.json	1000	20261217	0.0	0.8208	0.1023	False	8517dda407bef32359fd7d549ba0f8901ad0028b	real predictor; dirty tree (builder cannot commit)
+2026-12-17T06:45:35Z	R4-L	1	r4l_cr2_cross_section	round4/power/R4-L/v1_power.json	1000	20261217	0.0	0.8208	0.1023	False	bd5e0310f5bdbcd9dc450937a62c7217f23453b7	real predictor; dirty tree (builder cannot commit)

@@ -1,0 +1,31 @@
+{
+ "commit": "bd5e0310f5bdbcd9dc450937a62c7217f23453b7",
+ "utc": "2026-12-17T06:45:54Z",
+ "seed": 20261217,
+ "lockfile": "uv.lock",
+ "lockfile_sha256": "3843c66508132c18cca51dfe6cf6349653fdd0d91b1f5b3b4f67ed196735c49a",
+ "inputs_sha256": {
+  "round4/cards/R4-L.yaml": "3f2b39afa2a072ddca285b56c2f686811208d751fd4885023430984a27d22117",
+  "round4/rules.yaml": "958c59d0338d0e63cb43317b5af588ebdadbdf9521bd04ce6d5439dee39f444d",
+  "round4/exposure/industry_exposure_naics4.csv": "3f6f02d8cfda79ecbf1cfac6df07bae6450f8afe5731a579f67c75b1c784d9ef",
+  "round4/power/R4-L/calibration.json": "ff331798b57ac80dabf9fcff071ec241021878f4f729d3f422c3ddb30a17f6ec",
+  "data/cache/r4l/calibration_residuals.parquet": "e9b2d48a4bec272dfbae32a0fc026d644715a95dfa7ae7d7c23a307ed656604c",
+  "src/round4/r4l/power_run.py": "3fe75c5275eccc4244af5ef94d2c875eb86f13bbfcc4b19f333e796e98ee07fb",
+  "src/round4/r4l/cr2.py": "b7b0be067dea748017e02e5d7282348b8dad8bba999c8a1c277dcd7226465639",
+  "src/round4/r4l/cells.py": "bee3e01ffabd0dda0e16784e69fbfb322309bbfa1f0c3b2c8407fff7a011073e"
+ },
+ "outputs": [],
+ "contract_tests": {
+  "commit": "bd5e0310f5bdbcd9dc450937a62c7217f23453b7",
+  "utc": "2026-12-17T06:35:37Z",
+  "tests": 14,
+  "returncode": 0,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 2,
+  "passed": true,
+  "clean_tree": true,
+  "junit": "data/cache/round4_tests/bd5e0310f5bdbcd9dc450937a62c7217f23453b7.junit.xml",
+  "junit_sha256": "e2523d1ab46858181510090c0c1b902926e01c656f97c111cfa0739637f43d48"
+ }
+}
