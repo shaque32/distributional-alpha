@@ -1,0 +1,18 @@
+id: D-C2
+title: Effective units for paid-option candidates (predictor only)
+date: 2026-12-17
+approval_strength: director-auto
+owner_approval: false
+decision: >
+  Accept closeout/effective_units.json as the section 5 output. No outcome, price, return or fundamental was loaded;
+  no data was loaded at all. Logged once on the pre-screens line. Candidate (b) computed by arithmetic; (a) and (c)
+  not computed (no BLS contact in the environment; no files on disk); (d) to (g) stated as not computable.
+verdicts:
+  a: "not computed; reviewer range 10 to 20 categories gives bars far above any anchored effect"
+  b: "fails: 10 forward quarters, below the 12-period identification floor; monthly releases of one national series are one autocorrelated series"
+  c: "not computed"
+  d: "unknown until a sec.gov contact is approved; the first re-open step would measure it"
+  e: "fails as a market test: mechanism test only; floor far above any plausible effect"
+  f: "not computable"
+  g: "not computable; price not public"
+note: Verdicts are recorded here rather than in the code-written file, whose verdict fields stay null by design.

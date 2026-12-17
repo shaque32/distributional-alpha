@@ -170,9 +170,21 @@ def log_prescreen(rt: Path, res: dict) -> bool:
     return True
 
 
+def _aliases(res: dict) -> dict:
+    """Keys without dots (sigma 0.04 -> 'sd4pct') so report placeholders can resolve them."""
+    c = res["candidates"]
+
+    def sd(d):
+        return None if d is None else {f"sd{round(float(k) * 100)}pct": v for k, v in d.items()}
+    return {"anchor_units_needed": sd(res["anchor"]["units_needed_normal_floor_equals_anchor"]),
+            "b_floors_quarterly": sd(c["b"].get("floors_at_quarterly_units")),
+            "e_floors_at_150": sd(c["e"].get("floors_at_150"))}
+
+
 def main(argv=None) -> int:
     rt = root()
     res = compute(rt)
+    res["render_aliases"] = _aliases(res)
     write_json(rt / "closeout" / "effective_units.json", res)
     logged = log_prescreen(rt, res)
     ti = res["candidates"]["b"]["arithmetic"]

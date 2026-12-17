@@ -1,0 +1,14 @@
+id: D-C3
+title: Programme closed on free data
+date: 2026-12-17
+approval_strength: director-auto
+owner_approval: false
+decision: >
+  The free-data programme is closed as failed. No card, variant or theme is written after the close-out report.
+  Trials stay at 5; slots 4 and 5 stay reserved and unspent; the holdout stays sealed. Re-opening requires the owner
+  to write governance/reopen.yaml as described in closeout/REOPEN.md.
+basis:
+  - reports/report_closeout.md
+  - reports/decision_memo.md
+  - closeout/REOPEN.md
+  - /mnt/project-files round5-review synthesis (ten reviewers: no free, licence-clean theme passes the power gate)
