@@ -4,14 +4,14 @@
  "kind": "r4l_cr2_cross_section",
  "n_sims": 1000,
  "seed": 20261217,
- "generated_utc": "2026-12-17T05:32:57Z",
+ "generated_utc": "2026-12-17T06:45:35Z",
  "gate": {
   "gate_id": "G_cards",
   "test_id": "R4-L",
   "commit": "f6cc1e4b1a5693822b8f898bda95f17027029a8a",
   "file_sha256": "d7ec4550ef2f765488b0a0e3721ce9392be5c79c5a7cc00e7a82f0cb7d2f473e"
  },
- "elapsed_seconds": 553.8,
+ "elapsed_seconds": 594.3,
  "plausible": 0.02,
  "required_power": 0.8208059355150223,
  "at_plausible": {
@@ -719,7 +719,7 @@
   "src/round4/r4l/calib.py": "65afb93a2b0262570bbbaaa08062113c893c755c29e38da28353728c0de2505c",
   "src/round4/power.py": "54df8c917fa4c723d4f3a4df7ae0d08ffe1de890837483b522e814ebda42e76a"
  },
- "commit_at_run": "8517dda407bef32359fd7d549ba0f8901ad0028b",
+ "commit_at_run": "bd5e0310f5bdbcd9dc450937a62c7217f23453b7",
  "run_contract": "builder may not commit: the tree was dirty (new uncommitted code), so the s5.9 run contract (clean tree, test record for HEAD) was not met; the director should commit and re-run with the same seed to obtain a contract-clean record",
  "gate_check": {
   "passes": false,
