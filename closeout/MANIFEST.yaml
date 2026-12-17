@@ -1,0 +1,72 @@
+schema: closeout-manifest-v1
+generated_utc: '2026-12-17T07:37:59Z'
+commit: ba80dc040943fc9dd43db031e7caa9f716e3cef1
+generator: python -m src.closeout.manifest
+replication_note: Raw data files are gitignored. Byte-level replication is unavailable
+  where a licence bars redistribution; the raw-file hashes are in data/MANIFEST.csv
+  (hashed below).
+gate_records:
+  round4/gates/G0.yaml: 55898d179bfaa671c8d5776c22ab1836bc80caaf00531554e438188db0282e8c
+  round4/gates/G2.yaml: 1dfe7d71fa2f15b1609317e6fe1ab7baa1b2055162dc7b4624b1a6644c2a2ad4
+  round4/gates/G_cards.yaml: d7ec4550ef2f765488b0a0e3721ce9392be5c79c5a7cc00e7a82f0cb7d2f473e
+  round4/gates/G_data.yaml: 2a65c6220eb3163aac034b47711c5d9dda820641a5dd3490a8cc84776255dd1b
+  round4/gates/G_power_R4-L.yaml: a461a258503b51db42097ed7d23ed0faac9ed20f83c7c43e21c8def7aa5bd1b8
+  round4/gates/chain.jsonl: 7f07fb44b8c50ba4de58897bc42772764f18709bd323e89a7c87d113f19aa667
+ledgers:
+  logs/ledger.csv: 6829d26c8ed1c78cfbc57d036b03d2ac5e96a44fd5305e4ad75f143dccf8a56f
+  round2/trial_ledger.csv: 54e13abd570647d8538cff926ae3abcf8cc015b3c4e282b423d3a2afff00abde
+power_records:
+  round2/power/R2-credit-01/v1.json: 7fd11d3b2a9dfee3930b7578487fa804cad69b96b5b48ad51ee19b6b293d25e1
+  round2/power/R2-credit-02/v1.json: 020304a1ea635af08eaebd2777838b081acb8bccf75787365982ec7fb384b96a
+  round2/power/R2-fiscal_inflation-01/v1.json: e4d5e5618a12f3894545a4bf75df3e7eeb4099f0dc4be4233bd8d0341707a965
+  round2/power/R2-fiscal_inflation-01/v2.json: d9e212787834197d54f68acde454729f8c66468475cb0d6a813bb4e97a889ec0
+  round2/power/R2-fiscal_inflation-02/v1.json: e4a4d9165380f301685ece3d9d5ccf148a3dfe10d8dd2ae4663b9aea4852233e
+  round2/power/R2-fiscal_inflation-03/v1.json: a35cc65978e7632064056e70279c6b6293dd9781f0e1c0d99db6431300a6d2aa
+  round2/power/R2-fiscal_inflation-04/v1.json: 39395cf393826fe6ba51f80dbdb2daf234ba2d6b6ef652e0170eb1cdb9b0953b
+  round2/power/R2-rates-01/v1.json: 5dae2fbf5d5aa965b51c6e09a3580d556ca5d1fcd020c3bfa4121a15b2e857eb
+  round2/power/R2-rates-01/v2.json: 79004ca2b08b0c4059684916ddc31e405cb36049cf8e596f10904ee8d66ab93d
+  round2/power/R2-rates-02/v1.json: 8c750bbe29a3a82a2d10282a3a29926f2ca540971b504c90990ae62360abf89f
+  round2/power/R2-rates-02/v2.json: d0d629e67ca303a293f4496a3888768419e38fd6d0e4d64da77f7e961750893a
+  round2/power/R2-rates-03/v1.json: 3af50036551b96f3db709bacf9e4e32ad5085c06334b4dbdc34d0c23bb1a800b
+  round2/power/R2-rates-03/v2.json: 35dbfdf507e0f0eb22e88904d970597d0d7b5e94b4268738165126ad31b5e73e
+  round2/power/R2-rates-04/v1.json: ca57a7434de32c0dd62c7ee647ddd8f919799487a1f7ce2d7c9c1330c5076deb
+  round3/power/R3-metro-01/stage_a_v2.json: 9331fcdada76a0f048a3ff3cbd56711baa71e5af423202e1b5b778b472111aa8
+  round3/power/R3-national-01/stage_a_v1.json: 02770c35bd81469f799425a291229d53ca1a3aedc49c214e5f053029b1281961
+  round3/power/R3-national-01/stage_b_v1.json: e52505b961670760267a1b7ab826b2c86909d47506b05558ba27b71340de877d
+  round3/power/R3-state-01/sensitivity.json: 2d79b8ffd780ad19a469648aaf236d355778510a56b8b76fe026a44b0de5dac6
+  round3/power/R3-state-01/stage_a_v2.json: f705b1dc81303641798166d77f59a723382fc166b315985f4616b440a77052c0
+  round3/power/R3-state-02/stage_a_v2.json: ceb486dc9df5cc34f7dc0e843cab43b7b4c22a1ec1f317a3476cc38e7df87eff
+  round4/power/R4-L/calibration.json: ff331798b57ac80dabf9fcff071ec241021878f4f729d3f422c3ddb30a17f6ec
+  round4/power/R4-L/qwi_manifest.json: 413b74f8d7fce8fb4cf92e36c048e199c31e07790b94f52ab113a67349fd8505
+  round4/power/R4-L/v1_power.json: 97c8fb2f2a8405a8d557bc24e04d123f6783f2fbe7aae1dbe87112ec7669078c
+  round4/power/R4-L/v1_run_manifest.json: 30e76c21275014d4f3f635bbd83d21f5c8aa03ed2749e72c4289606216689b6b
+  round4/power/R4-M/years_needed.json: 9311b8545b0a799cf189f096d03b5429f4e3526a11b0841dd446a5a58174ee6d
+licence_records:
+  data/licences/README.md: a4f5361bf9e022f089781fec05a4217f572a133c575f73a3445779de0cb23aaf
+  data/licences/bea_pce_bridge.md: b82f86cf49f74603c5f239724cdf8bc56b1b893f30d271420066a53ffaddc686
+  data/licences/bls_ce.md: f9e30bf77d007e8a5a5f99c54ffb1d8be440b182f7238250e61f7a039989cd76
+  data/licences/bls_oews.md: 210066d6e8940bda80c140a59bc39247d717db8b2afe90635aee8c8297593cdd
+  data/licences/census_qwi.md: 1dc4640e86e76f26fefbaf762675fefa2639de3e77a3e29a0f8b384f3e8942f8
+  data/licences/crosswalks.md: 5f66da8343305478a1959296fb9f8c5a09435df44dc8238ebf125074a5c63c29
+  data/licences/eloundou_gpts.md: 41e4d5de53f0e51ff276dc2bbf7df82ccbc55b7a32d5180ff9383021ca6c4f71
+  data/licences/felten_aioe_2021.md: 39af421121ecf7cc5696702c7cd3cb7f7432b786cad20bd13b41646364c6bacd
+  data/licences/felten_lm_aioe.md: ad10702fc5bc72a36d2aff973f78ab51cc693d1ca2671cf3ac8f6dce6f075b06
+  data/licences/ken_french.md: 3b3adda2bf4f61cf117aa72642bbd86003e6cbcfb47ed2662e5cab19a856a85a
+  data/licences/mclean_pontiff_2016.md: 023f7f88cf90b4bdeb0b7886ffa4e4531ee94c43f0d2304cb38212541b3aa9a0
+  data/licences/onet.md: a8a2dadb298989625136fee98b84b8f454d2067881a954d3339b2009fe4e212d
+  data/licences/sec_edgar.md: 2cca6533d181870a9f70a0cab1af4ba94efe2c439e11b573a1c7c2282a3b4799
+data_manifest_csv:
+  data/MANIFEST.csv: 73f30501eb07fee7d52629bb8e8260a70cda9a851117c46320651580e241095f
+hash_chains:
+  round4/gates/chain.jsonl:
+    file_sha256: 7f07fb44b8c50ba4de58897bc42772764f18709bd323e89a7c87d113f19aa667
+    final_line_sha256: 0c60fddd6703edf9a7d3d7e633b1c9b617ebb61a34e723078c5e0a0cf01d5e45
+    lines: 5
+  logs/decisions.jsonl:
+    file_sha256: e05c83df8912681828e0a6ea3a94cabdca9eb9810b796b73ada185589907398f
+    final_line_sha256: 5a0f8bc0b3c620b9197c616e030851bc9e805462482951003c8d98eb7afffa4b
+    lines: 27
+closeout_documents:
+  reports/report_closeout.md: 5737eb29a5dca2eb689c8584d8f9f4190325ff3fa639edec9f838f4fa7577d02
+  reports/decision_memo.md: 637c1eeb07d03aaea8571fbc41e8847a6d5fe24fccde948d60c96f81d13409e6
+  closeout/REOPEN.md: 2dbbc175ec564ccbe293a9f3c32e7d600552e9d884ef4319a49b39c9c6b835d5
