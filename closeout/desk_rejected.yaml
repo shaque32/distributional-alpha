@@ -1,0 +1,111 @@
+themes:
+  - id: DR01
+    name: "French industry spreads tilted by inequality characteristic"
+    raised_by: ["02", "05", "06", "07", "08", "10"]
+    reason: "One time series. R4-M needs a Sharpe of about 2.22 within 36 months against a realistic 0.17 (median 492.7 years at 2 percent a year); fails on power. French data is research use only, not redistributable."
+  - id: DR02
+    name: "BLS earnings-release industry drift"
+    raised_by: ["01"]
+    reason: "Drift window implies about 26 percent a year of conditional drift at 33 releases, more than ten times the R4-M premium, so implausible; the windows tile the calendar and act as a time series. Day-0 reaction is pricing, not mispricing. No cleared trade path (no ETF prices)."
+  - id: DR03
+    name: "Earnings-season concentration in French industry returns"
+    raised_by: ["01"]
+    reason: "Diluting firm events into value-weighted industries keeps the noise and divides the signal by the event's portfolio weight. Announcement dates still need EDGAR, which has no approved contact."
+  - id: DR04
+    name: "Consumer-firm earnings reactions sorted by customer income"
+    raised_by: ["01", "05", "06", "08", "09"]
+    reason: "Not buildable on free data: needs firm prices with no free licence-clean source and EDGAR with no approved contact. Power needs about 4,200 independent events at the haircut anchor against about 3,000 supply, and a national signal leaves about 10 effective quarters; the inequality slope is identified only by a firm-specific signal."
+  - id: DR05
+    name: "Labour incidence with alternative industry exposure"
+    raised_by: ["02", "05", "06"]
+    reason: "Exposure assigned at industry level caps effective units near the industry count (8.1 in R4-L); about 29 to 30 independent units would be needed, and occupational scores pass through the same staffing matrix. No trade path (claim level 3). Fails on power and on the goal."
+  - id: DR06
+    name: "CPS occupation-by-age young-worker design"
+    raised_by: ["08", "10"]
+    reason: "Exposure collinear with routine-task intensity, so effective units are probably tens; CPS cells for ages 22 to 24 are small and noisy. Anchor literature is contaminated (post-2024 data). Claim level 3 with no trade path."
+  - id: DR07
+    name: "State-level macro or labour panels"
+    raised_by: ["02", "03", "05"]
+    reason: "Round 3 type: powerable (about 50 units), but the outcome is not a price and no trade path exists. Closest concept already gave a well-powered null. Fails on the goal, not on power."
+  - id: DR08
+    name: "Municipal bond yields against local income"
+    raised_by: ["02", "09", "10"]
+    reason: "MSRB EMMA terms bar automated bulk access (unverified bulk use is excluded). No external effect anchor; retail round-trip costs large. Effective units probably state by time, not issuers."
+  - id: DR09
+    name: "Bank-level exposure to low-income places"
+    raised_by: ["04", "06", "07"]
+    reason: "Effective units are geographic shocks (about states or commuting zones), not banks. Outcome is fundamentals (charge-offs), not a price; listed banks in the footprint are few and no free licence-clean price source exists. No external anchor was verified. Claim level 3 at best."
+  - id: DR10
+    name: "HMDA loan rate dispersion by borrower income"
+    raised_by: ["07"]
+    reason: "Only the 2027 and 2028 files count as unseen, giving two annual cross-sections. A lender's rate spread is not a security an independent researcher can trade."
+  - id: DR11
+    name: "CFPB consumer credit originations by neighbourhood income"
+    raised_by: ["04"]
+    reason: "One national series per product, late and revised for six months; used to time lender equities it is one time series, so R4-M arithmetic applies (hundreds of years at z above 3)."
+  - id: DR12
+    name: "NY Fed, Philadelphia Fed and CFPB complaint credit aggregates"
+    raised_by: ["04"]
+    reason: "At most about 50 untradable state units; complaints by company reach only dozens of listed lenders with no free prices."
+  - id: DR13
+    name: "Consumer spending mix by income quintile"
+    raised_by: ["04"]
+    reason: "Tradable leg would be discount versus mid-tier retail, which with French 49 industries is one spread, the R4-M problem again."
+  - id: DR14
+    name: "Reg AB II auto ABS income-stratified delinquency"
+    raised_by: ["04"]
+    reason: "Best-shaped design but needs EDGAR approval (none held) and paid prices. About 6 listed sponsors with roughly 150 effective sponsor-months gives MDE far above plausible (power under 5 percent on the author's own numbers). Kept only as a mechanism note, not a market test."
+  - id: DR15
+    name: "State minimum-wage or transfer-timing events"
+    raised_by: ["03", "10"]
+    reason: "Most changes take effect on 1 January, so about one event date a year; effective units are dates, not states, and they share macro shocks. Only 1 to 2 surprise events inside 36 months; the priced effect is small and the increases are largely pre-announced (presumably priced)."
+  - id: DR16
+    name: "SNAP benefit cost-share shock to states"
+    raised_by: ["03"]
+    reason: "No external anchor for how state yields respond to a budget hit of this size, so the plausible effect is unanchored; a single release date gives little power. Kept on file with no registration."
+  - id: DR17
+    name: "Medicaid work requirements"
+    raised_by: ["03"]
+    reason: "Priced link is hospital and managed-care equities, which are firm-level with no clean free price; French Hlth is one series. Policy has been public since mid-2025 and officially scored, so it is presumably already priced."
+  - id: DR18
+    name: "Tax changes: SALT cap and state EITCs"
+    raised_by: ["03"]
+    reason: "Counties cluster into about 10 high-tax states and the SALT cap is one national event (about 10 effective units, one date). Outcome is county housing, which an independent researcher cannot trade after costs; state EITC changes are small and unpriced."
+  - id: DR19
+    name: "Dated policy event study"
+    raised_by: ["05"]
+    reason: "Federal events in 36 months are perhaps 1 to 5 (unverified), failing on power; state minimum-wage steps are many but listed firms are not state-specific, failing on trade path."
+  - id: DR20
+    name: "Distributional national accounts"
+    raised_by: ["03"]
+    reason: "National monthly series: one time series against national rates, the Round 1 problem."
+  - id: DR21
+    name: "House prices by state or local inequality"
+    raised_by: ["06", "10"]
+    reason: "Under 50 effective units because of regional comovement; FHFA and Zillow terms unverified; no instrument lets an independent researcher trade a state or ZIP house price. Fails on trade path."
+  - id: DR22
+    name: "Country inequality against country equity returns"
+    raised_by: ["08"]
+    reason: "About 20 countries with a near-static predictor, effectively one cross-section of 3-year returns; would need r of at least 0.67 with no external anchor near it. Gini data arrive years late."
+  - id: DR23
+    name: "TIPS breakevens and Treasury auction tails"
+    raised_by: ["07", "09"]
+    reason: "One national series. A Sharpe of 0.5 needs 59 years; a 36-month verdict needs Sharpe 2.22. Power fails (the Rounds 1 and 2 problem); Treasury auctions are one national series."
+  - id: DR24
+    name: "CFPB complaints or Household Pulse hardship predicting consumer-firm returns"
+    raised_by: ["07"]
+    reason: "Needs firm prices, none free and licence-clean. Household Pulse is state-level and not a traded series."
+  - id: DR25
+    name: "K-shaped consumer: discounters against premium retailers"
+    raised_by: ["09"]
+    reason: "One time series, so fails on power as in B. Also contaminated: models have read 2022 to 2026 retailer results, so parameter choices are author-known."
+  - id: DR26
+    name: "Consumer lenders and dollar-store baskets"
+    raised_by: ["05"]
+    reason: "10 to 20 names on one common factor, effectively one or two series; fails on power. No free prices cleared. Mid-cap subprime shorts carry borrow and squeeze risk."
+  - id: DR27
+    name: "R4-F revived: consumer-firm revenue by income mix"
+    raised_by: ["09"]
+    reason: "Exposure assigned by CE spending category gives about 10 to 15 effective units; power MDE of 4.8 to 5.8 standard errors. EDGAR is approval-only with no contact approved. No price stage, so claim level 3."
+count: 27
+note: "desk-rejected in review; no predictor or power test run; not counted as card tests"
