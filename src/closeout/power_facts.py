@@ -59,7 +59,7 @@ def compute(rt: Path | None = None) -> dict:
         "source": {"record": REC, "record_sha256": sha256_file(rt / REC),
                    "card": CARD, "exposure_summary": EXPO,
                    "note": "arithmetic on stored fields; no simulation, no outcome read, not a design version"},
-        "recorded_sd_of_estimate": sd,
+        "recorded_sd_of_estimate": sd, "recorded_sd_of_estimate_pct": round(sd * 100, 4),
         "plain_normal": {
             "rule": "z above 3.0 plus 0.8416 (one-sided 80 percent power) => MDE = 3.8416 x SD",
             "multiplier": Z_MULT, "mde": mde_plain, "mde_ratio_to_plausible": mde_plain / plaus,

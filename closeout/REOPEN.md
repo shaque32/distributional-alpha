@@ -17,6 +17,8 @@ Fields the owner's file must contain:
 | `unchanged` | A restatement that the gate, the sealed holdout and the slot count are unchanged. |
 | `date` and `owner` | When and by whom it was written. |
 
+The trigger file must not contain any contact address; a contact is supplied at run time through the environment, never written into the repository. Every other hard limit in SPEC_CLOSEOUT section 1 stays in force after a re-open: no trades, no brokerage connection, no purchase the owner has not made, no sign-ups or vendor contact by the lab, no excluded sources, the sealed holdout, and no new trial outside the reserved slots.
+
 ## Mandatory pre-screen
 
 Before any review panel, spec, card or spend: one session of at most two hours, routine models, no outcome data. It writes `prescreen/<theme>.yaml` with every field below. Any failed or missing field kills the theme; the kill is logged and counted on the "pre-screens" line.

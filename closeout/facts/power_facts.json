@@ -1,6 +1,6 @@
 {
- "written_utc": "2026-12-17T07:23:28Z",
- "commit": "dd8f552dcc48357f78cc0bfcce26134e3951204b",
+ "written_utc": "2026-12-17T07:30:15Z",
+ "commit": "e5bed1562227cd59bfee27ad2d3cc0d78b16076a",
  "generator": "python -m src.closeout.power_facts",
  "source": {
   "record": "round4/power/R4-L/v1_power.json",
@@ -10,6 +10,7 @@
   "note": "arithmetic on stored fields; no simulation, no outcome read, not a design version"
  },
  "recorded_sd_of_estimate": 0.009817892264650244,
+ "recorded_sd_of_estimate_pct": 0.9818,
  "plain_normal": {
   "rule": "z above 3.0 plus 0.8416 (one-sided 80 percent power) => MDE = 3.8416 x SD",
   "multiplier": 3.8416,
