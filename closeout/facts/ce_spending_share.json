@@ -1,0 +1,10 @@
+{
+ "item": "under-25 households' share of consumer spending (spec s4 item 6, s5 (a); E10)",
+ "status": "not computed: LAB_CONTACT unset in this session; no BLS request made",
+ "figure": "about 3 percent",
+ "figure_status": "unverified (recalled by the Round 4 card adversary)",
+ "source_pointer": "round4/reviews/card_adversary.md",
+ "source_lines": "45 to 46",
+ "bls_request_made": false,
+ "note": "Written in the close-out builder run with no network access; the figure must not be cited as checked."
+}

@@ -1,0 +1,58 @@
+{
+ "written_utc": "2026-12-17T07:19:19Z",
+ "commit": "957b8da7926664e731d38795bfd8b03a6294b869",
+ "generator": "python -m src.closeout.contact_scan",
+ "policy": "counts and file paths only; matched strings are never recorded",
+ "allowed_identities": [
+  "noreply@anthropic.com",
+  "GitHub noreply addresses"
+ ],
+ "files_scanned": 701,
+ "binary_files_skipped": 8,
+ "tracked_files": 701,
+ "commits_scanned": 123,
+ "categories": {
+  "tracked_file_in_unprotected_path": {
+   "files": 4,
+   "matches": 4,
+   "paths": [
+    "data/catalog_drafts/UMICH_SOC_TERCILE.yaml",
+    "research/data_licensing/SOURCES.md",
+    "research/international/SOURCES.md",
+    "tests/round4/conftest.py"
+   ]
+  },
+  "tracked_file_in_protected_path": {
+   "files": 0,
+   "matches": 0,
+   "paths": []
+  },
+  "commit_metadata": {
+   "commits": 1,
+   "matches": 1
+  },
+  "commit_message": {
+   "commits": 0,
+   "matches": 0
+  }
+ },
+ "allowed_bot_identity_counts": {
+  "in_files": 5,
+  "in_commit_metadata": 245,
+  "in_commit_messages": 109
+ },
+ "_line_numbers_for_director": {
+  "data/catalog_drafts/UMICH_SOC_TERCILE.yaml": [
+   34
+  ],
+  "research/data_licensing/SOURCES.md": [
+   201
+  ],
+  "research/international/SOURCES.md": [
+   203
+  ],
+  "tests/round4/conftest.py": [
+   23
+  ]
+ }
+}
