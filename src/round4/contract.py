@@ -36,6 +36,22 @@ def require_clean(rt: Path | None = None) -> None:
         raise ContractError(f"refused: working tree is dirty ({len(d)} paths, e.g. {d[:5]})")
 
 
+def contract_status(rt: Path | None = None) -> dict:
+    """The real result of the clean-tree check, for storage in a run or gate record (replaces static warning text)."""
+    rt = root(rt)
+    d = dirty_paths(rt)
+    return {"check": "src.round4.contract.require_clean", "clean": not d, "dirty_path_count": len(d),
+            "commit": head_sha(rt), "utc": utc_now()}
+
+
+def refuse_unless_clean(rt: Path | None = None) -> dict:
+    """Call before any computation that writes a gate input or gate record. Raises ContractError on a dirty tree;
+    otherwise returns the real check result (clean true, commit, utc) to store in the record."""
+    rt = root(rt)
+    require_clean(rt)
+    return contract_status(rt)
+
+
 def record_tests(rt: Path | None = None, python: str = sys.executable) -> dict:
     """Run the known-answer and leakage tests on a clean tree and store a result keyed by HEAD."""
     rt = root(rt)

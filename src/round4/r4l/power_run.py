@@ -275,9 +275,12 @@ def check_equivalence(cells: pd.DataFrame, resid: pd.DataFrame, n_states: int = 
 
 # ---------------------------------------------------------------------------- main
 def run(n_sims: int | None, seed: int, workers: int, dev_synthetic: bool = False, dev_sens: int | None = None) -> dict:
+    from src.round4.contract import contract_status, refuse_unless_clean
     from src.round4.gate import require_gate
     t0 = time.time()
     rt = root()
+    # Refusal, not warning (close-out E11): a record-writing run needs a clean tree; the real check result is stored.
+    run_contract = contract_status(rt) if dev_synthetic else refuse_unless_clean(rt)
     R = rules(rt)
     P = R["power"]
     n_sims = n_sims or P["n_sims"]
@@ -364,9 +367,7 @@ def run(n_sims: int | None, seed: int, workers: int, dev_synthetic: bool = False
             "src/round4/r4l/power_run.py", "src/round4/r4l/cr2.py", "src/round4/r4l/cells.py",
             "src/round4/r4l/calib.py", "src/round4/power.py")},
         "commit_at_run": head_sha(rt),
-        "run_contract": "builder may not commit: the tree was dirty (new uncommitted code), so the s5.9 run contract "
-                        "(clean tree, test record for HEAD) was not met; the director should commit and re-run "
-                        "with the same seed to obtain a contract-clean record",
+        "run_contract": run_contract,
     }
     if dev_synthetic:
         rec["DEV_SYNTHETIC_PREDICTOR"] = True
@@ -386,7 +387,7 @@ def run(n_sims: int | None, seed: int, workers: int, dev_synthetic: bool = False
         f.write("\t".join(map(str, [rec["generated_utc"], "R4-L", 1, rec["kind"], OUT, n_sims, seed,
                                     round(rec["power_at_plausible"], 4), round(req, 4),
                                     None if mde is None else round(mde, 4), rec["passes"], rec["commit_at_run"],
-                                    "real predictor; dirty tree (builder cannot commit)"])) + "\n")
+                                    f"real predictor; clean tree checked at start (commit {run_contract['commit'][:10]})"])) + "\n")
     return rec
 
 
