@@ -1,0 +1,80 @@
+{
+ "written_utc": "2026-12-17T07:16:52Z",
+ "commit": "957b8da7926664e731d38795bfd8b03a6294b869",
+ "generator": "python -m src.closeout.power_facts",
+ "source": {
+  "record": "round4/power/R4-L/v1_power.json",
+  "record_sha256": "97c8fb2f2a8405a8d557bc24e04d123f6783f2fbe7aae1dbe87112ec7669078c",
+  "card": "round4/cards/R4-L.yaml",
+  "exposure_summary": "round4/exposure/summary.json",
+  "note": "arithmetic on stored fields; no simulation, no outcome read, not a design version"
+ },
+ "recorded_sd_of_estimate": 0.009817892264650244,
+ "plain_normal": {
+  "rule": "z above 3.0 plus 0.8416 (one-sided 80 percent power) => MDE = 3.8416 x SD",
+  "multiplier": 3.8416,
+  "mde": 0.03771641492388038,
+  "mde_ratio_to_plausible": 1.8858207461940188,
+  "power_at_0_020": 0.16779813062592153,
+  "power_at_0_0207": 0.18638782765168327,
+  "power_formula": "Phi(|effect| / SD - 3.0)",
+  "plausible_theta_used_0_0207": 0.020703125,
+  "verdict_note": "fails under both the plain-normal and the CR2 rule"
+ },
+ "cr2_recorded": {
+  "mde": 0.10234375,
+  "mde_ratio_to_plausible": 5.1171875,
+  "power_at_plausible": 0.0,
+  "required_power": 0.8208059355150223,
+  "plausible": 0.02,
+  "binding_clause": "naics3"
+ },
+ "clauses": {
+  "twoway": {
+   "df": 6.043193698994407,
+   "critical_t": 4.884217759784525,
+   "mde_from_stored_fields": null,
+   "mde_null_reason": "the per-clause standard error is not stored in the record (only the SD of the estimate across draws and the CR2 MDE under the most conservative clause)",
+   "mde_if_clause_se_equals_recorded_sd": 0.05621546189258547,
+   "approximation_note": "(critical t + 0.8416) x recorded SD of the estimate; assumes the clause's CR2 standard error equals that SD, which is an approximation",
+   "binding": false
+  },
+  "unit": {
+   "df": 7.6573756108851745,
+   "critical_t": 4.353565552840433,
+   "mde_from_stored_fields": null,
+   "mde_null_reason": "the per-clause standard error is not stored in the record (only the SD of the estimate across draws and the CR2 MDE under the most conservative clause)",
+   "mde_if_clause_se_equals_recorded_sd": 0.05100557569480949,
+   "approximation_note": "(critical t + 0.8416) x recorded SD of the estimate; assumes the clause's CR2 standard error equals that SD, which is an approximation",
+   "binding": false
+  },
+  "naics3": {
+   "df": 3.4183848411126103,
+   "critical_t": 7.8113544427128145,
+   "mde_from_stored_fields": null,
+   "mde_null_reason": "the per-clause standard error is not stored in the record (only the SD of the estimate across draws and the CR2 MDE under the most conservative clause)",
+   "mde_if_clause_se_equals_recorded_sd": 0.08495377448948112,
+   "approximation_note": "(critical t + 0.8416) x recorded SD of the estimate; assumes the clause's CR2 standard error equals that SD, which is an approximation",
+   "binding": true
+  }
+ },
+ "binding_clause": "naics3",
+ "bootstrap_predictor_scenario": {
+  "median_effective_units": 27.47148625630208,
+  "median_df_twoway": 12.275539869982193,
+  "power": 0.039,
+  "gating": true,
+  "min_power_required": 0.7
+ },
+ "target_free_proxy_units": {
+  "weighted": 14,
+  "unweighted": 35,
+  "source": "round4/cards/R4-L.yaml (target-free proxy recorded before any power run)",
+  "design_effective_units_in_record": 8.07587368580235
+ },
+ "exposure_controls_e5": {
+  "sector_r_squared": 0.7797536361005099,
+  "routine_task_correlation": -0.8102184805581782,
+  "source": "round4/exposure/summary.json"
+ }
+}
