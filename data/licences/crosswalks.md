@@ -21,3 +21,10 @@
 ## Ruling
 - SOC 2010 to 2018 crosswalk (BLS): cleared. Cite BLS. Many-to-many mappings: record the share of non-1:1 rows.
 - NAICS 2012/2017/2022 concordances (Census): cleared-with-conditions: the NAICS landing page with the terms was refused (403), only generic Census statements were read, redistribution unverified, so keep files gitignored and commit hashes only; no row-level copy in the repository.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session) (no robots read recorded for either census.gov or bls.gov).
+- Response to a generic request: Census NAICS concordance xlsx files returned HTTP 200 (generic User-Agent, no data ingested); the NAICS landing page https://www.census.gov/naics/ returned HTTP 403. BLS pages were read with the contact User-Agent.
+- Key or sign-up needed: no login (plain GET), as recorded.
+- Evidence label: SOC crosswalk (BLS): cleared on the quoted BLS public-domain text. NAICS concordances (Census): **cleared on the quoted general Census statement only; the NAICS page terms were unread (403), redistribution and any use restriction unverified**. Code check: src/round4 reads only the BLS SOC 2010-2018 crosswalk (build.py); no NAICS concordance file is read by the Round 4 code, so the exposure to this flag is the 200-status check of the three files, with no data ingested.

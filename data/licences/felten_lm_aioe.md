@@ -26,3 +26,10 @@
 
 ## Ruling: cleared-with-conditions
 Occupation-level scores only (774 SOC rows). Conditions: cite Felten, Raj and Seamans (2023) arXiv 2303.01157v2, state CC BY 4.0, mark changes; extract the table from the PDF by code with a row-count check (774) and a hash of the PDF; map SOC 2010 to 2018 via the BLS crosswalk; industry exposure needs a separately cleared staffing source (OEWS May 2022 or earlier). Note the ability-based score is built on a language-modelling weight chosen after ChatGPT (March 2023) but uses no post-2023 outcome data.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: arXiv PDF obtained by plain GET (recorded).
+- Key or sign-up needed: no login, as recorded.
+- Evidence label: cleared on the quoted arXiv licence link (CC BY 4.0, abs page); the PDF carries no licence text.

@@ -12,3 +12,10 @@
 
 ## Ruling: excluded this round
 Reason: terms unread (refused with 403), declared-contact requirement cannot be met (no approved contact), unverified terms mean excluded. R4-F cannot be built from EDGAR. Owner action: approve a contact for sec.gov, or supply a licensed fundamentals source.
+
+## Close-out evidence relabel (2026-12-17)
+
+- robots.txt lines read for the exact path: not recorded; not re-read in the close-out (no network in this session)
+- Response to a generic request: HTTP 403 ("Request Rate Threshold Exceeded") on all three URLs, generic User-Agent, as recorded.
+- Key or sign-up needed: unverified (a declared contact User-Agent is a memory-based expectation, not read).
+- Evidence label: excluded; terms unread, so treated as barred, unverified (not a verified bar).
