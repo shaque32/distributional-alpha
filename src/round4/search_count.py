@@ -1,6 +1,6 @@
 """Gate 0 facts (SPEC_R4 s5.4): cumulative search by round, counted by code.
 
-    python -m src.round4.search_count      # writes round4/facts/search_count.json
+    RETIRED: the CLI no longer writes. Use python -m src.closeout.search_count (closeout/facts/search_count.json).
 
 Cards written: card files (Round 1 hypotheses/H-*.yaml, plus archived earlier versions reported separately; Round 2
 round2/cards/*.yaml; Round 3 round3/cards/*.yaml; Round 4 round4/cards/*.yaml). Power tests run: rows of each
@@ -10,7 +10,7 @@ number of distinct card tests that reached any power gate, for the deflated Shar
 from __future__ import annotations
 
 import csv
-import json
+import json  # noqa: F401
 import sys
 from pathlib import Path
 
@@ -80,13 +80,11 @@ def count(rt: Path | None = None) -> dict:
 
 
 def main(argv=None) -> int:
-    rt = root()
-    res = count(rt)
-    write_json(rt / "round4" / "facts" / "search_count.json", res)
-    print(json.dumps({"by_round": {k: {kk: vv for kk, vv in v.items() if kk not in ("card_files", "trial_ids")}
-                                   for k, v in res["by_round"].items()}, "totals": res["totals"],
-                      "deflated_sharpe_trial_count": res["deflated_sharpe_trial_count"]}, indent=1))
-    return 0
+    """Retired (close-out E4): this generator over-counted (header string and repeat runs). It no longer writes."""
+    print("src.round4.search_count no longer writes a count (it gave 26 card tests / 44 cards; the correct figures "
+          "are 24 / 43). Use: python -m src.closeout.search_count  ->  closeout/facts/search_count.json",
+          file=sys.stderr)
+    return 2
 
 
 if __name__ == "__main__":
