@@ -1,0 +1,140 @@
+{
+ "written_utc": "2026-12-17T07:15:51Z",
+ "commit": "957b8da7926664e731d38795bfd8b03a6294b869",
+ "generator": "python -m src.closeout.search_count",
+ "rules": [
+  "header rows are not tests",
+  "repeated runs of one (card, design_version) count once",
+  "stub or 'not built' cards are listed but not counted as written"
+ ],
+ "by_round": {
+  "1": {
+   "cards_written": 26,
+   "card_files_written": [
+    "hypotheses/H-automation_history-01.yaml",
+    "hypotheses/H-automation_history-02.yaml",
+    "hypotheses/H-automation_history-03.yaml",
+    "hypotheses/H-consumer_credit-01.yaml",
+    "hypotheses/H-consumer_credit-02.yaml",
+    "hypotheses/H-consumer_credit-03.yaml",
+    "hypotheses/H-consumer_credit-04.yaml",
+    "hypotheses/H-consumer_credit-05.yaml",
+    "hypotheses/H-equities_kshape-01.yaml",
+    "hypotheses/H-equities_kshape-02.yaml",
+    "hypotheses/H-equities_kshape-03.yaml",
+    "hypotheses/H-equities_kshape-04.yaml",
+    "hypotheses/H-fiscal_inflation-01.yaml",
+    "hypotheses/H-fiscal_inflation-02.yaml",
+    "hypotheses/H-fiscal_inflation-03.yaml",
+    "hypotheses/H-fiscal_inflation-04.yaml",
+    "hypotheses/H-housing-01.yaml",
+    "hypotheses/H-housing-02.yaml",
+    "hypotheses/H-housing-03.yaml",
+    "hypotheses/H-international-01.yaml",
+    "hypotheses/H-international-02.yaml",
+    "hypotheses/H-international-03.yaml",
+    "hypotheses/H-rates_front_end-01.yaml",
+    "hypotheses/H-rates_front_end-02.yaml",
+    "hypotheses/H-rates_front_end-03.yaml",
+    "hypotheses/H-rates_front_end-04.yaml"
+   ],
+   "stub_cards_not_counted": [],
+   "card_tests_reaching_a_power_gate": 4,
+   "card_tests": [
+    "C1",
+    "C1x_h15",
+    "C2",
+    "C2x_residual_core"
+   ],
+   "trials": 4,
+   "trial_ids": [
+    "C1",
+    "C2",
+    "C1x_h15",
+    "C2x_residual_core"
+   ]
+  },
+  "2": {
+   "cards_written": 10,
+   "card_files_written": [
+    "round2/cards/R2-credit-01.yaml",
+    "round2/cards/R2-credit-02.yaml",
+    "round2/cards/R2-fiscal_inflation-01.yaml",
+    "round2/cards/R2-fiscal_inflation-02.yaml",
+    "round2/cards/R2-fiscal_inflation-03.yaml",
+    "round2/cards/R2-fiscal_inflation-04.yaml",
+    "round2/cards/R2-rates-01.yaml",
+    "round2/cards/R2-rates-02.yaml",
+    "round2/cards/R2-rates-03.yaml",
+    "round2/cards/R2-rates-04.yaml"
+   ],
+   "stub_cards_not_counted": [],
+   "card_tests_reaching_a_power_gate": 14,
+   "card_tests": [
+    "R2-credit-01:stage_a",
+    "R2-credit-02:stage_a",
+    "R2-fiscal_inflation-01:stage_a",
+    "R2-fiscal_inflation-01:stage_b",
+    "R2-fiscal_inflation-02:stage_a",
+    "R2-fiscal_inflation-03:stage_a",
+    "R2-fiscal_inflation-04:stage_a",
+    "R2-rates-01:stage_a",
+    "R2-rates-01:stage_b",
+    "R2-rates-02:stage_a",
+    "R2-rates-02:stage_b",
+    "R2-rates-03:stage_a",
+    "R2-rates-03:stage_b",
+    "R2-rates-04:stage_a"
+   ],
+   "trials": 0,
+   "trial_ids": []
+  },
+  "3": {
+   "cards_written": 5,
+   "card_files_written": [
+    "round3/cards/R3-metro-01.yaml",
+    "round3/cards/R3-national-01.yaml",
+    "round3/cards/R3-state-01.yaml",
+    "round3/cards/R3-state-02.yaml",
+    "round3/cards/R3-state-03.yaml"
+   ],
+   "stub_cards_not_counted": [],
+   "card_tests_reaching_a_power_gate": 5,
+   "card_tests": [
+    "R3-metro-01:stage_a",
+    "R3-national-01:stage_a",
+    "R3-national-01:stage_b",
+    "R3-state-01:stage_a",
+    "R3-state-02:stage_a"
+   ],
+   "trials": 1,
+   "trial_ids": [
+    "R3-state-01"
+   ]
+  },
+  "4": {
+   "cards_written": 2,
+   "card_files_written": [
+    "round4/cards/R4-L.yaml",
+    "round4/cards/R4-M.yaml"
+   ],
+   "stub_cards_not_counted": [
+    "round4/cards/R4-F.yaml"
+   ],
+   "card_tests_reaching_a_power_gate": 1,
+   "card_tests": [
+    "R4-L:v1"
+   ],
+   "trials": 0,
+   "trial_ids": []
+  }
+ },
+ "totals": {
+  "cards_written": 43,
+  "card_tests_reaching_a_power_gate": 24,
+  "trials": 5
+ },
+ "deflated_sharpe_trial_count": 24,
+ "pre_screens": 0,
+ "desk_rejected_themes": null
+}
