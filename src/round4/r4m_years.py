@@ -122,7 +122,9 @@ def fetch() -> dict:
 
 
 def run(zip_path: Path) -> dict:
+    from src.round4.contract import refuse_unless_clean
     rt = root()
+    run_contract = refuse_unless_clean(rt)       # refusal, not warning (close-out E11)
     P = rules(rt)["power"]
     with zipfile.ZipFile(zip_path) as z:
         member = [n for n in z.namelist() if n.lower().endswith(".csv")][0]
@@ -135,7 +137,7 @@ def run(zip_path: Path) -> dict:
     spread = 0.02
     res = {
         "card": "R4-M", "kind": "years_needed (exposure-free covariance read; data read, not a trial)",
-        "generated_utc": utc_now(), "source": {"url": URL, "zip": str(zip_path.relative_to(rt)),
+        "generated_utc": utc_now(), "run_contract": run_contract, "source": {"url": URL, "zip": str(zip_path.relative_to(rt)),
                                                "zip_sha256": sha256_file(zip_path), "member": member,
                                                "section": SECTION, "licence": "data/licences/ken_french.md (local use;"
                                                " no redistribution: only aggregate statistics here)"},
