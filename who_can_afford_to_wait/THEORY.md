@@ -14,8 +14,8 @@ Amplification (the thesis sign) iff c_P Delta_P > c_R Delta_R, i.e. Delta_P / De
 - If being unable to raise funds raises the cut by the same share of spending in both groups
   (Delta_P = Delta_R), the shift toward the poor SHRINKS aggregate losses whenever c_R > c_P.
 - The thesis sign needs the liquidity penalty for poor households to exceed the rich/poor spending ratio.
-  With per-adult spending ratios plausibly near 1.5 to 2.5 for richest 60% vs poorest 40%, the poor penalty must be
-  1.5 to 2.5 times the rich penalty.
+  Illustration (assumed shares, not data): if the poorest 40% do 15-25% of spending, c_R/c_P = 2.0 to 3.8,
+  so the poor penalty must be 2.0 to 3.8 times the rich penalty (code/analysis.py section 3).
 - Income weights would overstate c_R / c_P (spending is flatter than income) and bias toward the "shrink" sign.
 
 Verdict on sign: not defensible from published country-level aggregates, because Delta_P and Delta_R are not observed
