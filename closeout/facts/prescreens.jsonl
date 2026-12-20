@@ -1,1 +1,2 @@
 {"commit": "957b8da7926664e731d38795bfd8b03a6294b869", "not_a_trial": true, "outcome_data_loaded": false, "output": "closeout/effective_units.json", "type": "effective-units pre-screen, predictor only", "utc": "2026-12-17T07:19:56Z"}
+{"commit": "516b8807ad4604286260f1670ade214008a45a27", "not_a_trial": true, "outcome_data_loaded": false, "output": "prescreen/firm_store_footprint.yaml", "type": "PS-2 firm lower-income store-footprint pre-screen, predictor only", "utc": "2026-12-20T03:46:55Z", "verdict": "FAIL"}

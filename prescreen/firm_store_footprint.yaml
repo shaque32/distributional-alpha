@@ -1,0 +1,41 @@
+theme: firm exposure to lower-income customers via 10-K store footprints by state
+verdict: FAIL
+fields:
+  1_unit:
+    pass: true
+    value: listed US retailers and restaurants; exposure varies by firm (store-weighted lower-income household share
+      across states)
+  2_effective_units:
+    pass: false
+    value: 'not measured (no sec.gov contact used); upper bound 4100 (anchor''s all-sector universe); needed at
+      sigma 10% after haircut: 33408; needed even unhaircut at the most favourable sigma: 943'
+  3_df_and_bars:
+    pass: false
+    value: 'Fama-MacBeth df 35; at the upper bound and sigma 10%: normal floor 0.1%, t-bar 0.106% a month per SD'
+  4_anchor:
+    pass: true
+    value: Smajlbegovic, E., Regional Economic Activity and Stock Returns, JFQA 54(3) 2019, 1051-1082; figures from
+      the 2015 working-paper version; per-SD effect 0.167% a month raw, 0.035% after haircut
+  5_noise:
+    pass: true
+    value: series noise from the anchor's own t-stat; monthly idiosyncratic SD 8 to 12 percent as a stated range
+      (unverified)
+  6_power:
+    pass: false
+    value: 'one long-short series: annual SR 1.11 raw, 0.23 after haircut; years needed 12.0 raw, 271 after haircut,
+      against 3'
+  7_forward_wait:
+    pass: false
+    value: 36 monthly periods fit the horizon, but the power above cannot be reached inside it
+  8_licence_hosts:
+    pass: false
+    value: 'sec.gov: allowlisted, terms partly read, no approved contact (not needed for this verdict); state income:
+      www2.census.gov file server reachable, api.census.gov needs a key (no sign-ups)'
+  9_instrument:
+    pass: true
+    value: listed retail and restaurant stocks, long-short; tradable at USD 100k to 1M; costs not estimated because
+      the screen fails earlier
+  10_inequality_content:
+    pass: false
+    value: closest published finding is the anchor itself (regional activity, all sectors); a lower-income version
+      is a narrower subset of a published effect, so not clearly distinct
