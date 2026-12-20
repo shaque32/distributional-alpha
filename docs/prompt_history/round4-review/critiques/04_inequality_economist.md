@@ -1,0 +1,50 @@
+# Critique 04: Inequality-measurement economist
+
+## Verdict
+Round 3 was run with good discipline. But it moved the lab away from its question without saying so. The mission asks whether "measures of household distributional stress predict errors in market pricing" (spec v4, section 1). Round 3 tested a sector-mix leading indicator: leisure and hospitality job growth minus total private job growth. It predicted all-age state unemployment, and no market stage was involved. The null is real but rules out a sectoral business-cycle signal, not a distributional one, because the card itself concedes that leisure and hospitality "is the lowest-paid supersector, not the low-wage workforce" (R3-state-01.yaml, `composition`). The AI pivot risks a bigger version of the same drift: published occupational exposure is, if anything, higher in higher-paid jobs, so a stock sort on it likely loads on technology and the 2023-2026 AI rally, a theme factor with no inequality content. The AI direction is worth taking only if every card names who loses income, whose spending or credit then changes, and which price fails to anticipate that.
+
+## What Round 3 got right
+- Panels fixed power; the R3-state-01 null is the first result that bounds anything.
+- It used a wage bill rather than average pay (R3-state-02). This follows the composition rule and avoids the CPS first-decile composition trap.
+- The AI card was rejected rather than run on ten post-ChatGPT months, and the holdout stayed sealed.
+
+## Top flaws or risks
+
+**1. Distributional content was not checked at the gate.** Nothing in SPEC_R3 or the card template asks whether the predictor measures a distribution: a gap between income groups, or the incidence of a shock across groups. R3-state-01 is a sector growth difference, and its outcome is an all-worker unemployment rate. R3-metro-01 compares metro rents with no renter/owner or income split. R3-national-01 is a factor share, which is a functional-distribution concept, not a household one. Only R3-state-02 had a household-income channel, and it was the one dropped.
+> *Insert in Round 4 prompt:* "Every card must include a `distributional_content` block with four fields. (a) The group contrast: which households or workers, defined by wage decile, income quintile, age, or wealth or tenure, gain or lose relative to whom. (b) The unit of that split (household, worker, occupation, industry, region), with any ecological step named. (c) The share of the predictor's variance that comes from that contrast rather than from aggregate or sector-level movement. (d) A placebo predictor built the same way without the distributional contrast, such as total employment growth in exposed units. A card with no group contrast, or whose predictor is mostly aggregate movement, is out of mission. It may run only if labelled 'non-distributional control'."
+
+**2. The R3-state-01 null is being read too widely.** The report says the "'low-wage workers go first' story, in this form, does not show up." What was actually tested is that hospitality employment does not lead state unemployment. The audit traces the wrong sign to 2002-2011, a housing and construction cycle: a sector-cycle story, not a distributional one.
+> *Insert:* "Report the R3-state-01 null as 'a sector-mix indicator (leisure and hospitality relative job growth) does not lead relative state unemployment at 3 months.' Do not cite it as evidence about low-wage workers' incomes, or about distributional stress, in later cards or reports."
+
+**3. Outcomes are not distributional either.** All Round 3 outcomes were aggregates (unemployment, retail jobs, metro jobs, Treasury returns).
+> *Insert:* "For a card to count toward the mission, either the predictor or the outcome must be measured by group. Preferably the outcome is the stressed group's income, spending or credit, or the price of an asset whose cash flows depend on that group."
+
+**4. Round 3 never weighs mission against power.** The lab picks whatever design reaches power. Each round's surviving cards contain less inequality than the last. Round 1: decile earnings and income-weighted CPI; Round 3: a sector gap; Round 4: heading toward industry AI scores.
+> *Fix:* the mission-coherence table in the clauses below.
+
+## On the proposed AI / cross-sectional direction
+
+**Agree:** AI varies across many units at once. Forward registration is the only clean answer to contamination and the published exposed-firm literature. Powering on a pre-2024 automation analog, then freezing, is correct.
+
+**Disagree: exposure is not incidence.** Eloundou et al. ("GPTs are GPTs", arXiv 2303.10130) report effects across all wage levels, "with higher-income jobs potentially facing greater exposure". The Stanford "Canaries" work (Brynjolfsson, Chandar and Chen, latest update on the Digital Economy Lab site) finds the employment effect falls on workers aged 22-25. It works mainly through reduced hiring, is concentrated where AI use substitutes for rather than complements tasks, and has shown no comparable effect on base pay so far. So the distributional channel is not "exposed occupations lose." It is "entry-level workers in substitutive uses lose hiring, while incumbents and capital owners may gain." A raw exposure score bundles losers (new entrants) with likely winners (experienced, high-wage complements). An industry sort on it is close to a "white-collar, tech-intensive" dummy. It overlaps the 2023-2026 AI equity rally, so even a pass would say nothing about inequality.
+
+**Change: define two channels and require both to be distributional.**
+1. *Income incidence (mechanism, claim level 3).* Map exposure to the wage distribution: occupational exposure times BLS OEWS wage percentiles and employment by industry. This gives the exposure gradient by wage decile and, with CPS microdata, by age. Outcomes are hiring or employment of young and entry-level workers by exposure. Register the substitution/augmentation split and the sign ambiguity explicitly, as the v3 rule requires every card to say why its sign could flip.
+2. *Demand incidence (market, claim level 4).* The tradeable distributional idea: if AI cuts income for a specific group (young, early-career, middle-wage clerical), firms whose revenue depends on that group's spending should be repriced. That is a different sort from "firms that employ exposed workers." It needs a customer-side exposure, such as consumer-spending shares by age or income group from BLS Consumer Expenditure tables mapped to retail and consumer industries (mapping quality unverified). This channel matches the Stevenson-style thesis the lab started from. The employer-side sort is a productivity bet.
+
+The employer-side sort, where firms that substitute AI for labour gain margin, is distributional only through the labour share. If it is tested, its predictor should be the change in industry labour share, or an exposure-driven labour-cost cut. Its claim should be about the capital-labour split, not "exposure."
+
+**Data caution:** occupation scores mapped to industries via OEWS staffing patterns are an industry characteristic; calling them firm or household exposure is the ecological fallacy flagged in Round 1.
+
+## Must-have clauses for the Round 4 prompt
+- "Mission test: an AI card is in mission only if it states the chain 'AI shock, then which group's labour income falls (by wage decile, age or entry status), then whose spending, saving or credit changes, then which price fails to anticipate it, then why it is not already priced.' A card that sorts assets on exposure without a group-incidence link is labelled 'technology factor, out of mission.' It may be run only as a disclosed control and does not count as a distributional finding."
+- "Exposure is not displacement. Every AI card must use, or justify not using, a split between substitution and augmentation. It must report the exposure gradient across OEWS wage percentiles and, where CPS allows, across age groups (22-25 versus 35+) before any outcome is loaded."
+- "Spanning against generic factors: any cross-sectional stock or industry sort must report its loadings on, and its alpha after, market, size, value, momentum, profitability, investment and a technology-industry indicator, plus a pre-registered 'AI theme' basket. The distributional claim rests only on the residual."
+- "Placebo by construction: alongside the distributional sort, register a placebo sort that has the same industry and technology loading but no group-incidence variation, such as exposure orthogonalised to the wage and age gradient. The distributional sort must beat the placebo, not just zero."
+- "Prefer demand-incidence designs: at least one registered card must sort consumer-facing firms or industries by the income or age profile of their customers, crossed with the AI income shock to that group. Customer-profile data and its unit must be named and its licence cleared."
+- "AI is one episode: cluster by industry or occupation group, report independent clusters and non-overlapping post-registration periods; cross-sectional breadth does not waive the spec v4 5.3 episode rule."
+- "Automation analogs set design and power only, and only after their incidence by wage decile is shown to resemble the AI incidence."
+- "Interpret nulls narrowly: every null is reported with the exact predictor concept and unit tested (for example 'sector mix', 'occupation exposure mapped to industry'). A null may not be generalised to 'distributional stress' or 'low-wage workers' unless the predictor measured them."
+- "The Round 4 report opens with a mission-coherence table. Each row is a card tested to date, showing its group contrast, outcome unit, market stage (yes/no), claim level reached, and result."
+
+Sources checked: [Eloundou et al., arXiv 2303.10130](https://arxiv.org/abs/2303.10130); [Stanford Digital Economy Lab, Canaries in the Coal Mine](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine/). Not verified: correlation of Felten AIOE with wages; how well CE spending categories map to listed-firm industries.
