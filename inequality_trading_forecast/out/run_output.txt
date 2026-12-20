@@ -1,0 +1,62 @@
+UNSCORED: no documented permission and no D vintage
+Missing for scoring: permissions/DEV_PERMISSION.txt, inputs/sce_releases.csv, inputs/dg_events.csv, inputs/prices.csv
+
+======================================================================
+ANALYTIC TABLES (assumptions: half-spread 5 bp/side, Sec.31 $20.60/$1M, TAF $0.000166/sh max $8.30, cost multiplier 1.5, illustrative share price $100 as a parameter, not data)
+
+(a) Flip value dD* = (h - x'gamma)/beta_D  [formula; example with ILLUSTRATIVE numbers, not estimates]
+  h(250)=15.33 bp; example x'gamma=0, beta_D=-0.01 per pp -> dD*=-0.1533 pp (trade iff dD < dD*)
+
+(b) Break-even gross edge per position (includes the 1.5x multiplier)
+  position  hurdle_h_bp  breakeven_edge_bp  breakeven_$
+       250        15.33              15.33       0.3834
+      3500        15.33              15.33       5.3670
+
+(c) Power: events needed N=(t/IR_event)^2
+   t     IR_event  N_required
+   2.58     0.10       665.6
+   2.58     0.20       166.4
+   2.58     0.30        74.0
+   2.58     0.50        26.6
+   2.58     0.75        11.8
+   2.58     1.00         6.7
+   1.00     0.10       100.0
+   1.00     0.20        25.0
+   1.00     0.30        11.1
+   1.00     0.50         4.0
+   1.00     0.75         1.8
+   1.00     1.00         1.0
+  Available: about 42 DG events 2013-07..2023-12; 70/30 split -> development 29, one-event purge, holdout 12.
+
+(d) Maximum annual dollar opportunity = events/yr x position x edge (4 events/yr)
+  position  edge_bp  gross_$/yr  net_of_1.5x_cost_$/yr
+       250       25        2.50                   0.97
+       250       50        5.00                   3.47
+       250      100       10.00                   8.47
+       250      200       20.00                  18.47
+      3500       25       35.00                  13.53
+      3500       50       70.00                  48.53
+      3500      100      140.00                 118.53
+      3500      200      280.00                 258.53
+
+======================================================================
+REAL-TIMELINE CHECK (DG Q3 FY2019; D and prices blank/None)
+  decision_day: 2019-12-03
+  selected_release: 2019-11-05
+  selected_U: 11.6
+  age_days: 28
+  previous_release: 2019-10-15
+  previous_U: 12.6
+  release_to_release_U_change: -1.0
+  rejected_release: 2019-12-09
+  D: None
+  prices: None
+  dU_note: dU as specified uses DG's PREVIOUS DECISION (Aug-2019 event), which is not encoded; the release-to-release change shown is NOT the spec's dU.
+
+======================================================================
+SELF-CHECK SUMMARY
+  [PASS] cost arithmetic (hand example 0.38412)
+  [PASS] full loss of $250 position exhausts strategy budget
+  [PASS] timeline check (selects 2019-11-05, rejects 2019-12-09)
+  [PASS] guard refuses without permission
+  (full test suite: see out/pytest_output.txt)

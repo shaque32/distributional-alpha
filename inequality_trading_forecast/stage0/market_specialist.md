@@ -1,0 +1,44 @@
+# Stage 0, market specialist memo: where a $3,500 long-only account can trade repeatedly and cheaply
+
+Scope: metadata only. I did not view, download or compute any asset prices or returns, and I computed no strategy returns. Anything I could not verify this session is marked "unverified".
+
+## Account constraints that shape the market list
+- Long-only cash, with no shorting, margin, options or leverage. The loss cap is $250 per strategy, about 7% of a fully invested $3,500, and $500 per year in total. Any position needs a pre-set exit that keeps the worst case inside $250.
+- Fidelity allows fractional and dollar-based orders from $1.00 in NMS exchange-listed (NYSE/Nasdaq) stocks and ETFs, in 0.001-share increments. Market or limit orders are good for the day only. They execute only in regular hours (about 9:30 a.m. to 4:00 p.m. ET), though they can be entered at any time. Online US stock and most ETF trades cost $0 in commission (Fidelity page). Other brokers' fractional programmes may be narrower, for example Schwab's Stock Slices (scope unverified this session).
+- Settlement is T+1 for US equities and ETFs. That is general knowledge of the SEC rule change; I did not re-check a primary source this session.
+
+## Candidate markets
+
+| # | Instrument / examples | Minimum order, fractional | Hours / settlement | Typical spread | Other side | Why a household-linked price error could persist, or why not |
+|---|---|---|---|---|---|---|
+| A | Municipal-bond closed-end funds (e.g., NEA, NVG, NAD, Nuveen muni CEFs; listings not re-verified) | $1 fractional at Fidelity if NMS-listed | 9:30-16:00 ET; T+1 | Wider than large ETFs; bp level **unverified** | Mostly tax-sensitive individual investors, plus CEF specialists and market makers | No creation or redemption, so a discount can stay away from NAV. The holders are high-bracket individuals who sell for tax reasons on a known calendar (year end). Starks, Yong and Zheng (2006) found a January effect in muni CEFs that their underlying bonds do not show, explained by prior-year-end tax-loss selling. Funds tied to brokerage firms showed more of it. Against: it has been published since 2006 and may have been arbitraged away. There is only one dated event per year, and funds in the same year are highly correlated. |
+| B | Treasury-bill ETFs (SGOV, BIL, SHV) | $1 fractional | 9:30-16:00 ET; T+1 | Very small; bp level **unverified** (Seeking Alpha and Trackinsight liquidity pages exist but I did not read them) | Market makers, authorised participants, cash-parking institutions and retail | No household-driven error expected. This is the cash leg: where the "buy after pressure, exit after" investor parks money between events at almost no cost. |
+| C | Broad US equity ETFs (SPY, IVV, VTI) | $1 fractional | 9:30-16:00 ET (plus extended hours for whole shares); T+1 | SPY spread cost from NBBO midpoint about **0.07 bp**. SPY averaged $50.3B a day in notional volume in H1 2026, about 79% of S&P 500 ETF trading (SSGA) | Retail market orders are mostly internalised by wholesalers. Institutional flow meets HFT market makers and authorised participants | The cheapest place to test any release-driven signal. But it is the most heavily arbitraged market, so a late reaction to a household-survey release is unlikely to last. |
+| D | Large single stocks with high retail or dividend-seeking ownership | $1 fractional | Same | Large caps: low single-digit bp (**unverified**) | Wholesalers and HFT | Only useful if a holder base can be named from a filing or paper. I found none this session, so I do not recommend it. |
+
+## Lead 1: temporary selling pressure from a dated liquidity imbalance
+- Hoopes, Langetieg, Nagel, Reck, Slemrod and Stuart (NBER w22209, 2016; *Economic Journal* 132(641), 2022) used the universe of individual taxable stock sales in 2008-09. The rise in sales after market turmoil was concentrated in the top 1% and top 0.1% of the income distribution, among retirees, and at the top of the dividend-income distribution. After Lehman, the top 0.1% sold $1.7B more than the bottom 75% (LSE repository abstract). **Poorer households should not be modelled as the forced sellers of listed equity.** They own little of it directly, and the evidence points to wealthy households.
+- Taxable sales are not net flows. Tax returns record realised sales in taxable accounts only. They miss purchases, and they miss IRA and 401(k) activity, where most middle-class equity is held. A sales spike can come with equal buying by the same group, so it does not by itself show price pressure. Any signal needs flow or ownership data, such as fund flows or a CEF discount, not sales counts alone.
+- Tradable form: pressure from wealthy, tax-sensitive holders in assets they hold heavily. Muni CEFs (row A) are the cleanest documented case. The selling has a known end, the end of the tax year, and the instrument cannot be arbitraged through creation and redemption. This is the strongest version of Lead 1 I found. Its weakness is that it has been known since 2006 and gives roughly one independent event per year.
+
+## Lead 2: a distributional surprise in the NY Fed Survey of Consumer Expectations (SCE)
+- Timing: at launch the SCE was set for release at 11 a.m. ET, with embargoed media materials one hour earlier, and expectations broken out by age, geography, **income**, education and financial literacy (2014 media advisory). Recent release dates, such as 7 Dec 2026, do not all fall on the second Monday, so the current schedule should be taken from the release calendar. The 7 Dec 2026 press release mentions income only in passing (unemployment-expectation changes for households above $50k; missed-debt-payment probability "broad-based across income"). The income splits are in the data and charts, not the headline release.
+- Feasibility: the release comes out during market hours, and a $1 fractional market order can fill seconds later. Speed of execution is therefore not the problem. The real problem is that if any reaction exists, it is either immediate (dead by the rules) or needs a story for multi-day drift. Neither this memo nor the brief supplies a tradable claim with a documented exposure to income-group expectations. Mapping to a broad retail ETF is excluded. About 12 events a year, low market attention (unverified), a weak mapping. **Assessment: weak.** Keep it only if another specialist finds a claim whose cash flows depend directly on the income-group series.
+
+## Nominated alternative route
+Year-end tax-loss pressure in municipal closed-end funds (row A), extended with distributional data. The distribution of realised gains and losses among high-income taxable households is published in IRS Statistics of Income tables (I did not fetch these this session). It could be used to forecast how much each year's year-end selling will be, rather than assuming it is constant. This gives a dated imbalance (December), identifies the holders (high-income, tax-sensitive), the asset (muni CEFs, no creation or redemption) and the end date (the end of the tax year). A long-only investor buys after the pressure and exits in January. Risks: the anomaly may have decayed since publication, there are few independent events (one per year, correlated across funds), and CEF spreads are unverified and wider than ETFs'.
+
+## Ranked shortlist (max 4)
+1. **Muni closed-end funds (NEA, NVG, NAD)**: a documented, dated, holder-identified selling pressure that cannot be arbitraged by creation or redemption. This is the best fit for Lead 1.
+2. **T-bill ETFs (SGOV, BIL)**: an almost costless cash leg for waiting between dated events. Required by any "buy after pressure" design.
+3. **Broad equity ETFs (SPY, VTI)**: the lowest cost (about 0.07 bp), so the cleanest test bed for a release-timing idea, but the least likely to mis-price.
+4. (Not recommended without a named holder base) **high-retail-ownership single stocks**.
+
+## Sources
+- https://www.nber.org/papers/w22209: citation of Hoopes et al., NBER w22209 (2016).
+- https://researchonline.lse.ac.uk/id/eprint/117631: published version (*Economic Journal* 2022) and abstract findings (top 1%/0.1%, retirees, the $1.7B post-Lehman figure).
+- https://www.newyorkfed.org/newsevents/mediaadvisory/2014/0107_2014: SCE 11 a.m. ET release, embargo, income breakouts.
+- https://www.newyorkfed.org/newsevents/news/research/2026/20261207: current SCE topics; income mentioned only in passing.
+- https://www.fidelity.com/trading/fractional-shares: $1 minimum, NMS eligibility, order types, regular-hours execution, $0 commission.
+- https://www.ssga.com/us/en/etfs/insights/spy-liquidity-flexibility-to-navigate-any-market: SPY spread cost of 0.07 bp from midpoint and H1 2026 volume.
+- https://ideas.repec.org/a/bla/jfinan/v61y2006i6p3049-3067.html: Starks, Yong and Zheng (2006, *JF*), tax-loss selling and the January effect in muni CEFs.
