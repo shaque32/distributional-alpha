@@ -1,0 +1,32 @@
+== 1. Credit inputs, eligible vintages (A = BIS Bulletin Jun 2018 F3.1; B = Sep 2019 F3.1)
+countries=16 groups high=8 low=8
+endpoint cells required=64 located_with_value=0
+X inputs possible (16 countries x 2 origins)=32
+autumn2018: positive=0 contraction=0 zero=0 missing=16 matched_pairs=0
+autumn2019: positive=0 contraction=0 zero=0 missing=16 matched_pairs=0
+
+== 2. Column convention check, earlier BIS F3.1 vintage (latest period Q4 2015; not used in any row)
+rows where annual 2014 == Q4 2014: 16 of 16
+AUS: end-2012 110.9 -> Q4 2015 124.3, 3-yr change +13.4 pp, level gap shown below
+CAN: end-2012 93.0 -> Q4 2015 97.6, 3-yr change +4.6 pp, level gap shown below
+AUS minus CAN level at Q4 2015: 26.7 pp
+Illustrative only (wrong vintage for any forecast origin): 3-yr change end-2012 to Q4 2015 by WP/18/76 group
+  high: ESP -12.9, HUN -10.0, NLD -7.3, GRC -2.0, ITA -1.5, JPN +0.2, KOR +7.6, AUS +13.4 | positive n=3 range=(0.2, 13.4)
+  low: PRT -13.0, USA -3.5, GBR -3.3, DEU -2.8, FRA +1.2, FIN +3.9, BEL +4.3, CAN +4.6 | positive n=4 range=(1.2, 4.6)
+  intersection of positive ranges=[1.2,4.6] economies inside=4 ['BEL', 'CAN', 'FIN', 'FRA']
+  matching rule (|dX|<=1pp) on this illustrative vintage: pairs=1 total_abs_distance=1.0 (('JPN', 'FRA'),)
+  unmatched=['AUS', 'BEL', 'CAN', 'DEU', 'ESP', 'FIN', 'GBR', 'GRC', 'HUN', 'ITA', 'KOR', 'NLD', 'PRT', 'USA']
+  economies with X>=10: ['AUS']; high max=13.4 low max=4.6 -> cross-group ten-point comparison unsupported (outside the other group range)
+  note: X differences carry up to +/-0.2 rounding error from one-decimal cells; JPN-FRA gap 1.0 sits on the tolerance edge
+
+== 3. Sign condition (THEORY.md): dK/dD|U = 0.24*(c_P*dP - c_R*dR)
+  bottom-40% spending share 0.15: c_R/c_P=3.78 -> amplification needs dP/dR > 3.78
+  bottom-40% spending share 0.20: c_R/c_P=2.67 -> amplification needs dP/dR > 2.67
+  bottom-40% spending share 0.25: c_R/c_P=2.00 -> amplification needs dP/dR > 2.00
+
+== 4. Evaluation-year bound (referee rules)
+eligible targets=[2019, 2020, 2021, 2022] holdout=[2021, 2022] development=[2019, 2020] max dev country-years=32
+training outcomes available at dev origins: autumn2018=0 (no eligible prior target), autumn2019=0 (2019 not yet released)
+per agents/referee.md s2 and s4: independent year-clusters max=3 (2019; 2020+2021 COVID; 2022) < 6 required for inference
+
+== 5. Findex 2017 D and U: cells located=0 of 48 (16 economies x poorest40/richest60/all)
