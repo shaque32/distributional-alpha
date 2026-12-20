@@ -1,0 +1,168 @@
+{
+ "anchor": {
+  "citation": "Smajlbegovic, E., Regional Economic Activity and Stock Returns, JFQA 54(3) 2019, 1051-1082; figures from the 2015 working-paper version",
+  "data_ends_before_2024": true,
+  "ew_alpha_pct_month": 0.467,
+  "ew_t": 4.85,
+  "firms_per_month": 4100,
+  "months": 228,
+  "sample": "1995-07 to 2014-06",
+  "ssrn": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2348352",
+  "url": "https://ideas.repec.org/jmp/2015/psm196.pdf",
+  "verification": "numbers matched by grep against pdftotext output of the PDF, 2026-12-20",
+  "vw_alpha_pct_month": 0.431,
+  "vw_t": 3.03
+ },
+ "checks": {
+  "min_n_eff_needed_unhaircut_normal_floor": 942.9006287316485,
+  "series_fails_even_unhaircut": true,
+  "units_fail_after_haircut_at_upper_bound": true,
+  "units_fail_even_unhaircut_at_upper_bound": false
+ },
+ "commit": "516b8807ad4604286260f1670ade214008a45a27",
+ "haircut_multiplier": 0.21,
+ "n_eff_upper_bound": 4100,
+ "quintile_gap_sd": 2.799619204078083,
+ "sigma_idio_pct_month_stated_range": [
+  8.0,
+  10.0,
+  12.0
+ ],
+ "verdict": "FAIL",
+ "weightings": {
+  "ew": {
+   "per_sd_effect_pct_month_haircut": 0.035029763996884185,
+   "per_sd_effect_pct_month_raw": 0.1668083999851628,
+   "series": {
+    "horizon_years": 3.0,
+    "sr_annual_haircut": 0.2336599249471671,
+    "sr_annual_raw": 1.1126663092722244,
+    "years_needed_haircut": 271.07736140121557,
+    "years_needed_raw": 11.954511637793606
+   },
+   "units": {
+    "sd10pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.09999285394521151,
+      "t_bar_pct": 0.10622631126187272
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 33407.76037172793,
+      "n_eff_needed_t_bar": 37702.80270183989,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 1473.2822323932007,
+      "n_eff_needed_t_bar": 1662.6935991511386,
+      "t_multiplier": 4.081081609763899
+     }
+    },
+    "sd12pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.11999142473425381,
+      "t_bar_pct": 0.12747157351424726
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 48107.17493528821,
+      "n_eff_needed_t_bar": 54292.03589064944,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 2121.526414646209,
+      "n_eff_needed_t_bar": 2394.2787827776397,
+      "t_multiplier": 4.081081609763899
+     }
+    },
+    "sd8pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.07999428315616922,
+      "t_bar_pct": 0.08498104900949817
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 21380.966637905865,
+      "n_eff_needed_t_bar": 24129.79372917753,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 942.9006287316485,
+      "n_eff_needed_t_bar": 1064.1239034567288,
+      "t_multiplier": 4.081081609763899
+     }
+    }
+   }
+  },
+  "vw": {
+   "per_sd_effect_pct_month_haircut": 0.0323293967508717,
+   "per_sd_effect_pct_month_raw": 0.15394950833748428,
+   "series": {
+    "horizon_years": 3.0,
+    "sr_annual_haircut": 0.1459772314618384,
+    "sr_annual_raw": 0.695129673627802,
+    "years_needed_haircut": 694.5307359365743,
+    "years_needed_raw": 30.628805454802922
+   },
+   "units": {
+    "sd10pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.09999285394521151,
+      "t_bar_pct": 0.10622631126187272
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 39221.715277748124,
+      "n_eff_needed_t_bar": 44264.22412907746,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 1729.6776437486928,
+      "n_eff_needed_t_bar": 1952.0522840923165,
+      "t_multiplier": 4.081081609763899
+     }
+    },
+    "sd12pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.11999142473425381,
+      "t_bar_pct": 0.12747157351424726
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 56479.2699999573,
+      "n_eff_needed_t_bar": 63740.482745871544,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 2490.7358069981174,
+      "n_eff_needed_t_bar": 2810.9552890929353,
+      "t_multiplier": 4.081081609763899
+     }
+    },
+    "sd8pct": {
+     "bars_at_upper_bound": {
+      "normal_floor_pct": 0.07999428315616922,
+      "t_bar_pct": 0.08498104900949817
+     },
+     "haircut": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 25101.897777758797,
+      "n_eff_needed_t_bar": 28329.10344260958,
+      "t_multiplier": 4.081081609763899
+     },
+     "raw": {
+      "df": 35,
+      "n_eff_needed_normal_floor": 1106.9936919991633,
+      "n_eff_needed_t_bar": 1249.3134618190825,
+      "t_multiplier": 4.081081609763899
+     }
+    }
+   }
+  }
+ }
+}
