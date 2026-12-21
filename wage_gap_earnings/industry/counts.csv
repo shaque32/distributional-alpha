@@ -1,0 +1,16 @@
+ver,status,reason_class,n
+NAICS2007,accepted,single four-digit group,548
+NAICS2007,rejected,ambiguous,335
+NAICS2007,rejected,financial (SIC 6000-6799),53
+NAICS2007,rejected,government or nonclassifiable (SIC 9xxx),27
+NAICS2007,rejected,group not a four-digit wage industry,39
+NAICS2012,accepted,single four-digit group,548
+NAICS2012,rejected,ambiguous,335
+NAICS2012,rejected,financial (SIC 6000-6799),53
+NAICS2012,rejected,government or nonclassifiable (SIC 9xxx),27
+NAICS2012,rejected,group not a four-digit wage industry,39
+NAICS2017,accepted,single four-digit group,445
+NAICS2017,rejected,ambiguous,336
+NAICS2017,rejected,financial (SIC 6000-6799),53
+NAICS2017,rejected,government or nonclassifiable (SIC 9xxx),27
+NAICS2017,rejected,group not a four-digit wage industry,141

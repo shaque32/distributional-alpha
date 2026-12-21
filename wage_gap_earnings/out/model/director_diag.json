@@ -1,0 +1,113 @@
+{
+ "G_by_vintage_cells": {
+  "M2011": {
+   "count": 291,
+   "mean": 9.7e-05,
+   "std": 0.028629
+  },
+  "M2012": {
+   "count": 279,
+   "mean": 0.003828,
+   "std": 0.022501
+  },
+  "M2013": {
+   "count": 277,
+   "mean": 0.007963,
+   "std": 0.023427
+  },
+  "M2014": {
+   "count": 276,
+   "mean": 0.008872,
+   "std": 0.024575
+  },
+  "M2015": {
+   "count": 287,
+   "mean": 0.004767,
+   "std": 0.023555
+  },
+  "M2016": {
+   "count": 289,
+   "mean": -0.000554,
+   "std": 0.025158
+  },
+  "M2017": {
+   "count": 229,
+   "mean": -0.006045,
+   "std": 0.029729
+  }
+ },
+ "G_by_vintage_scored_rows": {
+  "M2012": {
+   "count": 1453,
+   "mean": 0.013537,
+   "std": 0.023671
+  },
+  "M2013": {
+   "count": 3042,
+   "mean": 0.009475,
+   "std": 0.020672
+  },
+  "M2014": {
+   "count": 3051,
+   "mean": 0.01057,
+   "std": 0.02214
+  },
+  "M2015": {
+   "count": 2893,
+   "mean": 0.00136,
+   "std": 0.021059
+  },
+  "M2016": {
+   "count": 2739,
+   "mean": -0.004941,
+   "std": 0.022748
+  },
+  "M2017": {
+   "count": 690,
+   "mean": -0.004041,
+   "std": 0.023403
+  }
+ },
+ "G_adjacent_vintage_corr": {
+  "M2011-M2012": 0.7051,
+  "M2012-M2013": 0.304,
+  "M2013-M2014": 0.6174,
+  "M2014-M2015": 0.6906,
+  "M2015-M2016": 0.4391,
+  "M2016-M2017": 0.5836
+ },
+ "scored_industry_vintage_cells": 467,
+ "effective_cells": 119.6,
+ "scored_industries": 85,
+ "scored_wage_releases": [
+  "M2012",
+  "M2013",
+  "M2014",
+  "M2015",
+  "M2016",
+  "M2017"
+ ],
+ "top_industries_scored": {
+  "334400": 1498,
+  "325400": 1312,
+  "334500": 962,
+  "211100": 889,
+  "541500": 878
+ },
+ "share_pos4_rows_scored": 0.253,
+ "issuers_2018Q1_not_in_2018Q2": 86,
+ "issuers_2017Q2_not_in_2017Q3_for_reference": 41,
+ "median_abs_err_bp": {
+  "P": 477.93,
+  "B": 442.94,
+  "C": 457.27,
+  "C0": 463.77
+ },
+ "row_mean_within_quarter_primary_bp": -15.3856,
+ "issuer_quarter_duplicates": 232,
+ "share_quarters_positive": "7 of 19",
+ "primary_without_2016Q1_2016Q2_bp": -3.5564,
+ "C0_minus_B_primary_bp": -16.9881,
+ "predicted_rows": 15916,
+ "model_eligible_rows_in_window": 18464
+}

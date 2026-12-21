@@ -1,0 +1,985 @@
+{
+ "E": "2018-12-31",
+ "rule": "E = max(filed) in sub.txt of 2018q4 (all forms); frozen before labels are built",
+ "E_minus_180": "2018-07-04",
+ "earliest_origin": "2012-03-27",
+ "business_day_definition": "Mon-Fri excluding US federal holidays (pandas USFederalHolidayCalendar)",
+ "gap_summary": {
+  "2010q1": 8,
+  "2010q2": 12,
+  "2010q3": 7,
+  "2010q4": 7,
+  "2011q1": 0,
+  "2011q2": 1,
+  "2011q3": 1,
+  "2011q4": 0,
+  "2012q1": 0,
+  "2012q2": 0,
+  "2012q3": 0,
+  "2012q4": 0,
+  "2013q1": 0,
+  "2013q2": 0,
+  "2013q3": 0,
+  "2013q4": 0,
+  "2014q1": 0,
+  "2014q2": 0,
+  "2014q3": 0,
+  "2014q4": 0,
+  "2015q1": 0,
+  "2015q2": 0,
+  "2015q3": 0,
+  "2015q4": 0,
+  "2016q1": 0,
+  "2016q2": 0,
+  "2016q3": 15,
+  "2016q4": 0,
+  "2017q1": 0,
+  "2017q2": 0,
+  "2017q3": 0,
+  "2017q4": 0,
+  "2018q1": 0,
+  "2018q2": 0,
+  "2018q3": 0,
+  "2018q4": 0
+ },
+ "low_coverage_definition": "business day with fewer filings than max(1, 0.1 x the archive's median business-day count)",
+ "low_coverage_summary": {
+  "2010q1": 8,
+  "2010q2": 12,
+  "2010q3": 7,
+  "2010q4": 7,
+  "2011q1": 0,
+  "2011q2": 1,
+  "2011q3": 5,
+  "2011q4": 0,
+  "2012q1": 0,
+  "2012q2": 0,
+  "2012q3": 0,
+  "2012q4": 1,
+  "2013q1": 1,
+  "2013q2": 0,
+  "2013q3": 0,
+  "2013q4": 0,
+  "2014q1": 0,
+  "2014q2": 0,
+  "2014q3": 0,
+  "2014q4": 1,
+  "2015q1": 0,
+  "2015q2": 0,
+  "2015q3": 0,
+  "2015q4": 0,
+  "2016q1": 2,
+  "2016q2": 0,
+  "2016q3": 21,
+  "2016q4": 0,
+  "2017q1": 1,
+  "2017q2": 0,
+  "2017q3": 0,
+  "2017q4": 0,
+  "2018q1": 1,
+  "2018q2": 0,
+  "2018q3": 0,
+  "2018q4": 1
+ },
+ "coverage_gap_definition": ">= 5 consecutive low-coverage business days",
+ "coverage_gap_spans": {
+  "2016q3": [
+   [
+    "2016-08-29",
+    "2016-09-27",
+    21
+   ]
+  ]
+ },
+ "archives": {
+  "2010q1": {
+   "rows": 495,
+   "min_filed": "2010-01-05",
+   "max_filed": "2010-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 8,
+   "zero_filing_business_days": [
+    "2010-01-04",
+    "2010-01-11",
+    "2010-01-13",
+    "2010-01-15",
+    "2010-01-19",
+    "2010-01-20",
+    "2010-03-15",
+    "2010-03-23"
+   ],
+   "median_daily_filings": 3.0,
+   "low_coverage_business_days": [
+    "2010-01-04",
+    "2010-01-11",
+    "2010-01-13",
+    "2010-01-15",
+    "2010-01-19",
+    "2010-01-20",
+    "2010-03-15",
+    "2010-03-23"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2010q2": {
+   "rows": 522,
+   "min_filed": "2010-04-01",
+   "max_filed": "2010-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 12,
+   "zero_filing_business_days": [
+    "2010-04-05",
+    "2010-04-12",
+    "2010-04-13",
+    "2010-04-14",
+    "2010-04-16",
+    "2010-05-19",
+    "2010-05-25",
+    "2010-06-11",
+    "2010-06-18",
+    "2010-06-21",
+    "2010-06-22",
+    "2010-06-23"
+   ],
+   "median_daily_filings": 2.0,
+   "low_coverage_business_days": [
+    "2010-04-05",
+    "2010-04-12",
+    "2010-04-13",
+    "2010-04-14",
+    "2010-04-16",
+    "2010-05-19",
+    "2010-05-25",
+    "2010-06-11",
+    "2010-06-18",
+    "2010-06-21",
+    "2010-06-22",
+    "2010-06-23"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2010q3": {
+   "rows": 1412,
+   "min_filed": "2010-07-01",
+   "max_filed": "2010-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 7,
+   "zero_filing_business_days": [
+    "2010-07-06",
+    "2010-07-12",
+    "2010-07-13",
+    "2010-07-14",
+    "2010-07-19",
+    "2010-09-15",
+    "2010-09-20"
+   ],
+   "median_daily_filings": 5.5,
+   "low_coverage_business_days": [
+    "2010-07-06",
+    "2010-07-12",
+    "2010-07-13",
+    "2010-07-14",
+    "2010-07-19",
+    "2010-09-15",
+    "2010-09-20"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2010q4": {
+   "rows": 1474,
+   "min_filed": "2010-10-01",
+   "max_filed": "2010-12-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 7,
+   "zero_filing_business_days": [
+    "2010-10-04",
+    "2010-10-13",
+    "2010-10-14",
+    "2010-11-26",
+    "2010-12-14",
+    "2010-12-28",
+    "2010-12-30"
+   ],
+   "median_daily_filings": 8.0,
+   "low_coverage_business_days": [
+    "2010-10-04",
+    "2010-10-13",
+    "2010-10-14",
+    "2010-11-26",
+    "2010-12-14",
+    "2010-12-28",
+    "2010-12-30"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2011q1": {
+   "rows": 1499,
+   "min_filed": "2011-01-03",
+   "max_filed": "2011-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 9.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2011q2": {
+   "rows": 1705,
+   "min_filed": "2011-04-01",
+   "max_filed": "2011-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 1,
+   "zero_filing_business_days": [
+    "2011-06-20"
+   ],
+   "median_daily_filings": 9.0,
+   "low_coverage_business_days": [
+    "2011-06-20"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2011q3": {
+   "rows": 7102,
+   "min_filed": "2011-07-01",
+   "max_filed": "2011-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 1,
+   "zero_filing_business_days": [
+    "2011-07-14"
+   ],
+   "median_daily_filings": 48.5,
+   "low_coverage_business_days": [
+    "2011-07-05",
+    "2011-07-12",
+    "2011-07-13",
+    "2011-07-14",
+    "2011-07-18"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2011q4": {
+   "rows": 7585,
+   "min_filed": "2011-10-03",
+   "max_filed": "2011-12-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 41.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2012q1": {
+   "rows": 7418,
+   "min_filed": "2012-01-03",
+   "max_filed": "2012-03-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 95.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2012q2": {
+   "rows": 9193,
+   "min_filed": "2012-04-02",
+   "max_filed": "2012-06-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 57.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2012q3": {
+   "rows": 8002,
+   "min_filed": "2012-07-02",
+   "max_filed": "2012-09-28",
+   "outside_calendar_quarter": 0,
+   "business_days": 63,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 63.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2012q4": {
+   "rows": 8115,
+   "min_filed": "2012-10-01",
+   "max_filed": "2012-12-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 51.5,
+   "low_coverage_business_days": [
+    "2012-12-24"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2013q1": {
+   "rows": 6788,
+   "min_filed": "2013-01-02",
+   "max_filed": "2013-03-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 94.0,
+   "low_coverage_business_days": [
+    "2013-01-03"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2013q2": {
+   "rows": 8954,
+   "min_filed": "2013-04-01",
+   "max_filed": "2013-06-28",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 57.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2013q3": {
+   "rows": 8038,
+   "min_filed": "2013-07-01",
+   "max_filed": "2013-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 53.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2013q4": {
+   "rows": 7846,
+   "min_filed": "2013-10-01",
+   "max_filed": "2013-12-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 53.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2014q1": {
+   "rows": 7158,
+   "min_filed": "2014-01-02",
+   "max_filed": "2014-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 97.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2014q2": {
+   "rows": 8550,
+   "min_filed": "2014-04-01",
+   "max_filed": "2014-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 57.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2014q3": {
+   "rows": 7790,
+   "min_filed": "2014-07-01",
+   "max_filed": "2014-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 50.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2014q4": {
+   "rows": 7713,
+   "min_filed": "2014-10-01",
+   "max_filed": "2014-12-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 49.5,
+   "low_coverage_business_days": [
+    "2014-12-26"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2015q1": {
+   "rows": 6995,
+   "min_filed": "2015-01-02",
+   "max_filed": "2015-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 89.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2015q2": {
+   "rows": 8212,
+   "min_filed": "2015-04-01",
+   "max_filed": "2015-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 53.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2015q3": {
+   "rows": 7455,
+   "min_filed": "2015-07-01",
+   "max_filed": "2015-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 46.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2015q4": {
+   "rows": 7234,
+   "min_filed": "2015-10-01",
+   "max_filed": "2015-12-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 44.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2016q1": {
+   "rows": 6532,
+   "min_filed": "2016-01-04",
+   "max_filed": "2016-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 77.0,
+   "low_coverage_business_days": [
+    "2016-01-04",
+    "2016-01-05"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2016q2": {
+   "rows": 7518,
+   "min_filed": "2016-04-01",
+   "max_filed": "2016-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 44.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2016q3": {
+   "rows": 6139,
+   "min_filed": "2016-07-01",
+   "max_filed": "2016-09-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 15,
+   "zero_filing_business_days": [
+    "2016-08-29",
+    "2016-09-01",
+    "2016-09-02",
+    "2016-09-06",
+    "2016-09-07",
+    "2016-09-09",
+    "2016-09-13",
+    "2016-09-15",
+    "2016-09-16",
+    "2016-09-19",
+    "2016-09-20",
+    "2016-09-21",
+    "2016-09-22",
+    "2016-09-23",
+    "2016-09-27"
+   ],
+   "median_daily_filings": 30.0,
+   "low_coverage_business_days": [
+    "2016-08-29",
+    "2016-08-30",
+    "2016-08-31",
+    "2016-09-01",
+    "2016-09-02",
+    "2016-09-06",
+    "2016-09-07",
+    "2016-09-08",
+    "2016-09-09",
+    "2016-09-12",
+    "2016-09-13",
+    "2016-09-14",
+    "2016-09-15",
+    "2016-09-16",
+    "2016-09-19",
+    "2016-09-20",
+    "2016-09-21",
+    "2016-09-22",
+    "2016-09-23",
+    "2016-09-26",
+    "2016-09-27"
+   ],
+   "coverage_gap_spans": [
+    [
+     "2016-08-29",
+     "2016-09-27",
+     21
+    ]
+   ],
+   "coverage_gap_days": [
+    "2016-08-29",
+    "2016-08-30",
+    "2016-08-31",
+    "2016-09-01",
+    "2016-09-02",
+    "2016-09-06",
+    "2016-09-07",
+    "2016-09-08",
+    "2016-09-09",
+    "2016-09-12",
+    "2016-09-13",
+    "2016-09-14",
+    "2016-09-15",
+    "2016-09-16",
+    "2016-09-19",
+    "2016-09-20",
+    "2016-09-21",
+    "2016-09-22",
+    "2016-09-23",
+    "2016-09-26",
+    "2016-09-27"
+   ],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2016q4": {
+   "rows": 6752,
+   "min_filed": "2016-10-03",
+   "max_filed": "2016-12-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 47.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2017q1": {
+   "rows": 6270,
+   "min_filed": "2017-01-03",
+   "max_filed": "2017-03-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 80.5,
+   "low_coverage_business_days": [
+    "2017-01-03"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2017q2": {
+   "rows": 7226,
+   "min_filed": "2017-04-03",
+   "max_filed": "2017-06-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 46.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2017q3": {
+   "rows": 6508,
+   "min_filed": "2017-07-03",
+   "max_filed": "2017-09-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 63,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 37.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2017q4": {
+   "rows": 6549,
+   "min_filed": "2017-10-02",
+   "max_filed": "2017-12-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 61,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 38.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-11-22",
+    "pre.txt": "2024-11-22",
+    "num.txt": "2024-11-22",
+    "tag.txt": "2024-11-22",
+    "readme.htm": "2024-11-22"
+   }
+  },
+  "2018q1": {
+   "rows": 5984,
+   "min_filed": "2018-01-02",
+   "max_filed": "2018-03-30",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 76.5,
+   "low_coverage_business_days": [
+    "2018-01-03"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-10-30",
+    "pre.txt": "2024-10-30",
+    "num.txt": "2024-10-30",
+    "tag.txt": "2024-10-30",
+    "readme.htm": "2024-10-30"
+   }
+  },
+  "2018q2": {
+   "rows": 7484,
+   "min_filed": "2018-04-02",
+   "max_filed": "2018-06-29",
+   "outside_calendar_quarter": 0,
+   "business_days": 64,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 47.5,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-10-18",
+    "pre.txt": "2024-10-18",
+    "num.txt": "2024-10-18",
+    "tag.txt": "2024-10-18",
+    "readme.htm": "2024-10-18"
+   }
+  },
+  "2018q3": {
+   "rows": 6493,
+   "min_filed": "2018-07-02",
+   "max_filed": "2018-09-28",
+   "outside_calendar_quarter": 0,
+   "business_days": 63,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 35.0,
+   "low_coverage_business_days": [],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-10-18",
+    "pre.txt": "2024-10-18",
+    "num.txt": "2024-10-18",
+    "tag.txt": "2024-10-18",
+    "readme.htm": "2024-10-18"
+   }
+  },
+  "2018q4": {
+   "rows": 6418,
+   "min_filed": "2018-10-01",
+   "max_filed": "2018-12-31",
+   "outside_calendar_quarter": 0,
+   "business_days": 62,
+   "business_days_zero_filings": 0,
+   "zero_filing_business_days": [],
+   "median_daily_filings": 38.5,
+   "low_coverage_business_days": [
+    "2018-12-05"
+   ],
+   "coverage_gap_spans": [],
+   "coverage_gap_days": [],
+   "member_dates": {
+    "sub.txt": "2024-10-18",
+    "pre.txt": "2024-10-18",
+    "num.txt": "2024-10-18",
+    "tag.txt": "2024-10-18",
+    "readme.htm": "2024-10-18"
+   }
+  }
+ }
+}

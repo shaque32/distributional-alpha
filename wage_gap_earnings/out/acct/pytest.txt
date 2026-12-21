@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/wge
+plugins: anyio-4.15.1
+collecting ... collected 12 items
+
+tests/test_accounting.py::test_q4_derivation_annual_minus_q3_ytd PASSED  [  8%]
+tests/test_accounting.py::test_q4_noncomparable_when_q3_filed_after_10k PASSED [ 16%]
+tests/test_accounting.py::test_q4_noncomparable_when_q3_tag_differs PASSED [ 25%]
+tests/test_accounting.py::test_q4_noncomparable_without_q3 PASSED        [ 33%]
+tests/test_accounting.py::test_lags_and_next_do_not_match_nonconsecutive_rows PASSED [ 41%]
+tests/test_accounting.py::test_consecutive_matches_and_S_Y PASSED        [ 50%]
+tests/test_accounting.py::test_label_statuses_late_exited_already_public PASSED [ 58%]
+tests/test_accounting.py::test_amendments_and_transition_forms_excluded_and_first_archive_wins PASSED [ 66%]
+tests/test_accounting.py::test_duplicate_conflict_and_identical_duplicate PASSED [ 75%]
+tests/test_accounting.py::test_revenue_priority_does_not_fall_through_conflict PASSED [ 83%]
+tests/test_accounting.py::test_conflict_in_quarter_makes_row_noncomparable PASSED [ 91%]
+tests/test_accounting.py::test_fiscal_position_spacing_overrides_wrong_fp PASSED [100%]
+
+============================== 12 passed in 0.58s ==============================

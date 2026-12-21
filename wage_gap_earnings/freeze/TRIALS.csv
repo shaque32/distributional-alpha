@@ -1,0 +1,3 @@
+trial,date,spec_sha256,question,outcome_type,status
+wage_gap_trade_v1,2026-12-21,bfae70caf1640c27c736a8371bfdfc4e9df6f8caa169b8a4c680ebf37ecb53dc,stock-return C minus B dollars (trading),returns,unmeasured (no lawful price file; not executed)
+wage_gap_earnings_v2,2026-12-21,7adf3ce78e1571715d25ab7c96e8b1e3a3beab082393dc40d13f4b1ce4af22a2,next-quarter operating income change forecast error,accounting,frozen before scoring; single run

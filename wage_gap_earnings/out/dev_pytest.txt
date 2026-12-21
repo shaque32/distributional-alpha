@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/wge
+plugins: anyio-4.15.1
+collecting ... collected 16 items
+
+tests/test_pipeline.py::test_removing_future_rows_leaves_earlier_predictions PASSED [  6%]
+tests/test_pipeline.py::test_labels_on_or_after_refit_never_enter PASSED [ 12%]
+tests/test_pipeline.py::test_boundary_label_excluded_from_that_refit PASSED [ 18%]
+tests/test_pipeline.py::test_leaky_loader_is_caught PASSED               [ 25%]
+tests/test_pipeline.py::test_small_refits_skipped_and_logged PASSED      [ 31%]
+tests/test_pipeline.py::test_sealed_date_refused_before_reading PASSED   [ 37%]
+tests/test_pipeline.py::test_sealed_vintage_refused_before_reading PASSED [ 43%]
+tests/test_pipeline.py::test_sealed_label_dates_refused_in_scoring PASSED [ 50%]
+tests/test_pipeline.py::test_vintage_rule_same_day_release PASSED        [ 56%]
+tests/test_pipeline.py::test_frame_eligibility PASSED                    [ 62%]
+tests/test_pipeline.py::test_ridge_closed_form PASSED                    [ 68%]
+tests/test_pipeline.py::test_unseen_industry_zero_contribution PASSED    [ 75%]
+tests/test_pipeline.py::test_plant_detected PASSED                       [ 81%]
+tests/test_pipeline.py::test_null_near_zero PASSED                       [ 87%]
+tests/test_pipeline.py::test_scoring_outputs PASSED                      [ 93%]
+tests/test_pipeline.py::test_bootstrap_reproducible PASSED               [100%]
+
+============================= 16 passed in 10.20s ==============================

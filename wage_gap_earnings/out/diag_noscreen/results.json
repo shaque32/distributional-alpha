@@ -1,0 +1,209 @@
+{
+  "n_scored_rows": 18974,
+  "n_issuers": 1604,
+  "n_quarters": 19,
+  "quarters": [
+    "2013Q4",
+    "2014Q1",
+    "2014Q2",
+    "2014Q3",
+    "2014Q4",
+    "2015Q1",
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1",
+    "2016Q2",
+    "2016Q3",
+    "2016Q4",
+    "2017Q1",
+    "2017Q2",
+    "2017Q3",
+    "2017Q4",
+    "2018Q1",
+    "2018Q2"
+  ],
+  "gaps": [],
+  "n_gaps": 0,
+  "n_full_blocks": 4,
+  "primary_bp": -111.0819132834397,
+  "primary_ci95": [
+    -198.66968255693106,
+    -41.98975354429673
+  ],
+  "mae_bp": {
+    "P": 135216.13114455203,
+    "B": 91939.76563207098,
+    "C": 92050.84754535442,
+    "C0": 92030.04010709489
+  },
+  "relative_reduction_pct": -0.12082031373451288,
+  "C_vs_C0_bp": -20.807438259527764,
+  "C_vs_C0_ci95": [
+    -60.356124718847006,
+    1.8005141311382022
+  ],
+  "mae_diff_bp": {
+    "B_minus_C": -111.0819132834397,
+    "P_minus_C": 43165.283599197595,
+    "P_minus_B": 43276.36551248104,
+    "C0_minus_C": -20.807438259527764
+  },
+  "mae_diff_ci95": {
+    "B_minus_C": [
+      -198.66968255693106,
+      -41.98975354429673
+    ],
+    "P_minus_C": [
+      13701.654514464739,
+      80362.91096822316
+    ],
+    "P_minus_B": [
+      13743.101551650165,
+      80499.71485277498
+    ],
+    "C0_minus_C": [
+      -60.356124718847006,
+      1.8005141311382022
+    ]
+  },
+  "bootstrap": {
+    "block": 4,
+    "draws": 10000,
+    "seed": 20261221,
+    "rng": "numpy.random.default_rng"
+  },
+  "leave_one_vintage_out": [
+    {
+      "vintage_left_out": "M2012",
+      "n_rows_dropped": 1917,
+      "primary_bp": -120.9516527927643
+    },
+    {
+      "vintage_left_out": "M2013",
+      "n_rows_dropped": 4125,
+      "primary_bp": -128.02425753540376
+    },
+    {
+      "vintage_left_out": "M2014",
+      "n_rows_dropped": 4170,
+      "primary_bp": -128.21520597592723
+    },
+    {
+      "vintage_left_out": "M2015",
+      "n_rows_dropped": 3963,
+      "primary_bp": -52.030392308642504
+    },
+    {
+      "vintage_left_out": "M2016",
+      "n_rows_dropped": 3788,
+      "primary_bp": -104.51329621705551
+    },
+    {
+      "vintage_left_out": "M2017",
+      "n_rows_dropped": 1011,
+      "primary_bp": -111.39659371465494
+    }
+  ],
+  "leave_out_top_industry": {
+    "industry": "325400",
+    "n_rows": 3548,
+    "primary_bp": -104.76887753782914
+  },
+  "issuer_clustered_mean_bp": -141.06810923353328,
+  "top1pct_abs_d": {
+    "k_rows": 190,
+    "sum_top_bp": -337815.5186770807,
+    "sum_all_bp": -2108948.266207509,
+    "share": 0.16018198458920446
+  },
+  "excluding_R_qm3_lt_10m": {
+    "n_rows_dropped": 4852,
+    "primary_bp": -107.39028327859988
+  },
+  "SxG_residual_variance_share": 0.1346465292614111,
+  "vintage_year_interval": {
+    "groups": [
+      {
+        "vintages": "M2012+M2013",
+        "quarters": [
+          "2013Q4",
+          "2014Q1",
+          "2014Q2",
+          "2014Q3",
+          "2014Q4",
+          "2015Q1"
+        ],
+        "mean_bp": -10.951535331003171
+      },
+      {
+        "vintages": "M2014",
+        "quarters": [
+          "2015Q2",
+          "2015Q3",
+          "2015Q4",
+          "2016Q1"
+        ],
+        "mean_bp": -121.83696781472013
+      },
+      {
+        "vintages": "M2015",
+        "quarters": [
+          "2016Q2",
+          "2016Q3",
+          "2016Q4",
+          "2017Q1"
+        ],
+        "mean_bp": -238.39202878496047
+      },
+      {
+        "vintages": "M2016+M2017",
+        "quarters": [
+          "2017Q2",
+          "2017Q3",
+          "2017Q4",
+          "2018Q1",
+          "2018Q2"
+        ],
+        "mean_bp": -120.78623080012255
+      }
+    ],
+    "n_groups": 4,
+    "mean_of_groups_bp": -122.99169068270157,
+    "se_bp": 46.436723868385215,
+    "df": 3,
+    "t_crit": 3.1824463052837078,
+    "ci95": [
+      -270.7740709871239,
+      24.79068962172073
+    ],
+    "mdd_80pct_bp": 193.21942888649744
+  },
+  "decision_ci95": [
+    -270.7740709871239,
+    24.79068962172073
+  ],
+  "decision_interval_source": "vintage-year t",
+  "max_group_share_of_positive": null,
+  "drop_top1pct_abs_d_primary_bp": -97.72400700106932,
+  "missing_label_rate_overall": 0.03778082052842436,
+  "label_status_counts": {
+    "scored": 18974,
+    "exited": 435,
+    "missing": 195,
+    "late": 59,
+    "noncomparable": 56
+  },
+  "missing_gap_G_terciles_pp": 0.3194888178913738,
+  "verdict_rule": "No improvement observed",
+  "verdict_checks": {
+    "C_beats_B": false,
+    "C_beats_P": true,
+    "weak_benchmark": false,
+    "interval_above_zero": false,
+    "concentration_all_positive": false,
+    "one_period": false,
+    "material_missing": false
+  },
+  "primary_quarter_rule": "complete calendar quarter <= E-180 and refit with >=500 training rows from >=2 vintages"
+}

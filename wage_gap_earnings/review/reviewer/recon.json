@@ -1,0 +1,141 @@
+{
+ "checks": {
+  "n_pred_rows": 63664,
+  "dup_adsh_model": 0,
+  "models_per_adsh_not4": 0,
+  "latest_train_label_ge_refit": 0,
+  "T_before_quarter_start": 0,
+  "T_after_quarter_end": 0,
+  "refit_ne_quarter_start": 0,
+  "T_ge_2019-03-29": 0,
+  "T_gt_E-180": 0,
+  "T_min": "2013-04-02",
+  "T_max": "2018-06-30",
+  "model_id_mismatch": 0,
+  "vintage_M2018plus": 0,
+  "pred_without_label_row": 0,
+  "cik_mismatch": 0,
+  "T_mismatch_vs_labels": 0,
+  "scored_next_filed_le_T": 0,
+  "scored_next_filed_gt_T+180": 0,
+  "scored_next_filed_gt_E": 0,
+  "scored_next_filed_max": "2018-10-30",
+  "scored_Y_null": 0,
+  "Y_recompute_max_abs_diff": 1.7763568394002505e-15,
+  "nonscored_any_label_next_filed_le_T": 0,
+  "inputs_T_mismatch": 0,
+  "T_ne_filed_plus1": 0,
+  "P_yhat_ne_S_inputs": 0,
+  "R_qm4_lt_10m": 0,
+  "R_qm3_lt_10m": 0,
+  "input_status_values": {
+   "eligible": 15916
+  },
+  "log_n_pred_mismatch": 0,
+  "log_n_train_mismatch": 0,
+  "identified_flag_mismatch": 0
+ },
+ "primary_quarters": [
+  "2013Q4",
+  "2014Q1",
+  "2014Q2",
+  "2014Q3",
+  "2014Q4",
+  "2015Q1",
+  "2015Q2",
+  "2015Q3",
+  "2015Q4",
+  "2016Q1",
+  "2016Q2",
+  "2016Q3",
+  "2016Q4",
+  "2017Q1",
+  "2017Q2",
+  "2017Q3",
+  "2017Q4",
+  "2018Q1",
+  "2018Q2"
+ ],
+ "n_pred_primary": 14342,
+ "n_scored_primary": 13868,
+ "label_status_primary": {
+  "scored": 13868,
+  "exited": 306,
+  "missing": 116,
+  "noncomparable": 34,
+  "late": 18
+ },
+ "nonscored_share": 0.0330497838516246,
+ "primary": -15.385566189421624,
+ "MAE_P": 2285.6516811245633,
+ "MAE_B": 1843.6717119020595,
+ "MAE_C": 1859.0572780914813,
+ "MAE_C0": 1860.7759935151826,
+ "rel_reduction_pct": -0.8345068208238079,
+ "C_vs_C0 (MAE_C0-MAE_C)": 1.7187154237015436,
+ "B_vs_C0 (MAE_B-MAE_C0)": -17.104281613123163,
+ "pooled_row_mean_d": -15.040499738779022,
+ "quarters_positive": 7,
+ "nq": 19,
+ "boot_ci": [
+  -37.756755627797304,
+  -2.8409163658700773
+ ],
+ "boot_share_le0": 0.996,
+ "boot_sd": 9.161019208341761,
+ "boot_full_blocks": 4,
+ "boot_n_starts": 16,
+ "quarter_gaps": 0,
+ "vint_groups": [
+  [
+   "M2012",
+   "2013Q4",
+   "2014Q1",
+   2,
+   -0.7119928652638491
+  ],
+  [
+   "M2013",
+   "2014Q2",
+   "2015Q1",
+   4,
+   -13.338086937337978
+  ],
+  [
+   "M2014",
+   "2015Q2",
+   "2016Q1",
+   4,
+   -20.135210384944592
+  ],
+  [
+   "M2015",
+   "2016Q2",
+   "2017Q1",
+   4,
+   -25.818551076078812
+  ],
+  [
+   "M2016+M2017",
+   "2017Q2",
+   "2018Q2",
+   5,
+   -10.746875655007518
+  ]
+ ],
+ "vint_mean_of_group_means": -14.15014338372655,
+ "vint_se": 4.270821474531191,
+ "vint_df": 4,
+ "vint_t_ci_centred_group_mean": [
+  -26.007844761862295,
+  -2.292442005590802
+ ],
+ "vint_t_ci_centred_primary": [
+  -27.24326756755737,
+  -3.527864811285877
+ ],
+ "first_group_lt3_unmerged": true,
+ "max_group_share_of_positive": NaN,
+ "naive_quarter_t": -1.7119811530739109,
+ "quarter_d_lag1_autocorr": 0.25945591490803155
+}
