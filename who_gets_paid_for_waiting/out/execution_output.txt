@@ -1,0 +1,288 @@
+EXECUTION ANALYST OUTPUT. All prices/strikes are round illustrative numbers. No market observation used.
+
+== 0. Inputs (value | tag | source or note) ==
+cash                         3500.0 | assumption | mandate (directive section 4)
+cap_strategy                 250.0 | assumption | mandate; read here as a calendar-year budget per strategy
+cap_annual                   500.0 | assumption | mandate
+t2_start                     2017-09-05 | verified | https://www.sec.gov/news/press-release/2017-68-0
+t1_start                     2024-05-28 | verified | https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin
+option_premium_lag           1 | assumption | options premium settles next business day in all eras used
+exercise_lag_today           1 | verified | https://www.theocc.com/clearing/clearing-services/specifications-equity-options.jsp (exercise delivers T+1 today)
+exercise_follows_stock_cycle True | assumption | before 2024-05-28 exercise delivery followed the stock cycle (T+3, T+2)
+american_any_day             True | verified | https://www.theocc.com/clearing/clearing-services/specifications-equity-options.jsp (exercisable any business day up to expiration)
+same_day_buy_and_exercise    True | assumption | follows from American style; no page opened says it in words, broker acceptance in a cash account not confirmed
+regt_cash_account            full cash payment; sale before payment freezes delayed payment 90 days | verified | https://www.law.cornell.edu/cfr/text/12/220.8
+gfv_rule                     3 good-faith or 1 free-riding violation in 12 months: settled cash only for 90 days | verified | https://fidelity.com/trading/faqs-trading-restrictions
+settled_cash_only            True | assumption | the ledger buys only with settled cash (stricter than Reg T)
+contract_shares              100 | verified | https://www.theocc.com/clearing/clearing-services/specifications-equity-options.jsp
+weekly_classes_per_exchange  50 | verified | https://listingcenter.nasdaq.com/rulebook/ise/rules/ISE%20Options%204 (also may list classes other exchanges select)
+weekly_series_per_expiry     30 | verified | https://listingcenter.nasdaq.com/rulebook/ise/rules/ISE%20Options%204
+weekly_min_interval_under_100 0.5 | verified | https://listingcenter.nasdaq.com/rulebook/ise/rules/ISE%20Options%204
+weeklies_per_year            52 | assumption | one Friday deadline a week (Thursday if Friday is a holiday)
+monthlies_per_year           12 | verified | https://www.theocc.com/clearing/clearing-services/specifications-equity-options.jsp (third Friday)
+ex_by_ex_threshold           0.01 | verified | https://www.optionseducation.org/referencelibrary/faq/options-exercise
+exercise_cutoff              5:30 pm ET on expiry; early close: close + 90 minutes; brokers may be earlier | verified | https://www.finra.org/finramanual/rules/r2360
+halt_rule                    halt known by Monday of expiry week and not lifted: exercise-by-exception suspended, explicit instruction needed | verified | https://www.federalregister.gov/documents/2004/01/15/04-855/self-regulatory-organizations-the-options-clearing-corporation-notice-of-filing-and-immediate (2004 policy)
+broker_sellout               may sell within last 30 minutes if no cash/shares | verified | https://robinhood.com/us/en/support/articles/expiration-exercise-and-assignment
+broker_dne                   broker may file do-not-exercise or sell without notice | verified | https://www.schwab.com/learn/story/options-expiration-definitions-checklist-more (general description)
+fee_schwab                   stock $0; option $0.65; exercise $0; reorganisation $0 | verified | https://www.schwab.com/legal/Schwab-pricing-guide-for-individual-investors
+fee_fidelity                 stock $0; option $0.65; exercise $0 | verified | https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/Brokerage_Commissions_Fee_Schedule.pdf
+fee_fidelity_rights          unknown | unknown | no domestic rights/reorganisation fee listed; absence is not a stated zero
+fee_ibkr_stock               $0.005/share, min $1, max 1% of value | verified | https://interactivebrokers.com/en/pricing/commissions-home.php
+fee_ibkr_option              $0.65, min $1/order (premium >= $0.10); exercise $0; OCC $0.025 | verified | https://www.interactivebrokers.com/en/pricing/commissions-options.php
+fee_ibkr_corp_action         voluntary corporate actions free | verified | https://www.interactivebrokers.com/en/pricing/other-fees.php
+ibkr_rights_cash             withdrawable funds needed when election is submitted | verified | https://www.interactivebrokers.com/support/faq/content/subscription-right-38465177
+fee_ibkr_exchange            0.5 | assumption | IBKR option exchange pass-through per contract; amounts not on the page opened
+orf_per_contract             0.04 | verified | https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/Brokerage_Commissions_Fee_Schedule.pdf (range 0.02-0.04; top used)
+sec31_rate                   2.06e-05 | verified | https://www.sec.gov/rules-regulations/fee-rate-advisories/2026-2 (on sales, incl. stock delivered on exercise per 17 CFR 240.31)
+taf_share                    0.000195 | verified | https://www.finra.org/sites/default/files/2026-09/SR-FINRA-2026-021.pdf (holiday 2026-10-01..12-31 ignored)
+taf_contract                 0.00329 | verified | https://www.finra.org/sites/default/files/2026-09/SR-FINRA-2026-021.pdf
+fx_custody_transfer          0.0 | assumption | USD assets, book entry, no custody or transfer charge
+rights_agent_or_adr_fee      unknown | unknown | offer-specific agent/depositary fee
+broker_reorg_fee_other       38.0 | assumption | stress case only: a broker charging $38 per voluntary action (seen on a stale E*TRADE copy, not relied on)
+l1_slippage_per_share        0.01 | assumption | price moves between the two legs; spread itself is inside the executable prices
+l2_exit_halfspread           0.0025 | assumption | half-spread on selling delivered shares, fraction of principal
+l2_slippage                  0.0025 | assumption | fraction of principal
+cost_multiplier              1.5 | assumption | mandate: 1.5x expected execution cost
+opp_cost_annual              0.04 | assumption | cash opportunity cost; not an observed rate
+p_missed_exercise            0.005 | assumption | per package: exercise fails or is blocked
+gap_loss_fraction            0.2 | assumption | stress loss on stock held over a weekend
+p_broken_leg                 0.05 | assumption | per package: second leg not obtained
+broken_leg_loss_per_share    0.05 | assumption | cost to unwind the first leg
+default_fraud_rate           0.0 | assumption | listed, OCC/NSCC-cleared; broker failure above SIPC not priced
+damage_rate                  0.0 | assumption | book-entry securities
+adverse_selection_rate       unknown | unknown | solved for: maximum tolerable
+labour_rate_hour             20.0 | assumption | unpaid labour
+labour_hours_l1              0.25 | assumption | per filled package
+labour_hours_l2              1.0 | assumption | per event: read prospectus, elect, sell
+finra_rights_unit            100 | verified | https://www.finra.org/rules-guidance/rulebooks/finra-rules/11840 (per securities scout memo)
+l2_min_lot_rights            1 | assumption | odd lots of rights can be bought and exercised
+ibkr_rights_deadline         12:00 ET the day before the offer expires | verified | https://www.interactivebrokers.com/en/trading/corp-action-instructions.php
+l2_entry_bdays_before_expiry 5 | assumption | referee objection 13: under T+3 a five-day entry settles before a noon-the-day-before election cut-off; three days did not
+l2_shares_days_after_expiry  14 | assumption | per securities scout: confirmations 10-14 days after expiry
+l2_principal_strict          250.0 | assumption | whole principal can be lost, so principal <= $250 cap
+l2_principal_stress          833.0 | assumption | stress case: 30% gap over the unhedged window, 250/0.30
+l2_rights_fraction           0.1 | assumption | illustrative share of principal paid for the rights; rest is the subscription call
+l2_foreign_ads_names         ('Grifols SA', 'VITRO SA DE CV', 'Asia Entertainment & Resources Ltd.', 'TATA MOTORS LTD/FI', 'Sibanye Gold Ltd', 'OI S.A. - In Judicial Reorganization', 'UNITED BREWERIES CO INC') | assumption | foreign-issuer offers: US retail exercise terms not checked, excluded in the conservative case
+l2_fill_rate                 unknown | unknown | nothing opened supports a fill rate; sensitivity shown
+l1_fill_rate                 unknown | unknown | no quote history; sensitivity shown
+fill_sensitivity             (0.1, 0.25, 0.5, 0.75, 1.0) | assumption | sensitivity grid
+illustrative_strikes         (2.5, 5.0, 10.0, 35.0) | assumption | round illustrative strikes
+credit_auctions_per_year     181 | assumption | memos/credit_scout.md: county totals from general knowledge, no source opened
+credit_state_deadlines       3 | assumption | memos/credit_scout.md: one statutory window per state (FL, AZ, IA)
+credit_largest_cluster       99 | assumption | memos/credit_scout.md: dropping Iowa leaves 82 of 181
+credit_cash_short_seller_bets 0 | assumption | memos/credit_scout.md finding
+reit_fill_rate               unknown | unknown | memos/secondary_scout.md: eligibility, lot cost and fills unverified
+
+== 1. L2 transferable rights, 2001-2018 ==
+year              raw           unique       observable    eligible_cons feasible_ceiling  feasible_strict  feasible_stress  plausible_fills
+2001               10               10               10               10               10                5                5  unknown
+2002                7                7                7                7                7                4                4  unknown
+2003               10               10               10               10               10                7                7  unknown
+2004                5                5                5                5                5                5                5  unknown
+2005                5                5                5                5                5                3                3  unknown
+2006                5                5                5                4                5                4                4  unknown
+2007                4                4                4                4                4                4                4  unknown
+2008               10               10               10               10               10                6                6  unknown
+2009                4                4                4                4                4                3                3  unknown
+2010               12               12               12               12               12                7                7  unknown
+2011               11               11               11               11               11                7                7  unknown
+2012               11               11               11               11               11                6                6  unknown
+2013                9                9                9                7                9                7                7  unknown
+2014                8                8                8                8                8                5                5  unknown
+2015                5                5                5                4                5                4                4  unknown
+2016                3                3                3                3                3                3                3  unknown
+2017               11               11               11               10               11                4                4  unknown
+2018                8                8                8                7                8                5                5  unknown
+tot               138              138              138              132              138               89               89  unknown
+
+stage            events  per_year  years_to_1000 (all filled)
+raw                 138      7.67     130.4
+unique              138      7.67     130.4
+observable          138      7.67     130.4
+eligible_cons       132      7.33     136.4
+feasible_ceiling    138      7.67     130.4
+feasible_strict      89      4.94     202.2
+feasible_stress      89      4.94     202.2
+
+Fill sensitivity (fill rate unknown; missed fills stay in the raw denominator of 138)
+  fill  10%  feasible_ceiling r= 0.77/yr  years=1304.3
+  fill  10%  feasible_strict  r= 0.49/yr  years=2022.5
+  fill  25%  feasible_ceiling r= 1.92/yr  years=521.7
+  fill  25%  feasible_strict  r= 1.24/yr  years=809.0
+  fill  50%  feasible_ceiling r= 3.83/yr  years=260.9
+  fill  50%  feasible_strict  r= 2.47/yr  years=404.5
+  fill  75%  feasible_ceiling r= 5.75/yr  years=173.9
+  fill  75%  feasible_strict  r= 3.71/yr  years=269.7
+  fill 100%  feasible_ceiling r= 7.67/yr  years=130.4
+  fill 100%  feasible_strict  r= 4.94/yr  years=202.2
+
+Clusters, base = unique (138 events)
+  grouping                     clusters largest events_after_drop yrs(events,after drop) yrs(clusters) yrs(clusters,after drop)
+  issuer                            101       5               133                  135.3         178.2                    180.0
+  sponsor family                     90      22               116                  155.2         200.0                    202.2
+  sector (fund/operating)             2      73                65                  276.9        9000.0                  18000.0
+  expiry week                       125       3               135                  133.3         144.0                    145.2
+  overlapping holding windows        71       9               129                  139.5         253.5                    257.1
+
+Clusters, base = feasible_strict (89 events)
+  grouping                     clusters largest events_after_drop yrs(events,after drop) yrs(clusters) yrs(clusters,after drop)
+  issuer                             69       4                85                  211.8         260.9                    264.7
+  sponsor family                     62      14                75                  240.0         290.3                    295.1
+  sector (fund/operating)             2      45                44                  409.1        9000.0                  18000.0
+  expiry week                        89       1                88                  204.5         202.2                    204.5
+  overlapping holding windows        77       3                86                  209.3         233.8                    236.8
+
+L2 CEILING (all observable, no loss cap, all filled): r=7.67/yr, years=130.4
+L2 CONSERVATIVE (strict cap, foreign ADS out, largest sponsor family out, all filled): 77 events, r=4.28/yr, years=233.8;
+  at 50% fills r=2.14, years=467.5; at 25% fills r=1.07, years=935.1
+  single ledger, strict: min settled cash 3250.00, min available 3000.00, good-faith violations 0
+
+== 2. L1 expiring ITM equity options ==
+Max strike the cash covers: $35.00 (100-share contract; package cost must be under strike x 100).
+Raw events, unique decisions, observable sellers, plausible fills: unknown (no listing-level or quote history).
+Listing rules allow >= 50 weekly classes per exchange and 30 series per expiry, so cash, not listings, binds the ceiling.
+CEILING (every Friday, every lot the cash covers is a different issuer, all filled):
+  strike lots/Fri bets/yr yrs_unclustered Friday_clusters yrs_by_Friday events_after_drop_largest_Friday yrs
+    2.50       14     728             1.4              52          19.2                              714  1.4
+    5.00        7     364             2.7              52          19.2                              357  2.8
+   10.00        3     156             6.4              52          19.2                              153  6.5
+   35.00        1      52            19.2              52          19.2                               51 19.6
+CONSERVATIVE (one decision per Friday deadline; share of Fridays with a filled qualifying package is unknown):
+  share  10%: r=  5.2/yr years= 192.3 | monthly expiries only (before weeklies): r= 1.2 years=833.3
+  share  25%: r= 13.0/yr years=  76.9 | monthly expiries only (before weeklies): r= 3.0 years=333.3
+  share  50%: r= 26.0/yr years=  38.5 | monthly expiries only (before weeklies): r= 6.0 years=166.7
+  share  75%: r= 39.0/yr years=  25.6 | monthly expiries only (before weeklies): r= 9.0 years=111.1
+  share 100%: r= 52.0/yr years=  19.2 | monthly expiries only (before weeklies): r=12.0 years=83.3
+Strict loss cap on the stock leg (stock to zero) needs stock x 100 <= $250, i.e. strike about $2.50;
+  with a 20% gap assumption it needs strike about $12.50.
+
+== 3. Credit lead: county tax certificates (inputs from memos/credit_scout.md) ==
+By year: a constant planning ceiling of 181 county auctions; no per-year record exists in the memo.
+raw 181 (unverified) | unique 181 | observable 181 (assumed) | retail-eligible unknown | feasible unknown | fills unknown
+cash-short-seller bets (protocol-eligible): 0 -> years: none
+ceiling years 5.5 | clustered by state deadline 3/yr -> 333.3 | drop largest (Iowa): 82 auctions -> 12.2; 2 windows -> 500.0
+
+== 4. Secondary lead: non-traded REIT offers (data/secondary_tpto_nonlisted_reit.csv; 2019 is Q1 only) ==
+year raw_filings issuer_years | retail-eligible unknown | feasible unknown | fills unknown
+2001           3            3
+2002           1            1
+2003           0            0
+2004           1            1
+2005           2            2
+2006           1            1
+2007           4            2
+2008           2            2
+2009           6            3
+2010          18            8
+2011          15           10
+2012          16           11
+2013          13           12
+2014          23           17
+2015          14           11
+2016          15           14
+2017           8            8
+2018          18           15
+2019           1            1
+raw 161, distinct issuer names 79, largest issuer PIEDMONT OFFICE REALTY TRUST (10)
+ceiling: every 2010-18 filing: r=15.6/yr, years=64.3 (drop largest issuer: r=14.7, years=68.2)
+ceiling: issuer-years 2010-18: r=11.8/yr, years=84.9 (drop largest issuer: r=10.9, years=91.8)
+Clusters: one sector (dropping it leaves 0). Undated exits make all holding windows overlap. Expiry weeks not collected.
+Conservative: retail eligibility unverified, so no defensible positive r; years: unknown.
+Sensitivity if a share q of issuer-years were filled: q=10% -> 849.1 yrs, q=25% -> 339.6 yrs, q=50% -> 169.8 yrs, q=75% -> 113.2 yrs, q=100% -> 84.9 yrs
+
+== 5. One $3,500 ledger ==
+Same-day stock + put + exercise, by settlement era (trade Friday before the change in each era):
+  trade 2016-06-10: put premium due 2016-06-13, stock due 2016-06-15, strike received 2016-06-15; cash reusable 2016-06-15
+  trade 2018-06-08: put premium due 2018-06-11, stock due 2018-06-12, strike received 2018-06-12; cash reusable 2018-06-12
+  trade 2025-06-06: put premium due 2025-06-09, stock due 2025-06-09, strike received 2025-06-09; cash reusable 2025-06-09
+Upper bound of turnover: exercise every business day for 252 days, $995 package (strike 10), all filled, gains not reinvested:
+  T+3: lots=252 annual filled principal A=$250740 min settled=3500.00 violations=0
+  T+1: lots=756 annual filled principal A=$752220 min settled=3500.00 violations=0
+Combined ledger (every eligible L2 event of the year + one L1 package per Friday, strike 10 / stock 9.00 / put 0.95):
+  2017 L1 worst case=completed funded L1=52 L2= 4  A_L1=$51778 A_L2=$1000  min settled=3275.62 min available=2275.62 refused={'L2 / loss cap': 6}
+  2017 L1 worst case=strict    funded L1= 0 L2= 4  A_L1=$0 A_L2=$1000  min settled=3250.00 min available=3250.00 refused={'L1 / loss cap': 52, 'L2 / loss cap': 6}
+  2018 L1 worst case=completed funded L1=52 L2= 5  A_L1=$51778 A_L2=$1250  min settled=3296.97 min available=2296.97 refused={'L2 / loss cap': 2}
+  2018 L1 worst case=strict    funded L1= 0 L2= 5  A_L1=$0 A_L2=$1250  min settled=3250.00 min available=3250.00 refused={'L1 / loss cap': 52, 'L2 / loss cap': 2}
+Loss capacity walk (one calendar year):
+  start                                                          L1 remaining 250.00  L2 remaining 250.00
+  after an L2 loss of 180                                        L1 remaining 250.00  L2 remaining  70.00
+  L1 put-only exposure open (97)                                 L1 remaining 153.00  L2 remaining  70.00
+  plus L2 open at 70: both exit badly at once = 167 more         L1 remaining 153.00  L2 remaining   0.00
+  both realised: year total 347, 153 left                        L1 remaining 153.00  L2 remaining   0.00
+  A stop order does not bound a gap, a halt or a failed exercise; the cap limits what may be opened, not what is lost.
+Partial fill: want 3 lots, 50% fill -> 1 lot; 1 lot wanted, 50% fill -> 0 (minimum lot, a miss).
+
+== 6. L1 loss: strike 10, stock 9.00, put 0.95, fees 1.80 (illustrative; gap 20%) ==
+  state                                                          max_loss  stress_loss  within $250 (max / stress)
+  complete package, exercise works                                   0.00         0.00   yes / yes  OCC exercise pays the strike whatever the stock does
+  only the put fills (buy put first)                                96.80        96.80   yes / yes  no shares: cannot exercise, sell or lose premium
+  only the stock fills                                             901.80       181.80   NO / yes  plain long stock
+  partial fill: 2 lots wanted, 1 complete + 1 put only              96.80        96.80   yes / yes  matched lot riskless, orphan put at risk
+  missed exercise / broker do-not-exercise, S held over weekend    996.80       276.80   NO / NO  put lapses
+  stock closes >= K (put not auto-exercised), kept over weekend    996.80       196.80   NO / yes  sell before the close instead
+  halt, explicit exercise instruction sent                           0.00         0.00   yes / yes  exercise still allowed
+  halt, no instruction and exercise-by-exception suspended         996.80       996.80   NO / NO  put lapses, stock may be worthless
+  assignment                                                         0.00         0.00   yes / yes  not possible: long options only
+  early close: instruction missed (cut-off = close + 90 min)       996.80       276.80   NO / NO  same as missed exercise
+  delayed settlement, exercise delivers late                         0.00         0.00   yes / yes  cash locked longer, no price loss
+Call version (buy call 1.05, exercise at 10, sell next day): settled cash needed 1106.00; max loss 1106.00; with gap 201.00.
+  Unsettled strike cash + selling the shares to pay for the exercise = free-riding/liquidation violation.
+
+== 7. L1 costs and required discount, per 100-share package (principal = strike x 100) ==
+Discount = strike - (ask of stock + ask of put), from executable prices, so spread is not added again.
+Cost items at strike 10:
+  Schwab    stock commission 0.000; option commission 0.650; ORF + clearing 0.040; exchange pass-through 0.000; exercise fee 0.000; SEC + TAF on delivered shares 0.040; slippage between legs 1.000; FX, custody, transfer 0.000
+  Fidelity  stock commission 0.000; option commission 0.650; ORF + clearing 0.040; exchange pass-through 0.000; exercise fee 0.000; SEC + TAF on delivered shares 0.040; slippage between legs 1.000; FX, custody, transfer 0.000
+  IBKR Pro  stock commission 1.000; option commission 1.000; ORF + clearing 0.065; exchange pass-through 0.500; exercise fee 0.000; SEC + TAF on delivered shares 0.040; slippage between legs 1.000; FX, custody, transfer 0.000
+broker   strike  E[cost]  1.5x    1.5x_rate  +risk/delay  break-even$  rate     labour  with_labour_rate  $100 @52/yr  $100 @13/yr  $100@52+labour  $100@13+labour
+Schwab     2.50     1.71   2.57     1.029%        0.53         3.10  1.240%     5.00           3.240%       2.009%       4.317%          4.009%          6.317%
+Schwab     5.00     1.72   2.58     0.516%        0.80         3.38  0.677%     5.00           1.677%       1.062%       2.215%          2.062%          3.215%
+Schwab    10.00     1.73   2.60     0.260%        1.36         3.95  0.395%     5.00           0.895%       0.588%       1.165%          1.088%          1.665%
+Schwab    35.00     1.78   2.67     0.076%        4.13         6.81  0.194%     5.00           0.337%       0.249%       0.414%          0.392%          0.557%
+Fidelity   2.50     1.71   2.57     1.029%        0.53         3.10  1.240%     5.00           3.240%       2.009%       4.317%          4.009%          6.317%
+Fidelity   5.00     1.72   2.58     0.516%        0.80         3.38  0.677%     5.00           1.677%       1.062%       2.215%          2.062%          3.215%
+Fidelity  10.00     1.73   2.60     0.260%        1.36         3.95  0.395%     5.00           0.895%       0.588%       1.165%          1.088%          1.665%
+Fidelity  35.00     1.78   2.67     0.076%        4.13         6.81  0.194%     5.00           0.337%       0.249%       0.414%          0.392%          0.557%
+IBKR Pro   2.50     3.59   5.38     2.154%        0.53         5.91  2.365%     5.00           4.365%       3.134%       5.442%          5.134%          7.442%
+IBKR Pro   5.00     3.59   5.39     1.078%        0.80         6.20  1.239%     5.00           2.239%       1.624%       2.778%          2.624%          3.778%
+IBKR Pro  10.00     3.61   5.41     0.541%        1.36         6.77  0.677%     5.00           1.177%       0.869%       1.446%          1.369%          1.946%
+IBKR Pro  35.00     3.66   5.48     0.157%        4.13         9.62  0.275%     5.00           0.418%       0.330%       0.495%          0.473%          0.637%
+Allowance detail at strike 10: missed exercise (p x gap loss) 1.000; broken leg (p x unwind) 0.250; default / fraud / damage 0.000; cash opportunity cost 0.110; unpaid labour 5.000
+Bearer: buyer bears every allowance; OCC/NSCC guarantee covers counterparty failure.
+Max tolerable adverse selection (strike 10, Schwab), at illustrative discounts 0.5/1/2%:
+  d=0.5% -> 0.105% of principal, d=1.0% -> 0.605% of principal, d=2.0% -> 1.605% of principal
+Max tolerable IBKR exchange fee per contract (strike 10): d=0.5% -> $-0.68, d=1.0% -> $2.66, d=2.0% -> $9.32
+Max tolerable fixed annual cost (quotes/data) while still netting $100, Schwab, strike 10, 52 packages:
+  d=0.5% -> $-46, d=1.0% -> $214, d=2.0% -> $734
+Call version per lot, strike 10 (buy call, exercise, sell next day; spread on the sale added because exit is not fixed):
+  Schwab    E[cost]=4.23 1.5x=6.35 +delay 0.44 -> break-even $6.78 (0.678%) before unquantified weekend-gap risk; $100@52 0.871%
+  Fidelity  E[cost]=4.23 1.5x=6.35 +delay 0.44 -> break-even $6.78 (0.678%) before unquantified weekend-gap risk; $100@52 0.871%
+  IBKR Pro  E[cost]=6.11 1.5x=9.16 +delay 0.44 -> break-even $9.60 (0.960%) before unquantified weekend-gap risk; $100@52 1.152%
+
+== 8. L2 costs and required discount per event (illustrative $10 share) ==
+Discount = value of the delivered share at the time of purchase minus (right price per share + subscription price).
+  items Schwab    P=250: buy rights commission 0.00; rights exercise / reorganisation fee 0.00; sell shares commission 0.00; SEC + TAF on sale 0.01; exit half-spread 0.62; slippage 0.62; FX, custody, transfer 0.00
+  items Fidelity  P=250: buy rights commission 0.00; rights exercise / reorganisation fee UNKNOWN; sell shares commission 0.00; SEC + TAF on sale 0.01; exit half-spread 0.62; slippage 0.62; FX, custody, transfer 0.00
+  items IBKR Pro  P=250: buy rights commission 0.25; rights exercise / reorganisation fee 0.00; sell shares commission 1.00; SEC + TAF on sale 0.01; exit half-spread 0.62; slippage 0.62; FX, custody, transfer 0.00
+Feasible pace from the ledger: ceiling 7.67/yr, strict 4.94/yr, conservative 4.28/yr (all filled).
+broker   P     E[cost]known  1.5x  +risk/delay  break-even$  rate    labour  with_labour  $100@ceil  $100@cons  $100@cons,50%fill  $100@cons+labour
+Schwab     250       1.26    1.89       0.58         2.47    0.99%  20.00       8.99%      6.20%     10.34%        19.69%              18.34%
+Schwab     833       4.20    6.30       1.92         8.21    0.99%  20.00       3.39%      2.55%      3.79%         6.60%               6.19%
+Fidelity   250       1.26    1.89       0.58         2.47    0.99%  20.00       8.99%      6.20%     10.34%        19.69%              18.34%
+Fidelity   833       4.20    6.30       1.92         8.21    0.99%  20.00       3.39%      2.55%      3.79%         6.60%               6.19%
+IBKR Pro   250       2.51    3.77       0.58         4.34    1.74%  20.00       9.74%      6.95%     11.09%        20.44%              19.09%
+IBKR Pro   833       6.03    9.05       1.92        10.96    1.32%  20.00       3.72%      2.88%      4.12%         6.93%               6.52%
+Stress: a broker charging $38 per voluntary action adds 22.8% at P=250 and 6.8% at P=833 to break-even (1.5x).
+Max tolerable unknown fee per event (Fidelity rights fee + any agent/ADS fee, before 1.5x):
+  P=250: d=2% -> $1.69, d=5% -> $6.69, d=10% -> $15.02  (negative = cannot break even at that discount)
+  P=833: d=2% -> $5.63, d=5% -> $22.29, d=10% -> $50.06  (negative = cannot break even at that discount)
+Max tolerable adverse selection, P=250, Schwab: d=2% -> 1.01%, d=5% -> 4.01%, d=10% -> 9.01%
+Max tolerable fixed annual cost netting $100 at the conservative pace, P=250, Schwab: d=5% -> $-57, d=10% -> $-4, d=20% -> $103  (negative = $100 not reached)
+Minimum lot: odd lots of rights assumed. If a 100-right unit is required, feasibility needs (100 / rights per share) x subscription price <= $250; neither term is collected per event.
+
+Quick check: $100 a year needs net 100/A per dollar deployed; A = filled events x principal.
+  L2 conservative          A=$1069  100/A=9.351%
+  L2 ceiling               A=$1917  100/A=5.217%
+  L1 one $1,000 lot x 13   A=$13000  100/A=0.769%
+  L1 one $1,000 lot x 52   A=$52000  100/A=0.192%

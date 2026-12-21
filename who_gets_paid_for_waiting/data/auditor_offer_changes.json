@@ -1,0 +1,1156 @@
+[
+ {
+  "row": 0,
+  "name": "GABELLI EQUITY TRUST INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 1,
+  "name": "BAY VIEW CAPITAL CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 2,
+  "name": "WESTCORP /CA/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 3,
+  "name": "WFS FINANCIAL INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 4,
+  "name": "PENN TREATY AMERICAN CORP",
+  "query_ok": true,
+  "candidates": 6,
+  "found": []
+ },
+ {
+  "row": 5,
+  "name": "EXCO RESOURCES INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 6,
+  "name": "CHART HOUSE ENTERPRISES INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 7,
+  "name": "HYPERION TOTAL RETURN FUND INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2001-09-19",
+    "form": "497",
+    "id": "0001005150-01-500623:form497.txt",
+    "text": "e Hyperion Total Return Fund, Inc. (the \"Fund\") (NYSE: HTR) has extended the subscription period for its rights offering which commenced on August 27, 2001. The expiration of th"
+   },
+   {
+    "date": "2001-09-19",
+    "form": "497",
+    "id": "0001005150-01-500623:form497.txt",
+    "text": "in the rights (NYSE: HTR.rt) on the New York Stock Exchange has been extended from September 20, 2001 to Thursday, September 27, 2001, the last business day prior to the new expiration date. Any rights submitted to EquiServe L.P., the Subscript"
+   }
+  ]
+ },
+ {
+  "row": 8,
+  "name": "CNA FINANCIAL CORP",
+  "query_ok": true,
+  "candidates": 2,
+  "found": [
+   {
+    "date": "2001-09-13",
+    "form": "8-K",
+    "id": "0000902561-01-500233:ex99.txt",
+    "text": "Lofe, Jr., [n]/[n]-[n] Robert V. Deutsch, [n]/[n]-[n] CNA EXTENDS EXPIRATION DATE OF RIGHTS OFFERING CHICAGO, ILLINOIS, September 13, 2001 - CNA Financial Co"
+   },
+   {
+    "date": "2001-09-13",
+    "form": "8-K",
+    "id": "0000902561-01-500233:ex99.txt",
+    "text": " September 13, 2001 - CNA Financial Corporation (NYSE: CNA) announced today that it has extended the expiration of its rights offering to 5:00 p.m. (EST) on Wednesday, September 19, 2001. CNA"
+   },
+   {
+    "date": "2001-09-14",
+    "form": "8-K",
+    "id": "0000902561-01-500234:press.txt",
+    "text": "NTS ON LOSS EXPOSURE FOR WORLD TRADE CENTER ATTACK; FURTHER EXTENDS RIGHTS OFFERING CHICAGO, ILLINOIS, September 14, 2001 - CNA Financial Co"
+   }
+  ]
+ },
+ {
+  "row": 9,
+  "name": "CCC INFORMATION SERVICES GROUP INC",
+  "query_ok": true,
+  "candidates": 5,
+  "found": []
+ },
+ {
+  "row": 10,
+  "name": "WFS FINANCIAL INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 11,
+  "name": "WESTCORP /CA/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 12,
+  "name": "GABELLI UTILITY TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 13,
+  "name": "HARRIS & HARRIS GROUP INC /NY/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 14,
+  "name": "LIBERTY MEDIA CORP /DE/",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 15,
+  "name": "GABELLI CONVERTIBLE & INCOME SECURITIES FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 16,
+  "name": "BOULDER GROWTH & INCOME FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 18,
+  "name": "REVLON INC /DE/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 19,
+  "name": "BOULDER TOTAL RETURN FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 20,
+  "name": "FEDDERS CORP /DE",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 21,
+  "name": "FEDDERS CORP /DE",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 22,
+  "name": "NEW AMERICA HIGH INCOME FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 23,
+  "name": "GABELLI UTILITY TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 24,
+  "name": "NTL INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 25,
+  "name": "1838 BOND DEBENTURE TRADING FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 26,
+  "name": "JAPAN EQUITY FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 27,
+  "name": "BIOTIME INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 28,
+  "name": "UNITEDGLOBALCOM INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": [
+   {
+    "date": "2004-01-23",
+    "form": "8-K",
+    "id": "0001047469-04-001720:a2127228z8-k.htm",
+    "text": "iration Date of Rights Offering On January 23, 2004, United announced that it has extended the expiration time for its previously announced rights offering to 5:00 p.m., New York City time, on Thursday, February "
+   },
+   {
+    "date": "2004-01-23",
+    "form": "8-K",
+    "id": "0001047469-04-001720:a2127228zex-99_1.htm",
+    "text": "document Exhibit [n] For Immediate Release UnitedGlobalCom Announces Extension of Expiration Date of Rights Offering Denver, Colorado\u2014January 23, 2004: UnitedGlobalCom, Inc."
+   },
+   {
+    "date": "2004-01-23",
+    "form": "8-K",
+    "id": "0001047469-04-001720:a2127228zex-99_1.htm",
+    "text": ", [n]: UnitedGlobalCom, Inc. (UGC) (Nasdaq: UCOMA, UCOMR), announced today that it has extended the expiration time for its previously announced rights offering to 5:00 p.m., New York City time, on Thursday, February "
+   }
+  ]
+ },
+ {
+  "row": 29,
+  "name": "CENTRAL EUROPE & RUSSIA FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 31,
+  "name": "MEXICO FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 32,
+  "name": "GABELLI UTILITY TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 33,
+  "name": "TECHNOLOGY INVESTMENT CAPITAL CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 34,
+  "name": "GABELLI EQUITY TRUST INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 35,
+  "name": "JAPAN SMALLER CAPITALIZATION FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 36,
+  "name": "GREATER CHINA FUND INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 37,
+  "name": "dELiAs, Inc.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2006-01-18",
+    "form": "FWP",
+    "id": "0001193125-06-007977:dfwp.htm",
+    "text": "A*s, Inc. [n]/[n]-[n] For immediate release: dELiA*s, INC. EXTENDS SUBSCRIPTION RIGHTS OFFERING New York, NY - January 18, 2006 \u2013 dELiA*s, Inc., (NASDAQ"
+   },
+   {
+    "date": "2006-01-18",
+    "form": "FWP",
+    "id": "0001193125-06-007977:dfwp.htm",
+    "text": "ly, received their rights offering documents. Therefore, we have decided to extend the rights offering for two weeks. We hope this extension gives all of our s"
+   }
+  ]
+ },
+ {
+  "row": 38,
+  "name": "CENTRAL EUROPE & RUSSIA FUND INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 39,
+  "name": "REVLON INC /DE/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 40,
+  "name": "REVLON INC /DE/",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 41,
+  "name": "HERCULES TECHNOLOGY GROWTH CAPITAL INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 42,
+  "name": "USG CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 43,
+  "name": "VITRO SA DE CV",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 44,
+  "name": "KOREA EQUITY FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 45,
+  "name": "MEXICO FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 46,
+  "name": "SWISS HELVETIA FUND, INC.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 47,
+  "name": "NEW AMERICA HIGH INCOME FUND INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": [
+   {
+    "date": "2007-08-17",
+    "form": "497",
+    "id": "0000908737-07-000307:filing497.txt",
+    "text": " New America High Income Fund, Inc. (NYSE:HYB) (the \"Fund\") announced that its Board of Directors has extended the expiration date of the Fund's transferable rights offering due to market conditions. The expiration of the rights o"
+   },
+   {
+    "date": "2007-08-17",
+    "form": "497",
+    "id": "0000908737-07-000307:filing497.txt",
+    "text": "in the rights (NYSE: HYB.rt) on the New York Stock Exchange has been extended from August 17, 2007 to Friday, September 14, 2007, the last business day prior to the new expiration date. Any rights submitted to Colbent Corporation, the Subs"
+   }
+  ]
+ },
+ {
+  "row": 49,
+  "name": "FX Real Estate & Entertainment Inc.",
+  "query_ok": true,
+  "candidates": 3,
+  "found": [
+   {
+    "date": "2008-04-10",
+    "form": "8-K",
+    "id": "0000950123-08-004033:y54444e8vk.htm",
+    "text": "[n] FX Real Estate and Entertainment Inc. (the \"Company\") announced that it had extended the expiration date for its pending rights offering by one week to 5:00 p.m. EDT on April 18, 2008. The Comp"
+   },
+   {
+    "date": "2008-04-10",
+    "form": "8-K",
+    "id": "0000950123-08-004033:y54444exv99w1.htm",
+    "text": "Matthews [n]-[n]-[n] FX Real Estate and Entertainment Inc. Extends Expiration Date for Pending Rights Offering to April 18 Chairman and CEO Robert F.X. Sillerman to Ho"
+   },
+   {
+    "date": "2008-04-10",
+    "form": "8-K",
+    "id": "0000950123-08-004033:y54444exv99w1.htm",
+    "text": "[n] \u2014 FX Real Estate and Entertainment Inc. (NASDAQ: FXRE), announced today that it has extended the expiration date for its pending rights offering by one week to 5:00 p.m. EDT on April 18, 2008. The Comp"
+   }
+  ]
+ },
+ {
+  "row": 50,
+  "name": "ARES CAPITAL CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 51,
+  "name": "MCG CAPITAL CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 52,
+  "name": "GLADSTONE INVESTMENT CORPORATION\\DE",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 53,
+  "name": "Kohlberg Capital CORP",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 54,
+  "name": "TICC Capital Corp.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 55,
+  "name": "STANDARD PACIFIC CORP /DE/",
+  "query_ok": true,
+  "candidates": 5,
+  "found": [
+   {
+    "date": "2008-08-04",
+    "form": "8-K",
+    "id": "0001193125-08-164364:dex993.htm",
+    "text": ", ON FRIDAY, AUGUST 22, 2008, UNLESS STANDARD PACIFIC CORP. EXTENDS THE RIGHTS OFFERING (SUCH TIME AND DATE WITH RESPECT TO THE EXPIRATION OF TH"
+   },
+   {
+    "date": "2008-08-04",
+    "form": "8-K",
+    "id": "0001193125-08-164364:dex994.htm",
+    "text": ", ON FRIDAY, AUGUST 22, 2008, UNLESS STANDARD PACIFIC CORP. EXTENDS THE RIGHTS OFFERING (SUCH TIME AND DATE WITH RESPECT TO THE EXPIRATION OF TH"
+   },
+   {
+    "date": "2008-08-04",
+    "form": "8-K",
+    "id": "0001193125-08-164364:dex995.htm",
+    "text": ", ON FRIDAY, AUGUST 22, 2008, UNLESS STANDARD PACIFIC CORP. EXTENDS THE RIGHTS OFFERING (SUCH TIME AND DATE WITH RESPECT TO THE EXPIRATION OF TH"
+   }
+  ]
+ },
+ {
+  "row": 56,
+  "name": "GRIFFON CORP",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 57,
+  "name": "CANARGO ENERGY CORP",
+  "query_ok": true,
+  "candidates": 3,
+  "found": [
+   {
+    "date": "2008-10-15",
+    "form": "8-K",
+    "id": "0001156973-08-000871:u56741e8vk.htm",
+    "text": "ny\") (OSE: CNR, AMEX: CNR) on October 13, 2008, the Company has extended the scheduled expiration dates and times of the Rights Offering described in the Company's Prospectus dated October 3, [n]"
+   },
+   {
+    "date": "2008-11-07",
+    "form": "10-Q",
+    "id": "0001156973-08-000930:u56875e10vq.htm",
+    "text": " was considering its position. In the meantime, the Company determined to extend the scheduled expiration dates and times of the Rights Offering from October 24, 2008 to October 31, 2008 (and in Norway"
+   },
+   {
+    "date": "2008-11-07",
+    "form": "10-Q",
+    "id": "0001156973-08-000930:u56875e10vq.htm",
+    "text": " was considering its position. In the meantime, the Company determined to extend the scheduled expiration dates and times of the Rights Offering from October 24, 2008 to October 31, 2008 (and in Norway"
+   }
+  ]
+ },
+ {
+  "row": 58,
+  "name": "Gabelli Global Deal Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 59,
+  "name": "USA TECHNOLOGIES INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 60,
+  "name": "RIVUS BOND FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 61,
+  "name": "REEDS INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 62,
+  "name": "Builders FirstSource, Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 63,
+  "name": "Ruths Hospitality Group, Inc.",
+  "query_ok": true,
+  "candidates": 12,
+  "found": []
+ },
+ {
+  "row": 64,
+  "name": "PIMCO Income Strategy Fund II",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 65,
+  "name": "PIMCO INCOME STRATEGY FUND",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 66,
+  "name": "GREATER CHINA FUND INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 67,
+  "name": "General Finance CORP",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2010-06-11",
+    "form": "8-K",
+    "id": "0001342287-10-000033:exhibit_99-1.htm",
+    "text": "RELEASE (For Immediate Release) GENERAL FINANCE CORPORATION ANNOUNCES EXTENSION OF ITS RIGHTS OFFERING Pasadena, CA \u2013 June 11, 2010 - General Finance Corporati"
+   }
+  ]
+ },
+ {
+  "row": 68,
+  "name": "TEJON RANCH CO",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 69,
+  "name": "EAGLE ROCK ENERGY PARTNERS L P",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 70,
+  "name": "GeoMet, Inc.",
+  "query_ok": true,
+  "candidates": 6,
+  "found": []
+ },
+ {
+  "row": 71,
+  "name": "Morgan Stanley China A Share Fund, Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 72,
+  "name": "CREDIT SUISSE HIGH YIELD BOND FUND",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 73,
+  "name": "CONNS INC",
+  "query_ok": true,
+  "candidates": 6,
+  "found": []
+ },
+ {
+  "row": 74,
+  "name": "STANLEY FURNITURE CO INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 76,
+  "name": "GDL FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 77,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 78,
+  "name": "GABELLI GLOBAL MULTIMEDIA TRUST INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 79,
+  "name": "CENTRAL PACIFIC FINANCIAL CORP",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 80,
+  "name": "JAPAN SMALLER CAPITALIZATION FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 81,
+  "name": "BlueLinx Holdings Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 82,
+  "name": "Oilsands Quest Inc",
+  "query_ok": true,
+  "candidates": 2,
+  "found": [
+   {
+    "date": "2011-08-10",
+    "form": "8-K",
+    "id": "0000950142-11-001425:eh1100601_form8k-ex9901.htm",
+    "text": " BQI NEWS RELEASE DATE: August 10, 2011 Oilsands Quest Inc. extends rights offering subscription period CALGARY, ALBERTA \u2013 Oilsands Quest Inc. (NYSE Amex: BQI) (\"O"
+   }
+  ]
+ },
+ {
+  "row": 83,
+  "name": "Oxford Lane Capital Corp.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 84,
+  "name": "Blueknight Energy Partners, L.P.",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 85,
+  "name": "FIRST BANCORP /PR/",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 87,
+  "name": "ICAHN ENTERPRISES L.P.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 88,
+  "name": "Rouse Properties, Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 89,
+  "name": "Avenue Income Credit Strategies Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 90,
+  "name": "SPECIAL OPPORTUNITIES FUND, INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 91,
+  "name": "GABELLI EQUITY TRUST INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 92,
+  "name": "REAVES UTILITY INCOME FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 93,
+  "name": "MOTRICITY INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 94,
+  "name": "DNP SELECT INCOME FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 95,
+  "name": "Sears Hometown & Outlet Stores, Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 96,
+  "name": "HELIOS TOTAL RETURN FUND INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 97,
+  "name": "McEwen Mining Inc.",
+  "query_ok": true,
+  "candidates": 2,
+  "found": []
+ },
+ {
+  "row": 98,
+  "name": "GABELLI UTILITY TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 99,
+  "name": "CACHE INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 100,
+  "name": "Avenue Income Credit Strategies Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 101,
+  "name": "GABELLI GLOBAL UTILITY & INCOME TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 102,
+  "name": "Asia Entertainment & Resources Ltd.",
+  "query_ok": true,
+  "candidates": 6,
+  "found": []
+ },
+ {
+  "row": 103,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 104,
+  "name": "BIGLARI HOLDINGS INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 106,
+  "name": "UNITED BREWERIES CO INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 107,
+  "name": "Brookfield Global Listed Infrastructure Income Fund Inc.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 108,
+  "name": "Stereotaxis, Inc.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 109,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 110,
+  "name": "GABELLI MULTIMEDIA TRUST INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 111,
+  "name": "PAR PETROLEUM CORP/CO",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 112,
+  "name": "SEVCON, INC.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 113,
+  "name": "BIGLARI HOLDINGS INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 114,
+  "name": "BioFuel Energy Corp.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 115,
+  "name": "GABELLI EQUITY TRUST INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 117,
+  "name": "SEARS HOLDINGS CORP",
+  "query_ok": true,
+  "candidates": 5,
+  "found": []
+ },
+ {
+  "row": 118,
+  "name": "CENTER COAST MLP & INFRASTRUCTURE FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 119,
+  "name": "TATA MOTORS LTD/FI",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 120,
+  "name": "Brookfield Global Listed Infrastructure Income Fund Inc.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 121,
+  "name": "Seritage Growth Properties",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 123,
+  "name": "REAVES UTILITY INCOME FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 124,
+  "name": "EMPIRE RESORTS INC",
+  "query_ok": true,
+  "candidates": 1,
+  "found": []
+ },
+ {
+  "row": 125,
+  "name": "SPECIAL OPPORTUNITIES FUND, INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 126,
+  "name": "PAR PACIFIC HOLDINGS, INC.",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2016-09-02",
+    "form": "S-3",
+    "id": "0001193125-16-700831:d234876ds3.htm",
+    "text": "pplement as the expiration date. After this time, unless we have extended the expiration date, the unexercised warrants will be void. [n] Table of Co"
+   }
+  ]
+ },
+ {
+  "row": 127,
+  "name": "ICAHN ENTERPRISES L.P.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 128,
+  "name": "Sibanye Gold Ltd",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2017-05-18",
+    "form": "6-K",
+    "id": "0001104659-17-033652:a16-16261_5ex99d2.htm",
+    "text": "June 6, 2017, or a later date and time to which the Company has extended the Rights Offer with notice to the Agent (the \" Expiration Time \"). The Rights Offer will be made to each Rights Holde"
+   }
+  ]
+ },
+ {
+  "row": 129,
+  "name": "RMR Real Estate Income Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 130,
+  "name": "REAVES UTILITY INCOME FUND",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 131,
+  "name": "LGL GROUP INC",
+  "query_ok": true,
+  "candidates": 2,
+  "found": [
+   {
+    "date": "2017-10-05",
+    "form": "FWP",
+    "id": "0001193125-17-304667:d467934dfwp.htm",
+    "text": " statement. LGL to Review Non-Binding Acquisition Proposal; Announces Extension of Rights Offering Expiration to Shareholders ORLANDO, FL, October 5, 2017 \u2013 The LGL Grou"
+   },
+   {
+    "date": "2017-10-05",
+    "form": "FWP",
+    "id": "0001193125-17-304667:d467934dfwp.htm",
+    "text": "\") (together \"MtronPTF\"), and in light of this development, has extended the expiration of its rights offering to October 25, 2017, and appointed a special independent"
+   }
+  ]
+ },
+ {
+  "row": 132,
+  "name": "TEJON RANCH CO",
+  "query_ok": true,
+  "candidates": 5,
+  "found": []
+ },
+ {
+  "row": 133,
+  "name": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 134,
+  "name": "KKR Income Opportunities Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 135,
+  "name": "Gabelli Global Small & Mid Cap Value Trust",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 136,
+  "name": "NEW IRELAND FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 137,
+  "name": "GABELLI EQUITY TRUST INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 140,
+  "name": "Cushing Renaissance Fund",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 141,
+  "name": "GABELLI UTILITY TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 142,
+  "name": "TORTOISE MLP FUND, INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 143,
+  "name": "GABELLI CONVERTIBLE & INCOME SECURITIES FUND INC",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 144,
+  "name": "FRANKLIN LTD DURATION INCOME TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 145,
+  "name": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 146,
+  "name": "GABELLI GLOBAL UTILITY & INCOME TRUST",
+  "query_ok": true,
+  "candidates": 0,
+  "found": []
+ },
+ {
+  "row": 147,
+  "name": "OI S.A. - In Judicial Reorganization",
+  "query_ok": true,
+  "candidates": 1,
+  "found": [
+   {
+    "date": "2018-12-11",
+    "form": "FWP",
+    "id": "0001292814-18-003985:oi20181210_fwp.htm",
+    "text": "anization (\" Oi \" or \" Company \") (NYSE:OIBR.C; OTC: OIBRQ) announced today that its Board of Directors has extended the expiration of the Company's previously announced preemptive rights offer (the \" Rights Offer \") until 6:00 p.m. (Bras\u00edlia time) on January 4, 2019. The "
+   },
+   {
+    "date": "2018-12-11",
+    "form": "FWP",
+    "id": "0001292814-18-003985:oi20181210_fwp.htm",
+    "text": "'s ongoing discussions with Backstop Investors, the Company has determined to extend the Common ADS Rights Expiration Time and the Share Rights Expiration Time (each, as defined below) in an effort to conclude thes"
+   }
+  ]
+ }
+]

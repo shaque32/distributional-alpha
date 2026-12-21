@@ -1,0 +1,12 @@
+sample rows [4, 12, 13, 17, 18, 27, 33, 38, 49, 55, 59, 60, 67, 100, 111, 114, 128, 130, 133, 143]
+inclusion errors: 1/20; CP95 (0.001, 0.249); hypergeom errors in 148 [1,34]; surviving rows point 140.6 range [114,147]
+date errors: 1/20; CP95 (0.001, 0.249); hypergeom errors in 148 [1,34]; surviving rows point 140.6 range [114,147]
+any error: 2/20; CP95 (0.012, 0.317); hypergeom errors in 148 [3,44]; surviving rows point 133.2 range [104,145]
+excluded 10 kept 138 per year 7.67 fund 73 operating 65
+largest family Gabelli 22 drop 116 6.44
+one-at-a-time orig 100 audited 92
+years to 1000 kept 130
+years to 1000 drop 155
+years to 1000 serial 196
+by year {'2001': 10, '2002': 7, '2003': 10, '2004': 5, '2005': 5, '2006': 5, '2007': 4, '2008': 10, '2009': 4, '2010': 12, '2011': 11, '2012': 11, '2013': 9, '2014': 8, '2015': 5, '2016': 3, '2017': 11, '2018': 8}
+extensions found (floor) 11 of 138

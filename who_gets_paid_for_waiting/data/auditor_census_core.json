@@ -1,0 +1,1186 @@
+[
+ {
+  "row": 0,
+  "name": "GABELLI EQUITY TRUST INC",
+  "core": 17,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 1,
+  "name": "BAY VIEW CAPITAL CORP",
+  "core": 200,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 2,
+  "name": "WESTCORP /CA/",
+  "core": 97,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 3,
+  "name": "WFS FINANCIAL INC",
+  "core": 95,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 4,
+  "name": "PENN TREATY AMERICAN CORP",
+  "core": 20,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 5,
+  "name": "EXCO RESOURCES INC",
+  "core": 99,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 6,
+  "name": "CHART HOUSE ENTERPRISES INC",
+  "core": 108,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 7,
+  "name": "HYPERION TOTAL RETURN FUND INC",
+  "core": 6,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 8,
+  "name": "CNA FINANCIAL CORP",
+  "core": 75,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 9,
+  "name": "CCC INFORMATION SERVICES GROUP INC",
+  "core": 131,
+  "cover": 9,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 10,
+  "name": "WFS FINANCIAL INC",
+  "core": 101,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 11,
+  "name": "WESTCORP /CA/",
+  "core": 103,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 12,
+  "name": "GABELLI UTILITY TRUST",
+  "core": 13,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 13,
+  "name": "HARRIS & HARRIS GROUP INC /NY/",
+  "core": 9,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 14,
+  "name": "LIBERTY MEDIA CORP /DE/",
+  "core": 102,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 15,
+  "name": "GABELLI CONVERTIBLE & INCOME SECURITIES FUND INC",
+  "core": 12,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 16,
+  "name": "BOULDER GROWTH & INCOME FUND",
+  "core": 35,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 17,
+  "name": "V I TECHNOLOGIES INC",
+  "core": 117,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 18,
+  "name": "REVLON INC /DE/",
+  "core": 670,
+  "cover": 21,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 19,
+  "name": "BOULDER TOTAL RETURN FUND INC",
+  "core": 26,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 20,
+  "name": "FEDDERS CORP /DE",
+  "core": 616,
+  "cover": 15,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 21,
+  "name": "FEDDERS CORP /DE",
+  "core": 631,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 22,
+  "name": "NEW AMERICA HIGH INCOME FUND INC",
+  "core": 11,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 23,
+  "name": "GABELLI UTILITY TRUST",
+  "core": 18,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 24,
+  "name": "NTL INC",
+  "core": 362,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 25,
+  "name": "1838 BOND DEBENTURE TRADING FUND",
+  "core": 70,
+  "cover": 9,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 26,
+  "name": "JAPAN EQUITY FUND INC",
+  "core": 35,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 27,
+  "name": "BIOTIME INC",
+  "core": 75,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 28,
+  "name": "UNITEDGLOBALCOM INC",
+  "core": 160,
+  "cover": 9,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 29,
+  "name": "CENTRAL EUROPE & RUSSIA FUND INC",
+  "core": 161,
+  "cover": 16,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 30,
+  "name": "GLOBAL INCOME FUND INC",
+  "core": 12,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 31,
+  "name": "MEXICO FUND INC",
+  "core": 14,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 32,
+  "name": "GABELLI UTILITY TRUST",
+  "core": 16,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 33,
+  "name": "TECHNOLOGY INVESTMENT CAPITAL CORP",
+  "core": 38,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 34,
+  "name": "GABELLI EQUITY TRUST INC",
+  "core": 24,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 35,
+  "name": "JAPAN SMALLER CAPITALIZATION FUND INC",
+  "core": 14,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 36,
+  "name": "GREATER CHINA FUND INC",
+  "core": 27,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 37,
+  "name": "dELiAs, Inc.",
+  "core": 313,
+  "cover": 20,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 38,
+  "name": "CENTRAL EUROPE & RUSSIA FUND INC",
+  "core": 181,
+  "cover": 10,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 39,
+  "name": "REVLON INC /DE/",
+  "core": 801,
+  "cover": 26,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 40,
+  "name": "REVLON INC /DE/",
+  "core": 918,
+  "cover": 26,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 41,
+  "name": "HERCULES TECHNOLOGY GROWTH CAPITAL INC",
+  "core": 33,
+  "cover": 6,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 42,
+  "name": "USG CORP",
+  "core": 302,
+  "cover": 15,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 43,
+  "name": "VITRO SA DE CV",
+  "core": 241,
+  "cover": 9,
+  "ads": 191,
+  "merger": 0
+ },
+ {
+  "row": 44,
+  "name": "KOREA EQUITY FUND INC",
+  "core": 11,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 45,
+  "name": "MEXICO FUND INC",
+  "core": 16,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 46,
+  "name": "SWISS HELVETIA FUND, INC.",
+  "core": 17,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 47,
+  "name": "NEW AMERICA HIGH INCOME FUND INC",
+  "core": 13,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 48,
+  "name": "HERZFELD CARIBBEAN BASIN FUND INC",
+  "core": 19,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 49,
+  "name": "FX Real Estate & Entertainment Inc.",
+  "core": 496,
+  "cover": 27,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 50,
+  "name": "ARES CAPITAL CORP",
+  "core": 41,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 51,
+  "name": "MCG CAPITAL CORP",
+  "core": 34,
+  "cover": 10,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 52,
+  "name": "GLADSTONE INVESTMENT CORPORATION\\DE",
+  "core": 105,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 53,
+  "name": "Kohlberg Capital CORP",
+  "core": 45,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 54,
+  "name": "TICC Capital Corp.",
+  "core": 54,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 55,
+  "name": "STANDARD PACIFIC CORP /DE/",
+  "core": 700,
+  "cover": 29,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 56,
+  "name": "GRIFFON CORP",
+  "core": 80,
+  "cover": 6,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 57,
+  "name": "CANARGO ENERGY CORP",
+  "core": 337,
+  "cover": 14,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 58,
+  "name": "Gabelli Global Deal Fund",
+  "core": 124,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 59,
+  "name": "USA TECHNOLOGIES INC",
+  "core": 758,
+  "cover": 24,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 60,
+  "name": "RIVUS BOND FUND",
+  "core": 68,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 61,
+  "name": "REEDS INC",
+  "core": 375,
+  "cover": 13,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 62,
+  "name": "Builders FirstSource, Inc.",
+  "core": 502,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 63,
+  "name": "Ruths Hospitality Group, Inc.",
+  "core": 815,
+  "cover": 21,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 64,
+  "name": "PIMCO Income Strategy Fund II",
+  "core": 16,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 65,
+  "name": "PIMCO INCOME STRATEGY FUND",
+  "core": 16,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 66,
+  "name": "GREATER CHINA FUND INC",
+  "core": 49,
+  "cover": 11,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 67,
+  "name": "General Finance CORP",
+  "core": 555,
+  "cover": 19,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 68,
+  "name": "TEJON RANCH CO",
+  "core": 493,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 69,
+  "name": "EAGLE ROCK ENERGY PARTNERS L P",
+  "core": 469,
+  "cover": 9,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 70,
+  "name": "GeoMet, Inc.",
+  "core": 673,
+  "cover": 18,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 71,
+  "name": "Morgan Stanley China A Share Fund, Inc.",
+  "core": 10,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 72,
+  "name": "CREDIT SUISSE HIGH YIELD BOND FUND",
+  "core": 18,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 73,
+  "name": "CONNS INC",
+  "core": 753,
+  "cover": 16,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 74,
+  "name": "STANLEY FURNITURE CO INC.",
+  "core": 490,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 75,
+  "name": "Grifols SA",
+  "core": 46,
+  "cover": 0,
+  "ads": 0,
+  "merger": 5
+ },
+ {
+  "row": 76,
+  "name": "GDL FUND",
+  "core": 113,
+  "cover": 6,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 77,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "core": 30,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 78,
+  "name": "GABELLI GLOBAL MULTIMEDIA TRUST INC",
+  "core": 13,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 79,
+  "name": "CENTRAL PACIFIC FINANCIAL CORP",
+  "core": 297,
+  "cover": 18,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 80,
+  "name": "JAPAN SMALLER CAPITALIZATION FUND INC",
+  "core": 14,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 81,
+  "name": "BlueLinx Holdings Inc.",
+  "core": 615,
+  "cover": 24,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 82,
+  "name": "Oilsands Quest Inc",
+  "core": 149,
+  "cover": 13,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 83,
+  "name": "Oxford Lane Capital Corp.",
+  "core": 48,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 84,
+  "name": "Blueknight Energy Partners, L.P.",
+  "core": 448,
+  "cover": 9,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 85,
+  "name": "FIRST BANCORP /PR/",
+  "core": 198,
+  "cover": 16,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 86,
+  "name": "DIVIDEND & INCOME FUND, INC.",
+  "core": 191,
+  "cover": 10,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 87,
+  "name": "ICAHN ENTERPRISES L.P.",
+  "core": 362,
+  "cover": 12,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 88,
+  "name": "Rouse Properties, Inc.",
+  "core": 648,
+  "cover": 26,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 89,
+  "name": "Avenue Income Credit Strategies Fund",
+  "core": 21,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 90,
+  "name": "SPECIAL OPPORTUNITIES FUND, INC.",
+  "core": 56,
+  "cover": 13,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 91,
+  "name": "GABELLI EQUITY TRUST INC",
+  "core": 123,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 92,
+  "name": "REAVES UTILITY INCOME FUND",
+  "core": 14,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 93,
+  "name": "MOTRICITY INC",
+  "core": 771,
+  "cover": 16,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 94,
+  "name": "DNP SELECT INCOME FUND INC",
+  "core": 23,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 95,
+  "name": "Sears Hometown & Outlet Stores, Inc.",
+  "core": 992,
+  "cover": 22,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 96,
+  "name": "HELIOS TOTAL RETURN FUND INC",
+  "core": 17,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 97,
+  "name": "McEwen Mining Inc.",
+  "core": 1139,
+  "cover": 15,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 98,
+  "name": "GABELLI UTILITY TRUST",
+  "core": 138,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 99,
+  "name": "CACHE INC",
+  "core": 765,
+  "cover": 21,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 100,
+  "name": "Avenue Income Credit Strategies Fund",
+  "core": 27,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 101,
+  "name": "GABELLI GLOBAL UTILITY & INCOME TRUST",
+  "core": 139,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 102,
+  "name": "Asia Entertainment & Resources Ltd.",
+  "core": 509,
+  "cover": 22,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 103,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "core": 145,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 104,
+  "name": "BIGLARI HOLDINGS INC.",
+  "core": 100,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 105,
+  "name": "DIVIDEND & INCOME FUND",
+  "core": 192,
+  "cover": 10,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 106,
+  "name": "UNITED BREWERIES CO INC",
+  "core": 400,
+  "cover": 17,
+  "ads": 277,
+  "merger": 0
+ },
+ {
+  "row": 107,
+  "name": "Brookfield Global Listed Infrastructure Income Fund Inc.",
+  "core": 16,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 108,
+  "name": "Stereotaxis, Inc.",
+  "core": 456,
+  "cover": 29,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 109,
+  "name": "Gabelli Healthcare & WellnessRx Trust",
+  "core": 147,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 110,
+  "name": "GABELLI MULTIMEDIA TRUST INC.",
+  "core": 110,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 111,
+  "name": "PAR PETROLEUM CORP/CO",
+  "core": 495,
+  "cover": 21,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 112,
+  "name": "SEVCON, INC.",
+  "core": 618,
+  "cover": 29,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 113,
+  "name": "BIGLARI HOLDINGS INC.",
+  "core": 119,
+  "cover": 6,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 114,
+  "name": "BioFuel Energy Corp.",
+  "core": 555,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 115,
+  "name": "GABELLI EQUITY TRUST INC",
+  "core": 154,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 116,
+  "name": "HERZFELD CARIBBEAN BASIN FUND INC",
+  "core": 18,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 117,
+  "name": "SEARS HOLDINGS CORP",
+  "core": 378,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 118,
+  "name": "CENTER COAST MLP & INFRASTRUCTURE FUND",
+  "core": 63,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 119,
+  "name": "TATA MOTORS LTD/FI",
+  "core": 597,
+  "cover": 7,
+  "ads": 401,
+  "merger": 0
+ },
+ {
+  "row": 120,
+  "name": "Brookfield Global Listed Infrastructure Income Fund Inc.",
+  "core": 19,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 121,
+  "name": "Seritage Growth Properties",
+  "core": 770,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 122,
+  "name": "DIVIDEND & INCOME FUND",
+  "core": 246,
+  "cover": 8,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 123,
+  "name": "REAVES UTILITY INCOME FUND",
+  "core": 19,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 124,
+  "name": "EMPIRE RESORTS INC",
+  "core": 806,
+  "cover": 12,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 125,
+  "name": "SPECIAL OPPORTUNITIES FUND, INC.",
+  "core": 59,
+  "cover": 13,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 126,
+  "name": "PAR PACIFIC HOLDINGS, INC.",
+  "core": 566,
+  "cover": 20,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 127,
+  "name": "ICAHN ENTERPRISES L.P.",
+  "core": 345,
+  "cover": 13,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 128,
+  "name": "Sibanye Gold Ltd",
+  "core": 1159,
+  "cover": 18,
+  "ads": 338,
+  "merger": 0
+ },
+ {
+  "row": 129,
+  "name": "RMR Real Estate Income Fund",
+  "core": 102,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 130,
+  "name": "REAVES UTILITY INCOME FUND",
+  "core": 19,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 131,
+  "name": "LGL GROUP INC",
+  "core": 683,
+  "cover": 35,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 132,
+  "name": "TEJON RANCH CO",
+  "core": 483,
+  "cover": 17,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 133,
+  "name": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+  "core": 19,
+  "cover": 2,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 134,
+  "name": "KKR Income Opportunities Fund",
+  "core": 98,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 135,
+  "name": "Gabelli Global Small & Mid Cap Value Trust",
+  "core": 166,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 136,
+  "name": "NEW IRELAND FUND INC",
+  "core": 146,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 137,
+  "name": "GABELLI EQUITY TRUST INC",
+  "core": 171,
+  "cover": 4,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 138,
+  "name": "DIVIDEND & INCOME FUND",
+  "core": 260,
+  "cover": 7,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 139,
+  "name": "GDL FUND",
+  "core": 124,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 140,
+  "name": "Cushing Renaissance Fund",
+  "core": 85,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 141,
+  "name": "GABELLI UTILITY TRUST",
+  "core": 151,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 142,
+  "name": "TORTOISE MLP FUND, INC.",
+  "core": 27,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 143,
+  "name": "GABELLI CONVERTIBLE & INCOME SECURITIES FUND INC",
+  "core": 171,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 144,
+  "name": "FRANKLIN LTD DURATION INCOME TRUST",
+  "core": 124,
+  "cover": 5,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 145,
+  "name": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+  "core": 84,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 146,
+  "name": "GABELLI GLOBAL UTILITY & INCOME TRUST",
+  "core": 195,
+  "cover": 3,
+  "ads": 0,
+  "merger": 0
+ },
+ {
+  "row": 147,
+  "name": "OI S.A. - In Judicial Reorganization",
+  "core": 793,
+  "cover": 23,
+  "ads": 516,
+  "merger": 0
+ }
+]
