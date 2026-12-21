@@ -1,0 +1,17 @@
+step,rows,issuers,categories,removed
+origins.csv rows (T in 2012-04-01..2018-03-31),14451,796,,0
+input_status == eligible,8861,618,,5590
+T in 2012-04-01..2018-03-31,8861,618,,0
+D vintage: drop d_no_release_before_T,8861,618,,0
+D vintage: drop d_release_unusable,8834,618,,27
+D vintage: drop d_release_not_yet_public,8796,618,,38
+D vintage: drop d_values_missing,8796,618,,0
+assignment: drop issuer_not_in_assignments,1733,142,17.0,7063
+assignment: drop no_listed_10k_on_or_before_T,1732,142,17.0,1
+assignment: drop assignment_conflict_same_day,1732,142,17.0,0
+assignment: drop assignment_stale_over_400d,1724,142,17.0,8
+assignment: drop assignment_reject,879,78,10.0,845
+assignment: drop other assignment reasons,879,78,10.0,0
+"category in CE dictionary (H, necessity)",879,78,10.0,0
+"finite g0, g1, size, m, dm",879,78,10.0,0
+fiscal quarter known,879,78,10.0,0

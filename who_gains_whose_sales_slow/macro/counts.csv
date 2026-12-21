@@ -1,0 +1,15 @@
+metric,value
+releases_listed,72
+releases_with_table,71
+releases_usable,71
+yoy_quarterly_rows,738
+distinct_reference_quarters_any_row,47
+distinct_reference_quarters_top_row,37
+top_rows_first_print,37
+top_rows_revision,34
+top_rows_revision_with_p_or_w_changed,27
+value_changes_all_columns,1514
+value_changes_unit_profits,162
+value_changes_ulc,156
+quarter_column_pairs_ever_revised,420
+value_changes_without_flag,0

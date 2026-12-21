@@ -1,0 +1,19 @@
+primary = -0.032830269685025226
+mae_reference = 5.850544826459602
+mae_B = 7.809896205725958
+mae_C = 7.8427264754109824
+pct_reduction = -0.42036755444911234
+quarters_positive = 9
+quarters_nonmissing = 17
+interval_2.5 = -0.19446467023680053
+interval_97.5 = 0.05771964602663121
+leave_one_year_out = {'2014': -0.07938165746232276, '2015': 0.05499739604408367, '2016': -0.035736125872678284, '2017': -0.06795491234295079, '2018': -0.035467465208839324}
+leave_one_category_out = {'Apparel and services': 0.0637066033099888, 'Audio and visual equipment and services': -0.025365947038678095, 'Fees and admissions': -0.03415759060387018, 'Food at home': 0.003221267017976753, 'Food away from home': -0.11131153968638861, 'Gasoline and motor oil': -0.024763442799677553, 'Household furnishings and equipment': -0.052278194231880855, 'Personal care products and services': -0.031844500252442294, 'Pets, toys, hobbies, and playground equipment': -0.03489966633732758, 'Telephone services': -0.040000871961619215, 'Vehicle purchases (net outlay)': -0.06336025274101201}
+DxH_positive_refits = 16
+DxH_negative_refits = 1
+DxH_sign_source = own refit (reconstructed)
+decision = No support
+decision_steps = ['rule 1 not triggered: D, H and the revenue panel available in every forecast quarter with rows', 'rule 2 not triggered: 11 categories, 17 quarters scored', 'rule 3 triggered: primary -0.032830 <= 0; D x H coefficient positive in 16 of 17 refits (majority)']
+dependence = {'prediction_rows': 1004, 'scored_rows': 888, 'distinct_D_values_all_prediction_rows': 31, 'distinct_D_values_scored_rows': 31, 'distinct_H_values_all_prediction_rows': 11, 'distinct_H_values_scored_rows': 11, 'issuers_all_prediction_rows': 100, 'issuers_scored_rows': 93, 'categories_all_prediction_rows': 11, 'categories_scored_rows': 11, 'forecast_quarters_with_scored_rows': 17, 'issuer_quarters_scored': 864, 'distinct_(D,H)_cells_scored_rows': 202, 'distinct_reference_quarters_all_prediction_rows': 17, 'distinct_releases_all_prediction_rows': 35}
+failed_assertions = ['manifest_lists_protocol_and_assignment_hashes (plan 0.1)']
+sha256 recon_results.json e0efecd141b09edeba3815dbdcbcd5bb895deb1fa8fbfc115e4f476e0a45c9b6

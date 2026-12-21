@@ -1,0 +1,766 @@
+Supplemental Poverty Measure
+        Thresholds:
+   L i
+   Laying th
+          the Foundation
+              F   d ti
+
+                  Thesia I. Garner
+                   Senior Research Economist
+          Di i i off Price
+          Division   P i and  d Index
+                                I d Number
+                                       N b Research
+                                               R     h
+              Office of Prices and Living Conditions
+
+  Allied Social Science Association Annual Meetings
+                                           Meetings, Denver
+                                                     Denver, CO
+                          January 8, 2011
+                 Motivation
+ Observations from the Interagency Technical Working
+  Group on Developing a Supplemental Poverty Measure
+
+ March 2010
+
+
+ Late 2009
+       2009, Office of Management and Budget
+                                      Budget’ss Chief
+  Statistician formed ITWG with representatives from
+  BLS, Census, CEA, Commerce, HHS, and OMB
+
+ Charge: develop set of initial starting points to permit
+  Census, in cooperation with BLS, to produce SPM
+What this is and what this is not
+                              not…
+   Ongoing research on SPM poverty thresholds and related statistics
+    conducted in the Division of Price and Index Number Research,
+    Bureau of Labor Statistics (BLS)
+
+   Views expressed
+    Vi              d in
+                      i this
+                         hi presentation,
+                                       i    iincluding
+                                                l di those
+                                                       h     related
+                                                               l d to
+    statistical, methodological, technical, or operational issues are
+    mine alone and do not reflect the official policy or policies of the
+    BLS or other agencies
+
+   None of what you will see represents production‐level thresholds
+    or production‐level statistics; these research SPM thresholds
+
+   Standard errors have not been produced for the means,
+    distributions, or thresholds; thus, results are presented relative to
+    other results rather than in statistical terms
+
+                    This is RESEARCH                                        3
+                         Outline
+ Background regarding poverty measurement in U
+                                              U.S.
+                                                S
+
+ Review Supplemental Poverty Measure (SPM) guidelines
+  as listed in the Interagency Technical Working Group
+  (ITWG) document, March 2010
+    Point out differences with NAS measure
+
+ Outline how CE data can be used to produce research
+  SPM thresholds for 2008, specific focus on
+    In‐kind subsidies
+    Housing needs
+
+ Describe challenges
+                  g BLS faces regarding
+                                g     gpproduction of
+  SPM thresholds
+Measuring Poverty in the U.S.
+                         US
+ Current Official Poverty Measure
+    First adopted in 1969
+    Now under OMB Statistical Policy Directive No. 14.
+    Poverty thresholds updated each year by change in Consumer
+     Price Index (CPI)
+    Compares before‐tax money income to thresholds
+    Uses Current Population Survey (CPS Annual Social and Economic
+     Survey)
+ Does not account for
+    Provision of near‐money benefits
+    Necessary expenses (taxes, health care, work)
+    Higher
+       g    standards and levels of livingg since 1960’s
+    Geographic price differences among regions
+S
+Supplemental
+    l    t l Poverty
+             P    t Measure
+                     M      (SPM)
+
+ Based on NAS Panel on Measuring Poverty (Citro and
+  Michael1995) recommendations plus research since then
+
+ Not intended to replace the official poverty measure
+
+ Not intended to be used for resource allocation or
+  program eligibility
+
+ Census Bureau, in coordination with BLS, responsible for
+  improving and updating the measure
+    Consumer Expenditure Survey (BLS)
+    Current Population Survey (Census Bureau)
+
+ President’s FY 2011 Budget provides funding to develop a
+  new SPM
+    Cons me Expenditure
+    Consumer E pendit e Survey
+                        S   e
+   Purpose: weights for CPI and economic well
+                                          well‐being
+                                               being of population
+   Sample
+      Non‐institutional population and some group quarters, not on military
+       bases
+   Consumer unit
+      Set of individuals sharing a substantial proportion of household
+       expenditures
+      Could also be single person units
+   Two instruments
+      Quarterly Interview (about 7500 interviews per quarter)
+      Weekly Diaries (about 7500 diaries per week)
+   Interview
+      Reference period is last 3 months for most expenditures
+      Detailed and summary questions result in ~ 95% of all spending
+      Five consecutive interviews,
+                        interviews 22‐5
+                                      5 for estimation
+      Assume quarterly data independent for publication
+  ITWG Guidelines to Establish a Supplemental
+      Poverty Measure (SPM) Threshold
+
+ Recommendation of NAS Panel
+    The poverty threshold sets the annual expenditure amount below
+     which one is considered poor.
+
+ Production of the SPM is the same as NAS…
+    CE data with expenditures in threshold year dollars
+    Reference sample
+    Basic bundle – food, clothing, shelter, utilities (FCSU)
+    Point in FCSU expenditure distribution below the median
+    Multiplier for other needs
+    Updating
+     U d ti to t reflect
+                    fl t reall growth
+                                   th in
+                                      i consumption ti
+    Adjustments
+        – Family size (equivalence scale)
+        – Differences in cost of living across geographic areas
+     Updating over time
+     Produced by BLS
+      SPM Th
+          Thresholds
+               h ld BBased
+                         d on FCSU
+ Reference sample ‐ all consumer units with 2 children (vs.
+  NAS: 2 adults and 2 children)
+ FCSU = spending + proxy for in‐kind benefits
+    Spending
+      p     g for:
+        – Food
+        – Clothing
+        – Shelter (including mortgage principal payments, not home equity loans)
+        – Utilities (includes telephone)
+    Plus proxies for in‐kind goods and services counted in resources
+     (i.e., federal in‐kind benefits)
+ Account for spending needs by housing status
+ Data: 5 years of CE data adjusted to threshold dollars
+    This study: 2004Q2‐2009Q1 expenditures converted to 2008
+     threshold year dollars
+         Conceptual and Data Issues:
+           Ch i
+           Choices for
+                   f SPM vs. NAS
+   Data Issues                                  Conceptual Issues
+      Subsidies
+         b idi                                      Reference
+                                                       f       Family
+                                                                  il
+         – Food stamps in CE spending                  – Two adults with two children
+         – Plus others in resources                    – All units with two children
+      Mortgage Principal Payments in               Equivalence Scale
+       Shelter
+        h l                                            – Two‐parameter
+         – Excluded based on CE‐publication            – Three‐
+                                                         Three‐parameter
+           definition                               Accounting for housing
+         – Included based on outflows
+           definition of spending needs                – In average
+                                                                 g
+                                                       – Separately based on spending
+      Number of Years of CE Data                        needs
+         – 3 most recent                                    • Owners with mortgages
+         – 5 most recent                                    • Owners without mortgages
+      Distribution
+       Distrib tion of needs based
+                             b d on                         • Renters
+       spending below the median but
+       above those in extreme needs
+         – 78% to 83% of median
+         – Around 33rd percentile (30th
+                                  (30th‐‐
+           36th)
+         Equivalence Scales
+ Needs of adults and children
+ Economies of scale of FCSU within reference units
+
+
+ 2‐parameter scale           ( A  0.7 * C ) 0.7
+
+ 3‐parameter scale
+
+    couples with no children  ( A)0.5  1.41
+
+    single parent  (A  0.8* ( 1 first child )  0.5* (C  1 ))0.7
+
+    more than 1 adult  ( A  0.5 * C ) 0.7
+Calculation of Adult Equivalent FCSU for
+             SPM Th
+                 Threshold
+                       h ld
+
+                                     3‐
+                        Family
+      Adults   Children          parameter    FCSU     FCSUaeq 3‐p
+                         size
+                                   scale
+
+        1         0       1        1.00      $30,000    $30,000
+        2         0       2        1.41      $30,000    $21,277
+        2         1       3        1 90
+                                   1.90      $30 000
+                                             $30,000    $15 797
+                                                        $15,797
+        2         2       4        2.16      $30,000    $13,904
+        3         0       3        2.16      $30,000    $13,904
+        3         1       4        2.40      $30,000    $12,482
+        3         2       5        2.64      $30,000    $11,368
+
+
+
+                                                                     12
+               Blue: CUs with Children
+
+                Green: CUs with 2 Children
+
+                    Purple: CUs with 2 Adults+2Children
+
+
+Red: All CUs
+    Basic Threshold Equations
+ Rank FCSU from lowest to highest
+
+
+   SPM
+        d percentile
+    33rd
+    33         til represented
+                              t d by
+                                  b mean off 30th to
+                                                  t
+     36th percentile range of FCSUaeq
+
+    Th h ld for
+    Threshold f 2 A + 2C
+
+             ( FCSU                      . 30.7
+                 CSU aeq )30th tot 36th *1.2*3
+
+
+
+                                                       14
+      Conceptual and Data Issues
+        E l
+        Explored
+               d iin this
+                      hi Study
+                          S d
+ Data Issues                      Conceptual
+                                         p     Issues
+  Subsidies                        Accounting for housing
+                                       – In average
+     – Food stamps in CE               – Separately
+                                            p     y based on
+       spending                          spending needs
+     – Plus others in resources            • Owners with mortgages
+                                           • Owners without
+                                             mortgages
+                                           • Renters
+Subsidies for SPM Thresholds
+ Data from CE Interview
+    SNAP (formerly food stamps) implicitly in food expenditures
+
+ Data from CE + HUD
+    CE participation
+            i i i in  i rent subsidy
+                               b id program, rents paid
+                                                     id
+
+ Imputations based on CU characteristics
+    School Lunch (free and reduced price)
+    Special Supplemental Nutrition Program for Women, Infants,
+     and Children (WIC)
+
+ Assumed to be time dependent (subsidies assigned to
+   same as quarterly expenditures)
+     Data driven: food expenditures include SNAP
+     Needs based : inter‐correlation of FCSU and benefits during
+      times of plenty and times of want, and political environment
+      (quote)
+                                                                     16
+ Aggregate Subsidies and “Participation”
+Rates: “Average” CE Population (2004Q2-2009Q1)
+Compared to CPS and Administrative Data
+
+$30                                                        10%
+
+                     Billion $            $25.1
+                                                            9%
+$25                                                                8.0%
+                                        $23.0               8%
+                                                $22.0
+                                                            7%            6.7%
+$20
+                                                            6%                    5.5%
+
+$15                                                         5%
+
+                                                            4%                                   3.7%
+                                                                                                     3.4%
+      $8.1   $8.2
+$10                                                                                     2.8%
+         $6.6                                               3%
+
+                       $5.0   $4.5                          2%
+ $5
+                          $1.8                              1%
+
+ $0                                                         0%
+      School lunch        WIC             Rental                  School lunch      WIC           Rental
+                                         subsidies                                               subsidies
+
+  CE 2004Q2-2009Q1       CPS for 2008     Adm. Data                  CE 2004Q2-2009Q1          CPS for 2008
+
+
+
+
+                                                                                                             17
+CPS results for all but rental subsidies from Short and Renwick 2010. Rental subsidies from Renwick 2011.
+Subsidy “Participation” Rates and Average
+ Values: CE Weighted Estimation Sample
+
+30%            26.3%                                                               $6,558.0
+                                                $7,000
+
+25%                     20.1%
+                                                $6,000
+
+                                                $5 000
+                                                $5,000
+20%
+                                                $4,000
+15%
+                                                $3,000
+10%
+                                                $2,000
+                                                                   $743    $770
+5%                               1.9%           $1,000
+
+0%                                                 $0
+                 SPM Sample                                         SPM Sample
+
+
+      School lunch     WIC   Rental subsidies       School lunch      WIC     Rental subsidies
+
+
+                                                         Adult eq values converted to 2A+2C
+
+                                                                         18
+                                                 th
+      CUs with 2 children, 5 years of data, 30-36 percentile range of FCSU
+         Housing Status Needs
+   Owners without mortgages have lower shelter expense needs; not to
+    account for this may overstate their poverty
+
+   NAS Panel appears to have assumed that few or any of these would be in
+    the lower end of the income distribution
+
+   Over time, research revealed that “significant number” of low-income
+    families own their homes without a mortgage
+
+   Results below from CE Interview data for 2008 using before-tax
+                                                        before tax income
+    Accounting for Housing in
+        SPM Thresholds
+   NAS P Panell acknowledged
+                   k   l d d the
+                              th
+    differing spending but similar
+    consumption needs of owners
+    and renters
+
+   “An alternative [to a
+    consumption-based measure]
+    would be to develop p separate
+                            p
+    thresholds for owners with low or
+    no housing costs and other
+    owners and renters (Citro and
+    Michael 1995,, p.
+                   p 345).)
+
+   ITWG guideline
+
+   Results
+    R     lt for
+             f CE and
+                    d SPM
+    estimation sample using FCSU
+    distribution
+ITWG Accounting for Housing
+     Needs in the SPM
+ Within the 30th to 36th percentile of FCSU adult
+  equivalent spending
+ One approach, among several, to start
+ Threshold equation:
+
+
+ SPM i  ( FCSU aeqall  ( S  U ) aeqall  ( S  U ) aeqi ) *1.2 * 3 0.7
+
+      i housing groups:
+        • Owners with mortgages
+        • Owners without mortgages
+        • Renters
+      all is the full reference sample
+  Housing (Shelter+Utilities):
+2008 SPM Thresholds 2A+2C
+
+      Owners with
+                                  $25,426
+       mortgages
+
+
+
+
+   Owners without
+                       $20,068
+     mortgages
+
+
+
+
+          Renters                $24,740
+
+
+
+
+                                            22
+        Housing (Shelter+Utilities):
+        2008 Thresholds 2A+2C
+
+                                                                                        $27,247
+              Owners with
+                                                                                    $25,522
+               mortgages
+                                                                                    $25,426
+                                                                                    $  ,
+
+
+
+                                                                         $21,939
+           Owners without
+                                                                      $20,426
+             mortgages
+                t
+                                                                     $20,068
+
+
+
+                                                                                      $26,261
+
+                   Renters                                                         $24,880
+
+                                                                                $24,740
+
+
+
+                  SPM (Dec. 2010)      SPM (Nov. 2010)     NAS (Nov. 2010)
+
+NAS-2-M : 3yrs with mort. prin. and SNAP, (78% to 83%) median, CUs with 2A+2C, 2-para.          23
+ Housing % of FCSU:
+2008 Thresholds 2A+2C
+                                                                    44.0%
+                  All
+
+
+      Owners with                                                            50.8%
+       mortgages                                                            50.2%
+                                                                            50.3%
+
+
+  Owners without                                                  42.9%
+    mortgages                                                   41.9%
+                                                                41.5%
+
+
+                                                                            49.6%
+          Renters                                                           49.3%
+                                                                            49.4%
+
+
+                    0.0%     10.0%        20.0%   30.0%     40.0%      50.0%         60.0%
+
+SPM (Dec .2010)         SPM (Nov. 2010)       NAS (Nov. 2010)       NAS published
+
+                                                                                         24
+             Summary of Findings
+ Subsidies
+    Aggregates: CE estimates for school lunches, WIC, and rental
+     subsidies, based on eligibility guidelines, over‐estimated
+     compared to CPS, but and similar or under‐estimated compared
+     to administrative data
+    Participation rates: CE estimates for school lunches, WIC, and real
+     subsidies over‐estimated compared to CPS
+    NOTE: participation for school lunches and WIC reflects eligibility,
+     not take‐up
+         take up but CPS rates based on self‐reports,
+                                           self reports not actual
+
+ Accounting for housing impacts threshold levels
+    Renters about the same as when not accounting for shelter
+    Owners without mortgages lower
+    Owners with mortgages higher
+
+ 49% vs. 44% used by NAS Panel and previous researchers
+    Challenges in Producing SPM
+       Th esholds Resea
+       Thresholds:  Research
+                          ch
+   Threshold estimation
+      Price adjustments over data period
+      Multiplier
+      Equivalence scale
+   Imputation of in-kind benefits
+      Proxies in time period of other FCSU
+      Some might argue –add to thresholds in threshold year only -- but
+       distributional importance and inter-correlation of spending and needs
+   Methods to account for housing spending needs across housing
+    status
+      ITWG method
+      Betson method
+      Consumption values- rental equivalence and rents
+ Calculation of standard errors
+ Understanding and examining impact of choices
+                                                                               26
+    Challenges in Producing SPM
+      Th esholds P
+      Thresholds:  Production
+                     od ction
+   Official production depends on passage of President’s FY
+    2011 Budget
+      Production of thresholds in Division of Consumer Expenditure Surveys
+      Develop a production system to produce thresholds
+      Add
+        dd questions to the
+                         h 2012 Interview CAPI instrument
+      Continue on-going research to improve the thresholds
+      Release to Census Bureau
+
+   No passage
+      Research thresholds produced in Division of Price and Index Number
+       Research
+      Continue joint research with colleagues from Census Bureau and other
+       agencies and academic institutions
+      http://www.bls.gov/pir/spmhome.htm
+
+
+
+                                                                              27
+Contact Information
+
+           Thesia I. Garner
+  Division of Price and Index Number Research
+            Bureau of Labor Statistics
+2 Massachusetts Ave NE, Washington, DC 20212
+              Phone: ((202)) 691-6576
+         Email: Garner.thesia@BLs.gov
+                               Blue: CUs with Children
+
+                                Green: CUs with 2 Children
+
+                                    Purple: CUs with 2 Adults+2Children
+
+
+Red: All CUs
+
+
+
+
+     $20,724: “33rd” FCSU
+     For CUs with 2 Children
+     % of Elderly in FCSU
+   Estimation Range Sample
+                            % of CUs with Elderly Reference
+                             Person: CE Weighted Sample
+                                   2004Q2-2009Q1
+ Concern that
+  needs of elderlyy   50%
+                      45%
+  overly              40%
+
+  influencing         35%
+
+  owner without       30%
+                      25%
+  mortgage            20%
+
+  thresholds          15%
+                      10%
+                      5%
+                      0%
+                             Other       Own with       Own          Rent
+                                         mortgage      without
+                                                      mortgage
+
+                             U.S.    CUs with 2C    2C 30-36 FCSU Percentile
+            S b idi : SNAP in CE
+            Subsidies
+   Food Stamps/SNAP
+      Use CE reported participation and values
+      Collected in 2nd and 5th interviews and carried over
+
+During the last 12 months, did you or any member of your household receive
+   any-
+
+Food stamps or food stamp money on an EBT card?
+Yes
+No
+
+What was the value of all food stamps
+                                   p or food stamp
+                                                 p moneyy received on an EBT
+  card? [enter value] ______________
+
+Do not know the exact amount
+Co ld you
+Could  o tell me which
+                  hich range
+                        ange on CARD C best reflects
+                                               eflects the total value
+                                                                  al e of all
+   food stamps or food stamp money on an EBT card received in the last 12
+   months? (categories of values are provided)                                  31
+    S h lL
+    School Lunches:
+               h    Li
+                    Limited
+                       it d iin CE
+   National School Lunch Program (free and reduced price)
+      Receipt imputed using USDA program eligibility (SNAP , cash welfare), “net” income
+       eligibility, Federal poverty guidelines, number of children in 4‐18 age group
+      For reduced only: used CE data on school meals purchased (NEW from earlier SPM work)
+      USDA reported averages per meal including commodity program for 48 states (<60 %
+       f
+       free or reduced)
+                   d d) applied
+                              li d tto 167 d
+                                           days ((same as Sh
+                                                          Shortt 2011)
+
+Since the first of the reference month, not including the current month, have
+    you or any members of your household purchased any meals at school for
+    preschool
+          h l through
+                th     h high
+                         hi h school
+                                h l age children?
+                                          hild ?
+Yes
+No
+What are the names of all household members who purchased meals at school?
+* Enter line numbers for all that apply. [enter value] _____________
+Since the first of the reference month, not including the current month, what
+    has been the usual WEEKLY expense for the meals for the household
+    membe s who
+    members       ho p
+                     purchased
+                        chased meals at school? [enter
+                                                 [ente value]
+                                                         al e] _____________
+How many weeks did the household member(s) purchase meals? [enter value]
+    _____________                                                                             32
+       WIC S
+           Subsidies:
+             b idi    N
+                      No D
+                         Data
+                           t
+ Special Supplemental Nutrition Program for
+  Women, Infants, and Children (WIC)
+
+   Receipt imputed using USDA program eligibility
+    (SNAP , Medicaid), “net SNAP” income eligibility,
+    Federal poverty guidelines,
+                    guidelines number of children in 0
+    up to 5 age group, and new mothers
+
+   USDA reported national monthly per person
+    averages for 12 months
+
+
+                                                         33
+    R t l Subsidies:
+    Rental S b idi   Limited
+                     Li it d in
+                             i CE
+   Rental Subsidies
+      Use CE reported rental assistance or living in public housing
+      Use CE reported rent paid
+      Impute subsidy value as annualized (HUD Fair Market Rents by tract and number of
+       bedrooms ) minus (CE reported rent paid)
+
+
+* Ask if not apparent.
+Is this house in a public housing project, that is, is it owned by a local housing
+    authority
+    au   o y or
+              o other
+                 o e local
+                        oca public
+                            pub c age
+                                   agency?
+                                        cy
+Yes
+No
+
+
+Are your housing costs lower because the Federal, State, or local government is
+    paying part of the cost?
+Yes
+No
+
+                                                                                          34
+           Impact of Subsidies:
+  2008 Thresholds 2A+2C Not Accounting
+            for Housing Status
+
+
+
+
+                                                                        35
+                                                th
+SPM: CUs with 2 children, 5 years of data, 30-36 percentile range of FCSU
+

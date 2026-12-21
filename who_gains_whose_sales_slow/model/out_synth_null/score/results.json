@@ -1,0 +1,713 @@
+{
+ "n_predicted": 708,
+ "n_scored": 649,
+ "n_pred_quarters": 17,
+ "n_scored_quarters": 17,
+ "n_scored_issuers": 70,
+ "n_scored_categories": 10,
+ "label_status_counts": {
+  "scored": 649,
+  "missing": 21,
+  "noncomparable": 19,
+  "late": 10,
+  "exited": 9
+ },
+ "n_missing_model_prediction": 0,
+ "primary": -0.02789482425861303,
+ "MAE_ref": 5.541974512272724,
+ "MAE_B": 4.599193593895087,
+ "MAE_C": 4.627088418153701,
+ "pct_reduction_B_to_C": -0.6065155486309702,
+ "share_quarters_positive": 0.35294117647058826,
+ "quarter_means_d": {
+  "2014Q1": 0.07598769582068189,
+  "2014Q2": 0.014874014973222207,
+  "2014Q3": -0.43914125464739123,
+  "2014Q4": -0.0765875627126449,
+  "2015Q1": -0.004157971257490526,
+  "2015Q2": 0.06277911434689754,
+  "2015Q3": -0.26567816609618605,
+  "2015Q4": 0.24975952909621552,
+  "2016Q1": -0.00960444381791406,
+  "2016Q2": -0.05061631320297481,
+  "2016Q3": -0.0036438476747804277,
+  "2016Q4": 0.003250630322688861,
+  "2017Q1": -0.02044224333483156,
+  "2017Q2": -0.0009949667580603928,
+  "2017Q3": -0.00016497639082928994,
+  "2017Q4": -0.009995060703915901,
+  "2018Q1": 0.00016380964089171093
+ },
+ "dxh_refits_with_coef": 17,
+ "dxh_positive_refits": 4,
+ "dxh_negative_refits": 13,
+ "dxh_by_refit": [
+  {
+   "refit": "2014-01-01",
+   "n_train": 89,
+   "DxH_coef_std": -2.0809890708822514,
+   "DxH_coef_orig": -14.945300377656071,
+   "R2_DxH_on_B": 0.9876413801784594
+  },
+  {
+   "refit": "2014-04-01",
+   "n_train": 137,
+   "DxH_coef_std": 0.0758783453004993,
+   "DxH_coef_orig": 0.642928037946562,
+   "R2_DxH_on_B": 0.9794950646237224
+  },
+  {
+   "refit": "2014-07-01",
+   "n_train": 169,
+   "DxH_coef_std": -0.5431689195374694,
+   "DxH_coef_orig": -4.749304423517554,
+   "R2_DxH_on_B": 0.9797926500263872
+  },
+  {
+   "refit": "2014-10-01",
+   "n_train": 191,
+   "DxH_coef_std": 1.1352390529790406,
+   "DxH_coef_orig": 9.610226373984464,
+   "R2_DxH_on_B": 0.9502696968236124
+  },
+  {
+   "refit": "2015-01-01",
+   "n_train": 236,
+   "DxH_coef_std": 0.1103506026147758,
+   "DxH_coef_orig": 0.8401859507861743,
+   "R2_DxH_on_B": 0.9513944083302472
+  },
+  {
+   "refit": "2015-04-01",
+   "n_train": 275,
+   "DxH_coef_std": -0.2394730643519443,
+   "DxH_coef_orig": -1.8216965619280812,
+   "R2_DxH_on_B": 0.953545310733306
+  },
+  {
+   "refit": "2015-07-01",
+   "n_train": 322,
+   "DxH_coef_std": -0.6341962986679611,
+   "DxH_coef_orig": -5.147251906420436,
+   "R2_DxH_on_B": 0.941144920633414
+  },
+  {
+   "refit": "2015-10-01",
+   "n_train": 357,
+   "DxH_coef_std": -0.7621579572053813,
+   "DxH_coef_orig": -6.466735556100935,
+   "R2_DxH_on_B": 0.8726862698549992
+  },
+  {
+   "refit": "2016-01-01",
+   "n_train": 399,
+   "DxH_coef_std": -0.4186033516840493,
+   "DxH_coef_orig": -3.703111075392507,
+   "R2_DxH_on_B": 0.8373982344442399
+  },
+  {
+   "refit": "2016-04-01",
+   "n_train": 442,
+   "DxH_coef_std": -0.3731102592970292,
+   "DxH_coef_orig": -3.423917955507027,
+   "R2_DxH_on_B": 0.8243053076604836
+  },
+  {
+   "refit": "2016-07-01",
+   "n_train": 481,
+   "DxH_coef_std": -0.0914825124685498,
+   "DxH_coef_orig": -0.7923441493464768,
+   "R2_DxH_on_B": 0.8350361760292649
+  },
+  {
+   "refit": "2016-10-01",
+   "n_train": 520,
+   "DxH_coef_std": -0.0392779624634388,
+   "DxH_coef_orig": -0.2665907189086949,
+   "R2_DxH_on_B": 0.8822727972684092
+  },
+  {
+   "refit": "2017-01-01",
+   "n_train": 568,
+   "DxH_coef_std": 0.1302823635300658,
+   "DxH_coef_orig": 0.8195513586739371,
+   "R2_DxH_on_B": 0.8895218176024445
+  },
+  {
+   "refit": "2017-04-01",
+   "n_train": 602,
+   "DxH_coef_std": -0.0667192751707659,
+   "DxH_coef_orig": -0.4036211178129734,
+   "R2_DxH_on_B": 0.8935176998915962
+  },
+  {
+   "refit": "2017-07-01",
+   "n_train": 640,
+   "DxH_coef_std": -0.021181419878119,
+   "DxH_coef_orig": -0.1248871407123049,
+   "R2_DxH_on_B": 0.8939036501373863
+  },
+  {
+   "refit": "2017-10-01",
+   "n_train": 691,
+   "DxH_coef_std": -0.0517096308150944,
+   "DxH_coef_orig": -0.305053914373014,
+   "R2_DxH_on_B": 0.8883041641466688
+  },
+  {
+   "refit": "2018-01-01",
+   "n_train": 724,
+   "DxH_coef_std": -0.007708835803738,
+   "DxH_coef_orig": -0.0454825018198909,
+   "R2_DxH_on_B": 0.8828539953686574
+  }
+ ],
+ "bootstrap": {
+  "draws": 10000,
+  "block_length": 4,
+  "seed": 20261221,
+  "quarter_index_length": 17,
+  "possible_block_starts": 14,
+  "blocks_per_draw": 5,
+  "full_blocks_per_draw": 4,
+  "partial_block_length": 1,
+  "draws_all_empty": 0,
+  "p2_5": -0.08461164593898181,
+  "p97_5": 0.01263422330939613,
+  "nonempty_quarters_in_index": 17
+ },
+ "leave_one_year_out": {
+  "2014": -0.003795761986945338,
+  "2015": -0.03976265526814292,
+  "2016": -0.03181523369411085,
+  "2017": -0.03404728963144495,
+  "2018": -0.029648488877332072
+ },
+ "leave_one_category_out": {
+  "Apparel and services": -0.012189201388260058,
+  "Audio and visual equipment and services": -0.021287520822790364,
+  "Food at home": -0.026462304939740906,
+  "Food away from home": -0.07119818304974707,
+  "Gasoline and motor oil": -0.028063606884345196,
+  "Household furnishings and equipment": -0.027334414819809968,
+  "Personal care products and services": -0.02779020380596029,
+  "Pets, toys, hobbies, and playground equipment": -0.029552047650802542,
+  "Telephone services": -0.02664651843942054,
+  "Vehicle purchases (net outlay)": -0.024628592908522234
+ },
+ "equal_category": -0.05328309325148211,
+ "largest_contributors": [
+  {
+   "cik": 1023128,
+   "name": "LITHIA MOTORS INC",
+   "category": "Vehicle purchases (net outlay)",
+   "contribution": -0.005862601267041559
+  },
+  {
+   "cik": 1001082,
+   "name": "DISH NETWORK CORP",
+   "category": "Audio and visual equipment and services",
+   "contribution": -0.005727120476035928
+  },
+  {
+   "cik": 1144980,
+   "name": "ASBURY AUTOMOTIVE GROUP INC",
+   "category": "Vehicle purchases (net outlay)",
+   "contribution": -0.005086945776637913
+  },
+  {
+   "cik": 1318484,
+   "name": "CITI TRENDS INC",
+   "category": "Apparel and services",
+   "contribution": -0.004179427377648043
+  },
+  {
+   "cik": 1211351,
+   "name": "NEW YORK & COMPANY, INC.",
+   "category": "Apparel and services",
+   "contribution": -0.0032154247470605945
+  },
+  {
+   "cik": 868611,
+   "name": "SONIC CORP",
+   "category": "Food away from home",
+   "contribution": 0.0021886198281522206
+  },
+  {
+   "cik": 1495479,
+   "name": "BRAVO BRIO RESTAURANT GROUP, INC.",
+   "category": "Food away from home",
+   "contribution": 0.002195246431871771
+  },
+  {
+   "cik": 1316898,
+   "name": "JAMBA, INC.",
+   "category": "Food away from home",
+   "contribution": 0.0022894067955872397
+  },
+  {
+   "cik": 1534992,
+   "name": "FIESTA RESTAURANT GROUP, INC.",
+   "category": "Food away from home",
+   "contribution": 0.003198680833521692
+  },
+  {
+   "cik": 1043509,
+   "name": "SONIC AUTOMOTIVE INC",
+   "category": "Vehicle purchases (net outlay)",
+   "contribution": 0.004470335226790714
+  }
+ ],
+ "contribution_by_category": {
+  "Apparel and services": -0.02030595548212614,
+  "Audio and visual equipment and services": -0.007520155525740934,
+  "Food at home": -0.0018042576311110064,
+  "Food away from home": 0.008738054915868158,
+  "Gasoline and motor oil": -0.0004491350041331992,
+  "Household furnishings and equipment": -0.0006773116659113637,
+  "Personal care products and services": -0.00035472113338777734,
+  "Pets, toys, hobbies, and playground equipment": 0.0012468342893038108,
+  "Telephone services": -0.0016665477148522833,
+  "Vehicle purchases (net outlay)": -0.005101629306522287
+ },
+ "slope_eB_on_H_by_quarter": [
+  {
+   "quarter": "2014Q1",
+   "n_issuers": 22,
+   "distinct_H": 7,
+   "slope_eB_on_H": 68.44730680690019,
+   "mean_D": 4.198762818181819
+  },
+  {
+   "quarter": "2014Q2",
+   "n_issuers": 27,
+   "distinct_H": 8,
+   "slope_eB_on_H": 167.01883658857795,
+   "mean_D": 2.6488013888888893
+  },
+  {
+   "quarter": "2014Q3",
+   "n_issuers": 46,
+   "distinct_H": 10,
+   "slope_eB_on_H": 155.9388696269073,
+   "mean_D": -6.722387760869565
+  },
+  {
+   "quarter": "2014Q4",
+   "n_issuers": 47,
+   "distinct_H": 8,
+   "slope_eB_on_H": 9.445495785765354,
+   "mean_D": -1.7238253191489366
+  },
+  {
+   "quarter": "2015Q1",
+   "n_issuers": 30,
+   "distinct_H": 8,
+   "slope_eB_on_H": 12.779116273126325,
+   "mean_D": 1.1414763999999997
+  },
+  {
+   "quarter": "2015Q2",
+   "n_issuers": 39,
+   "distinct_H": 9,
+   "slope_eB_on_H": 86.97485797374574,
+   "mean_D": 1.860082576923077
+  },
+  {
+   "quarter": "2015Q3",
+   "n_issuers": 43,
+   "distinct_H": 7,
+   "slope_eB_on_H": -29.54406653390336,
+   "mean_D": 1.3689898837209304
+  },
+  {
+   "quarter": "2015Q4",
+   "n_issuers": 41,
+   "distinct_H": 9,
+   "slope_eB_on_H": 27.36654828958371,
+   "mean_D": -3.539364402439024
+  },
+  {
+   "quarter": "2016Q1",
+   "n_issuers": 35,
+   "distinct_H": 9,
+   "slope_eB_on_H": 49.04289875145301,
+   "mean_D": -8.83233657142857
+  },
+  {
+   "quarter": "2016Q2",
+   "n_issuers": 40,
+   "distinct_H": 8,
+   "slope_eB_on_H": 16.762186777441332,
+   "mean_D": -14.87371565
+  },
+  {
+   "quarter": "2016Q3",
+   "n_issuers": 41,
+   "distinct_H": 8,
+   "slope_eB_on_H": -0.8356584935926449,
+   "mean_D": -10.874332585365853
+  },
+  {
+   "quarter": "2016Q4",
+   "n_issuers": 45,
+   "distinct_H": 8,
+   "slope_eB_on_H": -25.607900727298194,
+   "mean_D": -10.003721622222221
+  },
+  {
+   "quarter": "2017Q1",
+   "n_issuers": 31,
+   "distinct_H": 8,
+   "slope_eB_on_H": -63.50526702983516,
+   "mean_D": -6.9753260645161275
+  },
+  {
+   "quarter": "2017Q2",
+   "n_issuers": 38,
+   "distinct_H": 9,
+   "slope_eB_on_H": -4.053396041081293,
+   "mean_D": -4.131865276315789
+  },
+  {
+   "quarter": "2017Q3",
+   "n_issuers": 41,
+   "distinct_H": 6,
+   "slope_eB_on_H": 18.03656179532027,
+   "mean_D": -8.097921268292682
+  },
+  {
+   "quarter": "2017Q4",
+   "n_issuers": 40,
+   "distinct_H": 8,
+   "slope_eB_on_H": 44.595022777982564,
+   "mean_D": 3.7683919500000003
+  },
+  {
+   "quarter": "2018Q1",
+   "n_issuers": 24,
+   "distinct_H": 8,
+   "slope_eB_on_H": 56.565050618986014,
+   "mean_D": 1.6899240833333333
+  }
+ ],
+ "corr_slope_with_meanD": 0.3357084622764206,
+ "margin_story": {
+  "n_rows": 69,
+  "contribution_to_primary": -0.005489024022041119
+ },
+ "missing_label_rates": {
+  "category": [
+   {
+    "category": "Apparel and services",
+    "n_predicted": 163,
+    "not_scored_rate": 0.05521472392638037,
+    "exited": 0.012269938650306749,
+    "late": 0.006134969325153374,
+    "missing": 0.018404907975460124,
+    "noncomparable": 0.018404907975460124,
+    "scored": 0.9447852760736196
+   },
+   {
+    "category": "Audio and visual equipment and services",
+    "n_predicted": 34,
+    "not_scored_rate": 0.08823529411764706,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.029411764705882353,
+    "noncomparable": 0.058823529411764705,
+    "scored": 0.9117647058823529
+   },
+   {
+    "category": "Food at home",
+    "n_predicted": 14,
+    "not_scored_rate": 0.0,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.0,
+    "scored": 1.0
+   },
+   {
+    "category": "Food away from home",
+    "n_predicted": 356,
+    "not_scored_rate": 0.09269662921348315,
+    "exited": 0.014044943820224719,
+    "late": 0.02247191011235955,
+    "missing": 0.028089887640449437,
+    "noncomparable": 0.028089887640449437,
+    "scored": 0.9073033707865169
+   },
+   {
+    "category": "Gasoline and motor oil",
+    "n_predicted": 17,
+    "not_scored_rate": 0.17647058823529413,
+    "exited": 0.058823529411764705,
+    "late": 0.058823529411764705,
+    "missing": 0.058823529411764705,
+    "noncomparable": 0.0,
+    "scored": 0.8235294117647058
+   },
+   {
+    "category": "Household furnishings and equipment",
+    "n_predicted": 21,
+    "not_scored_rate": 0.09523809523809523,
+    "exited": 0.047619047619047616,
+    "late": 0.0,
+    "missing": 0.047619047619047616,
+    "noncomparable": 0.0,
+    "scored": 0.9047619047619048
+   },
+   {
+    "category": "Personal care products and services",
+    "n_predicted": 14,
+    "not_scored_rate": 0.14285714285714285,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.14285714285714285,
+    "noncomparable": 0.0,
+    "scored": 0.8571428571428571
+   },
+   {
+    "category": "Pets, toys, hobbies, and playground equipment",
+    "n_predicted": 17,
+    "not_scored_rate": 0.11764705882352941,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.11764705882352941,
+    "scored": 0.8823529411764706
+   },
+   {
+    "category": "Telephone services",
+    "n_predicted": 4,
+    "not_scored_rate": 0.0,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.0,
+    "scored": 1.0
+   },
+   {
+    "category": "Vehicle purchases (net outlay)",
+    "n_predicted": 68,
+    "not_scored_rate": 0.07352941176470588,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.04411764705882353,
+    "noncomparable": 0.029411764705882353,
+    "scored": 0.9264705882352942
+   }
+  ],
+  "quarter": [
+   {
+    "quarter": "2014Q1",
+    "n_predicted": 28,
+    "not_scored_rate": 0.21428571428571427,
+    "exited": 0.03571428571428571,
+    "late": 0.03571428571428571,
+    "missing": 0.03571428571428571,
+    "noncomparable": 0.10714285714285714,
+    "scored": 0.7857142857142857
+   },
+   {
+    "quarter": "2014Q2",
+    "n_predicted": 30,
+    "not_scored_rate": 0.06666666666666667,
+    "exited": 0.06666666666666667,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.0,
+    "scored": 0.9333333333333333
+   },
+   {
+    "quarter": "2014Q3",
+    "n_predicted": 51,
+    "not_scored_rate": 0.09803921568627451,
+    "exited": 0.0196078431372549,
+    "late": 0.0392156862745098,
+    "missing": 0.0392156862745098,
+    "noncomparable": 0.0,
+    "scored": 0.9019607843137255
+   },
+   {
+    "quarter": "2014Q4",
+    "n_predicted": 53,
+    "not_scored_rate": 0.09433962264150944,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.05660377358490566,
+    "noncomparable": 0.03773584905660377,
+    "scored": 0.9056603773584906
+   },
+   {
+    "quarter": "2015Q1",
+    "n_predicted": 32,
+    "not_scored_rate": 0.0625,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.0625,
+    "scored": 0.9375
+   },
+   {
+    "quarter": "2015Q2",
+    "n_predicted": 51,
+    "not_scored_rate": 0.058823529411764705,
+    "exited": 0.0196078431372549,
+    "late": 0.0196078431372549,
+    "missing": 0.0196078431372549,
+    "noncomparable": 0.0,
+    "scored": 0.9411764705882353
+   },
+   {
+    "quarter": "2015Q3",
+    "n_predicted": 45,
+    "not_scored_rate": 0.044444444444444446,
+    "exited": 0.0,
+    "late": 0.022222222222222223,
+    "missing": 0.022222222222222223,
+    "noncomparable": 0.0,
+    "scored": 0.9555555555555556
+   },
+   {
+    "quarter": "2015Q4",
+    "n_predicted": 46,
+    "not_scored_rate": 0.08695652173913043,
+    "exited": 0.021739130434782608,
+    "late": 0.0,
+    "missing": 0.021739130434782608,
+    "noncomparable": 0.043478260869565216,
+    "scored": 0.9130434782608695
+   },
+   {
+    "quarter": "2016Q1",
+    "n_predicted": 37,
+    "not_scored_rate": 0.05405405405405406,
+    "exited": 0.02702702702702703,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.02702702702702703,
+    "scored": 0.9459459459459459
+   },
+   {
+    "quarter": "2016Q2",
+    "n_predicted": 47,
+    "not_scored_rate": 0.0425531914893617,
+    "exited": 0.02127659574468085,
+    "late": 0.02127659574468085,
+    "missing": 0.0,
+    "noncomparable": 0.0,
+    "scored": 0.9574468085106383
+   },
+   {
+    "quarter": "2016Q3",
+    "n_predicted": 46,
+    "not_scored_rate": 0.10869565217391304,
+    "exited": 0.021739130434782608,
+    "late": 0.0,
+    "missing": 0.06521739130434782,
+    "noncomparable": 0.021739130434782608,
+    "scored": 0.8913043478260869
+   },
+   {
+    "quarter": "2016Q4",
+    "n_predicted": 48,
+    "not_scored_rate": 0.0625,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.0,
+    "noncomparable": 0.0625,
+    "scored": 0.9375
+   },
+   {
+    "quarter": "2017Q1",
+    "n_predicted": 34,
+    "not_scored_rate": 0.08823529411764706,
+    "exited": 0.0,
+    "late": 0.029411764705882353,
+    "missing": 0.029411764705882353,
+    "noncomparable": 0.029411764705882353,
+    "scored": 0.9117647058823529
+   },
+   {
+    "quarter": "2017Q2",
+    "n_predicted": 44,
+    "not_scored_rate": 0.09090909090909091,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.09090909090909091,
+    "noncomparable": 0.0,
+    "scored": 0.9090909090909091
+   },
+   {
+    "quarter": "2017Q3",
+    "n_predicted": 44,
+    "not_scored_rate": 0.06818181818181818,
+    "exited": 0.0,
+    "late": 0.022727272727272728,
+    "missing": 0.022727272727272728,
+    "noncomparable": 0.022727272727272728,
+    "scored": 0.9318181818181818
+   },
+   {
+    "quarter": "2017Q4",
+    "n_predicted": 45,
+    "not_scored_rate": 0.1111111111111111,
+    "exited": 0.0,
+    "late": 0.0,
+    "missing": 0.044444444444444446,
+    "noncomparable": 0.06666666666666667,
+    "scored": 0.8888888888888888
+   },
+   {
+    "quarter": "2018Q1",
+    "n_predicted": 27,
+    "not_scored_rate": 0.1111111111111111,
+    "exited": 0.0,
+    "late": 0.07407407407407407,
+    "missing": 0.037037037037037035,
+    "noncomparable": 0.0,
+    "scored": 0.8888888888888888
+   }
+  ],
+  "H_tercile": [
+   {
+    "H_tercile": "high",
+    "n_predicted": 83,
+    "not_scored_rate": 0.0963855421686747,
+    "exited": 0.012048192771084338,
+    "late": 0.012048192771084338,
+    "missing": 0.04819277108433735,
+    "noncomparable": 0.024096385542168676,
+    "scored": 0.9036144578313253
+   },
+   {
+    "H_tercile": "low",
+    "n_predicted": 445,
+    "not_scored_rate": 0.0898876404494382,
+    "exited": 0.01348314606741573,
+    "late": 0.017977528089887642,
+    "missing": 0.03146067415730337,
+    "noncomparable": 0.02696629213483146,
+    "scored": 0.9101123595505618
+   },
+   {
+    "H_tercile": "mid",
+    "n_predicted": 180,
+    "not_scored_rate": 0.06111111111111111,
+    "exited": 0.011111111111111112,
+    "late": 0.005555555555555556,
+    "missing": 0.016666666666666666,
+    "noncomparable": 0.027777777777777776,
+    "scored": 0.9388888888888889
+   }
+  ],
+  "H_tercile_cutpoints": [
+   -0.018,
+   0.014
+  ]
+ },
+ "decision": "No support",
+ "decision_detail": "primary -0.02789; D x H positive in 4 of 17 refits"
+}

@@ -1,0 +1,25 @@
+{
+ "recon_results_sha256": "e0efecd141b09edeba3815dbdcbcd5bb895deb1fa8fbfc115e4f476e0a45c9b6",
+ "developer_results_sha256": "ae9d3f4d9192bc20d725308797441afe2f28092e45a40a9091cf7f5263e87927",
+ "tolerance": 1e-09,
+ "quantities_compared": 102,
+ "disagreements": [],
+ "max_abs_diff": 2.504663143554353e-13,
+ "decision_referee": "No support",
+ "decision_developer": "No support",
+ "decision_same": true,
+ "row_level": {
+  "rows_only_referee": 0,
+  "rows_only_developer": 0,
+  "max_abs_Y_diff": 4.994404889657744e-11,
+  "max_abs_d_diff": 5.000000413701855e-12,
+  "note": "developer rows.csv stores 12 significant digits"
+ },
+ "supplementary_own_values": {
+  "equal_category_issuer_means_first": -0.04063057337685424,
+  "equal_category_row_means": -0.044147082865513956,
+  "margin_story_rows": 92,
+  "margin_story_contribution": -0.008981236905058358,
+  "corr_slope_with_meanD": 0.24218485315258273
+ }
+}

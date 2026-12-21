@@ -1,0 +1,13 @@
+start Mon Dec 21 06:43:52 UTC 2026
+spec_A1 done: autozone,publix,kroger,weis,ingles
+A1-A3 specs: grocers done (Safeway,Stater,HT,Tops,Arden,NatGroc,Fairway,WFM,Sprouts,FreshMkt,iFresh)
+A4 darden done; remaining A: bloomin,fogo,wendys,ark,drh,crumbs,osi,group1,directv,leap,vonage
+Group A specs complete (A1-A7); next Group B
+A-group all done. B started: examples Kohl's done mentally (accept FY2012,FY2013 b=0.82 via Home 18%; FY2014-17 no mix table -> stay reject). Using code/spec_B*.py
+B3 (WSM,Ross,Macys,Hibbett,Burlington x2,Gordmans,Belk,TrinityPl,Francescas,Zale,Monro) done; next Michaels,Nordstrom, then remaining B issuers (see build.py missing list)
+B4 batch1-2 done (Chicos,Express,Ann,DSW,Neiman,PacSun etc.). remaining see build
+B5: Zumiez,Wayfair done
+B6-B8 done (JCrew,RH,BBBY,Netflix,AMC,TSI,LifeTime,LCA...). remaining: Genesco,Regis,LandsEnd,DXL,PetSmart,Tailored,DestMat,Perfumania,Nutrisystem,BBW,Zipcar,Aero,Chegg,Ascena
+ALL in-scope rows specified (spec_A1-7,B1-B10). next: full CSV, quote verify, audit seed 20261221, REPORT.md, handback
+audit done (seed 20261221; 15+15 first-pass accepts sampled from list sorted by cik,adsh): 8 value errors + 1 minor, 1 decision-uncertain (Flanigans). REPORT.md next
+REPORT.md written. handback next

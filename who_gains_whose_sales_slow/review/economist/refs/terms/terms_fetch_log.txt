@@ -1,0 +1,3 @@
+2026-12-21T06:55:11Z 200 https://www.crossref.org/documentation/retrieve-metadata/rest-api/ 3095170a245f182c61720e2c9581b2d9f858a7f06052ed5d71490e17eff7dae8 67761
+2026-12-21T06:55:13Z 404 https://api.crossref.org/robots.txt e61a074ca2e4f9d188e05a2fbb207940a17a1a2edf18445b02f985e8f7e1bde1 105
+2026-12-21T06:55:16Z 200 https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/ b7cd3a65c3e2c8e731efb53b12c53d55e1f300553afc1c4fe3b1099d30747ecc 73372

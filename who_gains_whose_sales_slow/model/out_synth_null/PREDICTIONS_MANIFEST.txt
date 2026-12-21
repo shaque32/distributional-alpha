@@ -1,0 +1,24 @@
+# PREDICTIONS_MANIFEST (written by predict.py before any scoring code reads evaluation labels)
+# created_utc 2026-12-21T06:49:42Z
+# frame /home/user/wgs/model/out/frame.csv sha256 31e23f736fec4b4393f10c7bc81a9280070a42b940e6967cb691fd070534b367
+# labels /home/user/wgs/model/out_synth_null/labels_synth.csv sha256 de45cda15f1b65393daaf6d14027c009439f4db5a1d42b4065e5699f8e66fc1e (training labels only, guard: label_filed < refit)
+# code common.py sha256 6cc6d712d0e29dd2801333bd66f75bf2c03a1dfbfaffd170d674648d6aa9ac23
+# code join.py sha256 5111128d84d1bae5e816588e5a3ddb52c2871229909623a80e1b89fa9fcf7c9e
+# code predict.py sha256 17cd61121655adc68899a8a2830b19be43afc88778e56f1623f367856a91a87f
+2e37bbce1e8f816ff067fd13c4072cc1e2a8d586f76497e3724c17547f192742  predictions_batch_2014-01-01.csv  rows=28
+c1cbcc3ba88a950fb3423880cb2007d6bdced7e6b3fe9435756df76581bf7104  predictions_batch_2014-04-01.csv  rows=30
+0ddc00d4a63a76efacd7ecf2edd030a970bcac1c8dd6181a8223abf426556bcc  predictions_batch_2014-07-01.csv  rows=51
+6687a4f1c7823ca80695f6261d10ebc5a4da5ff1eac11a6cc1aca75ee16f76aa  predictions_batch_2014-10-01.csv  rows=53
+e6ac479102b414748340b1bf06823e4de238bc48fcf9bc49051b3afe978d34a6  predictions_batch_2015-01-01.csv  rows=32
+5a596ee9381e6bd75f0421cdcca4eed047d991b46e81791aba8471c8b764ec13  predictions_batch_2015-04-01.csv  rows=51
+bfa22a6ee71db1e53c1651eb9a6ca8349f61bfbca2adb307f3717f4ba95c37f9  predictions_batch_2015-07-01.csv  rows=45
+84033cbceb5cf9f72d7a16f2b822e075ac23184b9e5383192fae0b8894d2a683  predictions_batch_2015-10-01.csv  rows=46
+5d0c11ad34a7d13841faeb31abee84b0c6fe974fbbcc4d42a16ac55dae90589d  predictions_batch_2016-01-01.csv  rows=37
+b889079e286de38cd34f7b0fcbe83567e39f11be1233192670b160ba427397ee  predictions_batch_2016-04-01.csv  rows=47
+a689057f70cd92acb8fe9cfc2ee0b060c9417e282cfe82053a5a5ebe2e57f340  predictions_batch_2016-07-01.csv  rows=46
+3b19cf6da3809fb8edd1e3604e607ba8e9e1c3caf652728cc196071590fad8ab  predictions_batch_2016-10-01.csv  rows=48
+b74e2481d9f1ef0e494a8a3543129e47ea11fd92d56f317d9e60997049341f39  predictions_batch_2017-01-01.csv  rows=34
+82215179790ef039ae9c32c5bce5d59d71b0a8291102244ec508fe19a445ed54  predictions_batch_2017-04-01.csv  rows=44
+e36a6d6566fe3c10beaf3e9fc3aef16e6c25f68c2d7fbb0d04932a70f48c02d2  predictions_batch_2017-07-01.csv  rows=44
+d796589baff8a3a8bea4044f27fa313213d7788c23dc60612106902b55634582  predictions_batch_2017-10-01.csv  rows=45
+b17993da3e7c590027da44ee3ed98f5110088e972c1dbdf1647ccec62c380e0f  predictions_batch_2018-01-01.csv  rows=27
