@@ -1,0 +1,9 @@
+step,count
+periodic_filings_with_s_record,3000
+excluded:listing_unknown,372
+excluded:no_item_2.02_8k_in_window,959
+excluded:listing_exited,356
+excluded:listing_ambiguous,362
+excluded:domestic:foreign_business_address,24
+excluded:nonfinancial:sic_missing,1
+eligible_events,926

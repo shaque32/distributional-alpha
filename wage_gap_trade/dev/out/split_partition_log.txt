@@ -1,0 +1,35 @@
+calendar vs events/out/nyse_sessions_2003_2023.csv: True 5285 sessions identical
+split.json sha256 08f6a50c01e863c032d369bf275f96a6acf659b718edc56a58320cb4c23f40c9
+{
+ "eligible_sessions": 2520,
+ "dev": {
+  "vintages": [
+   "M2011",
+   "M2012",
+   "M2013",
+   "M2014",
+   "M2015",
+   "M2016",
+   "M2017"
+  ],
+  "first_session": "2012-03-27",
+  "last_session": "2019-03-28",
+  "sessions": 1762
+ },
+ "holdout": {
+  "vintages": [
+   "M2018",
+   "M2019",
+   "M2020"
+  ],
+  "first_session": "2019-03-29",
+  "last_eligible_session": "2022-03-30",
+  "sessions": 758,
+  "share_of_eligible": 0.300794,
+  "share_ok": true
+ }
+}
+window session counts differing from wage/vintage_windows.csv: [('M2020', 253, 252)]
+partitioned vintages: {'M2003': 293, 'M2004': 295, 'M2005': 295, 'M2006': 295, 'M2007': 295, 'M2008': 291, 'M2009': 291, 'M2010': 291, 'M2011': 291, 'M2012': 290, 'M2013': 290, 'M2014': 290, 'M2015': 290, 'M2016': 290, 'M2017': 230, 'M2018': 230, 'M2019': 230, 'M2020': 230, 'M2021': 230, 'M2022': 227}
+dev wage rows loaded: 4317 vintages ['M2003', 'M2004', 'M2005', 'M2006', 'M2007', 'M2008', 'M2009', 'M2010', 'M2011', 'M2012', 'M2013', 'M2014', 'M2015', 'M2016', 'M2017']
+refused (not opened): ['wage_M2018.csv', 'wage_M2019.csv', 'wage_M2020.csv', 'wage_M2021.csv', 'wage_M2022.csv']

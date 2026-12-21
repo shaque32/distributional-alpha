@@ -1,0 +1,16 @@
+window,exit_year,positions_K16_unlimited
+dev_full,2012,144
+dev_full,2013,208
+dev_full,2014,192
+dev_full,2015,208
+dev_full,2016,192
+dev_full,2017,208
+dev_full,2018,208
+dev_full,2019,48
+dev_after_warmup,2013,144
+dev_after_warmup,2014,208
+dev_after_warmup,2015,192
+dev_after_warmup,2016,208
+dev_after_warmup,2017,192
+dev_after_warmup,2018,208
+dev_after_warmup,2019,48

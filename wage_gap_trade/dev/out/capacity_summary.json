@@ -1,0 +1,49 @@
+{
+ "label": "METADATA BOUNDS on completed 20-session positions; NOT event counts",
+ "K": 16,
+ "dev_full": {
+  "window": "dev_full",
+  "first": "2012-03-27",
+  "last": "2019-03-28",
+  "sessions": 1762,
+  "max_positions_unlimited": 1408,
+  "max_positions_unlimited_settle": 1280,
+  "max_positions_one_per_session": 1394,
+  "max_positions_one_per_session_settle": 1280,
+  "max_positions_unlimited_K14_effective": 1232,
+  "max_positions_bunched_L20_off14_K14_effective": 392,
+  "slots_needed_for_1000_unlimited": 12,
+  "positions_at_that_K": 1056,
+  "usd_per_slot_at_that_K": 20.83
+ },
+ "dev_after_warmup": {
+  "window": "dev_after_warmup",
+  "first": "2013-04-01",
+  "last": "2019-03-28",
+  "sessions": 1510,
+  "max_positions_unlimited": 1200,
+  "max_positions_unlimited_settle": 1104,
+  "max_positions_one_per_session": 1194,
+  "max_positions_one_per_session_settle": 1100,
+  "max_positions_unlimited_K14_effective": 1050,
+  "max_positions_bunched_L20_off14_K14_effective": 336,
+  "slots_needed_for_1000_unlimited": 14,
+  "positions_at_that_K": 1050,
+  "usd_per_slot_at_that_K": 17.86
+ },
+ "eligible_full_incl_holdout_METADATA_ONLY": {
+  "window": "eligible_full_incl_holdout_METADATA_ONLY",
+  "first": "2012-03-27",
+  "last": "2022-03-30",
+  "sessions": 2520,
+  "max_positions_unlimited": 2000,
+  "max_positions_unlimited_settle": 1872,
+  "max_positions_one_per_session": 2000,
+  "max_positions_one_per_session_settle": 1858,
+  "max_positions_unlimited_K14_effective": 1750,
+  "max_positions_bunched_L20_off14_K14_effective": 448,
+  "slots_needed_for_1000_unlimited": 8,
+  "positions_at_that_K": 1000,
+  "usd_per_slot_at_that_K": 31.25
+ }
+}

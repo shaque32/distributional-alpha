@@ -1,0 +1,27 @@
+{
+ "batch_filings": 3000,
+ "filter_counts": {
+  "periodic_filings_with_s_record": 3000,
+  "excluded:listing_unknown": 372,
+  "excluded:no_item_2.02_8k_in_window": 959,
+  "excluded:listing_exited": 356,
+  "excluded:listing_ambiguous": 362,
+  "excluded:domestic:foreign_business_address": 24,
+  "excluded:nonfinancial:sic_missing": 1,
+  "eligible_events": 926
+ },
+ "time_of_day_first_availability": {
+  "after_1600": 539,
+  "before_0930": 326,
+  "intraday": 61
+ },
+ "periodic_filing_first": 63,
+ "entry_shift_sessions_proxy_minus_true": {
+  "median": 1,
+  "p10": 0,
+  "p90": 14,
+  "n": 926
+ },
+ "distinct_firms_eligible": 653,
+ "sic_codes_eligible": 213
+}

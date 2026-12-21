@@ -1,0 +1,270 @@
+{
+ "inputs": {
+  "D_cells": 3534,
+  "industries": 292,
+  "vintages": [
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020
+  ],
+  "median_mean_prse_pct": 1.0,
+  "p75_mean_prse_pct": 1.7,
+  "p90_mean_prse_pct": 2.8
+ },
+ "check_D": {
+  "sd_residual_after_industry_and_year": 0.028712609230431414
+ },
+ "check_G": {
+  "sd_G_after_vintage_means_all": 0.028032308507361756,
+  "sd_G_after_vintage_means_dev": 0.025351488318676396,
+  "sd_G_after_vintage_and_industry_means_all": 0.025708390703936244,
+  "sd_G_after_vintage_and_industry_means_dev": 0.02229778173264861
+ },
+ "variogram_D": {
+  "1": {
+   "n": 3242,
+   "var": 0.00041003572107846473,
+   "sd": 0.020249338781265544,
+   "robust_sd_MAD": 0.013654286979539416
+  },
+  "2": {
+   "n": 2950,
+   "var": 0.0009535177792041665,
+   "sd": 0.03087908319889317,
+   "robust_sd_MAD": 0.02221759711950243
+  },
+  "3": {
+   "n": 2658,
+   "var": 0.0015074511238336427,
+   "sd": 0.03882590789451861,
+   "robust_sd_MAD": 0.02812418070000004
+  },
+  "4": {
+   "n": 2366,
+   "var": 0.0018776197720302996,
+   "sd": 0.04333151015173946,
+   "robust_sd_MAD": 0.0324503225744772
+  },
+  "5": {
+   "n": 2076,
+   "var": 0.0022718211789872246,
+   "sd": 0.047663625323586374,
+   "robust_sd_MAD": 0.034968715592396615
+  },
+  "6": {
+   "n": 1786,
+   "var": 0.0025779532973912184,
+   "sd": 0.05077354919041231,
+   "robust_sd_MAD": 0.03621426061561174
+  },
+  "7": {
+   "n": 1496,
+   "var": 0.002859371619284639,
+   "sd": 0.05347309247915852,
+   "robust_sd_MAD": 0.039920103771905795
+  },
+  "8": {
+   "n": 1206,
+   "var": 0.0029779252991219817,
+   "sd": 0.05457037015745799,
+   "robust_sd_MAD": 0.04201231966375545
+  }
+ },
+ "variogram_fit_randomwalk_plus_panel_noise": {
+  "classical_var_lags1-6": {
+   "tau2": 0.0003758842791098534,
+   "sig2": 0.00017723542422192398,
+   "sd_noise_D": 0.013312979539604348,
+   "sd_signal_innovation": 0.01938773527542228,
+   "implied_var_G": 0.0007685085778084338,
+   "implied_sd_G": 0.02772198726297294,
+   "reliability_G": 0.7608358520639413
+  },
+  "classical_var_lags1-8": {
+   "tau2": 0.00031511839990669134,
+   "sig2": 0.00029901316680859086,
+   "sd_noise_D": 0.017291997189699947,
+   "sd_signal_innovation": 0.01775157457541982,
+   "implied_var_G": 0.0008002719061748734,
+   "implied_sd_G": 0.028289077506607977,
+   "reliability_G": 0.6125220363858646
+  },
+  "robust_MAD_lags1-6": {
+   "tau2": 0.00018880949669050737,
+   "sig2": 0.00011592997477179785,
+   "sd_noise_D": 0.010767078283907749,
+   "sd_signal_innovation": 0.013740796799694964,
+   "implied_var_G": 0.0004139273390596907,
+   "implied_sd_G": 0.02034520432582801,
+   "reliability_G": 0.7095536675247567
+  },
+  "robust_MAD_lags1-8": {
+   "tau2": 0.0001951052073552184,
+   "sig2": 0.0001040725538040915,
+   "sd_noise_D": 0.010201595649901612,
+   "sd_signal_innovation": 0.013968006563401178,
+   "implied_var_G": 0.00041142408205310126,
+   "implied_sd_G": 0.02028359144858477,
+   "reliability_G": 0.737674342504961
+  }
+ },
+ "reliability_from_RSE_proxy": {
+  "base_sd_noise_D_k1": 0.01414213562373095,
+  "noise_within_industry_survival_factor_T7": 0.8833819241982507,
+  "sd_G_dev": 0.025351488318676396,
+  "sd_G_within_industry_dev": 0.02229778173264861,
+  "table": [
+   {
+    "noise_multiplier_k": 1.0,
+    "sd_noise_D": 0.01414,
+    "sd_noise_G": 0.0144,
+    "reliability_G_all": 0.736,
+    "reliability_G_dev": 0.677,
+    "reliability_G_within_industry_dev_T7": 0.631,
+    "coefficient_attenuation_factor": 0.677,
+    "sample_inflation_needed_1_over_reliability": 1.48
+   },
+   {
+    "noise_multiplier_k": 1.25,
+    "sd_noise_D": 0.01768,
+    "sd_noise_G": 0.018,
+    "reliability_G_all": 0.588,
+    "reliability_G_dev": 0.496,
+    "reliability_G_within_industry_dev_T7": 0.424,
+    "coefficient_attenuation_factor": 0.496,
+    "sample_inflation_needed_1_over_reliability": 2.02
+   },
+   {
+    "noise_multiplier_k": 1.5,
+    "sd_noise_D": 0.02121,
+    "sd_noise_G": 0.0216,
+    "reliability_G_all": 0.406,
+    "reliability_G_dev": 0.274,
+    "reliability_G_within_industry_dev_T7": 0.171,
+    "coefficient_attenuation_factor": 0.274,
+    "sample_inflation_needed_1_over_reliability": 3.65
+   },
+   {
+    "noise_multiplier_k": 1.75,
+    "sd_noise_D": 0.02475,
+    "sd_noise_G": 0.0252,
+    "reliability_G_all": 0.192,
+    "reliability_G_dev": 0.012,
+    "reliability_G_within_industry_dev_T7": -0.129,
+    "coefficient_attenuation_factor": 0.012,
+    "sample_inflation_needed_1_over_reliability": 85.55
+   },
+   {
+    "noise_multiplier_k": 1.9465,
+    "sd_noise_D": 0.02753,
+    "sd_noise_G": 0.02803,
+    "reliability_G_all": -0.0,
+    "reliability_G_dev": -0.223,
+    "reliability_G_within_industry_dev_T7": -0.396,
+    "coefficient_attenuation_factor": 0,
+    "sample_inflation_needed_1_over_reliability": null
+   }
+  ],
+  "k_at_which_all_of_var_G_is_noise": 1.946465599435545
+ },
+ "sd_G_by_published_RSE_quartile": [
+  {
+   "mean_prse_range_pct": [
+    0.2,
+    0.7
+   ],
+   "n": 554,
+   "sd_G": 0.02394320005682129,
+   "proxy_sd_noise_G": 0.006875876112029199
+  },
+  {
+   "mean_prse_range_pct": [
+    0.7,
+    1.0
+   ],
+   "n": 598,
+   "sd_G": 0.021644324561729832,
+   "proxy_sd_noise_G": 0.011521316797169532
+  },
+  {
+   "mean_prse_range_pct": [
+    1.0,
+    1.7
+   ],
+   "n": 801,
+   "sd_G": 0.024659456804123184,
+   "proxy_sd_noise_G": 0.01773865660438118
+  },
+  {
+   "mean_prse_range_pct": [
+    1.7,
+    10.5
+   ],
+   "n": 663,
+   "sd_G": 0.03817417477442063,
+   "proxy_sd_noise_G": 0.04205150299328902
+  }
+ ],
+ "corr_absG_with_mean_prse": 0.3002669159691793,
+ "sd_G_by_employment_quartile": [
+  {
+   "tot_emp_range": [
+    2030.0,
+    74130.0
+   ],
+   "n": 654,
+   "sd_G": 0.035559469723167196
+  },
+  {
+   "tot_emp_range": [
+    74130.0,
+    179835.0
+   ],
+   "n": 653,
+   "sd_G": 0.025033372384314273
+  },
+  {
+   "tot_emp_range": [
+    179835.0,
+    488137.5
+   ],
+   "n": 653,
+   "sd_G": 0.026210211941186733
+  },
+  {
+   "tot_emp_range": [
+    488137.5,
+    10816680.0
+   ],
+   "n": 654,
+   "sd_G": 0.023729740320262694
+  }
+ ],
+ "reliability_cell_specific_proxy": {
+  "mean_proxy_noise_var_G_all": 0.0006859809717974856,
+  "var_G_after_vintage_means_all": 0.0007858103202519062,
+  "reliability_all": 0.1270400068332247,
+  "mean_proxy_noise_var_G_dev": 0.0006762342093130474,
+  "var_G_after_vintage_means_dev": 0.0006426979599719857,
+  "reliability_dev": -0.0521804197768474,
+  "share_of_cells_where_proxy_noise_sd_exceeds_sd_G_dev": 0.23029045643153526,
+  "reliability_dev_excluding_top_RSE_quartile": 0.5679218421707966,
+  "note": "noise var per cell = (28/27)*2*(mean_prse/100)^2: P10 and P50 each given the RSE of the mean wage, independent; a caution, not a measured percentile error"
+ },
+ "top_RSE_quartile_share": {
+  "share_of_cells_all": 0.25344036697247707,
+  "share_of_sum_G2_all": 0.4717656310509285,
+  "share_of_cells_dev": 0.2474066390041494,
+  "share_of_sum_G2_dev": 0.4886836858578367
+ }
+}

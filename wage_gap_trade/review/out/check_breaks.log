@@ -1,0 +1,43 @@
+R12 pairs 276 groups touched 54 groups with cross-group 6-digit ties: {'2381': ['2383'], '2383': ['2381'], '3219': ['3371'], '3333': ['3341'], '3341': ['3333'], '3371': ['3219'], '4236': ['4237'], '4237': ['4236'], '4431': ['4512'], '4512': ['4431'], '7221': ['7225'], '7222': ['7225'], '7225': ['7221', '7222']}
+R17 pairs 61 groups touched 15 groups with cross-group 6-digit ties: {'4521': ['4522', '4523'], '4522': ['4521'], '4523': ['4521', '4529'], '4529': ['4523'], '5171': ['5173'], '5172': ['5173'], '5173': ['5171', '5172']}
+M2011 archivist changed: ['2381', '2383', '3219', '3333', '3341', '3371', '4236', '4237', '4431', '4512']
+M2011 my cross-group set: ['2381', '2383', '3219', '3333', '3341', '3371', '4236', '4237', '4431', '4512', '7221', '7222', '7225']
+M2011 cross-group codes classified same by archivist: []
+M2011 archivist changed not in my cross-group set: []
+M2011 same-classified groups touched by within-group revisions: 41  untouched: 238
+M2016 archivist changed: ['4521', '4529', '6241']
+M2016 my cross-group set: ['4521', '4522', '4523', '4529', '5171', '5172', '5173']
+M2016 cross-group codes classified same by archivist: []
+M2016 archivist changed not in my cross-group set: ['6241']
+M2016 same-classified groups touched by within-group revisions: 6  untouched: 223
+M2011 same-check 3117 table rows: [('merge', '', '311710'), ('merge', '311711', '311710'), ('merge', '311712', '311710')]
+M2011 same-check 3118 table rows: [('merge', '', '311824'), ('merge', '311822', '311824'), ('merge', '311823', '311824')]
+M2011 same-check 3326 table rows: [('merge', '', '332613'), ('merge', '332611', '332613'), ('merge', '332612', '332613')]
+M2011 same-check 5211 table rows: none (no listed 6-digit change)
+M2011 same-check 2389 table rows: none (no listed 6-digit change)
+M2016 same-check 2122 table rows: [('consolidated', '', '212230'), ('consolidated', '212231', '212230'), ('consolidated', '212234', '212230')]
+M2016 same-check 5417 table rows: [('split', '54171', '54171'), ('split', '541711', '541713'), ('split', '541711', '541714'), ('split', '541712', '541713'), ('split', '541712', '541715')]
+M2016 same-check 5122 table rows: [('remove', '51221', ''), ('new', '', '51225'), ('consolidated', '512210', '512250'), ('consolidated', '512220', '512250')]
+M2016 same-check 6244 table rows: none (no listed 6-digit change)
+M2016 same-check 2373 table rows: none (no listed 6-digit change)
+525100 M2012 44720.0 M2013 8780.0 ratio 0.196
+525900 M2012 40410.0 M2013 7910.0 ratio 0.196
+713200 M2013 133100.0 M2014 263550.0 ratio 1.98
+624100 M2016 1688790.0 M2017 2303960.0 ratio 1.364
+452100 M2015 1392770.0 M2016 1369260.0 ratio 0.983
+  moderate M2008 M2009 336200 0.72
+  moderate M2009 M2010 336500 0.75
+  moderate M2010 M2011 517400 1.44
+  moderate M2011 M2012 451200 0.72
+  moderate M2011 M2012 517400 0.75
+  moderate M2012 M2013 517900 0.74
+jump M2012 M2013 525100 0.2
+  moderate M2012 M2013 525100 0.2
+jump M2012 M2013 525900 0.2
+  moderate M2012 M2013 525900 0.2
+  moderate M2013 M2014 713200 1.98
+  moderate M2015 M2016 213100 0.68
+  moderate M2015 M2016 525100 0.66
+  moderate M2016 M2017 211100 0.75
+  moderate M2016 M2017 624100 1.36
+  moderate M2017 M2018 425100 0.62

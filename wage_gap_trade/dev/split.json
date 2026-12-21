@@ -1,0 +1,162 @@
+{
+  "schema": "wgt-dev-split/1",
+  "history": "recommended (wage/grid.csv eligible_recommended; G vintages M2011..M2020)",
+  "eligible_first_session": "2012-03-27",
+  "eligible_last_session": "2022-03-30",
+  "eligible_sessions": 2520,
+  "dev": {
+    "vintages": [
+      "M2011",
+      "M2012",
+      "M2013",
+      "M2014",
+      "M2015",
+      "M2016",
+      "M2017"
+    ],
+    "first_session": "2012-03-27",
+    "last_session": "2019-03-28",
+    "sessions": 1762
+  },
+  "holdout": {
+    "vintages": [
+      "M2018",
+      "M2019",
+      "M2020"
+    ],
+    "first_session": "2019-03-29",
+    "last_eligible_session": "2022-03-30",
+    "sessions": 758,
+    "share_of_eligible": 0.300794,
+    "share_ok": true
+  },
+  "protected_ranges": [
+    {
+      "from": "2019-03-29",
+      "to": "2022-03-30",
+      "why": "sealed holdout: last whole annual wage windows, >= 30% of eligible sessions"
+    },
+    {
+      "from": "2022-03-31",
+      "to": "2023-12-31",
+      "why": "after the frozen history (no G); chronologically inside the sealed tail; sealed conservatively"
+    },
+    {
+      "from": "2024-01-01",
+      "to": null,
+      "why": "global seal: 2024-01-01 onward"
+    }
+  ],
+  "dev_access_max_date": "2019-03-28",
+  "purge_rule": "drop any event whose reaction session, entry, holding days or exit close fall on or after 2019-03-29; training labels must end before each decision; no event is carried across the boundary in either direction",
+  "warmup": {
+    "vintage": "M2011",
+    "first_session": "2012-03-27",
+    "last_session": "2013-03-28",
+    "rule": "events decided in the first eligible wage window train only; first forecasts/trades from the next window's first session"
+  },
+  "trading_first_session": "2013-04-01",
+  "prior_seal_note": "The prior study's holdout/seal dates (spec hash a07a3b1f...) were not available to this worker; if any prior protected window lies before 2019-03-29 it must be added here before any outcome is opened.",
+  "windows": [
+    {
+      "vintage": "M2011",
+      "release": "2012-03-27",
+      "first": "2012-03-27",
+      "last": "2013-03-28",
+      "sessions": 252,
+      "sessions_archivist": 252,
+      "n_industries_with_G": 291,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2012",
+      "release": "2013-03-29",
+      "first": "2013-04-01",
+      "last": "2014-03-31",
+      "sessions": 253,
+      "sessions_archivist": 253,
+      "n_industries_with_G": 279,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2013",
+      "release": "2014-04-01",
+      "first": "2014-04-01",
+      "last": "2015-03-24",
+      "sessions": 247,
+      "sessions_archivist": 247,
+      "n_industries_with_G": 277,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2014",
+      "release": "2015-03-25",
+      "first": "2015-03-25",
+      "last": "2016-03-29",
+      "sessions": 255,
+      "sessions_archivist": 255,
+      "n_industries_with_G": 276,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2015",
+      "release": "2016-03-30",
+      "first": "2016-03-30",
+      "last": "2017-03-30",
+      "sessions": 254,
+      "sessions_archivist": 254,
+      "n_industries_with_G": 287,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2016",
+      "release": "2017-03-31",
+      "first": "2017-03-31",
+      "last": "2018-03-29",
+      "sessions": 251,
+      "sessions_archivist": 251,
+      "n_industries_with_G": 289,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2017",
+      "release": "2018-03-30",
+      "first": "2018-04-02",
+      "last": "2019-03-28",
+      "sessions": 250,
+      "sessions_archivist": 250,
+      "n_industries_with_G": 229,
+      "block": "dev"
+    },
+    {
+      "vintage": "M2018",
+      "release": "2019-03-29",
+      "first": "2019-03-29",
+      "last": "2020-03-30",
+      "sessions": 253,
+      "sessions_archivist": 253,
+      "n_industries_with_G": 229,
+      "block": "holdout"
+    },
+    {
+      "vintage": "M2019",
+      "release": "2020-03-31",
+      "first": "2020-03-31",
+      "last": "2021-03-30",
+      "sessions": 252,
+      "sessions_archivist": 252,
+      "n_industries_with_G": 229,
+      "block": "holdout"
+    },
+    {
+      "vintage": "M2020",
+      "release": "2021-03-31",
+      "first": "2021-03-31",
+      "last": "2022-03-30",
+      "sessions": 253,
+      "sessions_archivist": 252,
+      "n_industries_with_G": 230,
+      "block": "holdout"
+    }
+  ]
+}

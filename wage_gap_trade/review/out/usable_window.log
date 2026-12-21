@@ -1,0 +1,32 @@
+M2007 release 2008-05-09 Fri page says: None match=False
+M2008 release 2009-05-01 Fri page says: None match=False
+M2009 release 2010-05-14 Fri page says: For release 10:00 a.m. (EDT) Friday, May 14, 2010 match=True
+M2010 release 2011-05-17 Tue page says: For release 10:00 a.m. (EDT) Tuesday, May 17, 2011 match=True
+M2011 release 2012-03-27 Tue page says: For release 10:00 a.m. (EDT) Tuesday, March 27, 2012 match=True
+M2012 release 2013-03-29 Fri page says: For release 10:00 a.m. (EDT) Friday, March 29, 2013 match=True
+M2013 release 2014-04-01 Tue page says: For release 10:00 a.m. (EDT) Tuesday, April 1, 2014 match=True
+M2014 release 2015-03-25 Wed page says: For release 10:00 a.m. (EDT) Wednesday, March 25, 2015 match=True
+M2015 release 2016-03-30 Wed page says: For release 10:00 a.m. (EDT) Wednesday, March 30, 2016 match=True
+M2016 release 2017-03-31 Fri page says: For release 10:00 a.m. (EDT) Friday, March 31, 2017 match=True
+M2017 release 2018-03-30 Fri page says: For release 10:00 a.m. (EDT) Friday, March 30, 2018 match=True
+M2018 release 2019-03-29 Fri page says: For release 10:00 a.m. (EDT) Friday, March 29, 2019 match=True
+M2019 release 2020-03-31 Tue page says: For release 10:00 a.m. (EDT) Tuesday, March 31, 2020 match=True
+M2020 release 2021-03-31 Wed page says: None match=False
+M2021 release 2022-03-31 Thu page says: None match=False
+M2022 release 2023-04-25 Tue page says: None match=False
+2023 2024-04-03 release page not stored
+2024 2025-04-02 release page not stored
+first G release 2012-03-27 in sessions True | M2021 release 2022-03-31 | last usable day 2022-03-30 in sessions True
+recommended usable window: 2012-03-27..2022-03-30 calendar years=10.0068 (incl. end day 10.0096) sessions file=2520 own calendar=2520 differ=[]
+G(M2011) valid 2012-03-27..2013-03-28 first session 2012-03-27 last 2013-03-28 n=252
+G(M2012) valid 2013-03-29..2014-03-31 first session 2013-04-01 last 2014-03-31 n=253
+G(M2013) valid 2014-04-01..2015-03-24 first session 2014-04-01 last 2015-03-24 n=247
+G(M2014) valid 2015-03-25..2016-03-29 first session 2015-03-25 last 2016-03-29 n=255
+G(M2015) valid 2016-03-30..2017-03-30 first session 2016-03-30 last 2017-03-30 n=254
+G(M2016) valid 2017-03-31..2018-03-29 first session 2017-03-31 last 2018-03-29 n=251
+G(M2017) valid 2018-03-30..2019-03-28 first session 2018-04-02 last 2019-03-28 n=250
+G(M2018) valid 2019-03-29..2020-03-30 first session 2019-03-29 last 2020-03-30 n=253
+G(M2019) valid 2020-03-31..2021-03-30 first session 2020-03-31 last 2021-03-30 n=252
+G(M2020) valid 2021-03-31..2022-03-30 first session 2021-03-31 last 2022-03-30 n=253
+warm-up M2008 release to day before first G: 2009-05-01..2012-03-26 calendar years=2.9021 (incl. end day 2.9049) sessions file=732 own calendar=732 differ=[]
+after last G to seal: 2022-03-31..2023-12-29 calendar years=1.7467 (incl. end day 1.7495) sessions file=440 own calendar=440 differ=[]

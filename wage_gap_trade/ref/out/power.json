@@ -1,0 +1,371 @@
+{
+ "prior_illustration": {
+  "inferred_assumptions": "one-sample t=2.00 (50% power), 1,000 independent bets, 8% SD per 20-session position, $250 deployed in 16 equal slots all year, no costs",
+  "edge_per_position = 2*0.08/sqrt(1000)": 0.005059644256269407,
+  "positions_per_year = 16*252/20": 201.6,
+  "dollars_per_year = edge*15.625*201.6 (= edge*250*12.6)": 15.937879407248632,
+  "years_to_complete_1000_positions_at_full_use": 4.9603174603174605,
+  "same_with_80pct_power: edge": 0.007188796276470191,
+  "same_with_80pct_power: dollars_per_year": 22.644708270881104,
+  "as_share_of_3500_account": 0.004553679830642466
+ },
+ "information_ratio_needed": {
+  "dev_sessions_used": 1742,
+  "dev_years": 6.912698412698413,
+  "t>=2.00": {
+   "annualised_ratio_needed_to_cross": 0.7606873440262124,
+   "for_80pct_power": 1.0807926544475348
+  },
+  "t>=2.33": {
+   "annualised_ratio_needed_to_cross": 0.8862007557905375,
+   "for_80pct_power": 1.2063060662118599
+  },
+  "t>=2.58": {
+   "annualised_ratio_needed_to_cross": 0.981286673793814,
+   "for_80pct_power": 1.3013919842151365
+  },
+  "with_2yr_training_burn_in (years=4.91)": {
+   "cross_2.00": 0.9023394473204804,
+   "power80_2.00": 1.2820534666981627
+  }
+ },
+ "paired_examples_rho0": [
+  {
+   "changed_decisions_per_year": 10,
+   "sd_20session_return_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 69.1,
+   "mean_concurrent_changed_positions": 0.79,
+   "edge_per_changed_decision_to_cross_t2.00": 0.01924,
+   "usd_per_year_to_cross_t2.00": 3.01,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.02734,
+   "usd_per_year_80pct_power_t2.00": 4.27,
+   "edge_per_changed_decision_to_cross_t2.33": 0.02242,
+   "usd_per_year_to_cross_t2.33": 3.5,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.03052,
+   "usd_per_year_80pct_power_t2.33": 4.77
+  },
+  {
+   "changed_decisions_per_year": 10,
+   "sd_20session_return_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 69.1,
+   "mean_concurrent_changed_positions": 0.79,
+   "edge_per_changed_decision_to_cross_t2.00": 0.02887,
+   "usd_per_year_to_cross_t2.00": 4.51,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.04101,
+   "usd_per_year_80pct_power_t2.00": 6.41,
+   "edge_per_changed_decision_to_cross_t2.33": 0.03363,
+   "usd_per_year_to_cross_t2.33": 5.25,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.04578,
+   "usd_per_year_80pct_power_t2.33": 7.15
+  },
+  {
+   "changed_decisions_per_year": 10,
+   "sd_20session_return_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 69.1,
+   "mean_concurrent_changed_positions": 0.79,
+   "edge_per_changed_decision_to_cross_t2.00": 0.04811,
+   "usd_per_year_to_cross_t2.00": 7.52,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.06836,
+   "usd_per_year_80pct_power_t2.00": 10.68,
+   "edge_per_changed_decision_to_cross_t2.33": 0.05605,
+   "usd_per_year_to_cross_t2.33": 8.76,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.07629,
+   "usd_per_year_80pct_power_t2.33": 11.92
+  },
+  {
+   "changed_decisions_per_year": 50,
+   "sd_20session_return_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 345.6,
+   "mean_concurrent_changed_positions": 3.97,
+   "edge_per_changed_decision_to_cross_t2.00": 0.00861,
+   "usd_per_year_to_cross_t2.00": 6.72,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.01223,
+   "usd_per_year_80pct_power_t2.00": 9.55,
+   "edge_per_changed_decision_to_cross_t2.33": 0.01003,
+   "usd_per_year_to_cross_t2.33": 7.83,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.01365,
+   "usd_per_year_80pct_power_t2.33": 10.66
+  },
+  {
+   "changed_decisions_per_year": 50,
+   "sd_20session_return_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 345.6,
+   "mean_concurrent_changed_positions": 3.97,
+   "edge_per_changed_decision_to_cross_t2.00": 0.01291,
+   "usd_per_year_to_cross_t2.00": 10.09,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.01834,
+   "usd_per_year_80pct_power_t2.00": 14.33,
+   "edge_per_changed_decision_to_cross_t2.33": 0.01504,
+   "usd_per_year_to_cross_t2.33": 11.75,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.02047,
+   "usd_per_year_80pct_power_t2.33": 15.99
+  },
+  {
+   "changed_decisions_per_year": 50,
+   "sd_20session_return_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 345.6,
+   "mean_concurrent_changed_positions": 3.97,
+   "edge_per_changed_decision_to_cross_t2.00": 0.02152,
+   "usd_per_year_to_cross_t2.00": 16.81,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.03057,
+   "usd_per_year_80pct_power_t2.00": 23.88,
+   "edge_per_changed_decision_to_cross_t2.33": 0.02507,
+   "usd_per_year_to_cross_t2.33": 19.58,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.03412,
+   "usd_per_year_80pct_power_t2.33": 26.66
+  },
+  {
+   "changed_decisions_per_year": 200,
+   "sd_20session_return_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 1382.5,
+   "mean_concurrent_changed_positions": 15.87,
+   "edge_per_changed_decision_to_cross_t2.00": 0.0043,
+   "usd_per_year_to_cross_t2.00": 13.45,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.00611,
+   "usd_per_year_80pct_power_t2.00": 19.11,
+   "edge_per_changed_decision_to_cross_t2.33": 0.00501,
+   "usd_per_year_to_cross_t2.33": 15.67,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.00682,
+   "usd_per_year_80pct_power_t2.33": 21.32
+  },
+  {
+   "changed_decisions_per_year": 200,
+   "sd_20session_return_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 1382.5,
+   "mean_concurrent_changed_positions": 15.87,
+   "edge_per_changed_decision_to_cross_t2.00": 0.00645,
+   "usd_per_year_to_cross_t2.00": 20.17,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.00917,
+   "usd_per_year_80pct_power_t2.00": 28.66,
+   "edge_per_changed_decision_to_cross_t2.33": 0.00752,
+   "usd_per_year_to_cross_t2.33": 23.5,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.01024,
+   "usd_per_year_80pct_power_t2.33": 31.99
+  },
+  {
+   "changed_decisions_per_year": 200,
+   "sd_20session_return_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.0,
+   "changed_decisions_in_dev": 1382.5,
+   "mean_concurrent_changed_positions": 15.87,
+   "edge_per_changed_decision_to_cross_t2.00": 0.01076,
+   "usd_per_year_to_cross_t2.00": 33.62,
+   "edge_per_changed_decision_80pct_power_t2.00": 0.01528,
+   "usd_per_year_80pct_power_t2.00": 47.76,
+   "edge_per_changed_decision_to_cross_t2.33": 0.01253,
+   "usd_per_year_to_cross_t2.33": 39.16,
+   "edge_per_changed_decision_80pct_power_t2.33": 0.01706,
+   "usd_per_year_80pct_power_t2.33": 53.31
+  }
+ ],
+ "paired_range_over_grid": {
+  "usd_per_year_to_cross_t2.00_min_max": [
+   2.13,
+   154.23
+  ],
+  "usd_per_year_80pct_power_min_max": [
+   3.02,
+   219.13
+  ],
+  "ratio_power80_to_crossing": 1.4208106167864571
+ },
+ "monte_carlo_check": [
+  {
+   "n_c": 50,
+   "sigma": 0.12,
+   "rho": 0.0,
+   "P(t>=2)|no_edge": 0.02175,
+   "P(t>=2)|crossing_edge": 0.487,
+   "mean_t|crossing_edge": 1.981,
+   "P(t>=2)|80pct_edge": 0.79225,
+   "mean_t|80pct_edge": 2.819
+  },
+  {
+   "n_c": 50,
+   "sigma": 0.12,
+   "rho": 0.3,
+   "P(t>=2)|no_edge": 0.02075,
+   "P(t>=2)|crossing_edge": 0.5015,
+   "mean_t|crossing_edge": 2.003,
+   "P(t>=2)|80pct_edge": 0.8025,
+   "mean_t|80pct_edge": 2.842
+  },
+  {
+   "n_c": 200,
+   "sigma": 0.2,
+   "rho": 0.1,
+   "P(t>=2)|no_edge": 0.0215,
+   "P(t>=2)|crossing_edge": 0.4855,
+   "mean_t|crossing_edge": 1.971,
+   "P(t>=2)|80pct_edge": 0.7915,
+   "mean_t|80pct_edge": 2.811
+  },
+  {
+   "n_c": 10,
+   "sigma": 0.08,
+   "rho": 0.0,
+   "P(t>=2)|no_edge": 0.01925,
+   "P(t>=2)|crossing_edge": 0.49225,
+   "mean_t|crossing_edge": 1.978,
+   "P(t>=2)|80pct_edge": 0.781,
+   "mean_t|80pct_edge": 2.812
+  }
+ ],
+ "claim1_C_above_cash_fully_invested": [
+  {
+   "sd_20session_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.1,
+   "usd_sd_per_year": 28.06,
+   "usd_per_year_to_cross_t2.00": 21.35,
+   "usd_per_year_80pct_power": 30.33,
+   "as_pct_of_250_per_year_to_cross": 8.5
+  },
+  {
+   "sd_20session_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.2,
+   "usd_sd_per_year": 35.5,
+   "usd_per_year_to_cross_t2.00": 27.0,
+   "usd_per_year_80pct_power": 38.36,
+   "as_pct_of_250_per_year_to_cross": 10.8
+  },
+  {
+   "sd_20session_ASSUMED": 0.08,
+   "corr_ASSUMED": 0.3,
+   "usd_sd_per_year": 41.62,
+   "usd_per_year_to_cross_t2.00": 31.66,
+   "usd_per_year_80pct_power": 44.99,
+   "as_pct_of_250_per_year_to_cross": 12.7
+  },
+  {
+   "sd_20session_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.1,
+   "usd_sd_per_year": 42.09,
+   "usd_per_year_to_cross_t2.00": 32.02,
+   "usd_per_year_80pct_power": 45.49,
+   "as_pct_of_250_per_year_to_cross": 12.8
+  },
+  {
+   "sd_20session_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.2,
+   "usd_sd_per_year": 53.24,
+   "usd_per_year_to_cross_t2.00": 40.5,
+   "usd_per_year_80pct_power": 57.55,
+   "as_pct_of_250_per_year_to_cross": 16.2
+  },
+  {
+   "sd_20session_ASSUMED": 0.12,
+   "corr_ASSUMED": 0.3,
+   "usd_sd_per_year": 62.43,
+   "usd_per_year_to_cross_t2.00": 47.49,
+   "usd_per_year_80pct_power": 67.48,
+   "as_pct_of_250_per_year_to_cross": 19.0
+  },
+  {
+   "sd_20session_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.1,
+   "usd_sd_per_year": 70.16,
+   "usd_per_year_to_cross_t2.00": 53.37,
+   "usd_per_year_80pct_power": 75.82,
+   "as_pct_of_250_per_year_to_cross": 21.3
+  },
+  {
+   "sd_20session_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.2,
+   "usd_sd_per_year": 88.74,
+   "usd_per_year_to_cross_t2.00": 67.5,
+   "usd_per_year_80pct_power": 95.91,
+   "as_pct_of_250_per_year_to_cross": 27.0
+  },
+  {
+   "sd_20session_ASSUMED": 0.2,
+   "corr_ASSUMED": 0.3,
+   "usd_sd_per_year": 104.06,
+   "usd_per_year_to_cross_t2.00": 79.16,
+   "usd_per_year_80pct_power": 112.47,
+   "as_pct_of_250_per_year_to_cross": 31.7
+  }
+ ],
+ "cost_hurdle_examples": [
+  {
+   "fee_schedule (2026 snapshot, not historical)": "Pro Fixed min $1.00/order",
+   "round_trip_spread_ASSUMED": 0.002,
+   "stressed_round_trip_cost": 0.195,
+   "forecast_R2_ASSUMED": 0.01,
+   "sd_20session_ASSUMED": 0.12,
+   "sd_of_forecast": 0.012,
+   "P(forecast_exceeds_cost)": 1.1168221242476205e-59,
+   "expected_triggers_per_year_at_15640_events_upper_bound": 1.7467098023232785e-55
+  },
+  {
+   "fee_schedule (2026 snapshot, not historical)": "Pro Tiered min $0.35/order",
+   "round_trip_spread_ASSUMED": 0.002,
+   "stressed_round_trip_cost": 0.0702,
+   "forecast_R2_ASSUMED": 0.01,
+   "sd_20session_ASSUMED": 0.12,
+   "sd_of_forecast": 0.012,
+   "P(forecast_exceeds_cost)": 2.4578650618080326e-09,
+   "expected_triggers_per_year_at_15640_events_upper_bound": 3.844100956667763e-05
+  },
+  {
+   "fee_schedule (2026 snapshot, not historical)": "zero commission",
+   "round_trip_spread_ASSUMED": 0.002,
+   "stressed_round_trip_cost": 0.003,
+   "forecast_R2_ASSUMED": 0.01,
+   "sd_20session_ASSUMED": 0.12,
+   "sd_of_forecast": 0.012,
+   "P(forecast_exceeds_cost)": 0.4012936743170763,
+   "expected_triggers_per_year_at_15640_events_upper_bound": 6276.233066319073
+  }
+ ],
+ "fee_as_pct_of_slot": {
+  "$1.00": 0.064,
+  "$0.35": 0.0224,
+  "round_trip_x1.5 at $1.00": 0.192,
+  "round_trip_x1.5 at $0.35": 0.06719999999999998
+ },
+ "fractional_shares": {
+  "IBKR_fractional_launch (rights auditor, secondary source)": "2019-11-25",
+  "dev_end": "2019-03-28",
+  "dev_sessions_with_fractional_trading": 0
+ },
+ "thresholds": {
+  "t>=2.00": {
+   "one_sided_normal_p": 0.022750131948179195,
+   "max_versions_in_bracket": 1,
+   "bonferroni_familywise_at_max": 0.022750131948179195
+  },
+  "t>=2.33": {
+   "one_sided_normal_p": 0.009903075559164245,
+   "max_versions_in_bracket": 5,
+   "bonferroni_familywise_at_max": 0.04951537779582123
+  },
+  "t>=2.58": {
+   "one_sided_normal_p": 0.004940015757770645,
+   "max_versions_in_bracket": 10,
+   "bonferroni_familywise_at_max": 0.049400157577706445
+  },
+  "t_needed_for_one_sided_p_of_t2.00_normal, by_degrees_of_freedom": {
+   "df=6 (7 dev vintages as clusters)": 2.51652405565313,
+   "df=19 (20 sectors)": 2.1404937230532,
+   "df=87 (88 dev 20-session blocks)": 2.029144617696936
+  },
+  "one_sided_p_of_t=2.00_under_t_dist": {
+   "df=6": 0.04621315576583756,
+   "df=19": 0.03000101819304917,
+   "df=87": 0.024309721613800843
+  }
+ },
+ "holdout_later_stage": {
+  "holdout_years": 3.007936507936508,
+  "P(holdout t>=1 | true ratio equals the dev crossing ratio)": 0.6252469833813842,
+  "P(holdout t>=1 | no effect)": 0.15865525393145707
+ }
+}

@@ -1,0 +1,4 @@
+FROZEN_SPEC.md sha256 bfae70caf1640c27c736a8371bfdfc4e9df6f8caa169b8a4c680ebf37ecb53dc
+code manifest out/code_sha256.txt sha256 c2f5a73cf622dd1906e57de320a573a73576ead7af3eebdc7bcc5fc9bee0e1d7
+split.json sha256 08f6a50c01e863c032d369bf275f96a6acf659b718edc56a58320cb4c23f40c9
+version 1; frozen 2026-12-21; no outcome opened

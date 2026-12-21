@@ -1,0 +1,130 @@
+{
+ "source": "/home/user/wgt/wage/grid.csv",
+ "source_sha256": "5b33499c3c9d300864091177a497eb07048db2070915870c54dcd20dea3bd211",
+ "declared_range": [
+  "2003-11-19",
+  "2023-04-25"
+ ],
+ "files": {
+  "M2003": {
+   "min_date": "2004-04-30",
+   "max_date": "2004-04-30",
+   "sha256": "60b924f1137f229a39b90e1deac8fa4cab587f60cf92c9139fb0de28dff031d5",
+   "rows": 293
+  },
+  "M2004": {
+   "min_date": "2005-05-26",
+   "max_date": "2005-05-26",
+   "sha256": "567d18823806626b6424b37309cb3b23638de070cbcfb52afb370d79d017548e",
+   "rows": 295
+  },
+  "M2005": {
+   "min_date": "2006-05-24",
+   "max_date": "2006-05-24",
+   "sha256": "6753459b55534ff3d1369cc08330e22f1145979082bfa8ffa90656db7516c8a0",
+   "rows": 295
+  },
+  "M2006": {
+   "min_date": "2007-05-17",
+   "max_date": "2007-05-17",
+   "sha256": "a166e9c2c636db5834a450bfcb384272309939c5facb21ccae849829b867430c",
+   "rows": 295
+  },
+  "M2007": {
+   "min_date": "2008-05-09",
+   "max_date": "2008-05-09",
+   "sha256": "4ce57ae4013cbc43df83d9634ce9f619289aa2eb082cc21e9186ea6eefa7b17f",
+   "rows": 295
+  },
+  "M2008": {
+   "min_date": "2009-05-01",
+   "max_date": "2009-05-01",
+   "sha256": "22ddc12c33f18973fe104ffe12f61e622884fc43cf09180eaa9be175feee4df7",
+   "rows": 291
+  },
+  "M2009": {
+   "min_date": "2010-05-14",
+   "max_date": "2010-05-14",
+   "sha256": "4d0cd3017f2d31724af19710520c7043016a39be2824a701406d1c4dea022b42",
+   "rows": 291
+  },
+  "M2010": {
+   "min_date": "2011-05-17",
+   "max_date": "2011-05-17",
+   "sha256": "f3d18d7179bdf45e17087cc822e58aaf1e4bcb36a1047a81c2a5b05136257e4a",
+   "rows": 291
+  },
+  "M2011": {
+   "min_date": "2012-03-27",
+   "max_date": "2012-03-27",
+   "sha256": "1798b732a238453d58654277dfee2c9f7a00b7a70f0eccabb9231eb69eeaeb3e",
+   "rows": 291
+  },
+  "M2012": {
+   "min_date": "2013-03-29",
+   "max_date": "2013-03-29",
+   "sha256": "490f319271b0da51ee7e9466360da9930c1737946c6b8ae92a2e827124c30599",
+   "rows": 290
+  },
+  "M2013": {
+   "min_date": "2014-04-01",
+   "max_date": "2014-04-01",
+   "sha256": "d85e126e4f3b85ee36c1ad5724684b4e6779d0a6a73dac73a65f55b76f407bb0",
+   "rows": 290
+  },
+  "M2014": {
+   "min_date": "2015-03-25",
+   "max_date": "2015-03-25",
+   "sha256": "3c5e7f0d2da3365ed7c8de2faf913eb508c2d574682a05c5f6b9b43f7e966f3b",
+   "rows": 290
+  },
+  "M2015": {
+   "min_date": "2016-03-30",
+   "max_date": "2016-03-30",
+   "sha256": "d017d5b90d62048cc705239a281a030d4531c851238527c5eb0527a15a56f953",
+   "rows": 290
+  },
+  "M2016": {
+   "min_date": "2017-03-31",
+   "max_date": "2017-03-31",
+   "sha256": "e5dd26350a88809239875c22ddbc803ee8d32597a9bdca47df9c134145bee771",
+   "rows": 290
+  },
+  "M2017": {
+   "min_date": "2018-03-30",
+   "max_date": "2018-03-30",
+   "sha256": "21ba87e2b86b5eaaf429e8b91ad563c247458b26c53bf547350faea680d3c03e",
+   "rows": 230
+  },
+  "M2018": {
+   "min_date": "2019-03-29",
+   "max_date": "2019-03-29",
+   "sha256": "45fe105f749a2b674157e153fe8daff2c0220f53fcfb6c02354562a9fe8cbbdf",
+   "rows": 230
+  },
+  "M2019": {
+   "min_date": "2020-03-31",
+   "max_date": "2020-03-31",
+   "sha256": "0813cda0083c93f35b69ea6aa5396c7fbfa032f4813a327efaffdb31eba0b893",
+   "rows": 230
+  },
+  "M2020": {
+   "min_date": "2021-03-31",
+   "max_date": "2021-03-31",
+   "sha256": "80478fd73c800ecc2632f2ec219b792aa4ca3c7f6a8fc66f476e5ddbd7919212",
+   "rows": 230
+  },
+  "M2021": {
+   "min_date": "2022-03-31",
+   "max_date": "2022-03-31",
+   "sha256": "5ebbe97a0019f5dc4cb3fdb947c035b21679844ac7642b6d9a90c767f71744c8",
+   "rows": 230
+  },
+  "M2022": {
+   "min_date": "2023-04-25",
+   "max_date": "2023-04-25",
+   "sha256": "fccba14537db44a29b7340d6aac3781ee4f195e78bca7fed6b7b7426ab165e69",
+   "rows": 227
+  }
+ }
+}

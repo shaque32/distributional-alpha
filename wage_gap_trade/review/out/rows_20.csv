@@ -1,0 +1,251 @@
+vintage,zip,member,sheet_row,naics,naics_title,occ_code,occ_title,group,i_group,own_code,tot_emp,h_pct10,h_median,annual_flag,ncols_header
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,2,113300,Logging,00-0000,All Occupations,total,4-digit,5,47770,12.45,21.3,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,110,115100,Support Activities for Crop Production,00-0000,All Occupations,total,4-digit,5,350400,12.68,14.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,343,115200,Support Activities for Animal Production,00-0000,All Occupations,total,4-digit,5,31770,10.48,15.75,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,494,211100,Oil and Gas Extraction,00-0000,All Occupations,total,4-digit,5,124460,18.05,38.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,823,212100,Coal Mining,00-0000,All Occupations,total,4-digit,5,43180,17.22,29.38,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,1004,212200,Metal Ore Mining,00-0000,All Occupations,total,4-digit,5,40580,19.75,30.14,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,1243,212300,Nonmetallic Mineral Mining and Quarrying,00-0000,All Occupations,total,4-digit,5,98510,14.38,22.39,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,1536,213100,Support Activities for Mining,00-0000,All Occupations,total,4-digit,5,272160,14.88,23.83,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,1946,221100,"Electric Power Generation, Transmission and Distribution",00-0000,All Occupations,total,4-digit,5,379980,20.68,40.43,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,2390,221200,Natural Gas Distribution,00-0000,All Occupations,total,4-digit,5,107810,20.52,39.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,2729,221300,"Water, Sewage and Other Systems",00-0000,All Occupations,total,4-digit,5,53510,13.02,23.66,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,2980,236100,Residential Building Construction,00-0000,All Occupations,total,4-digit,5,799240,13.23,23.24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,3380,236200,Nonresidential Building Construction,00-0000,All Occupations,total,4-digit,5,807730,15.88,28.89,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,3804,237100,Utility System Construction,00-0000,All Occupations,total,4-digit,5,557080,14.52,24.65,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,4210,237200,Land Subdivision,00-0000,All Occupations,total,4-digit,5,35320,12.93,26.05,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,4455,237300,"Highway, Street, and Bridge Construction",00-0000,All Occupations,total,4-digit,5,357880,14.71,24.92,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,4789,237900,Other Heavy and Civil Engineering Construction,00-0000,All Occupations,total,4-digit,5,120390,14.31,24.95,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,5101,238100,"Foundation, Structure, and Building Exterior Contractors",00-0000,All Occupations,total,4-digit,5,924210,13.89,22.87,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,5465,238200,Building Equipment Contractors,00-0000,All Occupations,total,4-digit,5,2186350,14.34,25.24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,5930,238300,Building Finishing Contractors,00-0000,All Occupations,total,4-digit,5,804030,13.43,22.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,6289,238900,Other Specialty Trade Contractors,00-0000,All Occupations,total,4-digit,5,694690,13.64,22.29,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,6689,311100,Animal Food Manufacturing,00-0000,All Occupations,total,4-digit,5,64570,12.19,18.84,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,6932,311200,Grain and Oilseed Milling,00-0000,All Occupations,total,4-digit,5,61810,13.02,21.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,7169,311300,Sugar and Confectionery Product Manufacturing,00-0000,All Occupations,total,4-digit,5,73160,10.91,17.74,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,7451,311400,Fruit and Vegetable Preserving and Specialty Food Manufacturing,00-0000,All Occupations,total,4-digit,5,164760,12.08,17.97,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,7772,311500,Dairy Product Manufacturing,00-0000,All Occupations,total,4-digit,5,150050,12.67,19.74,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,8090,311600,Animal Slaughtering and Processing,00-0000,All Occupations,total,4-digit,5,531950,11.36,15.46,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,8431,311700,Seafood Product Preparation and Packaging,00-0000,All Occupations,total,4-digit,5,29920,9.5,15.17,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,8627,311800,Bakeries and Tortilla Manufacturing,00-0000,All Occupations,total,4-digit,5,292650,10.55,15.21,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,8914,311900,Other Food Manufacturing,00-0000,All Occupations,total,4-digit,5,227630,12,18.25,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,9251,312100,Beverage Manufacturing,00-0000,All Occupations,total,4-digit,5,261550,11.42,18.91,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,9604,312200,Tobacco Manufacturing,00-0000,All Occupations,total,4-digit,5,9850,14.55,26.81,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,9731,313100,"Fiber, Yarn, and Thread Mills",00-0000,All Occupations,total,4-digit,5,21580,11.72,15.12,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,9844,313200,Fabric Mills,00-0000,All Occupations,total,4-digit,5,46060,11.37,16.98,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10040,313300,Textile and Fabric Finishing and Fabric Coating Mills,00-0000,All Occupations,total,4-digit,5,25100,11.8,17.11,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10191,314100,Textile Furnishings Mills,00-0000,All Occupations,total,4-digit,5,43670,10.74,16.36,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10371,314900,Other Textile Product Mills,00-0000,All Occupations,total,4-digit,5,58620,10.28,15.42,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10576,315100,Apparel Knitting Mills,00-0000,All Occupations,total,4-digit,5,8480,9.99,14.2,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10657,315200,Cut and Sew Apparel Manufacturing,00-0000,All Occupations,total,4-digit,5,73630,10.48,14.92,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10870,315900,Apparel Accessories and Other Apparel Manufacturing,00-0000,All Occupations,total,4-digit,5,9780,10.45,14.54,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,10980,316100,Leather and Hide Tanning and Finishing,00-0000,All Occupations,total,4-digit,5,2800,12.06,16.94,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,11045,316200,Footwear Manufacturing,00-0000,All Occupations,total,4-digit,5,9860,10.88,16.15,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,11135,316900,Other Leather and Allied Product Manufacturing,00-0000,All Occupations,total,4-digit,5,10910,10.88,15.41,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,11250,321100,Sawmills and Wood Preservation,00-0000,All Occupations,total,4-digit,5,89050,10.92,17.29,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,11487,321200,"Veneer, Plywood, and Engineered Wood Product Manufacturing",00-0000,All Occupations,total,4-digit,5,80090,11.86,18.06,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,11752,321900,Other Wood Product Manufacturing,00-0000,All Occupations,total,4-digit,5,228160,11.23,16.65,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,12073,322100,"Pulp, Paper, and Paperboard Mills",00-0000,All Occupations,total,4-digit,5,91580,15.39,26.84,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,12351,322200,Converted Paper Product Manufacturing,00-0000,All Occupations,total,4-digit,5,263240,12.93,20.28,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,12655,323100,Printing and Related Support Activities,00-0000,All Occupations,total,4-digit,5,391810,12.17,18.95,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,12973,324100,Petroleum and Coal Products Manufacturing,00-0000,All Occupations,total,4-digit,5,108840,16.43,34.9,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,13326,325400,Pharmaceutical and Medicine Manufacturing,00-0000,All Occupations,total,4-digit,5,298170,14.43,28.87,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,13708,326100,Plastics Product Manufacturing,00-0000,All Occupations,total,4-digit,5,561310,12.08,18.19,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,14107,326200,Rubber Product Manufacturing,00-0000,All Occupations,total,4-digit,5,121200,13.04,20.2,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,14396,327000,Nonmetallic Mineral Product Manufacturing,00-0000,All Occupations,total,4-digit,5,401110,13.14,20.52,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,14807,331100,Iron and Steel Mills and Ferroalloy Manufacturing,00-0000,All Occupations,total,4-digit,5,83170,14.8,23.91,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,15081,331200,Steel Product Manufacturing from Purchased Steel,00-0000,All Occupations,total,4-digit,5,54920,13.64,21.07,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,15344,331300,Alumina and Aluminum Production and Processing,00-0000,All Occupations,total,4-digit,5,55710,13.41,20.59,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,15599,331400,Nonferrous Metal (except Aluminum) Production and Processing,00-0000,All Occupations,total,4-digit,5,58970,14.34,24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,15879,331500,Foundries,00-0000,All Occupations,total,4-digit,5,106140,13.41,20.23,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,16165,332700,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",00-0000,All Occupations,total,4-digit,5,343070,13.55,21.48,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,16476,332800,"Coating, Engraving, Heat Treating, and Allied Activities",00-0000,All Occupations,total,4-digit,5,131340,12.33,18.21,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,16754,333300,Commercial and Service Industry Machinery Manufacturing,00-0000,All Occupations,total,4-digit,5,87780,14.57,25.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,17083,333500,Metalworking Machinery Manufacturing,00-0000,All Occupations,total,4-digit,5,166940,13.89,23.04,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,17356,333600,"Engine, Turbine, and Power Transmission Equipment Manufacturing",00-0000,All Occupations,total,4-digit,5,92040,14.95,26.6,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,17637,334100,Computer and Peripheral Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,160520,18.52,52.6,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,17914,334200,Communications Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,84320,15.21,35.05,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,18192,334300,Audio and Video Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,18410,13.98,29.66,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,18381,334400,Semiconductor and Other Electronic Component Manufacturing,00-0000,All Occupations,total,4-digit,5,368610,13.99,28.54,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,18747,334500,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",00-0000,All Occupations,total,4-digit,5,419120,16.08,35.24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,19177,334600,Manufacturing and Reproducing Magnetic and Optical Media,00-0000,All Occupations,total,4-digit,5,11070,13.44,28.67,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,19339,335100,Electric Lighting Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,42670,13.25,21.83,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,19587,335200,Household Appliance Manufacturing,00-0000,All Occupations,total,4-digit,5,59710,13.6,19.5,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,19801,335300,Electrical Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,138250,13.89,23.09,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,20085,335900,Other Electrical Equipment and Component Manufacturing,00-0000,All Occupations,total,4-digit,5,138310,13.24,21.57,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,20392,336100,Motor Vehicle Manufacturing,00-0000,All Occupations,total,4-digit,5,216390,15.83,26.34,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,20622,336200,Motor Vehicle Body and Trailer Manufacturing,00-0000,All Occupations,total,4-digit,5,147020,13.2,19.17,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,20897,336300,Motor Vehicle Parts Manufacturing,00-0000,All Occupations,total,4-digit,5,476140,13.14,19.78,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,21271,336400,Aerospace Product and Parts Manufacturing,00-0000,All Occupations,total,4-digit,5,524520,18.08,37.73,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,21705,336500,Railroad Rolling Stock Manufacturing,00-0000,All Occupations,total,4-digit,5,21570,15.01,23.23,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,21879,336600,Ship and Boat Building,00-0000,All Occupations,total,4-digit,5,137110,15.24,26.58,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,22202,336900,Other Transportation Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,32250,14.01,22.5,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,22404,337900,Other Furniture Related Product Manufacturing,00-0000,All Occupations,total,4-digit,5,31010,11.03,16.26,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,22580,339100,Medical Equipment and Supplies Manufacturing,00-0000,All Occupations,total,4-digit,5,311780,13.1,22.5,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,23004,339900,Other Miscellaneous Manufacturing,00-0000,All Occupations,total,4-digit,5,268150,12.43,19.36,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,23438,423100,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,339050,12.11,19.59,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,23809,423400,Professional and Commercial Equipment and Supplies Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,680760,14.28,28.32,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,24298,423800,"Machinery, Equipment, and Supplies Merchant Wholesalers",00-0000,All Occupations,total,4-digit,5,694960,13.7,24.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,24749,424300,"Apparel, Piece Goods, and Notions Merchant Wholesalers",00-0000,All Occupations,total,4-digit,5,131450,12.81,20.45,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,24990,424500,Farm Product Raw Material Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,68780,10.52,17.4,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,25233,425100,Wholesale Electronic Markets and Agents and Brokers,00-0000,All Occupations,total,4-digit,5,492950,12.87,26.21,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,25770,441100,Automobile Dealers,00-0000,All Occupations,total,4-digit,5,1197610,10.67,18.24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,26087,441200,Other Motor Vehicle Dealers,00-0000,All Occupations,total,4-digit,5,151540,11,17.85,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,26336,441300,"Automotive Parts, Accessories, and Tire Stores",00-0000,All Occupations,total,4-digit,5,540590,9.9,14.68,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,26574,442100,Furniture Stores,00-0000,All Occupations,total,4-digit,5,188120,10.22,15.77,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,26812,442200,Home Furnishings Stores,00-0000,All Occupations,total,4-digit,5,207450,10.04,14.76,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,27052,443100,Electronics and Appliance Stores,00-0000,All Occupations,total,4-digit,5,445890,10.83,16.5,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,27289,444100,Building Material and Supplies Dealers,00-0000,All Occupations,total,4-digit,5,1156650,10.75,14.85,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,27626,444200,Lawn and Garden Equipment and Supplies Stores,00-0000,All Occupations,total,4-digit,5,165130,9.77,14.63,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,27847,445300,"Beer, Wine, and Liquor Stores",00-0000,All Occupations,total,4-digit,5,157850,9.57,13.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,27990,446100,Health and Personal Care Stores,00-0000,All Occupations,total,4-digit,5,965730,10.46,15.81,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,28317,447100,Gasoline Stations,00-0000,All Occupations,total,4-digit,5,918860,8.79,11.79,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,28508,448100,Clothing Stores,00-0000,All Occupations,total,4-digit,5,688670,9.28,13.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,28672,448200,Shoe Stores,00-0000,All Occupations,total,4-digit,5,147980,8.94,12.91,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,28763,448300,"Jewelry, Luggage, and Leather Goods Stores",00-0000,All Occupations,total,4-digit,5,101480,10.12,15.43,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,28890,451100,"Sporting Goods, Hobby, and Musical Instrument Stores",00-0000,All Occupations,total,4-digit,5,404810,9.34,13.22,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,29156,451200,Book Stores and News Dealers,00-0000,All Occupations,total,4-digit,5,55800,9.08,12.69,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,29258,452000,General Merchandise Stores,00-0000,All Occupations,total,4-digit,5,2994460,9.63,12.99,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,29477,453100,Florists,00-0000,All Occupations,total,4-digit,5,52660,9.43,13.46,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,29566,453900,Other Miscellaneous Store Retailers,00-0000,All Occupations,total,4-digit,5,335430,9.62,14.01,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,29858,454100,Electronic Shopping and Mail-Order Houses,00-0000,All Occupations,total,4-digit,5,412410,12.38,19.96,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,30277,454200,Vending Machine Operators,00-0000,All Occupations,total,4-digit,5,33790,9.84,16.62,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,30420,454300,Direct Selling Establishments,00-0000,All Occupations,total,4-digit,5,131050,12.13,19.75,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,30692,481100,Scheduled Air Transportation,00-0000,All Occupations,total,4-digit,5,441430,14.81,30.92,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,30919,481200,Nonscheduled Air Transportation,00-0000,All Occupations,total,4-digit,5,45790,14.38,31.7,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,31154,482100,Rail Transportation,00-0000,All Occupations,total,4-digit,5,213790,17.45,30.93,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,31468,483100,"Deep Sea, Coastal, and Great Lakes Water Transportation",00-0000,All Occupations,total,4-digit,5,36570,12.67,25.59,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,31681,483200,Inland Water Transportation,00-0000,All Occupations,total,4-digit,5,24740,13.61,26.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,31826,484000,Truck Transportation,00-0000,All Occupations,total,4-digit,5,1470940,13.25,22.08,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32192,485100,Urban Transit Systems,00-0000,All Occupations,total,4-digit,5,41950,13.07,20.79,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32334,485200,Interurban and Rural Bus Transportation,00-0000,All Occupations,total,4-digit,5,13750,11.78,19.64,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32406,485300,Taxi and Limousine Service,00-0000,All Occupations,total,4-digit,5,56580,10.16,14.53,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32521,485400,School and Employee Bus Transportation,00-0000,All Occupations,total,4-digit,5,170020,11.38,17.82,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32640,485500,Charter Bus Industry,00-0000,All Occupations,total,4-digit,5,21480,11.64,17.81,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32747,485900,Other Transit and Ground Passenger Transportation,00-0000,All Occupations,total,4-digit,5,96870,10.43,15.23,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,32903,486100,Pipeline Transportation of Crude Oil,00-0000,All Occupations,total,4-digit,5,12090,17.27,34.7,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33054,486200,Pipeline Transportation of Natural Gas,00-0000,All Occupations,total,4-digit,5,30900,18.82,34.76,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33262,486900,Other Pipeline Transportation,00-0000,All Occupations,total,4-digit,5,8150,21.59,37.2,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33402,487100,"Scenic and Sightseeing Transportation, Land",00-0000,All Occupations,total,4-digit,5,8970,11.18,16.71,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33517,487200,"Scenic and Sightseeing Transportation, Water",00-0000,All Occupations,total,4-digit,5,11200,10.96,16.95,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33640,487900,"Scenic and Sightseeing Transportation, Other",00-0000,All Occupations,total,4-digit,5,2240,11.28,20.06,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,33696,488100,Support Activities for Air Transportation,00-0000,All Occupations,total,4-digit,5,207590,12.14,20.3,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,34051,488200,Support Activities for Rail Transportation,00-0000,All Occupations,total,4-digit,5,33660,13.33,21.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,34227,488300,Support Activities for Water Transportation,00-0000,All Occupations,total,4-digit,5,87940,13.18,24.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,34455,488400,Support Activities for Road Transportation,00-0000,All Occupations,total,4-digit,5,101870,11.54,18.3,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,34636,488500,Freight Transportation Arrangement,00-0000,All Occupations,total,4-digit,5,233210,13.34,22.71,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,34874,488900,Other Support Activities for Transportation,00-0000,All Occupations,total,4-digit,5,31600,10.97,16.97,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,35035,491100,Postal Service (federal government),00-0000,All Occupations,total,4-digit,1,632160,18.16,29.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,35256,492100,Couriers and Express Delivery Services,00-0000,All Occupations,total,4-digit,5,768950,11.57,18.94,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,35463,492200,Local Messengers and Local Delivery,00-0000,All Occupations,total,4-digit,5,131280,11.47,17.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,35583,493100,Warehousing and Storage,00-0000,All Occupations,total,4-digit,5,1417780,12.48,17.77,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,36010,511100,"Newspaper, Periodical, Book, and Directory Publishers",00-0000,All Occupations,total,4-digit,5,273860,12.35,24.61,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,36332,511200,Software Publishers,00-0000,All Occupations,total,4-digit,5,488100,21.83,49.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,36608,512100,Motion Picture and Video Industries,00-0000,All Occupations,total,4-digit,5,329650,9.78,24.46,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,36982,512200,Sound Recording Industries,00-0000,All Occupations,total,4-digit,5,18030,13.77,27.81,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,37123,515100,Radio and Television Broadcasting,00-0000,All Occupations,total,4-digit,5,203190,12.11,26.05,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,37373,515200,Cable and Other Subscription Programming,00-0000,All Occupations,total,4-digit,5,50110,16.43,34.66,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,37575,517000,Telecommunications,00-0000,All Occupations,total,4-digit,5,692220,15.98,33.21,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,37917,518200,"Data Processing, Hosting, and Related Services",00-0000,All Occupations,total,4-digit,5,358970,16.22,38.6,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,38222,519100,Other Information Services,00-0000,All Occupations,total,4-digit,5,347320,16.48,37.82,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,38530,521100,Monetary Authorities-Central Bank,00-0000,All Occupations,total,4-digit,5,19580,21.18,45.38,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,38680,522200,Nondepository Credit Intermediation,00-0000,All Occupations,total,4-digit,5,577870,13.33,25.26,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,38982,523000,"Securities, Commodity Contracts, and Other Financial Investments and Related Activities",00-0000,All Occupations,total,4-digit,5,942620,19.04,41.42,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,39316,524100,Insurance Carriers,00-0000,All Occupations,total,4-digit,5,1206150,16.78,31.36,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,39774,524200,"Agencies, Brokerages, and Other Insurance Related Activities",00-0000,All Occupations,total,4-digit,5,1192580,13.77,25.12,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,40142,525100,Insurance and Employee Benefit Funds,00-0000,All Occupations,total,4-digit,5,6950,17.37,34.33,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,40238,525900,Other Investment Pools and Funds,00-0000,All Occupations,total,4-digit,5,10770,14.64,34.99,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,40351,531000,Real Estate,00-0000,All Occupations,total,4-digit,5,1650660,12.01,20.1,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,40840,532100,Automotive Equipment Rental and Leasing,00-0000,All Occupations,total,4-digit,5,194780,10.61,17,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,41089,533100,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),00-0000,All Occupations,total,4-digit,5,21130,14.03,31.22,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,41261,541100,Legal Services,00-0000,All Occupations,total,4-digit,5,1137670,15.07,30.75,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,41578,541200,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",00-0000,All Occupations,total,4-digit,5,980440,13.96,29.29,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,42003,541300,"Architectural, Engineering, and Related Services",00-0000,All Occupations,total,4-digit,5,1502440,17.66,35.86,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,42645,541400,Specialized Design Services,00-0000,All Occupations,total,4-digit,5,135000,13.4,27.36,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,42997,541500,Computer Systems Design and Related Services,00-0000,All Occupations,total,4-digit,5,2199310,19.76,43.96,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,43537,541600,"Management, Scientific, and Technical Consulting Services",00-0000,All Occupations,total,4-digit,5,1521960,15.16,33.65,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,44282,541700,Scientific Research and Development Services,00-0000,All Occupations,total,4-digit,5,752370,20.13,45.09,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,44972,541800,"Advertising, Public Relations, and Related Services",00-0000,All Occupations,total,4-digit,5,453940,13.1,29.08,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,45351,541900,"Other Professional, Scientific, and Technical Services",00-0000,All Occupations,total,4-digit,5,726190,11.29,19.09,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,45946,551100,Management of Companies and Enterprises,00-0000,All Occupations,total,4-digit,5,2422030,16.39,35.61,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,46888,561100,Office Administrative Services,00-0000,All Occupations,total,4-digit,5,498270,13.44,25.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,47337,561200,Facilities Support Services,00-0000,All Occupations,total,4-digit,5,161000,10.84,18.64,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,47802,561300,Employment Services,00-0000,All Occupations,total,4-digit,5,3200780,10.67,15.67,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,48818,561400,Business Support Services,00-0000,All Occupations,total,4-digit,5,831460,10.8,16.6,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,49175,561500,Travel Arrangement and Reservation Services,00-0000,All Occupations,total,4-digit,5,182770,12.34,21.52,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,49472,561600,Investigation and Security Services,00-0000,All Occupations,total,4-digit,5,922690,10.58,15.23,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,49799,561700,Services to Buildings and Dwellings,00-0000,All Occupations,total,4-digit,5,2127100,10.15,15.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,50126,561900,Other Support Services,00-0000,All Occupations,total,4-digit,5,298160,11.01,17.45,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,50597,562100,Waste Collection,00-0000,All Occupations,total,4-digit,5,187350,12.53,19.92,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,50833,562200,Waste Treatment and Disposal,00-0000,All Occupations,total,4-digit,5,97970,13.66,23.78,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,51117,562900,Remediation and Other Waste Management Services,00-0000,All Occupations,total,4-digit,5,158460,13.11,21.61,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,51443,611100,Elementary and Secondary Schools,00-0000,All Occupations,total,4-digit,235,8243290,11.54,23.74,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,52107,611200,Junior Colleges,00-0000,All Occupations,total,4-digit,235,682250,12.53,27.56,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,52663,611300,"Colleges, Universities, and Professional Schools",00-0000,All Occupations,total,4-digit,235,3033530,13.55,28.65,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,53635,611400,Business Schools and Computer and Management Training,00-0000,All Occupations,total,4-digit,235,70600,14.66,28.98,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,53917,611500,Technical and Trade Schools,00-0000,All Occupations,total,4-digit,235,125230,13.52,25.07,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,54305,611600,Other Schools and Instruction,00-0000,All Occupations,total,4-digit,235,400820,10.55,18.24,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,54714,611700,Educational Support Services,00-0000,All Occupations,total,4-digit,235,185230,12.47,25.06,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,55113,621100,Offices of Physicians,00-0000,All Occupations,total,4-digit,5,2592040,13.53,22.93,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,55625,621200,Offices of Dentists,00-0000,All Occupations,total,4-digit,5,846450,14.23,23.78,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,55811,621300,Offices of Other Health Practitioners,00-0000,All Occupations,total,4-digit,5,903040,12.48,22.43,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,56223,621400,Outpatient Care Centers,00-0000,All Occupations,total,4-digit,5,960550,14.4,26.53,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,56715,621500,Medical and Diagnostic Laboratories,00-0000,All Occupations,total,4-digit,5,272640,14.18,23.39,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,57044,621600,Home Health Care Services,00-0000,All Occupations,total,4-digit,5,1493990,9.5,14.87,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,57404,621900,Other Ambulatory Health Care Services,00-0000,All Occupations,total,4-digit,5,308330,12.08,19.04,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,57794,622100,General Medical and Surgical Hospitals,00-0000,All Occupations,total,4-digit,235,5595690,14.07,28.98,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,58514,622200,Psychiatric and Substance Abuse Hospitals,00-0000,All Occupations,total,4-digit,235,241950,12.73,22.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,58919,622300,Specialty (except Psychiatric and Substance Abuse) Hospitals,00-0000,All Occupations,total,4-digit,235,267110,14.14,30.47,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,59360,623100,Nursing Care Facilities (Skilled Nursing Facilities),00-0000,All Occupations,total,4-digit,5,1534120,10.64,16.46,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,59728,623200,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",00-0000,All Occupations,total,4-digit,5,632440,10.45,14.72,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,60110,623300,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,00-0000,All Occupations,total,4-digit,5,940940,10.27,14.37,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,60481,623900,Other Residential Care Facilities,00-0000,All Occupations,total,4-digit,5,160050,10.6,15.5,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,60831,624100,Individual and Family Services,00-0000,All Occupations,total,4-digit,5,2558280,10.39,14.43,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,61378,624200,"Community Food and Housing, and Emergency and Other Relief Services",00-0000,All Occupations,total,4-digit,5,182030,11.54,18.35,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,61775,624300,Vocational Rehabilitation Services,00-0000,All Occupations,total,4-digit,5,287290,9.87,14.65,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,62243,624400,Child Day Care Services,00-0000,All Occupations,total,4-digit,5,792170,9.24,13.38,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,62532,711100,Performing Arts Companies,00-0000,All Occupations,total,4-digit,5,102220,10.75,22.15,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,62842,711200,Spectator Sports,00-0000,All Occupations,total,4-digit,5,109780,9.52,15.7,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,63211,711300,"Promoters of Performing Arts, Sports, and Similar Events",00-0000,All Occupations,total,4-digit,5,113980,10.1,16.88,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,63551,711400,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",00-0000,All Occupations,total,4-digit,5,28910,14.16,28.69,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,63671,711500,"Independent Artists, Writers, and Performers",00-0000,All Occupations,total,4-digit,5,48420,12.03,23.27,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,63902,712100,"Museums, Historical Sites, and Similar Institutions",00-0000,All Occupations,total,4-digit,5,144510,10.39,17.49,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,64336,713100,Amusement Parks and Arcades,00-0000,All Occupations,total,4-digit,5,125250,9.24,13.12,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,64616,713200,Gambling Industries,00-0000,All Occupations,total,4-digit,57,170500,9.26,13.85,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,64954,713900,Other Amusement and Recreation Industries,00-0000,All Occupations,total,4-digit,5,1014540,9.1,13.93,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,65452,721100,Traveler Accommodation,00-0000,All Occupations,total,4-digit,57,1515590,9.24,13.61,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,65938,721200,RV (Recreational Vehicle) Parks and Recreational Camps,00-0000,All Occupations,total,4-digit,5,50760,9.31,13.94,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,66149,721300,Rooming and Boarding Houses,00-0000,All Occupations,total,4-digit,5,10020,9.29,13.83,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,66242,722300,Special Food Services,00-0000,All Occupations,total,4-digit,5,558160,9.31,13.54,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,66510,722400,Drinking Places (Alcoholic Beverages),00-0000,All Occupations,total,4-digit,5,283710,8.63,12.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,66681,722500,Restaurants and Other Eating Places,00-0000,All Occupations,total,4-digit,5,9021400,8.57,12.01,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,66926,811100,Automotive Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,886070,10.54,17.85,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,67254,811200,Electronic and Precision Equipment Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,101310,12.66,22.67,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,67544,811300,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,207080,13.45,23.21,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,67913,811400,Personal and Household Goods Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,72580,11,17.89,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,68157,812100,Personal Care Services,00-0000,All Occupations,total,4-digit,5,539010,9.32,14.02,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,68352,812200,Death Care Services,00-0000,All Occupations,total,4-digit,5,130730,10.23,17.37,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,68536,812300,Drycleaning and Laundry Services,00-0000,All Occupations,total,4-digit,5,254600,9.38,13.37,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,68731,812900,Other Personal Services,00-0000,All Occupations,total,4-digit,5,296740,9.48,14,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,69092,813100,Religious Organizations,00-0000,All Occupations,total,4-digit,5,187620,11.81,18.63,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,69458,813200,Grantmaking and Giving Services,00-0000,All Occupations,total,4-digit,5,144280,14.07,28.99,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,69871,813300,Social Advocacy Organizations,00-0000,All Occupations,total,4-digit,5,219750,12.08,23.09,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,70371,813400,Civic and Social Organizations,00-0000,All Occupations,total,4-digit,5,286130,9.1,14.08,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,70792,813900,"Business, Professional, Labor, Political, and Similar Organizations",00-0000,All Occupations,total,4-digit,5,416170,12.21,27.8,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,71350,999100,Federal Executive Branch (OEWS Designation),00-0000,All Occupations,total,4-digit,1,2080860,20.79,40.01,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,72032,999200,"State Government, excluding schools and hospitals (OEWS Designation)",00-0000,All Occupations,total,4-digit,2,2199170,15.34,26.01,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,72899,999300,"Local Government, excluding schools and hospitals (OEWS Designation)",00-0000,All Occupations,total,4-digit,3,5403340,12.52,24.32,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,73952,3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",00-0000,All Occupations,total,4-digit,5,359540,14.76,28.47,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,74379,3250A2,Chemical Manufacturing (3255 and 3256 only),00-0000,All Occupations,total,4-digit,5,170840,13.01,21.58,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,74681,3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",00-0000,All Occupations,total,4-digit,5,451860,13.33,21.06,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,75110,3320A2,Fabricated Metal Product Manufacturing (3323 and 3324 only),00-0000,All Occupations,total,4-digit,5,473340,13.36,20.7,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,75521,3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",00-0000,All Occupations,total,4-digit,5,719660,14.08,23.16,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,75998,3370A1,Furniture and Related Product Manufacturing (3371 and 3372 only),00-0000,All Occupations,total,4-digit,5,330730,12.2,18.14,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,76353,4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",00-0000,All Occupations,total,4-digit,5,1372550,13.01,21.89,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,76919,4240A1,"Merchant Wholesalers, Nondurable Goods (4244 and 4248 only)",00-0000,All Occupations,total,4-digit,5,947430,12.3,19.82,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,77330,4240A2,"Merchant Wholesalers, Nondurable Goods (4242 and 4246 only)",00-0000,All Occupations,total,4-digit,5,375000,13.41,25.32,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,77778,4240A3,"Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only)",00-0000,All Occupations,total,4-digit,5,536220,12.18,20.13,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,78259,4450A1,Food and Beverage Stores (4451 and 4452 only),00-0000,All Occupations,total,4-digit,5,2908120,9.54,13.37,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,78600,4530A1,Miscellaneous Store Retailers (4532 and 4533 only),00-0000,All Occupations,total,4-digit,5,345490,9.29,13.01,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,78866,5220A1,Credit Intermediation and Related Activities (5221 And 5223 only),00-0000,All Occupations,total,4-digit,5,2029250,13.89,23.76,,31
+M2020,oesm20in4.zip,oesm20in4/nat4d_M2020_dl.xlsx,79210,5320A1,"Rental and Leasing Services (5322, 5323, and 5324 only)",00-0000,All Occupations,total,4-digit,5,311940,11.48,19.16,,31

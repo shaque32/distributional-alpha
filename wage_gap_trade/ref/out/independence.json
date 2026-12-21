@@ -1,0 +1,326 @@
+{
+ "split": {
+  "recommended_sessions": 2520,
+  "session_at_70pct_index": "2019-04-02",
+  "dev_sessions_before_2019-03-29": 1762,
+  "holdout_sessions": 758,
+  "holdout_share": 0.3008,
+  "dev_years_252": 6.992,
+  "dev_nonoverlapping_20session_blocks": 88,
+  "dev_sessions_after_purging_last_20": 1742
+ },
+ "prior_boundaries_if_final_30pct": {
+  "strict_sessions": 758,
+  "strict_holdout_first_session": "2021-05-06",
+  "lenient_sessions": 1953,
+  "lenient_holdout_first_session": "2021-09-01",
+  "new_boundary_2019-03-29_is_earlier_than_both": true
+ },
+ "cells": {
+  "cells_with_G_recommended": 2616,
+  "distinct_industries": 292,
+  "by_vintage": {
+   "2011": 291,
+   "2012": 279,
+   "2013": 277,
+   "2014": 276,
+   "2015": 287,
+   "2016": 289,
+   "2017": 229,
+   "2018": 229,
+   "2019": 229,
+   "2020": 230
+  },
+  "dev_vintages": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017
+  ],
+  "dev_cells": 1928,
+  "dev_share": 0.737,
+  "holdout_vintages": [
+   2018,
+   2019,
+   2020
+  ],
+  "holdout_cells": 688,
+  "dev_distinct_industries": 292,
+  "dev_cells_outside_finance_realestate_government (upper bound on cells that can hold an eligible issuer)": 1816,
+  "dev_sectors_2digit": 20,
+  "dev_subsectors_3digit": 88
+ },
+ "theory": {
+  "VarG_over_VarD_noise_only": 1.037037037037037,
+  "noise_autocorr_of_G_by_lag": {
+   "0": 1.0,
+   "1": 0.4643,
+   "2": -0.0714,
+   "3": -0.5,
+   "4": -0.2857,
+   "5": -0.1071,
+   "6": 0.0
+  },
+  "VarG_over_innovation_var_random_walk_signal": 1.5555555555555556,
+  "randomwalk_signal_autocorr_of_G_by_lag": {
+   "0": 1.0,
+   "1": 0.5714,
+   "2": 0.2143,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0
+  }
+ },
+ "empirical": {
+  "dev": {
+   "own_autocorr_raw_by_lag": {
+    "1": 0.5249,
+    "2": 0.0417,
+    "3": -0.2391,
+    "4": -0.18,
+    "5": -0.1815,
+    "6": -0.2572
+   },
+   "own_autocorr_after_vintage_means_by_lag": {
+    "1": 0.5274,
+    "2": 0.0551,
+    "3": -0.2118,
+    "4": -0.1587,
+    "5": -0.1969,
+    "6": -0.3192
+   },
+   "same_2digit_sector_other_industry_corr_by_lag": {
+    "0": 0.0994,
+    "1": 0.0608,
+    "2": -0.0087,
+    "3": -0.0503,
+    "4": -0.0669,
+    "5": -0.0688,
+    "6": -0.0713
+   },
+   "same_3digit_subsector_other_industry_corr_by_lag": {
+    "0": 0.1574,
+    "1": 0.0932,
+    "2": 0.0059,
+    "3": -0.0377,
+    "4": -0.0422,
+    "5": -0.039,
+    "6": -0.0781
+   },
+   "other_sector_corr_by_lag": {
+    "0": 0.0171,
+    "1": 0.0074,
+    "2": -0.0111,
+    "3": -0.0259,
+    "4": -0.017,
+    "5": 0.0133,
+    "6": 0.0531
+   },
+   "pairs_own_lag1": 1623,
+   "pairs_same_sector_lag0": 65382,
+   "effective_N": {
+    "nominal_cells": 1928,
+    "vintages_T": 7,
+    "industries": 292,
+    "a_year_effect_only: Kish n/(1+(m-1)rho), rho=other-sector same-vintage corr": {
+     "rho": 0.0171,
+     "m_per_vintage": 275.4,
+     "neff": 338.7
+    },
+    "b_serial_only_per_industry_T_eff": {
+     "empirical_acf": 5.17,
+     "panel_noise_acf_theory": 8.57,
+     "random_walk_signal_theory": 3.06
+    },
+    "b_serial_only_cells (empirical acf)": {
+     "N": 1928,
+     "sum_R": 2658.750904358967,
+     "neff_participation (N^2 / sum R^2)": 1214.3717479048792
+    },
+    "b_serial_only_cells (panel-noise acf theory)": {
+     "N": 1928,
+     "sum_R": 1642.4285714285716,
+     "neff_participation (N^2 / sum R^2)": 1125.1182367948013
+    },
+    "abc_full_2digit_sector": {
+     "N": 1928,
+     "sum_R": -6.0254023992456496e-12,
+     "neff_participation (N^2 / sum R^2)": 626.8490994786308
+    },
+    "abc_full_3digit_subsector": {
+     "N": 1928,
+     "sum_R": 1.0459189070388675e-11,
+     "neff_participation (N^2 / sum R^2)": 757.8391923282584
+    },
+    "cluster_counts (hard caps for cluster-robust inference)": {
+     "vintages": 7,
+     "sectors_2digit": 20,
+     "subsectors_3digit": 88,
+     "industries": 292
+    }
+   }
+  },
+  "all": {
+   "own_autocorr_raw_by_lag": {
+    "1": 0.6045,
+    "2": 0.1983,
+    "3": -0.1035,
+    "4": -0.1064,
+    "5": -0.1902,
+    "6": -0.2601,
+    "7": -0.3523,
+    "8": -0.4501,
+    "9": -0.569
+   },
+   "own_autocorr_after_vintage_means_by_lag": {
+    "1": 0.5958,
+    "2": 0.1937,
+    "3": -0.0952,
+    "4": -0.08,
+    "5": -0.1634,
+    "6": -0.2421,
+    "7": -0.3508,
+    "8": -0.4662,
+    "9": -0.6
+   },
+   "same_2digit_sector_other_industry_corr_by_lag": {
+    "0": 0.132,
+    "1": 0.1128,
+    "2": 0.0714,
+    "3": 0.0167,
+    "4": -0.0426,
+    "5": -0.1011,
+    "6": -0.1293,
+    "7": -0.1329,
+    "8": -0.137,
+    "9": -0.1561
+   },
+   "same_3digit_subsector_other_industry_corr_by_lag": {
+    "0": 0.1726,
+    "1": 0.133,
+    "2": 0.0692,
+    "3": 0.0156,
+    "4": -0.024,
+    "5": -0.0589,
+    "6": -0.0883,
+    "7": -0.1419,
+    "8": -0.1825,
+    "9": -0.1986
+   },
+   "other_sector_corr_by_lag": {
+    "0": 0.0146,
+    "1": 0.0134,
+    "2": 0.0019,
+    "3": -0.0123,
+    "4": -0.0207,
+    "5": -0.0185,
+    "6": -0.0112,
+    "7": 0.0009,
+    "8": 0.0142,
+    "9": 0.0278
+   },
+   "pairs_own_lag1": 2310,
+   "pairs_same_sector_lag0": 83128,
+   "effective_N": {
+    "nominal_cells": 2616,
+    "vintages_T": 10,
+    "industries": 292,
+    "a_year_effect_only: Kish n/(1+(m-1)rho), rho=other-sector same-vintage corr": {
+     "rho": 0.0146,
+     "m_per_vintage": 261.6,
+     "neff": 544.6
+    },
+    "b_serial_only_per_industry_T_eff": {
+     "empirical_acf": 8.14,
+     "panel_noise_acf_theory": 17.5,
+     "random_walk_signal_theory": 4.22
+    },
+    "b_serial_only_cells (empirical acf)": {
+     "N": 2616,
+     "sum_R": 3495.9638045717875,
+     "neff_participation (N^2 / sum R^2)": 1307.4547975664188
+    },
+    "b_serial_only_cells (panel-noise acf theory)": {
+     "N": 2616,
+     "sum_R": 1660.5000000000005,
+     "neff_participation (N^2 / sum R^2)": 1437.2117360592104
+    },
+    "abc_full_2digit_sector": {
+     "N": 2616,
+     "sum_R": 0.0,
+     "neff_participation (N^2 / sum R^2)": 481.154074529793
+    },
+    "abc_full_3digit_subsector": {
+     "N": 2616,
+     "sum_R": 1.1368683772161603e-11,
+     "neff_participation (N^2 / sum R^2)": 766.3708116502851
+    },
+    "cluster_counts (hard caps for cluster-robust inference)": {
+     "vintages": 10,
+     "sectors_2digit": 20,
+     "subsectors_3digit": 88,
+     "industries": 292
+    }
+   }
+  }
+ },
+ "bets_route": {
+  "dev_nominal_capacity_K16": 1408,
+  "all_recommended_nominal_capacity_K16": 2016,
+  "dev_blocks": 88,
+  "all_blocks": 126,
+  "synthetic_bunching_utilisation_from_events_demo (308/592)": 0.52,
+  "rho=0.000": {
+   "effective_breadth_per_block": 16.0,
+   "dev_effective_bets": 1408.0,
+   "all_effective_bets": 2016.0
+  },
+  "rho=0.027": {
+   "effective_breadth_per_block": 11.39,
+   "dev_effective_bets": 1002.0,
+   "all_effective_bets": 1435.0
+  },
+  "rho=0.050": {
+   "effective_breadth_per_block": 9.14,
+   "dev_effective_bets": 805.0,
+   "all_effective_bets": 1152.0
+  },
+  "rho=0.100": {
+   "effective_breadth_per_block": 6.4,
+   "dev_effective_bets": 563.0,
+   "all_effective_bets": 806.0
+  },
+  "rho=0.200": {
+   "effective_breadth_per_block": 4.0,
+   "dev_effective_bets": 352.0,
+   "all_effective_bets": 504.0
+  },
+  "rho=0.300": {
+   "effective_breadth_per_block": 2.91,
+   "dev_effective_bets": 256.0,
+   "all_effective_bets": 367.0
+  },
+  "max_rho_for_1000_effective_in_dev": 0.0272,
+  "max_rho_for_1000_effective_in_all": 0.0677,
+  "utilisation_needed_for_1000_nominal_in_dev": 0.71,
+  "dev_nominal_at_synthetic_utilisation_0.52": 733
+ },
+ "non_overlapping_G": {
+  "dev": {
+   "cells_sharing_no_D_input (>=4 vintages apart)": 581,
+   "cells_sharing_no_survey_panel (>=6 vintages apart)": 520,
+   "release_dates_sharing_no_D_input": 2,
+   "release_dates_sharing_no_survey_panel": 2
+  },
+  "all": {
+   "cells_sharing_no_D_input (>=4 vintages apart)": 810,
+   "cells_sharing_no_survey_panel (>=6 vintages apart)": 521,
+   "release_dates_sharing_no_D_input": 3,
+   "release_dates_sharing_no_survey_panel": 2
+  }
+ }
+}

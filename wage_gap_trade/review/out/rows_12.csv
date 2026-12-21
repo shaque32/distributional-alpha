@@ -1,0 +1,291 @@
+vintage,zip,member,sheet_row,naics,naics_title,occ_code,occ_title,group,i_group,own_code,tot_emp,h_pct10,h_median,annual_flag,ncols_header
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,2,113300,Logging,00-0000,Industry Total,total,,,48930.0,10.05,16.52,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,127,115100,Support Activities for Crop Production,00-0000,Industry Total,total,,,317430.0,8.29,9.19,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,355,115200,Support Activities for Animal Production,00-0000,Industry Total,total,,,27480.0,8.44,12.61,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,500,211100,Oil and Gas Extraction,00-0000,Industry Total,total,,,181580.0,14.91,34.27,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,853,212100,Coal Mining,00-0000,Industry Total,total,,,87520.0,14.93,24.81,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,1083,212200,Metal Ore Mining,00-0000,Industry Total,total,,,42560.0,16.0,25.91,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,1326,212300,Nonmetallic Mineral Mining and Quarrying,00-0000,Industry Total,total,,,91600.0,11.6,18.4,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,1606,213100,Support Activities for Mining,00-0000,Industry Total,total,,,379850.0,12.1,20.44,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,2000,221100,"Electric Power Generation, Transmission and Distribution",00-0000,Industry Total,total,,,398230.0,16.49,31.63,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,2467,221200,Natural Gas Distribution,00-0000,Industry Total,total,,,106770.0,15.56,31.22,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,2835,221300,"Water, Sewage and Other Systems",00-0000,Industry Total,total,,,47740.0,10.2,20.03,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,3076,236100,Residential Building Construction,00-0000,Industry Total,total,,,570970.0,10.24,18.29,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,3433,236200,Nonresidential Building Construction,00-0000,Industry Total,total,,,655320.0,12.35,23.29,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,3818,237100,Utility System Construction,00-0000,Industry Total,total,,,420120.0,11.43,20.24,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,4185,237200,Land Subdivision,00-0000,Industry Total,total,,,41390.0,9.44,20.85,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,4425,237300,"Highway, Street, and Bridge Construction",00-0000,Industry Total,total,,,303650.0,11.5,20.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,4698,237900,Other Heavy and Civil Engineering Construction,00-0000,Industry Total,total,,,100240.0,11.05,20.42,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,5019,238100,"Foundation, Structure, and Building Exterior Contractors",00-0000,Industry Total,total,,,688280.0,10.6,17.95,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,5347,238200,Building Equipment Contractors,00-0000,Industry Total,total,,,1662910.0,11.83,21.64,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,5787,238300,Building Finishing Contractors,00-0000,Industry Total,total,,,627030.0,10.59,17.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,6109,238900,Other Specialty Trade Contractors,00-0000,Industry Total,total,,,542040.0,10.48,17.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,6477,311100,Animal Food Manufacturing,00-0000,Industry Total,total,,,52370.0,9.3,15.17,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,6702,311200,Grain and Oilseed Milling,00-0000,Industry Total,total,,,59880.0,10.48,18.28,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,6938,311300,Sugar and Confectionery Product Manufacturing,00-0000,Industry Total,total,,,68990.0,8.69,14.18,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,7211,311400,Fruit and Vegetable Preserving and Specialty Food Manufacturing,00-0000,Industry Total,total,,,167290.0,9.0,14.56,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,7508,311500,Dairy Product Manufacturing,00-0000,Industry Total,total,,,131630.0,9.69,16.96,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,7786,311600,Animal Slaughtering and Processing,00-0000,Industry Total,total,,,485170.0,8.88,11.97,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,8122,311700,Seafood Product Preparation and Packaging,00-0000,Industry Total,total,,,34250.0,8.22,11.02,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,8318,311800,Bakeries and Tortilla Manufacturing,00-0000,Industry Total,total,,,285570.0,8.42,12.45,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,8600,311900,Other Food Manufacturing,00-0000,Industry Total,total,,,173840.0,8.83,15.08,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,8918,312100,Beverage Manufacturing,00-0000,Industry Total,total,,,175790.0,9.33,16.7,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,9231,312200,Tobacco Manufacturing,00-0000,Industry Total,total,,,13650.0,10.91,22.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,9382,313100,"Fiber, Yarn, and Thread Mills",00-0000,Industry Total,total,,,27960.0,9.81,13.22,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,9517,313200,Fabric Mills,00-0000,Industry Total,total,,,55990.0,9.42,14.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,9739,313300,Textile and Fabric Finishing and Fabric Coating Mills,00-0000,Industry Total,total,,,33710.0,8.83,13.67,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,9928,314100,Textile Furnishings Mills,00-0000,Industry Total,total,,,52550.0,8.94,13.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10121,314900,Other Textile Product Mills,00-0000,Industry Total,total,,,65300.0,8.5,12.65,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10334,315100,Apparel Knitting Mills,00-0000,Industry Total,total,,,13280.0,8.22,10.98,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10428,315200,Cut and Sew Apparel Manufacturing,00-0000,Industry Total,total,,,124610.0,8.35,11.19,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10652,315900,Apparel Accessories and Other Apparel Manufacturing,00-0000,Industry Total,total,,,11850.0,8.32,11.61,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10777,316100,Leather and Hide Tanning and Finishing,00-0000,Industry Total,total,,,3340.0,8.96,13.87,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10846,316200,Footwear Manufacturing,00-0000,Industry Total,total,,,13290.0,8.55,13.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,10992,316900,Other Leather and Allied Product Manufacturing,00-0000,Industry Total,total,,,12220.0,8.33,11.46,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,11122,321100,Sawmills and Wood Preservation,00-0000,Industry Total,total,,,83460.0,8.67,14.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,11351,321200,"Veneer, Plywood, and Engineered Wood Product Manufacturing",00-0000,Industry Total,total,,,62350.0,9.6,15.15,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,11585,321900,Other Wood Product Manufacturing,00-0000,Industry Total,total,,,192800.0,8.98,13.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,11904,322100,"Pulp, Paper, and Paperboard Mills",00-0000,Industry Total,total,,,107630.0,12.71,22.56,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,12216,322200,Converted Paper Product Manufacturing,00-0000,Industry Total,total,,,274160.0,10.23,17.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,12518,323100,Printing and Related Support Activities,00-0000,Industry Total,total,,,465190.0,9.69,16.82,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,12856,324100,Petroleum and Coal Products Manufacturing,00-0000,Industry Total,total,,,111050.0,14.12,29.78,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,13172,325100,Basic Chemical Manufacturing,00-0000,Industry Total,total,,,143380.0,13.64,26.67,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,13515,325200,"Resin, Synthetic Rubber, and Artificial Synthetic Fibers and Filaments Manufacturing",00-0000,Industry Total,total,,,91390.0,12.67,24.84,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,13801,325300,"Pesticide, Fertilizer, and Other Agricultural Chemical Manufacturing",00-0000,Industry Total,total,,,36080.0,10.64,21.31,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,14021,325400,Pharmaceutical and Medicine Manufacturing,00-0000,Industry Total,total,,,267750.0,11.78,25.45,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,14440,325500,"Paint, Coating, and Adhesive Manufacturing",00-0000,Industry Total,total,,,58240.0,10.93,20.08,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,14665,325600,"Soap, Cleaning Compound, and Toilet Preparation Manufacturing",00-0000,Industry Total,total,,,102620.0,9.63,17.93,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,14954,325900,Other Chemical Product and Preparation Manufacturing,00-0000,Industry Total,total,,,84200.0,10.47,19.18,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,15233,326100,Plastics Product Manufacturing,00-0000,Industry Total,total,,,512200.0,9.45,15.36,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,15618,326200,Rubber Product Manufacturing,00-0000,Industry Total,total,,,129200.0,10.46,17.74,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,15908,327100,Clay Product and Refractory Manufacturing,00-0000,Industry Total,total,,,40230.0,9.62,15.97,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,16125,327200,Glass and Glass Product Manufacturing,00-0000,Industry Total,total,,,79760.0,9.86,16.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,16392,327300,Cement and Concrete Product Manufacturing,00-0000,Industry Total,total,,,169560.0,10.79,17.37,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,16667,327400,Lime and Gypsum Product Manufacturing,00-0000,Industry Total,total,,,11930.0,11.34,19.94,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,16810,327900,Other Nonmetallic Mineral Product Manufacturing,00-0000,Industry Total,total,,,68080.0,10.05,16.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,17081,331100,Iron and Steel Mills and Ferroalloy Manufacturing,00-0000,Industry Total,total,,,93200.0,12.81,21.71,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,17380,331200,Steel Product Manufacturing from Purchased Steel,00-0000,Industry Total,total,,,58270.0,11.27,18.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,17611,331300,Alumina and Aluminum Production and Processing,00-0000,Industry Total,total,,,57000.0,11.3,19.25,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,17864,331400,Nonferrous Metal (except Aluminum) Production and Processing,00-0000,Industry Total,total,,,62600.0,12.0,19.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,18165,331500,Foundries,00-0000,Industry Total,total,,,128390.0,10.66,17.15,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,18430,332100,Forging and Stamping,00-0000,Industry Total,total,,,97340.0,10.76,17.85,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,18686,332200,Cutlery and Handtool Manufacturing,00-0000,Industry Total,total,,,39270.0,10.55,17.65,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,18918,332300,Architectural and Structural Metals Manufacturing,00-0000,Industry Total,total,,,339670.0,10.57,17.23,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,19289,332400,"Boiler, Tank, and Shipping Container Manufacturing",00-0000,Industry Total,total,,,94110.0,11.45,19.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,19571,332500,Hardware Manufacturing,00-0000,Industry Total,total,,,22140.0,10.5,17.43,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,19765,332600,Spring and Wire Product Manufacturing,00-0000,Industry Total,total,,,41380.0,9.9,16.59,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,19972,332700,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",00-0000,Industry Total,total,,,357600.0,10.75,17.93,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,20282,332800,"Coating, Engraving, Heat Treating, and Allied Activities",00-0000,Industry Total,total,,,134500.0,9.51,15.23,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,20545,332900,Other Fabricated Metal Product Manufacturing,00-0000,Industry Total,total,,,264690.0,10.91,18.4,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,20960,333100,"Agriculture, Construction, and Mining Machinery Manufacturing",00-0000,Industry Total,total,,,242640.0,11.66,19.01,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,21310,333200,Industrial Machinery Manufacturing,00-0000,Industry Total,total,,,104750.0,12.39,22.39,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,21608,333300,Commercial and Service Industry Machinery Manufacturing,00-0000,Industry Total,total,,,90080.0,11.9,21.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,21933,333400,"Ventilation, Heating, Air-Conditioning, and Commercial Refrigeration Equipment Manufacturing",00-0000,Industry Total,total,,,126420.0,10.71,17.56,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,22212,333500,Metalworking Machinery Manufacturing,00-0000,Industry Total,total,,,175080.0,11.44,19.96,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,22482,333600,"Engine, Turbine, and Power Transmission Equipment Manufacturing",00-0000,Industry Total,total,,,101740.0,12.81,21.38,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,22783,333900,Other General Purpose Machinery Manufacturing,00-0000,Industry Total,total,,,248160.0,12.11,20.06,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,23152,334100,Computer and Peripheral Equipment Manufacturing,00-0000,Industry Total,total,,,156850.0,15.37,39.74,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,23428,334200,Communications Equipment Manufacturing,00-0000,Industry Total,total,,,111650.0,12.7,30.35,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,23700,334300,Audio and Video Equipment Manufacturing,00-0000,Industry Total,total,,,18570.0,10.37,18.46,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,23894,334400,Semiconductor and Other Electronic Component Manufacturing,00-0000,Industry Total,total,,,386430.0,11.16,24.01,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,24259,334500,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",00-0000,Industry Total,total,,,404700.0,13.0,28.96,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,24707,334600,Manufacturing and Reproducing Magnetic and Optical Media,00-0000,Industry Total,total,,,20470.0,10.16,18.59,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,24901,335100,Electric Lighting Equipment Manufacturing,00-0000,Industry Total,total,,,46310.0,10.47,17.94,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,25165,335200,Household Appliance Manufacturing,00-0000,Industry Total,total,,,55060.0,11.78,17.76,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,25395,335300,Electrical Equipment Manufacturing,00-0000,Industry Total,total,,,142010.0,11.43,18.8,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,25688,335900,Other Electrical Equipment and Component Manufacturing,00-0000,Industry Total,total,,,127800.0,10.83,18.53,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,25997,336100,Motor Vehicle Manufacturing,00-0000,Industry Total,total,,,169020.0,13.64,26.17,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,26222,336200,Motor Vehicle Body and Trailer Manufacturing,00-0000,Industry Total,total,,,120680.0,9.57,16.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,26520,336300,Motor Vehicle Parts Manufacturing,00-0000,Industry Total,total,,,473580.0,10.69,17.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,26917,336400,Aerospace Product and Parts Manufacturing,00-0000,Industry Total,total,,,492800.0,15.2,31.34,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,27385,336500,Railroad Rolling Stock Manufacturing,00-0000,Industry Total,total,,,22030.0,11.46,18.37,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,27560,336600,Ship and Boat Building,00-0000,Industry Total,total,,,125810.0,12.82,21.85,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,27863,336900,Other Transportation Equipment Manufacturing,00-0000,Industry Total,total,,,31290.0,11.65,19.12,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,28088,337100,Household and Institutional Furniture and Kitchen Cabinet Manufacturing,00-0000,Industry Total,total,,,216950.0,9.51,14.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,28391,337200,Office Furniture (including Fixtures) Manufacturing,00-0000,Industry Total,total,,,98290.0,10.03,16.48,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,28695,337900,Other Furniture Related Product Manufacturing,00-0000,Industry Total,total,,,34850.0,8.81,13.68,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,28897,339100,Medical Equipment and Supplies Manufacturing,00-0000,Industry Total,total,,,308050.0,10.15,18.27,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,29335,339900,Other Miscellaneous Manufacturing,00-0000,Industry Total,total,,,270510.0,9.49,16.23,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,29770,423100,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,00-0000,Industry Total,total,,,316490.0,9.15,16.13,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,30119,423200,Furniture and Home Furnishing Merchant Wholesalers,00-0000,Industry Total,total,,,94470.0,10.03,18.12,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,30383,423300,Lumber and Other Construction Materials Merchant Wholesalers,00-0000,Industry Total,total,,,184630.0,10.42,17.75,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,30737,423400,Professional and Commercial Equipment and Supplies Merchant Wholesalers,00-0000,Industry Total,total,,,618600.0,11.84,23.44,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,31196,423500,Metal and Mineral (except Petroleum) Merchant Wholesalers,00-0000,Industry Total,total,,,119870.0,10.91,18.68,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,31493,423600,Household Appliances and Electrical and Electronic Goods Merchant Wholesalers,00-0000,Industry Total,total,,,312690.0,11.3,22.27,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,31840,423700,"Hardware, and Plumbing and Heating Equipment and Supplies Merchant Wholesalers",00-0000,Industry Total,total,,,222610.0,10.62,18.59,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,32132,423800,"Machinery, Equipment, and Supplies Merchant Wholesalers",00-0000,Industry Total,total,,,634730.0,10.9,19.84,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,32590,423900,Miscellaneous Durable Goods Merchant Wholesalers,00-0000,Industry Total,total,,,302050.0,9.16,15.74,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,32994,424100,Paper and Paper Product Merchant Wholesalers,00-0000,Industry Total,total,,,121560.0,9.85,18.34,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,33245,424200,Drugs and Druggists' Sundries Merchant Wholesalers,00-0000,Industry Total,total,,,188030.0,10.23,21.11,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,33584,424300,"Apparel, Piece Goods, and Notions Merchant Wholesalers",00-0000,Industry Total,total,,,141140.0,9.0,16.33,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,33834,424400,Grocery and Related Product Merchant Wholesalers,00-0000,Industry Total,total,,,719560.0,9.27,16.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,34230,424500,Farm Product Raw Material Merchant Wholesalers,00-0000,Industry Total,total,,,74710.0,8.61,13.81,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,34483,424600,Chemical and Allied Products Merchant Wholesalers,00-0000,Industry Total,total,,,123960.0,11.05,20.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,34801,424700,Petroleum and Petroleum Products Merchant Wholesalers,00-0000,Industry Total,total,,,93880.0,9.42,17.93,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,35070,424800,"Beer, Wine, and Distilled Alcoholic Beverage Merchant Wholesalers",00-0000,Industry Total,total,,,170390.0,10.63,19.68,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,35297,424900,Miscellaneous Nondurable Goods Merchant Wholesalers,00-0000,Industry Total,total,,,327080.0,8.98,15.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,35716,425100,Wholesale Electronic Markets and Agents and Brokers,00-0000,Industry Total,total,,,857070.0,10.32,22.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,36269,441100,Automobile Dealers,00-0000,Industry Total,total,,,1079090.0,8.94,17.15,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,36550,441200,Other Motor Vehicle Dealers,00-0000,Industry Total,total,,,131100.0,9.02,15.32,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,36776,441300,"Automotive Parts, Accessories, and Tire Stores",00-0000,Industry Total,total,,,509870.0,8.4,12.26,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,37013,442100,Furniture Stores,00-0000,Industry Total,total,,,212770.0,8.56,13.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,37264,442200,Home Furnishings Stores,00-0000,Industry Total,total,,,229740.0,8.29,11.84,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,37533,443100,Electronics and Appliance Stores,00-0000,Industry Total,total,,,516000.0,8.56,13.52,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,37818,444100,Building Material and Supplies Dealers,00-0000,Industry Total,total,,,1025950.0,8.69,13.04,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,38142,444200,Lawn and Garden Equipment and Supplies Stores,00-0000,Industry Total,total,,,146410.0,8.28,11.88,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,38365,445100,Grocery Stores,00-0000,Industry Total,total,,,2497670.0,8.03,10.17,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,38667,445200,Specialty Food Stores,00-0000,Industry Total,total,,,217230.0,8.03,9.87,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,38899,445300,"Beer, Wine, and Liquor Stores",00-0000,Industry Total,total,,,140660.0,8.02,9.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,39027,446100,Health and Personal Care Stores,00-0000,Industry Total,total,,,1001440.0,8.37,12.88,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,39336,447100,Gasoline Stations,00-0000,Industry Total,total,,,836350.0,7.83,9.11,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,39542,448100,Clothing Stores,00-0000,Industry Total,total,,,1087220.0,7.95,9.36,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,39755,448200,Shoe Stores,00-0000,Industry Total,total,,,188340.0,7.97,9.4,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,39862,448300,"Jewelry, Luggage, and Leather Goods Stores",00-0000,Industry Total,total,,,138500.0,8.37,12.54,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,40001,451100,"Sporting Goods, Hobby, and Musical Instrument Stores",00-0000,Industry Total,total,,,500590.0,8.04,10.12,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,40281,451200,Book Stores and News Dealers,00-0000,Industry Total,total,,,96360.0,7.97,9.48,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,40400,452100,Department Stores,00-0000,Industry Total,total,,,1551720.0,8.01,9.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,40670,452900,Other General Merchandise Stores,00-0000,Industry Total,total,,,1630420.0,8.07,10.51,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,40918,453100,Florists,00-0000,Industry Total,total,,,67570.0,8.11,10.57,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,41018,453200,"Office Supplies, Stationery, and Gift Stores",00-0000,Industry Total,total,,,309830.0,8.04,9.96,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,41258,453300,Used Merchandise Stores,00-0000,Industry Total,total,,,142540.0,7.94,9.42,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,41463,453900,Other Miscellaneous Store Retailers,00-0000,Industry Total,total,,,280710.0,8.11,10.77,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,41741,454100,Electronic Shopping and Mail-Order Houses,00-0000,Industry Total,total,,,275590.0,9.01,14.53,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,42132,454200,Vending Machine Operators,00-0000,Industry Total,total,,,37600.0,8.51,13.78,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,42278,454300,Direct Selling Establishments,00-0000,Industry Total,total,,,131420.0,9.14,16.45,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,42548,481100,Scheduled Air Transportation,00-0000,Industry Total,total,,,417940.0,11.65,21.79,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,42888,481200,Nonscheduled Air Transportation,00-0000,Industry Total,total,,,40970.0,11.32,24.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,43071,482100,Rail Transportation,00-0000,Industry Total,total,,,224530.0,15.96,25.27,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,43423,483100,"Deep Sea, Coastal, and Great Lakes Water Transportation",00-0000,Industry Total,total,,,39620.0,10.67,23.59,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,43635,483200,Inland Water Transportation,00-0000,Industry Total,total,,,24290.0,11.7,21.5,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,43752,484100,General Freight Trucking,00-0000,Industry Total,total,,,918800.0,11.37,18.81,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44049,484200,Specialized Freight Trucking,00-0000,Industry Total,total,,,415350.0,10.18,17.24,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44328,485100,Urban Transit Systems,00-0000,Industry Total,total,,,41990.0,10.93,17.1,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44465,485200,Interurban and Rural Bus Transportation,00-0000,Industry Total,total,,,18130.0,9.44,15.42,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44556,485300,Taxi and Limousine Service,00-0000,Industry Total,total,,,74840.0,8.41,12.64,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44690,485400,School and Employee Bus Transportation,00-0000,Industry Total,total,,,199820.0,9.03,14.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44804,485500,Charter Bus Industry,00-0000,Industry Total,total,,,30390.0,9.2,13.57,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,44902,485900,Other Transit and Ground Passenger Transportation,00-0000,Industry Total,total,,,88450.0,8.56,12.71,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45062,486100,Pipeline Transportation of Crude Oil,00-0000,Industry Total,total,,,8680.0,16.71,30.63,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45196,486200,Pipeline Transportation of Natural Gas,00-0000,Industry Total,total,,,27970.0,15.63,29.15,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45432,486900,Other Pipeline Transportation,00-0000,Industry Total,total,,,6660.0,16.95,30.86,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45540,487100,"Scenic and Sightseeing Transportation, Land",00-0000,Industry Total,total,,,11330.0,8.66,13.37,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45666,487200,"Scenic and Sightseeing Transportation, Water",00-0000,Industry Total,total,,,13830.0,8.61,13.78,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45799,487900,"Scenic and Sightseeing Transportation, Other",00-0000,Industry Total,total,,,2250.0,10.1,17.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,45851,488100,Support Activities for Air Transportation,00-0000,Industry Total,total,,,160040.0,9.08,17.53,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,46207,488200,Support Activities for Rail Transportation,00-0000,Industry Total,total,,,25540.0,11.02,17.13,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,46373,488300,Support Activities for Water Transportation,00-0000,Industry Total,total,,,90850.0,12.25,26.48,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,46598,488400,Support Activities for Road Transportation,00-0000,Industry Total,total,,,85480.0,8.81,14.07,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,46772,488500,Freight Transportation Arrangement,00-0000,Industry Total,total,,,181930.0,10.72,19.02,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,47023,488900,Other Support Activities for Transportation,00-0000,Industry Total,total,,,27780.0,8.59,13.51,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,47198,491100,Postal Service,00-0000,Industry Total,total,,,632820.0,19.46,25.97,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,47441,492100,Couriers and Express Delivery Services,00-0000,Industry Total,total,,,478210.0,10.85,19.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,47650,492200,Local Messengers and Local Delivery,00-0000,Industry Total,total,,,48070.0,8.8,14.05,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,47763,493100,Warehousing and Storage,00-0000,Industry Total,total,,,678100.0,9.8,15.76,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,48159,511100,"Newspaper, Periodical, Book, and Directory Publishers",00-0000,Industry Total,total,,,460310.0,9.56,19.51,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,48536,511200,Software Publishers,00-0000,Industry Total,total,,,283980.0,18.57,41.0,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,48816,512100,Motion Picture and Video Industries,00-0000,Industry Total,total,,,358190.0,8.39,18.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,49146,512200,Sound Recording Industries,00-0000,Industry Total,total,,,16430.0,10.74,22.26,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,49311,515100,Radio and Television Broadcasting,00-0000,Industry Total,total,,,214420.0,9.37,20.33,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,49574,515200,Cable and Other Subscription Programming,00-0000,Industry Total,total,,,73960.0,11.9,21.82,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_1_113300_517100.xls,49799,517100,Wired Telecommunications Carriers,00-0000,Industry Total,total,,,578560.0,13.65,28.39,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,2,517200,Wireless Telecommunications Carriers (except Satellite),00-0000,Industry Total,total,,,163710.0,11.82,23.69,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,220,517400,Satellite Telecommunications,00-0000,Industry Total,total,,,11650.0,10.12,24.02,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,321,517900,Other Telecommunications,00-0000,Industry Total,total,,,106740.0,12.02,28.52,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,567,518200,"Data Processing, Hosting, and Related Services",00-0000,Industry Total,total,,,250540.0,11.61,28.19,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,890,519100,Other Information Services,00-0000,Industry Total,total,,,169890.0,11.53,28.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,1218,521100,Monetary Authorities-Central Bank,00-0000,Industry Total,total,,,16590.0,16.32,33.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,1368,522100,Depository Credit Intermediation,00-0000,Industry Total,total,,,1729230.0,10.51,17.44,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,1656,522200,Nondepository Credit Intermediation,00-0000,Industry Total,total,,,565280.0,11.3,20.75,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,1940,522300,Activities Related to Credit Intermediation,00-0000,Industry Total,total,,,265900.0,10.26,18.19,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,2190,523100,Securities and Commodity Contracts Intermediation and Brokerage,00-0000,Industry Total,total,,,452980.0,14.71,33.57,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,2451,523200,Securities and Commodity Exchanges,00-0000,Industry Total,total,,,7020.0,16.11,37.77,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,2546,523900,Other Financial Investment Activities,00-0000,Industry Total,total,,,356040.0,14.56,33.79,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,2829,524100,Insurance Carriers,00-0000,Industry Total,total,,,1157490.0,13.94,25.77,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,3296,524200,"Agencies, Brokerages, and Other Insurance Related Activities",00-0000,Industry Total,total,,,899350.0,11.0,20.23,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,3630,525100,Insurance and Employee Benefit Funds,00-0000,Industry Total,total,,,44720.0,13.78,27.13,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,3832,525900,Other Investment Pools and Funds,00-0000,Industry Total,total,,,40410.0,14.73,28.67,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,4037,531100,Lessors of Real Estate,00-0000,Industry Total,total,,,562780.0,8.81,14.69,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,4472,531200,Offices of Real Estate Agents and Brokers,00-0000,Industry Total,total,,,264500.0,9.12,16.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,4761,531300,Activities Related to Real Estate,00-0000,Industry Total,total,,,570010.0,9.38,16.71,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,5161,532100,Automotive Equipment Rental and Leasing,00-0000,Industry Total,total,,,171200.0,8.46,13.7,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,5388,532200,Consumer Goods Rental,00-0000,Industry Total,total,,,169380.0,8.34,11.95,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,5659,532300,General Rental Centers,00-0000,Industry Total,total,,,39650.0,8.89,14.64,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,5828,532400,Commercial and Industrial Machinery and Equipment Rental and Leasing,00-0000,Industry Total,total,,,127360.0,10.55,18.93,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,6156,533100,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),00-0000,Industry Total,total,,,24070.0,10.29,24.2,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,6338,541100,Legal Services,00-0000,Industry Total,total,,,1117810.0,12.33,25.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,6638,541200,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",00-0000,Industry Total,total,,,868020.0,10.78,22.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,7051,541300,"Architectural, Engineering, and Related Services",00-0000,Industry Total,total,,,1299970.0,14.8,30.49,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,7702,541400,Specialized Design Services,00-0000,Industry Total,total,,,116350.0,10.85,22.58,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,8037,541500,Computer Systems Design and Related Services,00-0000,Industry Total,total,,,1597650.0,16.48,36.45,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,8560,541600,"Management, Scientific, and Technical Consulting Services",00-0000,Industry Total,total,,,1099950.0,12.42,28.66,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,9292,541700,Scientific Research and Development Services,00-0000,Industry Total,total,,,630120.0,16.29,35.74,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,10009,541800,"Advertising, Public Relations, and Related Services",00-0000,Industry Total,total,,,430830.0,10.39,22.82,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,10392,541900,"Other Professional, Scientific, and Technical Services",00-0000,Industry Total,total,,,607930.0,8.81,15.13,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,10929,551100,Management of Companies and Enterprises,00-0000,Industry Total,total,,,2003680.0,13.02,28.52,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,11880,561100,Office Administrative Services,00-0000,Industry Total,total,,,412510.0,10.77,20.82,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,12270,561200,Facilities Support Services,00-0000,Industry Total,total,,,127400.0,9.21,16.87,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,12734,561300,Employment Services,00-0000,Industry Total,total,,,3115190.0,8.35,12.14,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,13789,561400,Business Support Services,00-0000,Industry Total,total,,,826830.0,8.63,13.16,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,14166,561500,Travel Arrangement and Reservation Services,00-0000,Industry Total,total,,,192740.0,9.52,16.77,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,14459,561600,Investigation and Security Services,00-0000,Industry Total,total,,,813010.0,8.42,11.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,14756,561700,Services to Buildings and Dwellings,00-0000,Industry Total,total,,,1845600.0,8.2,11.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,15092,561900,Other Support Services,00-0000,Industry Total,total,,,285820.0,8.68,14.25,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,15598,562100,Waste Collection,00-0000,Industry Total,total,,,148910.0,9.58,16.6,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,15805,562200,Waste Treatment and Disposal,00-0000,Industry Total,total,,,96980.0,11.16,20.39,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,16120,562900,Remediation and Other Waste Management Services,00-0000,Industry Total,total,,,126280.0,10.37,18.21,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,16455,611100,Elementary and Secondary Schools,00-0000,Industry Total,total,,,8285930.0,9.44,20.4,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,17116,611200,Junior Colleges,00-0000,Industry Total,total,,,763460.0,10.37,22.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,17693,611300,"Colleges, Universities, and Professional Schools",00-0000,Industry Total,total,,,2900600.0,10.97,23.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,18707,611400,Business Schools and Computer and Management Training,00-0000,Industry Total,total,,,77570.0,12.09,23.2,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,19018,611500,Technical and Trade Schools,00-0000,Industry Total,total,,,155010.0,11.11,21.0,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,19377,611600,Other Schools and Instruction,00-0000,Industry Total,total,,,353850.0,8.76,15.87,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,19771,611700,Educational Support Services,00-0000,Industry Total,total,,,147390.0,10.24,20.43,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,20145,621100,Offices of Physicians,00-0000,Industry Total,total,,,2375780.0,11.11,18.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,20690,621200,Offices of Dentists,00-0000,Industry Total,total,,,848210.0,11.66,19.94,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,20888,621300,Offices of Other Health Practitioners,00-0000,Industry Total,total,,,718930.0,9.89,17.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,21289,621400,Outpatient Care Centers,00-0000,Industry Total,total,,,640360.0,11.4,20.73,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,21796,621500,Medical and Diagnostic Laboratories,00-0000,Industry Total,total,,,235300.0,11.91,19.75,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,22112,621600,Home Health Care Services,00-0000,Industry Total,total,,,1178150.0,8.12,11.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,22497,621900,Other Ambulatory Health Care Services,00-0000,Industry Total,total,,,263210.0,9.87,15.66,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,22885,622100,General Medical and Surgical Hospitals,00-0000,Industry Total,total,,,5236960.0,11.48,23.8,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,23670,622200,Psychiatric and Substance Abuse Hospitals,00-0000,Industry Total,total,,,232860.0,10.48,19.05,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,24089,622300,Specialty (except Psychiatric and Substance Abuse) Hospitals,00-0000,Industry Total,total,,,230400.0,11.86,25.39,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,24564,623100,Nursing Care Facilities (Skilled Nursing Facilities),00-0000,Industry Total,total,,,1662910.0,8.74,13.35,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,24949,623200,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",00-0000,Industry Total,total,,,576310.0,8.53,11.78,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,25323,623300,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,00-0000,Industry Total,total,,,783330.0,8.38,11.26,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,25688,623900,Other Residential Care Facilities,00-0000,Industry Total,total,,,157690.0,8.71,12.85,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,25998,624100,Individual and Family Services,00-0000,Industry Total,total,,,1307300.0,8.34,11.71,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,26543,624200,"Community Food and Housing, and Emergency and Other Relief Services",00-0000,Industry Total,total,,,142780.0,9.0,14.89,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,26929,624300,Vocational Rehabilitation Services,00-0000,Industry Total,total,,,324650.0,8.4,12.42,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,27409,624400,Child Day Care Services,00-0000,Industry Total,total,,,804970.0,8.02,10.43,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,27684,711100,Performing Arts Companies,00-0000,Industry Total,total,,,116580.0,8.67,17.23,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,27989,711200,Spectator Sports,00-0000,Industry Total,total,,,130570.0,8.23,12.36,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,28358,711300,"Promoters of Performing Arts, Sports, and Similar Events",00-0000,Industry Total,total,,,99790.0,8.28,13.26,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,28675,711400,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",00-0000,Industry Total,total,,,19570.0,10.6,21.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,28796,711500,"Independent Artists, Writers, and Performers",00-0000,Industry Total,total,,,49260.0,8.96,19.98,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,29041,712100,"Museums, Historical Sites, and Similar Institutions",00-0000,Industry Total,total,,,135650.0,8.49,14.24,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,29470,713100,Amusement Parks and Arcades,00-0000,Industry Total,total,,,173520.0,8.04,10.25,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,29822,713200,Gambling Industries,00-0000,Industry Total,total,,,127800.0,8.18,11.38,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,30121,713900,Other Amusement and Recreation Industries,00-0000,Industry Total,total,,,1085170.0,8.08,10.64,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,30598,721100,Traveler Accommodation,00-0000,Industry Total,total,,,1741000.0,8.07,10.72,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,31083,721200,RV (Recreational Vehicle) Parks and Recreational Camps,00-0000,Industry Total,total,,,46740.0,8.08,10.65,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,31287,721300,Rooming and Boarding Houses,00-0000,Industry Total,total,,,11260.0,8.08,10.48,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,31386,722300,Special Food Services,00-0000,Industry Total,total,,,590850.0,8.08,10.4,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,31633,722400,Drinking Places (Alcoholic Beverages),00-0000,Industry Total,total,,,349920.0,7.88,9.18,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,31808,722500,Restaurants and Other Eating Places,00-0000,Industry Total,total,,,8935770.0,7.86,9.06,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,32075,811100,Automotive Repair and Maintenance,00-0000,Industry Total,total,,,825520.0,8.5,14.26,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,32348,811200,Electronic and Precision Equipment Repair and Maintenance,00-0000,Industry Total,total,,,99750.0,10.31,18.87,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,32616,811300,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,00-0000,Industry Total,total,,,190380.0,10.48,18.74,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,32958,811400,Personal and Household Goods Repair and Maintenance,00-0000,Industry Total,total,,,69230.0,8.81,14.54,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,33179,812100,Personal Care Services,00-0000,Industry Total,total,,,625300.0,8.13,10.78,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,33353,812200,Death Care Services,00-0000,Industry Total,total,,,132900.0,8.64,14.07,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,33529,812300,Drycleaning and Laundry Services,00-0000,Industry Total,total,,,299240.0,8.03,10.13,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,33717,812900,Other Personal Services,00-0000,Industry Total,total,,,252530.0,8.11,10.45,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,34065,813100,Religious Organizations,00-0000,Industry Total,total,,,184160.0,8.78,14.69,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,34399,813200,Grantmaking and Giving Services,00-0000,Industry Total,total,,,127940.0,11.0,22.83,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,34756,813300,Social Advocacy Organizations,00-0000,Industry Total,total,,,195460.0,9.13,17.55,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,35240,813400,Civic and Social Organizations,00-0000,Industry Total,total,,,384840.0,8.05,10.52,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,35670,813900,"Business, Professional, Labor, Political, and Similar Organizations",00-0000,Industry Total,total,,,422130.0,9.16,21.39,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,36185,999100,Federal Executive Branch (OES Designation),00-0000,Industry Total,total,,,2041170.0,17.72,33.19,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,36914,999200,State Government (OES Designation),00-0000,Industry Total,total,,,2201490.0,12.66,21.62,,24
+M2012,oesm12in4.zip,oesm12in4/nat4d_M2012_dl_2_517200_999300.xls,37841,999300,Local Government (OES Designation),00-0000,Industry Total,total,,,5473350.0,9.8,20.17,,24

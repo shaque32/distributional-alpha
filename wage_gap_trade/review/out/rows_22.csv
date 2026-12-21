@@ -1,0 +1,248 @@
+vintage,zip,member,sheet_row,naics,naics_title,occ_code,occ_title,group,i_group,own_code,tot_emp,h_pct10,h_median,annual_flag,ncols_header
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,2,113300,Logging,00-0000,All Occupations,total,4-digit,5,46010,14.37,23.04,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,122,115100,Support Activities for Crop Production,00-0000,All Occupations,total,4-digit,5,344650,14.36,16.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,390,115200,Support Activities for Animal Production,00-0000,All Occupations,total,4-digit,5,31990,12.25,17.38,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,556,211100,Oil and Gas Extraction,00-0000,All Occupations,total,4-digit,5,101560,20.75,42.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,884,212100,Coal Mining,00-0000,All Occupations,total,4-digit,5,39080,21.86,31.92,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,1082,212200,Metal Ore Mining,00-0000,All Occupations,total,4-digit,5,42300,22.7,31.31,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,1336,212300,Nonmetallic Mineral Mining and Quarrying,00-0000,All Occupations,total,4-digit,5,96420,17,23.76,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,1611,213100,Support Activities for Mining,00-0000,All Occupations,total,4-digit,5,248100,17.22,24.9,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,2005,221100,"Electric Power Generation, Transmission and Distribution",00-0000,All Occupations,total,4-digit,5,377920,24.85,46.43,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,2477,221200,Natural Gas Distribution,00-0000,All Occupations,total,4-digit,5,109600,23.79,44.24,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,2815,221300,"Water, Sewage and Other Systems",00-0000,All Occupations,total,4-digit,5,55260,14.91,24.4,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,3092,236100,Residential Building Construction,00-0000,All Occupations,total,4-digit,5,904910,15.66,24.51,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,3515,236200,Nonresidential Building Construction,00-0000,All Occupations,total,4-digit,5,815460,18.1,31.2,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,3932,237100,Utility System Construction,00-0000,All Occupations,total,4-digit,5,558760,17.09,27.81,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,4355,237200,Land Subdivision,00-0000,All Occupations,total,4-digit,5,35140,15.35,29.96,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,4604,237300,"Highway, Street, and Bridge Construction",00-0000,All Occupations,total,4-digit,5,359720,17.1,28.69,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,4945,237900,Other Heavy and Civil Engineering Construction,00-0000,All Occupations,total,4-digit,5,124210,17.01,27.91,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,5243,238100,"Foundation, Structure, and Building Exterior Contractors",00-0000,All Occupations,total,4-digit,5,951850,16.34,24,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,5621,238200,Building Equipment Contractors,00-0000,All Occupations,total,4-digit,5,2344220,16.67,27.76,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,6095,238300,Building Finishing Contractors,00-0000,All Occupations,total,4-digit,5,832290,15.31,23.39,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,6440,238900,Other Specialty Trade Contractors,00-0000,All Occupations,total,4-digit,5,757210,15.49,23.49,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,6859,311100,Animal Food Manufacturing,00-0000,All Occupations,total,4-digit,5,70010,14.02,21.24,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,7125,311200,Grain and Oilseed Milling,00-0000,All Occupations,total,4-digit,5,62830,16.44,24.57,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,7390,311300,Sugar and Confectionery Product Manufacturing,00-0000,All Occupations,total,4-digit,5,79260,12,18.21,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,7667,311400,Fruit and Vegetable Preserving and Specialty Food Manufacturing,00-0000,All Occupations,total,4-digit,5,172390,13.94,19.28,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,7989,311500,Dairy Product Manufacturing,00-0000,All Occupations,total,4-digit,5,157140,15.16,22.78,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,8293,311600,Animal Slaughtering and Processing,00-0000,All Occupations,total,4-digit,5,520970,14.03,17.87,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,8635,311700,Seafood Product Preparation and Packaging,00-0000,All Occupations,total,4-digit,5,29340,10.74,17.04,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,8835,311800,Bakeries and Tortilla Manufacturing,00-0000,All Occupations,total,4-digit,5,319010,12,17.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,9141,311900,Other Food Manufacturing,00-0000,All Occupations,total,4-digit,5,249960,14.13,20.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,9493,312100,Beverage Manufacturing,00-0000,All Occupations,total,4-digit,5,308080,13.2,21.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,9861,312200,Tobacco Manufacturing,00-0000,All Occupations,total,4-digit,5,11210,14.03,28.72,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,9998,313100,"Fiber, Yarn, and Thread Mills",00-0000,All Occupations,total,4-digit,5,23790,13.86,17.05,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10114,313200,Fabric Mills,00-0000,All Occupations,total,4-digit,5,46090,13.47,18.57,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10317,313300,Textile and Fabric Finishing and Fabric Coating Mills,00-0000,All Occupations,total,4-digit,5,24380,13.08,18.04,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10484,314100,Textile Furnishings Mills,00-0000,All Occupations,total,4-digit,5,42750,12.55,17.87,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10684,314900,Other Textile Product Mills,00-0000,All Occupations,total,4-digit,5,60720,11.95,17.28,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10896,315100,Apparel Knitting Mills,00-0000,All Occupations,total,4-digit,5,7710,10.87,14.45,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,10977,315200,Cut and Sew Apparel Manufacturing,00-0000,All Occupations,total,4-digit,5,72770,12.16,16.96,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11178,315900,Apparel Accessories and Other Apparel Manufacturing,00-0000,All Occupations,total,4-digit,5,11980,12.21,16.9,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11280,316100,Leather and Hide Tanning and Finishing,00-0000,All Occupations,total,4-digit,5,3280,13.75,18.29,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11347,316200,Footwear Manufacturing,00-0000,All Occupations,total,4-digit,5,11350,10.98,16.16,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11454,316900,Other Leather and Allied Product Manufacturing,00-0000,All Occupations,total,4-digit,5,11890,12.02,17.03,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11565,321100,Sawmills and Wood Preservation,00-0000,All Occupations,total,4-digit,5,91130,13.22,18.87,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,11783,321200,"Veneer, Plywood, and Engineered Wood Product Manufacturing",00-0000,All Occupations,total,4-digit,5,85450,14.18,19.7,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,12045,321900,Other Wood Product Manufacturing,00-0000,All Occupations,total,4-digit,5,247300,13.43,18.37,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,12396,322100,"Pulp, Paper, and Paperboard Mills",00-0000,All Occupations,total,4-digit,5,87230,19.47,30.16,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,12668,322200,Converted Paper Product Manufacturing,00-0000,All Occupations,total,4-digit,5,271020,15.26,22.67,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,12981,323100,Printing and Related Support Activities,00-0000,All Occupations,total,4-digit,5,379640,13.89,20.48,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,13313,324100,Petroleum and Coal Products Manufacturing,00-0000,All Occupations,total,4-digit,5,103360,19.18,40.17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,13664,325400,Pharmaceutical and Medicine Manufacturing,00-0000,All Occupations,total,4-digit,5,331850,16.72,30.17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,14064,326100,Plastics Product Manufacturing,00-0000,All Occupations,total,4-digit,5,611900,14.37,19.29,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,14477,326200,Rubber Product Manufacturing,00-0000,All Occupations,total,4-digit,5,132890,15.04,22.31,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,14779,327000,Nonmetallic Mineral Product Manufacturing,00-0000,All Occupations,total,4-digit,5,411620,16.04,22.84,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,15209,331100,Iron and Steel Mills and Ferroalloy Manufacturing,00-0000,All Occupations,total,4-digit,5,80830,17.09,26.55,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,15482,331200,Steel Product Manufacturing from Purchased Steel,00-0000,All Occupations,total,4-digit,5,55360,16.28,23.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,15752,331300,Alumina and Aluminum Production and Processing,00-0000,All Occupations,total,4-digit,5,58440,16.27,24.16,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,16021,331400,Nonferrous Metal (except Aluminum) Production and Processing,00-0000,All Occupations,total,4-digit,5,57770,16.98,24.83,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,16305,331500,Foundries,00-0000,All Occupations,total,4-digit,5,105190,15.33,22.2,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,16580,332700,"Machine Shops; Turned Product; and Screw, Nut, and Bolt Manufacturing",00-0000,All Occupations,total,4-digit,5,335430,15.79,23.12,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,16896,332800,"Coating, Engraving, Heat Treating, and Allied Activities",00-0000,All Occupations,total,4-digit,5,126300,14.13,19.15,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,17186,333300,Commercial and Service Industry Machinery Manufacturing,00-0000,All Occupations,total,4-digit,5,88920,16.97,27.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,17513,333500,Metalworking Machinery Manufacturing,00-0000,All Occupations,total,4-digit,5,162130,15.92,24.41,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,17789,333600,"Engine, Turbine, and Power Transmission Equipment Manufacturing",00-0000,All Occupations,total,4-digit,5,88900,17.33,28.07,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,18078,334100,Computer and Peripheral Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,157600,19.59,50.4,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,18361,334200,Communications Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,85260,16.92,36.02,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,18660,334300,Audio and Video Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,19330,16.1,30.98,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,18841,334400,Semiconductor and Other Electronic Component Manufacturing,00-0000,All Occupations,total,4-digit,5,374590,15.67,29.63,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,19209,334500,"Navigational, Measuring, Electromedical, and Control Instruments Manufacturing",00-0000,All Occupations,total,4-digit,5,414420,18.18,38.72,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,19652,334600,Manufacturing and Reproducing Magnetic and Optical Media,00-0000,All Occupations,total,4-digit,5,11230,14.53,27.43,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,19800,335100,Electric Lighting Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,39820,14.25,22.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,20047,335200,Household Appliance Manufacturing,00-0000,All Occupations,total,4-digit,5,70110,15.58,22.71,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,20290,335300,Electrical Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,139680,17,24.43,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,20587,335900,Other Electrical Equipment and Component Manufacturing,00-0000,All Occupations,total,4-digit,5,148450,15.07,22.89,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,20902,336100,Motor Vehicle Manufacturing,00-0000,All Occupations,total,4-digit,5,270010,18.26,30.66,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,21196,336200,Motor Vehicle Body and Trailer Manufacturing,00-0000,All Occupations,total,4-digit,5,168480,15.45,22.15,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,21504,336300,Motor Vehicle Parts Manufacturing,00-0000,All Occupations,total,4-digit,5,543610,15.26,21.74,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,21901,336400,Aerospace Product and Parts Manufacturing,00-0000,All Occupations,total,4-digit,5,477570,21.01,39.36,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,22340,336500,Railroad Rolling Stock Manufacturing,00-0000,All Occupations,total,4-digit,5,19760,17.95,26.01,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,22511,336600,Ship and Boat Building,00-0000,All Occupations,total,4-digit,5,147950,17.38,27.56,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,22845,336900,Other Transportation Equipment Manufacturing,00-0000,All Occupations,total,4-digit,5,40050,15.25,23.27,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,23085,337900,Other Furniture Related Product Manufacturing,00-0000,All Occupations,total,4-digit,5,36250,13.32,17.39,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,23282,339100,Medical Equipment and Supplies Manufacturing,00-0000,All Occupations,total,4-digit,5,333100,15.2,23.99,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,23723,339900,Other Miscellaneous Manufacturing,00-0000,All Occupations,total,4-digit,5,292850,14.22,20.91,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,24191,423100,Motor Vehicle and Motor Vehicle Parts and Supplies Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,355100,13.98,21.66,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,24576,423400,Professional and Commercial Equipment and Supplies Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,711400,16.94,29.38,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,25079,423800,"Machinery, Equipment, and Supplies Merchant Wholesalers",00-0000,All Occupations,total,4-digit,5,707780,16.27,26.65,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,25548,424300,"Apparel, Piece Goods, and Notions Merchant Wholesalers",00-0000,All Occupations,total,4-digit,5,141960,14.24,22.84,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,25806,424500,Farm Product Raw Material Merchant Wholesalers,00-0000,All Occupations,total,4-digit,5,70260,12.84,18.98,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,26064,425100,Wholesale Trade Agents and Brokers,00-0000,All Occupations,total,4-digit,5,502590,14.85,29.65,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,26557,441100,Automobile Dealers,00-0000,All Occupations,total,4-digit,5,1252700,13,20.94,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,26894,441200,Other Motor Vehicle Dealers,00-0000,All Occupations,total,4-digit,5,175070,13.27,19.73,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,27165,441300,"Automotive Parts, Accessories, and Tire Retailers",00-0000,All Occupations,total,4-digit,5,564700,11.04,16.49,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,27426,444100,Building Material and Supplies Dealers,00-0000,All Occupations,total,4-digit,5,1238850,13.49,16.7,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,27789,444200,Lawn and Garden Equipment and Supplies Retailers,00-0000,All Occupations,total,4-digit,5,191630,11.42,16.23,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,28024,445300,"Beer, Wine, and Liquor Retailers",00-0000,All Occupations,total,4-digit,5,172680,11,14.79,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,28171,449100,Furniture and Home Furnishings Retailers,00-0000,All Occupations,total,4-digit,5,467440,12.02,17.34,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,28514,449200,Electronics and Appliance Retailers,00-0000,All Occupations,total,4-digit,5,439970,13.27,18.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,28775,455000,General Merchandise Retailers,00-0000,All Occupations,total,4-digit,5,3218840,11.91,15.31,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,29126,456100,Health and Personal Care Retailers,00-0000,All Occupations,total,4-digit,5,1095290,12.71,17.35,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,29510,457100,Gasoline Stations,00-0000,All Occupations,total,4-digit,5,943410,10.36,13.68,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,29698,457200,Fuel Dealers,00-0000,All Occupations,total,4-digit,5,70870,15.94,23.61,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,29884,458100,Clothing and Clothing Accessories Retailers,00-0000,All Occupations,total,4-digit,5,854530,10.67,14.58,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,30151,458200,Shoe Retailers,00-0000,All Occupations,total,4-digit,5,172330,10,14.24,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,30254,458300,"Jewelry, Luggage, and Leather Goods Retailers",00-0000,All Occupations,total,4-digit,5,122870,13.39,18.21,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,30411,459100,"Sporting Goods, Hobby, and Musical Instrument Retailers",00-0000,All Occupations,total,4-digit,5,503190,11.06,15.99,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,30747,459200,Book Retailers and News Dealers,00-0000,All Occupations,total,4-digit,5,73620,10.37,14.58,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,30885,459300,Florists,00-0000,All Occupations,total,4-digit,5,65470,10.73,14.64,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,31000,459900,Other Miscellaneous Retailers,00-0000,All Occupations,total,4-digit,5,489930,11.75,17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,31482,481100,Scheduled Air Transportation,00-0000,All Occupations,total,4-digit,5,439120,15.76,31.25,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,31751,481200,Nonscheduled Air Transportation,00-0000,All Occupations,total,4-digit,5,52960,18.19,37.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,31966,482100,Rail Transportation,00-0000,All Occupations,total,4-digit,5,183670,22.33,34.03,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,32255,483100,"Deep Sea, Coastal, and Great Lakes Water Transportation",00-0000,All Occupations,total,4-digit,5,35780,18.1,35.48,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,32490,483200,Inland Water Transportation,00-0000,All Occupations,total,4-digit,5,26290,16.66,34.67,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,32641,484000,Truck Transportation,00-0000,All Occupations,total,4-digit,5,1557370,15.43,24.19,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33001,485100,Urban Transit Systems,00-0000,All Occupations,total,4-digit,5,39280,16.23,22.99,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33129,485200,Interurban and Rural Bus Transportation,00-0000,All Occupations,total,4-digit,5,14020,13.97,20.95,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33219,485300,Taxi and Limousine Service,00-0000,All Occupations,total,4-digit,5,54300,11.66,17.03,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33345,485400,School and Employee Bus Transportation,00-0000,All Occupations,total,4-digit,5,190790,13.76,21.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33483,485500,Charter Bus Industry,00-0000,All Occupations,total,4-digit,5,20370,14.39,20.66,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33580,485900,Other Transit and Ground Passenger Transportation,00-0000,All Occupations,total,4-digit,5,92900,12.18,17.08,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33744,486100,Pipeline Transportation of Crude Oil,00-0000,All Occupations,total,4-digit,5,11020,28.52,43.37,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,33865,486200,Pipeline Transportation of Natural Gas,00-0000,All Occupations,total,4-digit,5,31340,26.29,40.22,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34081,486900,Other Pipeline Transportation,00-0000,All Occupations,total,4-digit,5,8050,23.86,45.01,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34217,487100,"Scenic and Sightseeing Transportation, Land",00-0000,All Occupations,total,4-digit,5,10060,13.43,19.74,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34342,487200,"Scenic and Sightseeing Transportation, Water",00-0000,All Occupations,total,4-digit,5,15340,13.74,20.92,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34481,487900,"Scenic and Sightseeing Transportation, Other",00-0000,All Occupations,total,4-digit,5,2700,13.57,20.84,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34544,488100,Support Activities for Air Transportation,00-0000,All Occupations,total,4-digit,5,225880,14.53,22.49,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,34942,488200,Support Activities for Rail Transportation,00-0000,All Occupations,total,4-digit,5,33250,16.44,22.73,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,35160,488300,Support Activities for Water Transportation,00-0000,All Occupations,total,4-digit,5,93970,18.21,30.5,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,35402,488400,Support Activities for Road Transportation,00-0000,All Occupations,total,4-digit,5,112410,13.59,19.68,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,35573,488500,Freight Transportation Arrangement,00-0000,All Occupations,total,4-digit,5,262540,15.82,23.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,35832,488900,Other Support Activities for Transportation,00-0000,All Occupations,total,4-digit,5,36090,13.74,17.85,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,36038,491100,Postal Service (federal government),00-0000,All Occupations,total,4-digit,1,626060,19.06,27.7,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,36254,492100,Couriers and Express Delivery Services,00-0000,All Occupations,total,4-digit,5,957850,15.5,21.81,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,36483,492200,Local Messengers and Local Delivery,00-0000,All Occupations,total,4-digit,5,180680,15,18.36,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,36642,493100,Warehousing and Storage,00-0000,All Occupations,total,4-digit,5,1901610,15.7,21.12,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,37139,512100,Motion Picture and Video Industries,00-0000,All Occupations,total,4-digit,5,417620,11.52,29.62,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,37539,512200,Sound Recording Industries,00-0000,All Occupations,total,4-digit,5,20060,16.21,30.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,37698,513100,"Newspaper, Periodical, Book, and Directory Publishers",00-0000,All Occupations,total,4-digit,5,306820,14.34,27.7,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,38049,513200,Software Publishers,00-0000,All Occupations,total,4-digit,5,613440,24.21,55.07,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,38362,516100,Radio and Television Broadcasting Stations,00-0000,All Occupations,total,4-digit,5,120580,13.81,24.45,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,38607,516200,"Media Streaming Distribution Services, Social Networks, and Other Media Networks and Content Providers",00-0000,All Occupations,total,4-digit,5,232630,17.91,39.96,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,38899,517000,Telecommunications,00-0000,All Occupations,total,4-digit,5,657080,18.3,35.17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,39279,518200,"Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services",00-0000,All Occupations,total,4-digit,5,454410,17.37,43.94,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,39633,519200,"Web Search Portals, Libraries, Archives, and Other Information Services",00-0000,All Occupations,total,4-digit,5,175760,17.75,72.62,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,39911,521100,Monetary Authorities-Central Bank,00-0000,All Occupations,total,4-digit,5,21030,23.94,49.08,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,40058,522200,Nondepository Credit Intermediation,00-0000,All Occupations,total,4-digit,5,616860,14.68,27.8,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,40358,523000,"Securities, Commodity Contracts, and Other Financial Investments and Related Activities",00-0000,All Occupations,total,4-digit,5,1012900,21.78,47.45,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,40686,524100,Insurance Carriers,00-0000,All Occupations,total,4-digit,5,1206850,18.58,35.61,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,41139,524200,"Agencies, Brokerages, and Other Insurance Related Activities",00-0000,All Occupations,total,4-digit,5,1277510,15.81,28.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,41527,525100,Insurance and Employee Benefit Funds,00-0000,All Occupations,total,4-digit,5,10010,17.46,31.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,41648,525900,Other Investment Pools and Funds,00-0000,All Occupations,total,4-digit,5,17340,15.22,35.19,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,41790,531000,Real Estate,00-0000,All Occupations,total,4-digit,5,1778960,14.15,22.55,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,42277,532100,Automotive Equipment Rental and Leasing,00-0000,All Occupations,total,4-digit,5,191300,12.21,17.63,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,42504,533100,Lessors of Nonfinancial Intangible Assets (except Copyrighted Works),00-0000,All Occupations,total,4-digit,5,21110,16.77,33.27,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,42689,541100,Legal Services,00-0000,All Occupations,total,4-digit,5,1180390,17.3,33.46,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,43015,541200,"Accounting, Tax Preparation, Bookkeeping, and Payroll Services",00-0000,All Occupations,total,4-digit,5,1053970,15.62,30.35,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,43454,541300,"Architectural, Engineering, and Related Services",00-0000,All Occupations,total,4-digit,5,1586280,19.07,37.77,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,44123,541400,Specialized Design Services,00-0000,All Occupations,total,4-digit,5,150400,15.68,29.18,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,44468,541500,Computer Systems Design and Related Services,00-0000,All Occupations,total,4-digit,5,2470280,21.96,48.11,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,45004,541600,"Management, Scientific, and Technical Consulting Services",00-0000,All Occupations,total,4-digit,5,1758540,17.05,36.59,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,45774,541700,Scientific Research and Development Services,00-0000,All Occupations,total,4-digit,5,868150,23.48,50.44,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,46473,541800,"Advertising, Public Relations, and Related Services",00-0000,All Occupations,total,4-digit,5,480540,15.36,31.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,46848,541900,"Other Professional, Scientific, and Technical Services",00-0000,All Occupations,total,4-digit,5,822940,13.51,21.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,47454,551100,Management of Companies and Enterprises,00-0000,All Occupations,total,4-digit,5,2683490,18.44,38.71,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,48407,561100,Office Administrative Services,00-0000,All Occupations,total,4-digit,5,531120,15.7,28.23,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,48858,561200,Facilities Support Services,00-0000,All Occupations,total,4-digit,5,172930,12.28,20.11,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,49320,561300,Employment Services,00-0000,All Occupations,total,4-digit,5,3926230,13.12,17.57,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,50422,561400,Business Support Services,00-0000,All Occupations,total,4-digit,5,800120,13,17.72,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,50789,561500,Travel Arrangement and Reservation Services,00-0000,All Occupations,total,4-digit,5,164440,14.27,23.17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,51091,561600,Investigation and Security Services,00-0000,All Occupations,total,4-digit,5,948570,11.85,17.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,51439,561700,Services to Buildings and Dwellings,00-0000,All Occupations,total,4-digit,5,2212690,12.1,17.14,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,51774,561900,Other Support Services,00-0000,All Occupations,total,4-digit,5,316170,13.3,18.54,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,52272,562100,Waste Collection,00-0000,All Occupations,total,4-digit,5,201690,14.34,22.37,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,52524,562200,Waste Treatment and Disposal,00-0000,All Occupations,total,4-digit,5,96790,16.74,24.13,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,52807,562900,Remediation and Other Waste Management Services,00-0000,All Occupations,total,4-digit,5,170680,15.19,23.14,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,53158,611100,Elementary and Secondary Schools,00-0000,All Occupations,total,4-digit,235,8396680,13.73,24.46,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,53839,611200,Junior Colleges,00-0000,All Occupations,total,4-digit,235,625510,14.83,29.56,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,54410,611300,"Colleges, Universities, and Professional Schools",00-0000,All Occupations,total,4-digit,235,3021270,15.28,30.04,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,55427,611400,Business Schools and Computer and Management Training,00-0000,All Occupations,total,4-digit,235,79420,16.75,30.74,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,55720,611500,Technical and Trade Schools,00-0000,All Occupations,total,4-digit,235,138880,15.73,26.55,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,56126,611600,Other Schools and Instruction,00-0000,All Occupations,total,4-digit,235,467550,12.05,19.23,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,56571,611700,Educational Support Services,00-0000,All Occupations,total,4-digit,235,222210,14.03,26.67,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,56995,621100,Offices of Physicians,00-0000,All Occupations,total,4-digit,5,2782190,15.37,24.1,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,57539,621200,Offices of Dentists,00-0000,All Occupations,total,4-digit,5,1006830,16.02,23.77,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,57728,621300,Offices of Other Health Practitioners,00-0000,All Occupations,total,4-digit,5,1068140,14.12,23.54,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,58156,621400,Outpatient Care Centers,00-0000,All Occupations,total,4-digit,5,1022670,16.58,28.62,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,58680,621500,Medical and Diagnostic Laboratories,00-0000,All Occupations,total,4-digit,5,318080,16.49,23.86,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,59026,621600,Home Health Care Services,00-0000,All Occupations,total,4-digit,5,1535890,10.51,16.73,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,59404,621900,Other Ambulatory Health Care Services,00-0000,All Occupations,total,4-digit,5,320530,14,20.77,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,59796,622100,General Medical and Surgical Hospitals,00-0000,All Occupations,total,4-digit,235,5590750,16.53,31.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,60547,622200,Psychiatric and Substance Abuse Hospitals,00-0000,All Occupations,total,4-digit,235,231820,14.64,24.31,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,60953,622300,Specialty (except Psychiatric and Substance Abuse) Hospitals,00-0000,All Occupations,total,4-digit,235,270830,16.89,34.1,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,61402,623100,Nursing Care Facilities (Skilled Nursing Facilities),00-0000,All Occupations,total,4-digit,5,1343240,13.02,18.17,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,61777,623200,"Residential Intellectual and Developmental Disability, Mental Health, and Substance Abuse Facilities",00-0000,All Occupations,total,4-digit,5,602050,12.72,16.83,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,62162,623300,Continuing Care Retirement Communities and Assisted Living Facilities for the Elderly,00-0000,All Occupations,total,4-digit,5,879690,12.36,16.56,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,62555,623900,Other Residential Care Facilities,00-0000,All Occupations,total,4-digit,5,148990,12.77,17.57,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,62877,624100,Individual and Family Services,00-0000,All Occupations,total,4-digit,5,2833170,11.51,15.84,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,63458,624200,"Community Food and Housing, and Emergency and Other Relief Services",00-0000,All Occupations,total,4-digit,5,199710,13.32,19.6,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,63876,624300,Vocational Rehabilitation Services,00-0000,All Occupations,total,4-digit,5,269230,11.15,16.4,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,64352,624400,Child Care Services,00-0000,All Occupations,total,4-digit,5,876340,10.65,14.49,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,64655,711100,Performing Arts Companies,00-0000,All Occupations,total,4-digit,5,120740,13.08,24.02,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,64983,711200,Spectator Sports,00-0000,All Occupations,total,4-digit,5,132920,11,19.67,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,65374,711300,"Promoters of Performing Arts, Sports, and Similar Events",00-0000,All Occupations,total,4-digit,5,139280,12.5,20.75,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,65773,711400,"Agents and Managers for Artists, Athletes, Entertainers, and Other Public Figures",00-0000,All Occupations,total,4-digit,5,28420,17.14,31.42,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,65892,711500,"Independent Artists, Writers, and Performers",00-0000,All Occupations,total,4-digit,5,61710,14.82,24.58,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,66137,712100,"Museums, Historical Sites, and Similar Institutions",00-0000,All Occupations,total,4-digit,5,153360,12.03,18.91,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,66597,713100,Amusement Parks and Arcades,00-0000,All Occupations,total,4-digit,5,202320,10.64,15.61,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,66915,713200,Gambling Industries,00-0000,All Occupations,total,4-digit,57,201540,10.76,16.42,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,67263,713900,Other Amusement and Recreation Industries,00-0000,All Occupations,total,4-digit,5,1257910,10.3,15.6,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,67773,721100,Traveler Accommodation,00-0000,All Occupations,total,4-digit,57,1687670,10.85,15.86,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,68285,721200,RV (Recreational Vehicle) Parks and Recreational Camps,00-0000,All Occupations,total,4-digit,5,61080,10.73,15.77,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,68522,721300,"Rooming and Boarding Houses, Dormitories, and Workers' Camps",00-0000,All Occupations,total,4-digit,5,9990,10.76,16.07,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,68620,722300,Special Food Services,00-0000,All Occupations,total,4-digit,5,636880,11.28,16.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,68932,722400,Drinking Places (Alcoholic Beverages),00-0000,All Occupations,total,4-digit,5,393970,9.76,14.42,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,69110,722500,Restaurants and Other Eating Places,00-0000,All Occupations,total,4-digit,5,10413560,10,14.09,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,69381,811100,Automotive Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,966650,12.43,19.15,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,69702,811200,Electronic and Precision Equipment Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,105470,14.32,23.39,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,69997,811300,Commercial and Industrial Machinery and Equipment (except Automotive and Electronic) Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,220800,15.94,25.04,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,70369,811400,Personal and Household Goods Repair and Maintenance,00-0000,All Occupations,total,4-digit,5,83820,13.24,19.98,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,70617,812100,Personal Care Services,00-0000,All Occupations,total,4-digit,5,709610,10.86,16.21,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,70835,812200,Death Care Services,00-0000,All Occupations,total,4-digit,5,136290,12.24,18.18,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,71032,812300,Drycleaning and Laundry Services,00-0000,All Occupations,total,4-digit,5,245990,10.95,15.19,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,71236,812900,Other Personal Services,00-0000,All Occupations,total,4-digit,5,365280,11,16,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,71643,813100,Religious Organizations,00-0000,All Occupations,total,4-digit,5,188900,13.83,21.23,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,72009,813200,Grantmaking and Giving Services,00-0000,All Occupations,total,4-digit,5,149360,17.09,30.96,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,72424,813300,Social Advocacy Organizations,00-0000,All Occupations,total,4-digit,5,238110,13.95,24.03,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,72952,813400,Civic and Social Organizations,00-0000,All Occupations,total,4-digit,5,300570,10.18,15.55,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,73417,813900,"Business, Professional, Labor, Political, and Similar Organizations",00-0000,All Occupations,total,4-digit,5,418600,14.77,30.05,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,74020,999100,Federal Executive Branch (OES Designation),00-0000,All Occupations,total,4-digit,1,2084650,22.18,42.47,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,74730,999200,"State Government, excluding schools and hospitals (OES Designation)",00-0000,All Occupations,total,4-digit,2,2122270,16.7,27.71,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,75655,999300,"Local Government, excluding schools and hospitals (OES Designation)",00-0000,All Occupations,total,4-digit,3,5374670,14.59,26.32,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,76739,3250A1,"Chemical Manufacturing (3251, 3252, 3253, and 3259 only)",00-0000,All Occupations,total,4-digit,5,360550,17.44,30.34,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,77169,3250A2,Chemical Manufacturing (3255 and 3256 only),00-0000,All Occupations,total,4-digit,5,181550,15.04,23.01,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,77495,3320A1,"Fabricated Metal Product Manufacturing (3321, 3322, 3325, 3326, and 3329 only)",00-0000,All Occupations,total,4-digit,5,465350,15.48,22.72,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,77934,3320A2,Fabricated Metal Product Manufacturing (3323 and 3324 only),00-0000,All Occupations,total,4-digit,5,485420,15.49,22.63,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,78342,3330A1,"Machinery Manufacturing (3331, 3332, 3334, and 3339 only)",00-0000,All Occupations,total,4-digit,5,748300,16.96,24.36,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,78838,3370A1,Furniture and Related Product Manufacturing (3371 and 3372 only),00-0000,All Occupations,total,4-digit,5,344290,14,19.24,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,79214,4230A1,"Merchant Wholesalers, Durable Goods (4232, 4233, 4235, 4236, 4237, and 4239 only)",00-0000,All Occupations,total,4-digit,5,1447270,15.3,23.16,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,79795,4240A1,"Merchant Wholesalers, Nondurable Goods (4244 and 4248 only)",00-0000,All Occupations,total,4-digit,5,978710,14.77,22.37,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,80209,4240A2,"Merchant Wholesalers, Nondurable Goods (4242 and 4246 only)",00-0000,All Occupations,total,4-digit,5,388280,15.73,29.3,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,80689,4240A3,"Merchant Wholesalers, Nondurable Goods (4241, 4247, and 4249 only)",00-0000,All Occupations,total,4-digit,5,539610,14.16,22.05,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,81185,4450A1,Food and Beverage Retailers (4451 and 4452 only),00-0000,All Occupations,total,4-digit,5,2985300,11,15,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,81548,4590A1,Miscellaneous Store Retailers (4594 and 4595 only),00-0000,All Occupations,total,4-digit,5,403740,10.6,14.51,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,81867,5220A1,Credit Intermediation and Related Activities (5221 And 5223 only),00-0000,All Occupations,total,4-digit,5,2024580,16.71,26.95,,32
+M2022,oesm22in4.zip,oesm22in4/nat4d_M2022_dl.xlsx,82190,5320A1,"Rental and Leasing Services (5322, 5323, and 5324 only)",00-0000,All Occupations,total,4-digit,5,325850,14.19,21.86,,32

@@ -1,0 +1,151 @@
+{
+ "split": {
+  "recommended_sessions": 2520,
+  "session_at_70pct_index": "2019-04-02",
+  "dev_sessions_before_2019-03-29": 1762,
+  "holdout_sessions": 758,
+  "holdout_share": 0.3008,
+  "dev_years_252": 6.992,
+  "dev_nonoverlapping_20session_blocks": 88,
+  "dev_sessions_after_purging_last_20": 1742
+ },
+ "non_overlapping_G": {
+  "dev": {
+   "cells_sharing_no_D_input (>=4 vintages apart)": 581,
+   "cells_sharing_no_survey_panel (>=6 vintages apart)": 520,
+   "release_dates_sharing_no_D_input": 2,
+   "release_dates_sharing_no_survey_panel": 2
+  },
+  "all": {
+   "cells_sharing_no_D_input (>=4 vintages apart)": 810,
+   "cells_sharing_no_survey_panel (>=6 vintages apart)": 521,
+   "release_dates_sharing_no_D_input": 3,
+   "release_dates_sharing_no_survey_panel": 2
+  }
+ },
+ "bets_route": {
+  "dev_nominal_capacity_K16": 1408,
+  "all_recommended_nominal_capacity_K16": 2016,
+  "dev_blocks": 88,
+  "all_blocks": 126,
+  "synthetic_bunching_utilisation_from_events_demo (308/592)": 0.52,
+  "rho=0.000": {
+   "effective_breadth_per_block": 16.0,
+   "dev_effective_bets": 1408.0,
+   "all_effective_bets": 2016.0
+  },
+  "rho=0.027": {
+   "effective_breadth_per_block": 11.39,
+   "dev_effective_bets": 1002.0,
+   "all_effective_bets": 1435.0
+  },
+  "rho=0.050": {
+   "effective_breadth_per_block": 9.14,
+   "dev_effective_bets": 805.0,
+   "all_effective_bets": 1152.0
+  },
+  "rho=0.100": {
+   "effective_breadth_per_block": 6.4,
+   "dev_effective_bets": 563.0,
+   "all_effective_bets": 806.0
+  },
+  "rho=0.200": {
+   "effective_breadth_per_block": 4.0,
+   "dev_effective_bets": 352.0,
+   "all_effective_bets": 504.0
+  },
+  "rho=0.300": {
+   "effective_breadth_per_block": 2.91,
+   "dev_effective_bets": 256.0,
+   "all_effective_bets": 367.0
+  },
+  "max_rho_for_1000_effective_in_dev": 0.0272,
+  "max_rho_for_1000_effective_in_all": 0.0677,
+  "utilisation_needed_for_1000_nominal_in_dev": 0.71,
+  "dev_nominal_at_synthetic_utilisation_0.52": 733
+ }
+}
+{
+ "dev": {
+  "nominal_cells": 1928,
+  "vintages_T": 7,
+  "industries": 292,
+  "a_year_effect_only: Kish n/(1+(m-1)rho), rho=other-sector same-vintage corr": {
+   "rho": 0.0171,
+   "m_per_vintage": 275.4,
+   "neff": 338.7
+  },
+  "b_serial_only_per_industry_T_eff": {
+   "empirical_acf": 5.17,
+   "panel_noise_acf_theory": 8.57,
+   "random_walk_signal_theory": 3.06
+  },
+  "b_serial_only_cells (empirical acf)": {
+   "N": 1928,
+   "sum_R": 2658.750904358967,
+   "neff_participation (N^2 / sum R^2)": 1214.3717479048792
+  },
+  "b_serial_only_cells (panel-noise acf theory)": {
+   "N": 1928,
+   "sum_R": 1642.4285714285716,
+   "neff_participation (N^2 / sum R^2)": 1125.1182367948013
+  },
+  "abc_full_2digit_sector": {
+   "N": 1928,
+   "sum_R": -6.0254023992456496e-12,
+   "neff_participation (N^2 / sum R^2)": 626.8490994786308
+  },
+  "abc_full_3digit_subsector": {
+   "N": 1928,
+   "sum_R": 1.0459189070388675e-11,
+   "neff_participation (N^2 / sum R^2)": 757.8391923282584
+  },
+  "cluster_counts (hard caps for cluster-robust inference)": {
+   "vintages": 7,
+   "sectors_2digit": 20,
+   "subsectors_3digit": 88,
+   "industries": 292
+  }
+ },
+ "all": {
+  "nominal_cells": 2616,
+  "vintages_T": 10,
+  "industries": 292,
+  "a_year_effect_only: Kish n/(1+(m-1)rho), rho=other-sector same-vintage corr": {
+   "rho": 0.0146,
+   "m_per_vintage": 261.6,
+   "neff": 544.6
+  },
+  "b_serial_only_per_industry_T_eff": {
+   "empirical_acf": 8.14,
+   "panel_noise_acf_theory": 17.5,
+   "random_walk_signal_theory": 4.22
+  },
+  "b_serial_only_cells (empirical acf)": {
+   "N": 2616,
+   "sum_R": 3495.9638045717875,
+   "neff_participation (N^2 / sum R^2)": 1307.4547975664188
+  },
+  "b_serial_only_cells (panel-noise acf theory)": {
+   "N": 2616,
+   "sum_R": 1660.5000000000005,
+   "neff_participation (N^2 / sum R^2)": 1437.2117360592104
+  },
+  "abc_full_2digit_sector": {
+   "N": 2616,
+   "sum_R": 0.0,
+   "neff_participation (N^2 / sum R^2)": 481.154074529793
+  },
+  "abc_full_3digit_subsector": {
+   "N": 2616,
+   "sum_R": 1.1368683772161603e-11,
+   "neff_participation (N^2 / sum R^2)": 766.3708116502851
+  },
+  "cluster_counts (hard caps for cluster-robust inference)": {
+   "vintages": 10,
+   "sectors_2digit": 20,
+   "subsectors_3digit": 88,
+   "industries": 292
+  }
+ }
+}

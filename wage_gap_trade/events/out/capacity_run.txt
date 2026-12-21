@@ -1,0 +1,10 @@
+fractional ideal, 750 sessions, K=16, hold 20: 600.0
+integer ideal (unlimited events each session), 750 sessions, K=16: 592
+integer ideal, exactly one event each session, 750 sessions, K=16: 587
+fractional slots needed for 1000 in 750 sessions: 27
+integer ideal 750 sessions K=27: 999
+integer ideal 750 sessions K=28: 1036
+USD per equal slot, $250 budget / 27 slots: 9.26
+min contiguous sessions for 1000 positions at K=16: 1260
+sessions 2003-2023: 5285; K=16 integer ideal over all: 4224
+[synthetic_demo] events=1440 K=16 greedy=308 milp=308 rejected=1132 binding_days=238

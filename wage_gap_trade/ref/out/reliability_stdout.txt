@@ -1,0 +1,28 @@
+{
+ "check_D": {
+  "sd_residual_after_industry_and_year": 0.028712609230431414
+ },
+ "check_G": {
+  "sd_G_after_vintage_means_all": 0.028032308507361756,
+  "sd_G_after_vintage_means_dev": 0.025351488318676396,
+  "sd_G_after_vintage_and_industry_means_all": 0.025708390703936244,
+  "sd_G_after_vintage_and_industry_means_dev": 0.02229778173264861
+ },
+ "reliability_cell_specific_proxy": {
+  "mean_proxy_noise_var_G_all": 0.0006859809717974856,
+  "var_G_after_vintage_means_all": 0.0007858103202519062,
+  "reliability_all": 0.1270400068332247,
+  "mean_proxy_noise_var_G_dev": 0.0006762342093130474,
+  "var_G_after_vintage_means_dev": 0.0006426979599719857,
+  "reliability_dev": -0.0521804197768474,
+  "share_of_cells_where_proxy_noise_sd_exceeds_sd_G_dev": 0.23029045643153526,
+  "reliability_dev_excluding_top_RSE_quartile": 0.5679218421707966,
+  "note": "noise var per cell = (28/27)*2*(mean_prse/100)^2: P10 and P50 each given the RSE of the mean wage, independent; a caution, not a measured percentile error"
+ },
+ "top_RSE_quartile_share": {
+  "share_of_cells_all": 0.25344036697247707,
+  "share_of_sum_G2_all": 0.4717656310509285,
+  "share_of_cells_dev": 0.2474066390041494,
+  "share_of_sum_G2_dev": 0.4886836858578367
+ }
+}

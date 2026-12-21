@@ -1,0 +1,59 @@
+2008 rows 291 true4 291 non-true4 [] missing wage 0
+2009 rows 291 true4 291 non-true4 [] missing wage 0
+2010 rows 291 true4 291 non-true4 [] missing wage 0
+2011 rows 291 true4 291 non-true4 [] missing wage 0
+2012 rows 290 true4 290 non-true4 [] missing wage 0
+2013 rows 290 true4 290 non-true4 [] missing wage 0
+2014 rows 290 true4 290 non-true4 [] missing wage 0
+2015 rows 290 true4 290 non-true4 [] missing wage 0
+2016 rows 290 true4 290 non-true4 [] missing wage 0
+2017 rows 250 true4 230 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '452000', '4530A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+2018 rows 250 true4 230 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '452000', '4530A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+2019 rows 250 true4 230 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '452000', '4530A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+2020 rows 250 true4 230 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '452000', '4530A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+2021 rows 250 true4 230 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '452000', '4530A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+2022 rows 247 true4 227 non-true4 ['3250A1', '3250A2', '327000', '3320A1', '3320A2', '3330A1', '3370A1', '4230A1', '4240A1', '4240A2', '4240A3', '4450A1', '455000', '4590A1', '484000', '517000', '5220A1', '523000', '531000', '5320A1'] missing wage 0
+cells with G: 2616
+per vintage: [291, 279, 277, 276, 287, 289, 229, 229, 229, 230]
+distinct industries: 292
+excl (2012, 'link 2011->2012 for X: changed') 10
+excl (2012, 'link 2011->2012 for X: no row') 1
+excl (2013, 'link 2011->2012 for X: changed') 10
+excl (2013, 'link 2011->2012 for X: no row') 1
+excl (2013, "link 2012->2013 into X: ['changed']") 2
+excl (2014, 'link 2011->2012 for X: changed') 10
+excl (2014, 'link 2011->2012 for X: no row') 1
+excl (2014, "link 2012->2013 into X: ['changed']") 2
+excl (2014, "link 2013->2014 into X: ['changed']") 1
+excl (2015, "link 2012->2013 into X: ['changed']") 2
+excl (2015, "link 2013->2014 into X: ['changed']") 1
+excl (2016, "link 2013->2014 into X: ['changed']") 1
+excl (2017, "link 2016->2017 into X: ['changed']") 1
+excl (2017, 'not true 4-digit') 20
+excl (2018, "link 2016->2017 into X: ['changed']") 1
+excl (2018, 'not true 4-digit') 20
+excl (2019, "link 2016->2017 into X: ['changed']") 1
+excl (2019, 'not true 4-digit') 20
+excl (2020, 'not true 4-digit') 20
+M2016 722500 Restaurants and Other Eating Places row 83656 member oesm16in4/nat4d_M2016_dl.xlsx: P10 8.22 P50 9.8 D 0.175812
+M2017 722500 Restaurants and Other Eating Places row 74443 member oesm17in4/nat4d_M2017_dl.xlsx: P10 8.27 P50 10.25 D 0.214643
+M2018 722500 Restaurants and Other Eating Places row 75243 member oesm18in4/nat4d_M2018_dl.xlsx: P10 8.37 P50 10.86 D 0.260432
+M2019 722500 Restaurants and Other Eating Places row 67439 member oesm19in4/nat4d_M2019_dl.xlsx: P10 8.47 P50 11.42 D 0.298836
+restaurants G(M2018) = 0.083265  G(M2019) = 0.081873
+M2017 452000 General Merchandise Stores row 34715 member oesm17in4/nat4d_M2017_dl.xlsx: P10 8.74 P50 11.34 D 0.260426
+M2018 452000 General Merchandise Stores row 35163 member oesm18in4/nat4d_M2018_dl.xlsx: P10 8.9 P50 11.64 D 0.268396
+M2019 452000 General Merchandise Stores row 29500 member oesm19in4/nat4d_M2019_dl.xlsx: P10 9.29 P50 12.17 D 0.270035
+M2020 452000 General Merchandise Stores row 29258 member oesm20in4/nat4d_M2020_dl.xlsx: P10 9.63 P50 12.99 D 0.299297
+Target 452000 G(M2020) = 0.033011
+2011 ['452100', '452900']
+2012 ['452100', '452900']
+2013 ['452100', '452900']
+2014 ['452100', '452900']
+2015 ['452100', '452900']
+2016 ['452100', '452900']
+2017 ['452000']
+2018 ['452000']
+2019 ['452000']
+2020 ['452000']
+2021 ['452000']
+2022 ['455000']
