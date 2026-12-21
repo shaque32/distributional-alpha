@@ -1,0 +1,27 @@
+test_hundred_dollars (test_execution.BreakEven.test_hundred_dollars) ... ok
+test_max_unknowns (test_execution.BreakEven.test_max_unknowns) ... ok
+test_round_trip (test_execution.BreakEven.test_round_trip) ... ok
+test_unknown_is_not_zero (test_execution.BreakEven.test_unknown_is_not_zero) ... ok
+test_verified_inputs_have_urls (test_execution.BreakEven.test_verified_inputs_have_urls) ... ok
+test_complete_package_payoff_floor (test_execution.Caps.test_complete_package_payoff_floor) ... ok
+test_package_states (test_execution.Caps.test_package_states) ... ok
+test_prior_losses_reduce_capacity_and_reset_yearly (test_execution.Caps.test_prior_losses_reduce_capacity_and_reset_yearly) ... ok
+test_strategy_and_total (test_execution.Caps.test_strategy_and_total) ... ok
+test_cannot_overspend (test_execution.Cash.test_cannot_overspend) ... ok
+test_funding_call_is_reserved_at_entry (test_execution.Cash.test_funding_call_is_reserved_at_entry) ... ok
+test_historical_and_combined_runs_never_negative (test_execution.Cash.test_historical_and_combined_runs_never_negative) ... ok
+test_denominator_keeps_missed_and_refused (test_execution.Counts.test_denominator_keeps_missed_and_refused) ... ok
+test_funnel_monotone_and_clusters_partition (test_execution.Counts.test_funnel_monotone_and_clusters_partition) ... ok
+test_strike_limit (test_execution.Counts.test_strike_limit) ... ok
+test_year_formula (test_execution.Counts.test_year_formula) ... ok
+test_chronology (test_execution.Settlement.test_chronology) ... ok
+test_delayed_settlement (test_execution.Settlement.test_delayed_settlement) ... ok
+test_eras (test_execution.Settlement.test_eras) ... ok
+test_good_faith_violation_flagged (test_execution.Settlement.test_good_faith_violation_flagged) ... ok
+test_holidays (test_execution.Settlement.test_holidays) ... ok
+test_proceeds_not_spendable_before_settlement (test_execution.Settlement.test_proceeds_not_spendable_before_settlement) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.229s
+
+OK

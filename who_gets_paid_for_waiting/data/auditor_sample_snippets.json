@@ -1,0 +1,2014 @@
+[
+ {
+  "row": 4,
+  "url": "https://www.sec.gov/Archives/edgar/data/814181/000091205701511020/0000912057-01-511020.txt",
+  "len": 484537,
+  "accept": null,
+  "filed_hdr": "20010427",
+  "form_hdr": "424B5",
+  "csv": {
+   "year": "2001",
+   "name": "PENN TREATY AMERICAN CORP",
+   "family": "PENN TREATY AMERICAN CORP",
+   "type": "operating",
+   "filed": "2001-04-27",
+   "form": "424B5",
+   "accession": "0000912057-01-511020",
+   "cik": "0000814181",
+   "record": "2001-04-20",
+   "expiry": "2001-05-25"
+  },
+  "transf": [
+   [
+    67169,
+    "ate and you may be forced to purchase the common stock at a price higher than the market price. Although the rights are transferable and are expected to be listed on the New York Stock Exchange, an active trading market for the rights may not develop. Following exercise of the rights, the pr"
+   ],
+   [
+    245476,
+    "usiness and is acting as an advisor with respect to this offering. S-[n] DESCRIPTION OF RIGHTS THE RIGHTS We are issuing transferable rights at no charge to holders of record of outstanding shares of our common stock and holders of our [n] [n]/[n]% convertible subordinated notes due [n] on the rec"
+   ],
+   [
+    369444,
+    "ed market prices. It is not practicable to determine the fair value of policy loans since such loans are not separately transferable and are often repaid by reductions to benefits and surrenders. Cash and cash equivalents--The statement value approximates fair value. Long-term debt--The stat"
+   ],
+   [
+    407366,
+    "ions described in the applicable prospectus supplement. Bearer Debt Securities and the related coupons, if any, will be transferable by delivery. GLOBAL DEBT SECURITIES Registered Debt Securities of a series may be issued in the form of one or more global securities (a \"Global Security\") tha"
+   ],
+   [
+    478857,
+    " applicable, the date on and after which such Warrants and the related Underlying Warrant Securities will be separately transferable; (xii) information with respect to book-entry procedures, if any; (xiii) if applicable, a discussion of certain United States federal income tax considerations"
+   ]
+  ],
+  "listing": [
+   [
+    1804,
+    "ion. Our common stock is listed for trading on the New York Stock Exchange under the symbol \"PTA.\" Shares of common stock issued upon exercise of the rights also will be listed for trading on the New York Stock Exchange. In addition, we expect the rights to be listed on the New York Stock Exchange under the symbol \"PTA RT.\" On April 24, 2001, the last sale price of our common stock on the New York Stock Exchange was"
+   ],
+   [
+    67158,
+    "ock may decline prior to the expiration date and you may be forced to purchase the common stock at a price higher than the market price. Although the rights are transferable and are expected to be listed on the New York Stock Exchange, an active trading market for the rights may not develop. Following exercise of the rights, the price of the stock may decline below the exercise price. WE MAY CANCEL THE RIGHTS OFFERING AT ANY TIME."
+   ],
+   [
+    260872,
+    "GHTS OFFERING. S-[n] METHOD OF TRANSFERRING RIGHTS Rights may be purchased or sold through usual investment channels, including banks and brokers. The rights are expected to be listed on the New York Stock Exchange. The newly issued common stock will also be listed on the New York Stock Exchange with all currently issued and outstanding shares of our common stock. The rights evidenced by a single rights certifi"
+   ]
+  ],
+  "record": [
+   [
+    455,
+    "k and our [n] [n]/[n]% convertible subordinated notes due [n] on April 20, 2001, the record date, rights to purchase shares of our common stock at [amt] per share. Holders of our common stock will receive [n] rights for each share of co"
+   ],
+   [
+    640,
+    "k will receive [n] rights for each share of common stock that they owned on the record date and holders of our convertible subordinated notes will receive [n] rights for each share of common stock that they would have owned had the"
+   ],
+   [
+    863,
+    " had the convertible subordinated notes been converted into common stock on the record date. The rights may be transferred or exercised before 5:00 p.m., Eastern Time, on May 25, 2001, the expiration date. We may extend the expirat"
+   ],
+   [
+    22801,
+    ",[n] shares. Exercise price............................... [amt] per share. Record date.................................. April 20, 2001. Expiration date.............................. May 25, 2001, subject to extension by press"
+   ]
+  ],
+  "expiry": [
+   [
+    67037,
+    "xercise of the rights is irrevocable. The market price of our common stock may decline prior to the expiration date and you may be forced to purchase the common stock at a price higher than the market price. Although the rights are transferable and are expected to be listed on the New Y"
+   ],
+   [
+    253612,
+    "te or rights certificates evidencing such rights to reach the subscription agent on or prior to the expiration date, such rights may nevertheless be exercised if all of the following conditions (the \"Guaranteed Delivery Procedures\") are met: (i) such holder has caused payment in full of the "
+   ]
+  ],
+  "tradeper": [
+   [
+    276804,
+    "mon stock is First Union National Bank. All shares of common stock offered pursuant to this prospectus supplement will, when issued, be fully paid and non-assessable. The common stock is traded on the New York Stock Exchange under the symbol \"PTA.\" ANTI-TAKEOVER PROVISIONS Our Board of Directors is divided into three classes, each of which is compri"
+   ],
+   [
+    452121,
+    "ectus supplement, or issuable upon conversion, exchange or exercise of the securities offered by this prospectus, will, when issued, be fully paid and non-assessable. The Common Stock is traded on the New York Stock Exchange under the symbol \"PTA.\" Reference is made to the applicable prospectus supplement relating to the Common Stock offered thereby"
+   ],
+   [
+    453580,
+    ", and such other subjects or matters as may be fixed by resolution of our Board of Directors. The Preferred Stock will, when issued, be fully paid and non-assessable. Reference is made to the prospectus supplement relating to the series of Preferred Stock offered thereby for specific terms, including: (i) the series and title, if any, of such Prefer"
+   ]
+  ]
+ },
+ {
+  "row": 12,
+  "url": "https://www.sec.gov/Archives/edgar/data/1080720/000095017202001176/0000950172-02-001176.txt",
+  "len": 230671,
+  "accept": "20020603092237",
+  "filed_hdr": "20020603",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2002",
+   "name": "GABELLI UTILITY TRUST",
+   "family": "Gabelli",
+   "type": "fund",
+   "filed": "2002-06-03",
+   "form": "497",
+   "accession": "0000950172-02-001176",
+   "cik": "0001080720",
+   "record": "2002-05-22",
+   "expiry": "2002-06-19"
+  },
+  "transf": [
+   [
+    158,
+    "[n] RIGHTS FOR [n] SHARES THE GABELLI UTILITY TRUST COMMON STOCK The Gabelli Utility Trust (the \"Fund\") is issuing transferable rights (\"Rights\") to its shareholders. These Rights will allow you to subscribe for new shares of common stock of the Fund. For every [n] Rights that you rec"
+   ],
+   [
+    1612,
+    "shareholders in this Rights offering (the \"Offer\"), subject to limitations discussed in this prospectus. The Rights are transferable and will be admitted for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"GUT RT.\" The Fund's shares of common stock are listed, and the share"
+   ],
+   [
+    11529,
+    "t. See \"The Offer -- Method of Exercise of Rights\" and \"The Offer -- Payment for Shares.\" SALE OF RIGHTS The Rights are transferable until the Expiration Date and have been admitted for trading on the NYSE. Although no assurance can be given that a market for the Rights will develop, trading"
+   ],
+   [
+    34302,
+    "the shares (the \"Shares\") of the Fund's Common Stock (\"Common Stock\"). Each Record Date Shareholder is being issued one transferable Right for each share of Common Stock owned on the Record Date. The Rights entitle the holder to acquire at the Subscription Price one Share for each [n] Righ"
+   ],
+   [
+    39097,
+    " \"Payment for Shares\" below. Shares issued pursuant to an exercise of Rights will be listed on the NYSE. The Rights are transferable until the Expiration Date and will be admitted for trading on the NYSE. Assuming a market exists for the Rights, the Rights may be purchased and sold through u"
+   ]
+  ],
+  "listing": [
+   [
+    1601,
+    "ay purchase shares not acquired by other shareholders in this Rights offering (the \"Offer\"), subject to limitations discussed in this prospectus. The Rights are transferable and will be admitted for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"GUT RT.\" The Fund's shares of common stock are listed, and the shares issued pursuant to this Offer will be listed, on the NYSE under the symbol \"GUT.\" On May 17, 2002 (the last d"
+   ],
+   [
+    11507,
+    "ase after the Subscription Agent has received payment. See \"The Offer -- Method of Exercise of Rights\" and \"The Offer -- Payment for Shares.\" SALE OF RIGHTS The Rights are transferable until the Expiration Date and have been admitted for trading on the NYSE. Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE will begin three Business Days prior to the Record Date and may be conducted until the"
+   ],
+   [
+    39047,
+    "ght to rescind a purchase after the Subscription Agent has received payment. See \"Payment for Shares\" below. Shares issued pursuant to an exercise of Rights will be listed on the NYSE. The Rights are transferable until the Expiration Date and will be admitted for trading on the NYSE. Assuming a market exists for the Rights, the Rights may be purchased and sold through usual broker"
+   ],
+   [
+    39428,
+    "erage channels and sold through EquiServe, Boston, Massachusetts (the \"Subscription Agent\"). Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE will begin three Business Days before the Record Date and may be conducted until the close of trading on the last Exchange trading day prior to the Expiration Date. Trading of the Rights on the NYSE "
+   ]
+  ],
+  "record": [
+   [
+    457,
+    "receive one Right for each outstanding Fund share you own on May 22, 2002 (the \"Record Date\"). Fractional shares will not be issued upon the exercise of the Rights. Accordingly, shares may be purchased only pursuant to the exercise"
+   ],
+   [
+    703,
+    "ntegral multiples of three. The number of Rights issued to a shareholder on the Record Date will be rounded up to the nearest number of Rights evenly divisible by three. In the case of shares of common stock held of record by Cede "
+   ],
+   [
+    1438,
+    "n of the number of Rights required for such rounding. Also, shareholders on the Record Date may purchase shares not acquired by other shareholders in this Rights offering (the \"Offer\"), subject to limitations discussed in this pros"
+   ],
+   [
+    8827,
+    "[n] Number of Rights you will receive for each outstanding share you own on the Record Date..........................One Right for every [n] share* Number of shares you may purchase with your Rights at the Subscription Price per sh"
+   ]
+  ],
+  "expiry": [
+   [
+    14535,
+    "do so. If the Subscription Agent has received no instruction by the third business day prior to the Expiration Date or the Fund has determined that the offering may not be made to a particular shareholder, the Subscription Agent will attempt to sell all of such Shareholder's Rights and remit the net proceeds, if any, to su"
+   ],
+   [
+    52238,
+    " a date not later than June 28, 2002, 5:00 p.m., New York time (the \"Expiration Date\"). Rights will expire on the Expiration Date and thereafter may not be exercised. SUBSCRIPTION AGENT The Subscription Agent is EquiServe, Att: Corporate Actions, P.O. Box [n] Providence, R.I. [n]-[n]. The Subscription"
+   ],
+   [
+    64946,
+    "older. If the Subscription Agent has received no instruction by the third business day prior to the Expiration Date or the Fund has determined that the offering may not be made to a particular shareholder, the Subscription Agent will attempt to sell all of such shareholder's Rights and remit the net proceeds, if any, to su"
+   ]
+  ],
+  "tradeper": [
+   [
+    1889,
+    ", and the shares issued pursuant to this Offer will be listed, on the NYSE under the symbol \"GUT.\" On May 17, 2002 (the last date prior to the Fund's shares trading ex- Rights), the last reported net asset value per share of the Fund's shares was [amt] and the last reported sales price of a share on the NYSE was [amt]. THE PURCHASE PRICE PER SHARE (the \"Subscription Price\") WILL"
+   ],
+   [
+    12328,
+    "r to the Expiration Date, due to normal settlement procedures. Trading of the Rights on the NYSE will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date shareholders and thereafter will be conducted on a regular-way basis until and including the last NYSE trading day prio"
+   ],
+   [
+    39705,
+    "on the last Exchange trading day prior to the Expiration Date. Trading of the Rights on the NYSE will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Shareholders and thereafter will be conducted on a regular way basis until and including the last NYSE trading day prio"
+   ]
+  ]
+ },
+ {
+  "row": 13,
+  "url": "https://www.sec.gov/Archives/edgar/data/893739/000113388402000736/0001133884-02-000736.txt",
+  "len": 168153,
+  "accept": "20020708140110",
+  "filed_hdr": "20020708",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2002",
+   "name": "HARRIS & HARRIS GROUP INC /NY/",
+   "family": "HARRIS & HARRIS GROUP INC /NY/",
+   "type": "fund",
+   "filed": "2002-07-08",
+   "form": "497",
+   "accession": "0001133884-02-000736",
+   "cik": "0000893739",
+   "record": "2002-06-28",
+   "expiry": "2002-07-26"
+  },
+  "transf": [
+   [
+    201,
+    " OF COMMON STOCK ISSUABLE UPON EXERCISE OF RIGHTS TO SUBSCRIBE FOR SUCH SHARES ------------------------- We are issuing transferable rights (\"Rights\") to our shareholders. These Rights will allow you to subscribe for new shares of our common stock. For every Right that you receive, you may b"
+   ],
+   [
+    1401,
+    "shareholders in this Rights offering (the \"Offer\"), subject to limitations discussed in this prospectus. The Rights are transferable and we anticipate that they will be admitted for trading on the Nasdaq National Market (\"NNM\") under the symbol \"TINYR.\" We anticipate that the Rights will beg"
+   ],
+   [
+    14027,
+    "nticipated to be below market and below net asset value without incurring any commission charge. Because the Rights are transferable, non-participating shareholders may be able to reduce the possible dilution of their interests as a result of the Rights offering by selling their Rights. In d"
+   ],
+   [
+    14443,
+    "among other things, using a variable pricing versus fixed pricing mechanism, the benefits and drawbacks of conducting a non-transferable versus a transferable rights offering and the effect on us if the Offer is undersubscribed. [n] IMPORTANT TERMS OF THE OFFER Total number of shares available for"
+   ],
+   [
+    17095,
+    "nt. See \"The Offer -- Method of Exercise of Rights\" and \"The Offer --Payment for Shares.\" SALE OF RIGHTS The Rights are transferable until the Expiration Date. We anticipate that the Rights will be listed for trading on the NNM. Although no assurance can be given that a market for the Rights"
+   ]
+  ],
+  "listing": [
+   [
+    1390,
+    "an purchase shares not acquired by other shareholders in this Rights offering (the \"Offer\"), subject to limitations discussed in this prospectus. The Rights are transferable and we anticipate that they will be admitted for trading on the Nasdaq National Market (\"NNM\") under the symbol \"TINYR.\" We anticipate that the Rights will begin trading on July 1, 2002. We will mail the subscription related documents to you on or prior to July 8, 2002."
+   ]
+  ],
+  "record": [
+   [
+    517,
+    " for every [n] shares of our common stock that you own on June 28, 2002 (the \"Record Date\"). Fractional Rights will not be issued. Accordingly, we will round up the Rights issued to you to the next whole Right. In the case of sha"
+   ],
+   [
+    14739,
+    "[n] Number of Rights you will receive for each outstanding share you own on the Record Date. . . . . . . . . . . . . . . . . . . . . . . . . One Right for every [n] shares* Number of shares you may purchase with your Rights at th"
+   ],
+   [
+    15684,
+    "ares of common stock will be allocated pro rata among those shareholders on the Record Date who over-subscribe based on the number of Rights originally issued to them. See \"The Offer -- Over-Subscription Privilege.\" METHOD FOR EXER"
+   ],
+   [
+    15970,
+    "ertificates evidencing the Rights (\"Subscription Certificates\") will be sent to Record Date shareholders or their nominees. If you wish to exercise your Rights, you may do so in the following ways: ([n]) Complete and sign the Subscri"
+   ]
+  ],
+  "expiry": [
+   [
+    63647,
+    "FFER The Offer will expire on the Expiration Date unless we extend the Expiration Date. Rights will expire on the Expiration Date and thereafter may not be exercised. SUBSCRIPTION AGENT The Subscription Agent is The Bank of New York. The Subscription Agent will receive from us an amount estimated to be [amt],"
+   ]
+  ],
+  "tradeper": [
+   [
+    1558,
+    "hey will be admitted for trading on the Nasdaq National Market (\"NNM\") under the symbol \"TINYR.\" We anticipate that the Rights will begin trading on July 1, 2002. We will mail the subscription related documents to you on or prior to July 8, 2002. The Offer will expire at 5:00 p.m. New York time on July 26, 2002 unless the Offer is extended as described in this"
+   ],
+   [
+    2146,
+    "e have calculated our net asset value), the net asset value per share of our shares was [amt] and on June 28, 2002 (the last date prior to our shares trading ex-Rights) the last reported sales price of our shares on the NNM was [amt]. The purchase price per share (the \"Subscription Price\") will be [amt], representing a discount of [amt] ([n]%) from such net asset value per"
+   ],
+   [
+    58855,
+    "et asset value) was [amt]. The last reported sale price of a share of our common stock on the NNM on June 28, 2002 (the last date prior to the shares trading ex-Rights) was [amt], representing a [n]% premium in relation to the net asset value per share of our common stock at the close of business on March 31, 2002. SALES BY SUBSCRIPTION AGENT Holders of Rights who do not "
+   ]
+  ]
+ },
+ {
+  "row": 17,
+  "url": "https://www.sec.gov/Archives/edgar/data/1040017/000092701603001567/0000927016-03-001567.txt",
+  "len": 116672,
+  "accept": "20030331180323",
+  "filed_hdr": "20030401",
+  "form_hdr": "424B1",
+  "csv": {
+   "year": "2003",
+   "name": "V I TECHNOLOGIES INC",
+   "family": "V I TECHNOLOGIES INC",
+   "type": "operating",
+   "filed": "2003-04-01",
+   "form": "424B1",
+   "accession": "0000927016-03-001567",
+   "cik": "0001040017",
+   "record": "2003-03-31",
+   "expiry": "2003-05-01"
+  },
+  "transf": [
+   [
+    396,
+    "very share held at the close of business on March 31, 2003, the record date for the distribution, you will receive [n] transferable subscription rights to purchase shares of our common stock. Each right entitles the holder to a basic subscription privilege and an oversubscription privilege."
+   ],
+   [
+    2272,
+    "the anticipated maximum of [n] shares of common stock offered by this prospectus. The rights will be immediately transferable from the date of effectiveness of this registration statement and until the close of business on the last trading day prior to the expiration time. The rights "
+   ],
+   [
+    8321,
+    "e close of business on March 31, 2003, the record date for the distribution, each of our stockholders will receive [n] transferable subscription rights to purchase shares of our common stock. What is a right? Each whole right entitles its holder to purchase one share of our common stock at "
+   ],
+   [
+    70025,
+    "hich is the record date for the distribution, we will distribute to each holder of our common stock, at no charge, [n] transferable subscription rights for shares of common stock for each share of our common stock held as of the record date. The rights will be evidenced by rights certificat"
+   ],
+   [
+    71190,
+    "ation activities related to our INACTINE \u2122 Pathogen Reduction System for red cells, and for general corporate purposes. TRANSFERABILITY OF RIGHTS Until the close of business on the last trading day prior to May 1, 2003, the expiration date of this offering, the rights may be transferred, bought"
+   ]
+  ],
+  "listing": [
+   [
+    22011,
+    "bed in this prospectus under the heading \"The Rights Offering\u2014Exercising Your Rights\u2014Guaranteed Delivery Procedures.\" Shares that you purchase in the rights offering will be listed on the Nasdaq National Market. Have you or your Board of Directors made a recommendation as to whether I should exercise my rights? No. Neither we nor our Board of Directors has made any recommendation as to wheth"
+   ],
+   [
+    110130,
+    " prospectus constitutes a part, to certain institutional investors and high net worth individuals. Shares of our common stock issued upon exercise of rights will be traded on the Nasdaq National Market. We will pay the fees and expenses of the subscription agent, American Stock Transfer & Trust Company. Certain of our employees, officers or directors may solicit responses from you t"
+   ]
+  ],
+  "record": [
+   [
+    340,
+    "mon stock. For every share held at the close of business on March 31, 2003, the record date for the distribution, you will receive [n] transferable subscription rights to purchase shares of our common stock. Each right entitles th"
+   ],
+   [
+    8244,
+    "a company. For every share held at the close of business on March 31, 2003, the record date for the distribution, each of our stockholders will receive [n] transferable subscription rights to purchase shares of our common stock. W"
+   ],
+   [
+    9831,
+    "ach rightsholder's percentage ownership of shares of our common stock as of the record date compared to the total ownership of all rightsholders participating in the oversubscription round or, if less, the number of shares for whic"
+   ],
+   [
+    69917,
+    "tly following 5:00 p.m., Eastern Standard Time, on March 31, 2003, which is the record date for the distribution, we will distribute to each holder of our common stock, at no charge, [n] transferable subscription rights for shares"
+   ]
+  ],
+  "expiry": [
+   [
+    11311,
+    " want to purchase any shares? Yes. Until the close of business on the last trading day prior to the expiration date, the rights may be transferred, bought and sold in private transactions. No trading market exists as of the date of this prospectus for the rights. The number of rights eviden"
+   ],
+   [
+    18928,
+    "equested. Any holder who cannot deliver its rights certificate to the subscription agent before the expiration time may use the procedures for guaranteed delivery described in this prospectus under the heading \"The Rights Offering\u2014Guaranteed Delivery Procedures.\" We will not pay"
+   ],
+   [
+    21680,
+    "umber of shares to be issued to each exercising rightsholder until the third business day after the expiration time, which is the latest time by which rights certificates may be delivered to the subscription agent under the [n] Table of Contents guaranteed delivery procedures described in this prospectus under the heading \"The Rights "
+   ]
+  ],
+  "tradeper": [
+   [
+    2386,
+    "ately transferable from the date of effectiveness of this registration statement and until the close of business on the last trading day prior to the expiration time. The rights may be transferred, bought and sold in private transactions. No trading market exists for the rights as of the date of this prospectus and the rights will not be listed for trading on any stock exc"
+   ],
+   [
+    11281,
+    "r any reason. May I transfer my rights if I do not want to purchase any shares? Yes. Until the close of business on the last trading day prior to the expiration date, the rights may be transferred, bought and sold in private transactions. No trading market exists as of the date of this prospectus for the rights. The number of rights evidenced by a rights certificate may be"
+   ],
+   [
+    71251,
+    " System for red cells, and for general corporate purposes. TRANSFERABILITY OF RIGHTS Until the close of business on the last trading day prior to May 1, 2003, the expiration date of this offering, the rights may be transferred, bought and sold in private transactions. No trading market exists as of the date of this prospectus for these rights. DETERMINATION OF SUBSCRIPTION PRICE Pall C"
+   ]
+  ]
+ },
+ {
+  "row": 18,
+  "url": "https://www.sec.gov/Archives/edgar/data/887921/000095013603001226/0000950136-03-001226.txt",
+  "len": 209947,
+  "accept": "20030514170502",
+  "filed_hdr": "20030514",
+  "form_hdr": "424B1",
+  "csv": {
+   "year": "2003",
+   "name": "REVLON INC /DE/",
+   "family": "REVLON INC /DE/",
+   "type": "operating",
+   "filed": "2003-05-14",
+   "form": "424B1",
+   "accession": "0000950136-03-001226",
+   "cik": "0000887921",
+   "record": "2003-05-12",
+   "expiry": "2003-06-16"
+  },
+  "transf": [
+   [
+    304,
+    "MMON STOCK -------------------- We are distributing at no charge to the holders of our Class A and Class B common stock transferable subscription rights to purchase up to an aggregate of [n] shares of our Class A common stock at a cash subscription price of [amt] per share. This right"
+   ],
+   [
+    30068,
+    "ing? A: This rights offering is a distribution, at no charge, to holders of our Class A and Class B common stock of one transferable subscription right to purchase one additional share of our Class A common stock for each [n] shares of Class A or Class B common stock owned as of May 12, [n]"
+   ],
+   [
+    30932,
+    "subscription privilege. Q: How many shares may I purchase if I exercise my subscription rights? A: You will receive one transferable subscription right for each [n] shares of Class A and Class B common stock that you owned on May 12, 2003, the rights offering record date. Each subscriptio"
+   ],
+   [
+    36181,
+    "ll my subscription rights if I do not want to purchase any shares? A: Yes. The subscription rights will be evidenced by transferable subscription rights certificates. The subscription rights are transferable until the close of business on the last trading day preceding the expiration date of"
+   ],
+   [
+    93645,
+    "subscription rights will develop or, if a market does develop, as to how liquid it will be. The subscription rights are transferable until the close of business on the last trading day prior to the expiration date of this rights offering, at which time they will cease to have any value. If y"
+   ]
+  ],
+  "listing": [
+   [
+    3077,
+    "hange under the symbol \"REV.\" The last sale price of our Class A common stock on May 9, 2003 was [amt] per share. We anticipate that the subscription rights will be traded on the New York Stock Exchange under the symbol \"REV RT.\" PER SHARE AGGREGATE --------- ---------------- Subscription Price .............. [amt] [amt]([n]) Estimated Expenses .............. [amt] [amt] Net Proceeds to"
+   ],
+   [
+    37456,
+    "e subscription agent. [n] Q: Will I be able to trade my subscription rights on the New York Stock Exchange? A: Yes. We anticipate that the subscription rights will be listed for trading on the New York Stock Exchange, or NYSE, under the symbol \"REV RT\" and we expect that the subscription rights may be purchased or sold until the close of business on the last trading day preceding the expiration date of this rights offerin"
+   ],
+   [
+    155098,
+    "rs on the second anniversary of the expiration date of this rights offering will be remitted to us. METHODS FOR TRANSFERRING AND SELLING SUBSCRIPTION RIGHTS We anticipate that the subscription rights will be traded on the NYSE under the symbol \"REV RT.\" We expect that subscription rights may be purchased or sold until the close of business on the last trading day preceding the expiration date. You may sell your subscriptio"
+   ]
+  ],
+  "record": [
+   [
+    30269,
+    "ass A or Class B common stock owned as of May 12, 2003 (or the \"rights offering record date\"), for a total of approximately [n] subscription rights. The maximum gross proceeds of this rights offering will be [amt], inc"
+   ],
+   [
+    31075,
+    " A and Class B common stock that you owned on May 12, 2003, the rights offering record date. Each subscription right contains the basic subscription privilege and the over-subscription privilege. Q: What is the basic subscription p"
+   ],
+   [
+    39174,
+    "ur [n](k) plan for your account under our [n](k) plan as of the rights offering record date, you will be notified by us of this rights offering. If you wish to sell or exercise some or all of your subscription rights, you will need"
+   ],
+   [
+    41476,
+    "ertificates to you if you are a stockholder of record as of the rights offering record date with an address outside the U.S. or with an Army Post Office or a Fleet Post Office address. To exercise your subscription rights, you must"
+   ]
+  ],
+  "expiry": [
+   [
+    50740,
+    " to each exercising holder until 5:00 p.m., New York City time, on the third business day after the expiration date of this rights offering, which is the latest time by which subscription rights certificates may be delivered to the subscription agent under the guaranteed delivery procedures described under \"The Rights Offering--Guaranteed Delivery Procedures.\" Q: Who i"
+   ],
+   [
+    65843,
+    "refinancing terms that are acceptable to us before the waiver of certain of our financial covenants expires on January 31, 2004, market conditions being unfavorable for an equity or debt offering, or that the transactions may not be permitted under the terms of our various debt"
+   ],
+   [
+    94673,
+    " personal check used to pay for shares to be issued in this rights offering must clear prior to the expiration date of this rights offering, and the clearing process may require five or more business days. If you choose to exercise your subscription rights, in whole or in part, and to pay for shares by personal check and your c"
+   ]
+  ],
+  "tradeper": [
+   [
+    36304,
+    "nsferable subscription rights certificates. The subscription rights are transferable until the close of business on the last trading day preceding the expiration date of this rights offering. However, the subscription agent will only facilitate subdivisions or transfers of the actual subscription rights certificates until 5:00 p.m., New York City time, on June 11, 2003, thr"
+   ],
+   [
+    37660,
+    " symbol \"REV RT\" and we expect that the subscription rights may be purchased or sold until the close of business on the last trading day preceding the expiration date of this rights offering. Our Class A common stock is listed on the NYSE. On May 9, 2003, the last trading day before the date of this prospectus, the closing price of our Class A common stock on the NYSE was $"
+   ],
+   [
+    93693,
+    " does develop, as to how liquid it will be. The subscription rights are transferable until the close of business on the last trading day prior to the expiration date of this rights offering, at which time they will cease to have any value. If you wish to sell your subscription rights or the subscription agent or trustee tries to sell subscription rights on your behalf in a"
+   ]
+  ]
+ },
+ {
+  "row": 27,
+  "url": "https://www.sec.gov/Archives/edgar/data/876343/000095014903002882/0000950149-03-002882.txt",
+  "len": 122273,
+  "accept": "20031210122225",
+  "filed_hdr": "20031210",
+  "form_hdr": "424B3",
+  "csv": {
+   "year": "2003",
+   "name": "BIOTIME INC",
+   "family": "BIOTIME INC",
+   "type": "operating",
+   "filed": "2003-12-10",
+   "form": "424B3",
+   "accession": "0000950149-03-002882",
+   "cik": "0000876343",
+   "record": "2003-12-10",
+   "expiry": "2003-12-31"
+  },
+  "transf": [
+   [
+    3006,
+    "mmon shares are authorized for trading on the American Stock Exchange (\"AMEX\") under the symbol BTX. The rights will be transferable and will trade on the AMEX under the symbol BTX.R. The units themselves will not be listed or traded on the AMEX. Instead, the warrants and common shares issua"
+   ],
+   [
+    19077,
+    "ration date. You may not rescind a purchase after exercising your rights. Sale of Rights................ The rights are transferable until the last business day prior to the expiration date. A business day is a day on which the AMEX trades. The rights are expected to be authorized for tradin"
+   ],
+   [
+    47596,
+    "me of any other depository or nominee, on the record date will also receive rights. Each shareholder will be issued one transferable Right for each common share owned on the record date. No fractional rights will be issued. The rights entitle the holders to acquire one common share and one-h"
+   ],
+   [
+    68793,
+    "he nominee to effect transactions in accordance with the beneficial owner's instructions. SALE OF RIGHTS The rights are transferable until the last business day prior to the expiration date. BioTime has applied to list the rights for trading on the AMEX. Assuming a market for the rights deve"
+   ]
+  ],
+  "listing": [
+   [
+    2991,
+    "ts at the subscription price per unit. The common shares are authorized for trading on the American Stock Exchange (\"AMEX\") under the symbol BTX. The rights will be transferable and will trade on the AMEX under the symbol BTX.R. The units themselves will not be listed or traded on the AMEX. Instead, the warrants and common shares issuable upon the exercise of the rights will be immediately tradeable a"
+   ],
+   [
+    19202,
+    "......... The rights are transferable until the last business day prior to the expiration date. A business day is a day on which the AMEX trades. The rights are expected to be authorized for trading on the AMEX. Trading of the rights will be conducted from December 11, 2003 through the last business day prior to the expiration date. Any commissions in connection with the sale of rights will be paid by the s"
+   ],
+   [
+    68896,
+    "'s instructions. SALE OF RIGHTS The rights are transferable until the last business day prior to the expiration date. BioTime has applied to list the rights for trading on the AMEX. Assuming a market for the rights develops, the rights may be purchased and through usual brokerage channels. Although no assurance can be given that a market for the rights will develop, trading in "
+   ]
+  ],
+  "record": [
+   [
+    705,
+    "me common share you owned as of the close of business on December 10, 2003, the record date. - The rights will entitle you to subscribe for and purchase one \"unit\" for every [n] rights you hold. - Each unit will consist of one Bi"
+   ],
+   [
+    18168,
+    "sitory Trust Company, or in the name of any other depository or nominee, on the record date, you will also receive rights. You should contact your broker-dealer or other financial institution that holds your common shares in order "
+   ],
+   [
+    21252,
+    " See \"The Rights Offer -- Foreign Shareholders.\" Important Dates to Remember... Record Date: December 10, 2003 Expiration Date: December 31, 2003 Last Date of Guaranteed Delivery: January 6, 2004 Amendment, Extension or Termination"
+   ],
+   [
+    21653,
+    "have subscribed; (b) extend the expiration date to a later date; (c) change the record date prior to the distribution of the rights to shareholders; or (d) amend or modify the terms of the rights offer. Sale of Additional Units to "
+   ]
+  ],
+  "expiry": [
+   [
+    16175,
+    "it, stock dividend, combination or similar recapitalization of the common shares. The warrants will expire on January 14, 2007 and may not be exercised after that date. BioTime may redeem the warrants by paying [amt] per warrant if the closing price of the common shares on the AMEX or any other"
+   ],
+   [
+    21283,
+    "ights Offer -- Foreign Shareholders.\" Important Dates to Remember... Record Date: December 10, 2003 Expiration Date: December 31, 2003 Last Date of Guaranteed Delivery: January 6, 2004 Amendment, Extension or Termination of the Rights Offer......................... BioTime may, in its sole discretion: (a) terminate the rights offer pr"
+   ],
+   [
+    56365,
+    "ill expire at 5:00 p.m., New York City time, on December 31, 2003, the expiration date. Rights will expire on the expiration date and may not be exercised after that date. EXERCISE OF RIGHTS In order to exercise your rights you must do all of the following: - Fill in and sign the reverse side of "
+   ]
+  ],
+  "tradeper": [
+   [
+    19100,
+    "t rescind a purchase after exercising your rights. Sale of Rights................ The rights are transferable until the last business day prior to the expiration date. A business day is a day on which the AMEX trades. The rights are expected to be authorized for trading on the AMEX. Trading of the rights will be conducted from December 11, 2003 through the last business day"
+   ],
+   [
+    68816,
+    "ansactions in accordance with the beneficial owner's instructions. SALE OF RIGHTS The rights are transferable until the last business day prior to the expiration date. BioTime has applied to list the rights for trading on the AMEX. Assuming a market for the rights develops, the rights may be purchased and through usual brokerage channels. Although no assurance can be given "
+   ],
+   [
+    69202,
+    "ket for the rights will develop, trading in the rights may be conducted until and including the close of trading on the last business day prior to the expiration date. You may transfer some or all the rights evidenced by your subscription certificate by following these instructions and the instructions on the back of your subscription certificate. If you wish to transfer al"
+   ]
+  ]
+ },
+ {
+  "row": 33,
+  "url": "https://www.sec.gov/Archives/edgar/data/1259429/000095013604004572/0000950136-04-004572.txt",
+  "len": 338603,
+  "accept": "20041228163809",
+  "filed_hdr": "20041228",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2004",
+   "name": "TECHNOLOGY INVESTMENT CAPITAL CORP",
+   "family": "TECHNOLOGY INVESTMENT CAPITAL CORP",
+   "type": "fund",
+   "filed": "2004-12-28",
+   "form": "497",
+   "accession": "0000950136-04-004572",
+   "cik": "0001259429",
+   "record": "2004-12-29",
+   "expiry": "2005-01-25"
+  },
+  "transf": [
+   [
+    332,
+    " Rights to Subscribe for Such Shares Technology Investment Capital Corp. Technology Investment Capital Corp. is issuing transferable rights to its stockholders of record, or record date stockholders, as of 5:00 p.m., New York City time, on December 29, 2004, or the record date, entitling any"
+   ],
+   [
+    1179,
+    "ny unexercised rights. Our common stock is listed on the Nasdaq National Market under the symbol \"TICC.\" The rights are transferable and will be listed for trading on the Nasdaq National Market under the symbol \"TICCR\" during the course of this offer. See \"The offer\" for a complete discussio"
+   ],
+   [
+    8592,
+    "offer We are issuing to stockholders of record, or record date stockholders, on December 29, 2004, the record date, one transferable right for each share of our common stock held on the record date. Each holder of the rights, or rights holder, is entitled to subscribe for one share of our co"
+   ],
+   [
+    9158,
+    " rights is entitled to subscribe for one share of our common stock in this offer, provided that this entitlement is not transferable. The rights are transferable and will be listed for trading on the Nasdaq National Market under the symbol \"TICCR\" during the course of this offer. See \"The of"
+   ],
+   [
+    12976,
+    "ct the maximum participation of stockholders in the offer, with minimum dilution to non-participating stockholders. The transferable rights will also afford non-participating stockholders the potential of receiving cash payment upon the sale of the rights, receipt of which may be viewed as p"
+   ]
+  ],
+  "listing": [
+   [
+    1168,
+    "that remain unsubscribed as a result of any unexercised rights. Our common stock is listed on the Nasdaq National Market under the symbol \"TICC.\" The rights are transferable and will be listed for trading on the Nasdaq National Market under the symbol \"TICCR\" during the course of this offer. See \"The offer\" for a complete discussion of the terms of this offer. The subscription price will be [n]% of the volume-weig"
+   ],
+   [
+    9176,
+    "r than three rights is entitled to subscribe for one share of our common stock in this offer, provided that this entitlement is not transferable. The rights are transferable and will be listed for trading on the Nasdaq National Market under the symbol \"TICCR\" during the course of this offer. See \"The offer.\" Subscription price The subscription price per share will be [n]% of the volume-weighted average of the sale"
+   ],
+   [
+    13771,
+    "ies. Sale of rights The rights are evidenced by a subscription certificate and are transferable until the expiration date of the rights offering. The rights will be listed for trading on the Nasdaq National Market under the symbol \"TICCR\" during the course of the offer. TICC and the dealer manager will use their best efforts to ensure that an adequate trading market for the rights will exist. H"
+   ],
+   [
+    14110,
+    "at an adequate trading market for the rights will exist. However, no assurance can be given that a market for the rights will develop. Trading in the rights on the Nasdaq National Market may be conducted until the close of trading on the Nasdaq National Market on the expiration date of the rights offering. See \"The offer \u2014 Sale of rights.\" Use of proceeds We intend to use the net proceeds from this offering to originate loans to and make in"
+   ]
+  ],
+  "record": [
+   [
+    386,
+    " Capital Corp. is issuing transferable rights to its stockholders of record, or record date stockholders, as of 5:00 p.m., New York City time, on December 29, 2004, or the record date, entitling any holders of rights, or rights hol"
+   ],
+   [
+    628,
+    "bscribe for an aggregate of approximately [n] shares of our common stock. Record date stockholders will receive one right for each outstanding share of common stock owned on the record date. The rights entitle the holders to "
+   ],
+   [
+    851,
+    "ders to purchase one new share of common stock for every [n] rights held, and record date stockholders who fully exercise their rights will be entitled to subscribe, subject to certain limitations and subject to allotment, for ad"
+   ],
+   [
+    8523,
+    "LLC. THE RIGHTS OFFERING The offer We are issuing to stockholders of record, or record date stockholders, on December 29, 2004, the record date, one transferable right for each share of our common stock held on the record date. Eac"
+   ]
+  ],
+  "expiry": [
+   [
+    16538,
+    "TO REMEMBER Record Date December 29, 2004 Subscription Period December 29, 2004 \u2212 January 25, 2005* Expiration Date \u2020 January 25, 2005* Deadline for Delivery of Subscription Certificates and Payment for Shares January 25, 2005* Deadline for Delivery of Notice of Guaranteed Delivery \u2020 January 25, 2005* Deadline for Delivery of Subscription Certificates and Payment Pursuant to"
+   ],
+   [
+    88730,
+    "n date is [amt], the subscription price would be [amt] per share ([n]% of that price). Since the expiration date will be January 25, 2005 (unless we extend the subscription period), rights holders will not know the subscription price at the time of exercise and will be required initially"
+   ],
+   [
+    89641,
+    "xpire at 5:00 p.m., New York City time, on January 25, 2005, unless extended by us. The rights will expire on the expiration date of the rights offering and may not be exercised thereafter. Any extension of the offer will be followed as promptly as practicable by announcement thereof, and in no event later than 9:00 a."
+   ]
+  ],
+  "tradeper": []
+ },
+ {
+  "row": 38,
+  "url": "https://www.sec.gov/Archives/edgar/data/860489/000095012305015192/0000950123-05-015192.txt",
+  "len": 403054,
+  "accept": "20051223172134",
+  "filed_hdr": "20051223",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2005",
+   "name": "CENTRAL EUROPE & RUSSIA FUND INC",
+   "family": "CENTRAL EUROPE & RUSSIA FUND INC",
+   "type": "fund",
+   "filed": "2005-12-23",
+   "form": "497",
+   "accession": "0000950123-05-015192",
+   "cik": "0000860489",
+   "record": "2005-12-22",
+   "expiry": "2006-01-20"
+  },
+  "transf": [
+   [
+    901,
+    "tockholders of record (\"Record Date Stockholders\") as of the close of business on December 22, 2005 (the \"Record Date\") transferable rights (\"Rights\") entitling the holders of those Rights to subscribe for up to an aggregate of [n] shares of the Fund's common stock. Record Date Stockho"
+   ],
+   [
+    1725,
+    "change (\"NYSE\") and trades under the symbol \"CEE,\" as will the shares purchased in this Rights Offering. The rights are transferable and will be listed for trading on the NYSE under the symbol \"CEE.RT\" during the course of this Rights Offering. WHY IS THE FUND CONDUCTING A RIGHTS OFFERING? T"
+   ],
+   [
+    8253,
+    "------------------------- We are issuing to our stockholders of record as of the close of business on December 22, 2005 transferable rights entitling the holders of those rights to subscribe for up to an aggregate of [n] shares of our common stock. Stockholders of record will receive o"
+   ],
+   [
+    8982,
+    "d trades under the symbol \"CEE,\" as will be the shares offered for subscription in this rights offering. The rights are transferable and will be traded on the NYSE under the symbol \"CEE.RT\" during the course of this rights offering. See \"Our Rights Offering\" on page [n] in this prospectus for"
+   ],
+   [
+    19365,
+    "page [n] of this prospectus. Aggregate number of shares of our common stock offered................. [n] Number of transferable rights issued to each stockholder.................. One right for every share of our common stock held. Subscription ratio................... One share of comm"
+   ]
+  ],
+  "listing": [
+   [
+    1714,
+    " stock is listed on the New York Stock Exchange (\"NYSE\") and trades under the symbol \"CEE,\" as will the shares purchased in this Rights Offering. The rights are transferable and will be listed for trading on the NYSE under the symbol \"CEE.RT\" during the course of this Rights Offering. WHY IS THE FUND CONDUCTING A RIGHTS OFFERING? The Board of Directors of the Fund has determined that it would be in the Fund's bes"
+   ],
+   [
+    8971,
+    "n the New York Stock Exchange (\"NYSE\") and trades under the symbol \"CEE,\" as will be the shares offered for subscription in this rights offering. The rights are transferable and will be traded on the NYSE under the symbol \"CEE.RT\" during the course of this rights offering. See \"Our Rights Offering\" on page [n] in this prospectus for a complete discussion of the terms of this rights offering. The subscr"
+   ],
+   [
+    20214,
+    "tional shares of our common stock. The rights are transferable until the close of business on the last business day prior to the expiration date. The rights will be listed for trading on the NYSE under the symbol \"CEE.RT\" during the course of this rights offering. Trading in the rights on the NYSE will be conducted on a when-issued basis from December 19, 2005 until the record date; thereafte"
+   ],
+   [
+    57569,
+    "-------------------- Market and net asset value information Our outstanding common stock is, and the shares offered for subscription pursuant to this rights offering will be, listed on the NYSE. Our common stock is also listed on the Regulated Market Segment (Geregelter Markt) of the Frankfurt Stock Exchange. Since our commencement of operations in March 19[n] our common stock has traded in"
+   ]
+  ],
+  "record": [
+   [
+    233,
+    " (MAP OF CENTRAL EUROPE) A Limited Opportunity for Stockholders IMPORTANT DATES Record Date December 22, 2005 Subscription Period December 22, 2005 to January 20, 2006* Expiration Date January 20, 2006* *unless extended Contact you"
+   ],
+   [
+    805,
+    " Pursuant to this offering, the Fund is issuing to its stockholders of record (\"Record Date Stockholders\") as of the close of business on December 22, 2005 (the \"Record Date\") transferable rights (\"Rights\") entitling the holders of"
+   ],
+   [
+    1054,
+    "ubscribe for up to an aggregate of [n] shares of the Fund's common stock. Record Date Stockholders will receive one Right for each share of common stock held on the Record Date. These Rights entitle the holders to purchase on"
+   ],
+   [
+    1303,
+    "mon stock for every [n] Rights held ([n]-for-[n]), at a discount to market price. Record Date Stockholders who fully exercise their Rights will be entitled to subscribe, subject to certain limitations and subject to allotment, for an"
+   ]
+  ],
+  "expiry": [
+   [
+    128,
+    "DEUTSCHE ASSET MANAGEMENT LOGO) (CEE LOGO) The Central Europe and Russia Fund, Inc. Rights Offering Expires January 20, 2006* (MAP OF CENTRAL EUROPE) A Limited Opportunity for Stockholders IMPORTANT DATES Record Date December 22, 2005 Subscription Period December 22, 2005 to"
+   ],
+   [
+    322,
+    "TANT DATES Record Date December 22, 2005 Subscription Period December 22, 2005 to January 20, 2006* Expiration Date January 20, 2006* *unless extended Contact your financial advisor for more information (NOT PART OF THE PROSPECTUS) (DEUTSCHE ASSET MANAGEMENT LOGO) (CEE LOGO) Highlig"
+   ],
+   [
+    656,
+    "FFERING THE CENTRAL EUROPE AND RUSSIA FUND, INC. (the \"Fund\") is conducting a Rights Offering which expires on January 20, 2006, unless extended (the \"Expiration Date\"). Pursuant to this offering, the Fund is issuing to its stockholders of record (\"Record Date Stockholders\") as"
+   ]
+  ],
+  "tradeper": [
+   [
+    20162,
+    " to subscribe for additional shares of our common stock. The rights are transferable until the close of business on the last business day prior to the expiration date. The rights will be listed for trading on the NYSE under the symbol \"CEE.RT\" during the course of this rights offering. Trading in the rights on the NYSE will be conducted on a when-issued basis from December "
+   ],
+   [
+    20500,
+    " on a when-issued basis from December 19, 2005 until the record date; thereafter, they will trade regular-way until the last business day prior to the expiration date. We will use our best efforts to ensure that an adequate trading market for the rights will exist, although there is no assurance that a market for the rights will develop. Assuming a market exists for the rig"
+   ],
+   [
+    74413,
+    "bscription privilege. TRANSFERABILITY AND SALE OF RIGHTS The rights are transferable until the close of business on the last business day prior to the expiration date. The rights will be listed for trading on the NYSE under the symbol \"CEE.RT\" during the course of this rights offering. Trading in the rights on the NYSE will be conducted on a when-issued basis from December "
+   ]
+  ]
+ },
+ {
+  "row": 49,
+  "url": "https://www.sec.gov/Archives/edgar/data/1410402/000095012308002708/0000950123-08-002708.txt",
+  "len": 592450,
+  "accept": "20080307172949",
+  "filed_hdr": "20080307",
+  "form_hdr": "424B3",
+  "csv": {
+   "year": "2008",
+   "name": "FX Real Estate & Entertainment Inc.",
+   "family": "FX Real Estate & Entertainment Inc.",
+   "type": "operating",
+   "filed": "2008-03-07",
+   "form": "424B3",
+   "accession": "0000950123-08-002708",
+   "cik": "0001410402",
+   "record": "2008-03-06",
+   "expiry": "2008-04-11"
+  },
+  "transf": [
+   [
+    244,
+    "[n] Shares of Common Stock of FX Real Estate and Entertainment Inc. We are distributing in a rights offering at no charge transferable subscription rights to purchase one share of our common stock for every [n] shares of common stock owned as of March 6, 2008 at a cash subscription price of [amt]"
+   ],
+   [
+    1098,
+    "hares as of March 6, 2008 as \"Holders\" and we refer to March 6, 2008 as the \"Record Date.\" Each Holder will receive one transferable subscription right for every [n] shares of our common stock owned as of the Record Date. As a result, we are distributing rights to purchase up to [n] sh"
+   ],
+   [
+    1445,
+    "onal subscription rights will be distributed in the rights offering. Therefore, each Holder will receive such number of transferable subscription rights equal to the number of shares of our common stock owned as of the Record Date that are evenly divisible by two. Each transferable subscript"
+   ],
+   [
+    3294,
+    "price for our common stock as reported on The NASDAQ Global Market was [amt] per share. No public market exists for the transferable subscription rights, although a \"when issued\" trading market may develop for the transferable subscription rights on or shortly before the Record Date. The tra"
+   ],
+   [
+    6735,
+    "ct Registration System. Q: How many shares may I purchase if I exercise my subscription rights? A: You will receive one transferable subscription right for every [n] shares of our common stock that you owned on the Record Date. No fractional subscription rights will be distributed in the rig"
+   ]
+  ],
+  "listing": [
+   [
+    3489,
+    "\"when issued\" trading market may develop for the transferable subscription rights on or shortly before the Record Date. The transferable subscription rights are listed for trading on The NASDAQ Global Market under the symbol \"FXRER.\" However, we cannot assure you that a trading market for the rights will develop. Ownership of our common stock involves risks. You should read this entire pros"
+   ],
+   [
+    10735,
+    "ghts Offering \u2014 Notice of Guaranteed Delivery.\" Q: May I transfer or sell my subscription rights if I do not want to purchase any shares? A: Yes. The rights being distributed to the Holders are transferable, and will be listed for trading on The NASDAQ Global Market under the symbol \"FXRER\" until the close of business on the last trading day before the expiration date. However, we cannot assure you that a trading market for the rights will develop."
+   ],
+   [
+    59001,
+    "[n]. Expiration date and time: The subscription period for the rights expires at 5:00 p.m., New York City time, on April 11, 2008. Transferability of rights: The subscription rights are transferable, and the subscription rights are listed for trading on The NASDAQ Global Market under the symbol \"FXRER.\" We expect that subscription rights may be purchased or sold through usual investment channels until the close of business on the last trading day preceding the"
+   ],
+   [
+    64841,
+    "Factors\" section of this document. Listing: Shares of our common stock are listed on The NASDAQ Global Market under the symbol FXRE. The subscription rights are listed for trading on The NASDAQ Global Market under the symbol FXRER. We expect that subscription rights may be purchased or sold through usual investment channels until the close of business on the last trading day preceding the e"
+   ]
+  ],
+  "record": [
+   [
+    1055,
+    "e shares as of March 6, 2008 as \"Holders\" and we refer to March 6, 2008 as the \"Record Date.\" Each Holder will receive one transferable subscription right for every [n] shares of our common stock owned as of the Record Date. As a r"
+   ],
+   [
+    1544,
+    "iption rights equal to the number of shares of our common stock owned as of the Record Date that are evenly divisible by two. Each transferable subscription right will entitle the holder thereof to purchase one share of our common "
+   ],
+   [
+    3446,
+    "t may develop for the transferable subscription rights on or shortly before the Record Date. The transferable subscription rights are listed for trading on The NASDAQ Global Market under the symbol \"FXRER.\" However, we cannot assur"
+   ],
+   [
+    5829,
+    "e shares as of March 6, 2008 as \"Holders\" and we refer to March 6, 2008 as the \"Record Date.\" Q: When can I exercise my subscription rights and when will I receive my shares? A: Holders will be able to exercise their subscription r"
+   ]
+  ],
+  "expiry": [
+   [
+    57824,
+    "is [amt] per share, payable in cash. Payment by personal check must clear payment on or before the expiration date, which may require seven or more business days from the date that the Subscription Agent receives your personal check. As a result, we recommend that rights holders pay t"
+   ],
+   [
+    137927,
+    "shares, it may not clear in time. Any personal check used to pay for shares must clear prior to the expiration date, and the clearing process may require seven or more business days from the date the subscription agent receives a personal check. If you wish to pay the subscription price by uncertified pe"
+   ],
+   [
+    149836,
+    "out interest or deduction, as soon as practicable after the expiration date of the rights offering. Expiration Date, Extension and Amendments The subscription period, during which rights holders may exercise their subscription privilege, expires at 5:00 p.m., New York City time, on April 11, 2008, the expiration date, unless terminated or extended. If such"
+   ]
+  ],
+  "tradeper": [
+   [
+    3340,
+    "NASDAQ Global Market was [amt] per share. No public market exists for the transferable subscription rights, although a \"when issued\" trading market may develop for the transferable subscription rights on or shortly before the Record Date. The transferable subscription rights are listed for trading on The NASDAQ Global Market under the symbol \"FXRER."
+   ],
+   [
+    10912,
+    " and will be listed for trading on The NASDAQ Global Market under the symbol \"FXRER\" until the close of business on the last trading day before the expiration date. However, we cannot assure you that a trading market for the rights will develop. Q: How may I sell my rights? A: Any Holder who wishes to sell its rights should contact its broker or dealer. Any Holder who wi"
+   ],
+   [
+    59285,
+    " that subscription rights may be purchased or sold through usual investment channels until the close of business on the last trading day preceding the expiration date. Holders may also request that the subscription agent sell their subscription rights on their behalf. However, there has been no prior public market for the subscription rights, and we cannot assure you that a"
+   ]
+  ]
+ },
+ {
+  "row": 55,
+  "url": "https://www.sec.gov/Archives/edgar/data/878560/000119312508164362/0001193125-08-164362.txt",
+  "len": 316379,
+  "accept": "20080804061844",
+  "filed_hdr": "20080804",
+  "form_hdr": "424B5",
+  "csv": {
+   "year": "2008",
+   "name": "STANDARD PACIFIC CORP /DE/",
+   "family": "STANDARD PACIFIC CORP /DE/",
+   "type": "operating",
+   "filed": "2008-08-04",
+   "form": "424B5",
+   "accession": "0001193125-08-164362",
+   "cik": "0000878560",
+   "record": "2008-07-28",
+   "expiry": "2008-08-22"
+  },
+  "transf": [
+   [
+    431,
+    ",[n] Shares of Common Stock at [amt] per Full Share We are distributing at no charge to the holders of our common stock transferable subscription rights to purchase an aggregate of [n] shares of our common stock. Each subscription right entitles the subscription rights holder to purch"
+   ],
+   [
+    47196,
+    "titled \"This Rights Offering.\" Rights Offered We are distributing to each holder of our common stock, at no charge, one transferable subscription right for each share of our common stock that such holder owned as of 5:00 p.m., New York City time, on July 28, 2008, which is the record date fo"
+   ],
+   [
+    49105,
+    " repayment of debt and the acquisition of other homebuilding companies or their assets. See \"Use of Proceeds.\" Trading, Transferability and Sale of Subscription Rights The subscription rights may be transferred or assigned. We have been advised by the NYSE that the subscription rights will be t"
+   ],
+   [
+    118841,
+    "d Selling Subscription Rights\u2014Sales of Subscription Rights Through the Subscription Agent,\" the subscription rights are transferable until 4:00 p.m., New York City time, on August 21, 2008, the last business day prior to the scheduled August 22, 2008 expiration date of this rights offering, "
+   ],
+   [
+    119050,
+    "ay prior to the scheduled August 22, 2008 expiration date of this rights offering, at which time they will be no longer transferable. The subscription agent will only facilitate subdivisions or transfers of the physical subscription rights certificates until 5:00 p.m., New York City time, on"
+   ]
+  ],
+  "listing": [
+   [
+    3997,
+    " \"SPF.\" The last reported sale price of our common stock on July 29, 2008 was [amt] per share. We have been advised by the NYSE that the subscription rights will be traded on the NYSE under the symbol \"SPF RT\" beginning on or about August 5, 2008, the business day following the commencement of this rights offering, until 4:00 p.m., New York City time, on August 21, 2008, the last "
+   ],
+   [
+    49264,
+    "bility and Sale of Subscription Rights The subscription rights may be transferred or assigned. We have been advised by the NYSE that the subscription rights will be traded on the NYSE under the symbol \"SPF RT\" beginning on or about August 5, 2008, until 4:00 p.m., New York City time, on August 21, 2008, the last business day prior to the scheduled expiration date of this rights of"
+   ],
+   [
+    50080,
+    "ch that it will be received well in advance of 4:00 p.m., New York City time, on August 21, 2008 (which is the latest possible date and time that the rights will be traded on the NYSE), the last business day prior to the scheduled August 22, 2008 expiration date of this rights offering. \u2022 If you are a record holder of a subscription rights certificate, you may sell your subscripti"
+   ],
+   [
+    118117,
+    "w. See \"This Rights Offering\u2014Foreign and Other Stockholders.\" No prior market exists for the subscription rights. Although we expect the subscription rights will be traded on the NYSE, the subscription rights are a new issue of securities with no prior trading market, and we cannot provide you any assurances as to the liquidity of the trading market for the subscription rights. Wh"
+   ]
+  ],
+  "record": [
+   [
+    1693,
+    "s of record as of 5:00 p.m., New York City time, on July 28, 2008, which is the record date for this rights offering, will be entitled to receive subscription rights. The subscription rights will expire if they are not exercised by"
+   ],
+   [
+    12435,
+    "hts offering pursuant to which each holder of the Company's common stock on the record date would be offered the right to purchase up to such holder's pro rata share of approximately [n] shares of our common stock at a per f"
+   ],
+   [
+    47354,
+    "older owned as of 5:00 p.m., New York City time, on July 28, 2008, which is the record date for this rights offering. We expect the gross proceeds from this rights offering to be approximately [amt]. Subscription Rights Ea"
+   ],
+   [
+    48052,
+    "s for the Senior Preferred Stock on an as-converted basis in the First Closing. Record Date 5:00 p.m., New York City time, July 28, 2008. Expiration of this Rights Offering 5:00 p.m., New York City time, on August 22, 2008, unless "
+   ]
+  ],
+  "expiry": [
+   [
+    120163,
+    "certified check used to pay for shares to be issued in this rights offering must clear prior to the expiration date of this rights offering, and the clearing process may require five or more business days. If you choose to exercise your subscription rights, in whole or in part, and to pay for shares by uncertified check and you"
+   ],
+   [
+    121890,
+    "s to be voted upon at the Special Meeting until shortly prior to the time that this rights offering expires, and the results of the Special Meeting may influence your decision as to whether to exercise your subscription rights. On August 18, 2008, the Company is scheduled to hold the Special Meeting in connect"
+   ],
+   [
+    125974,
+    "her or not such proposals are approved at the Special Meeting. This rights offering is scheduled to expire on August 22, 2008, which is four business days following the Special Meeting. Accordingly, you will not know the outcome of the vote on the Proposals and other matters "
+   ]
+  ],
+  "tradeper": [
+   [
+    4225,
+    "ss day following the commencement of this rights offering, until 4:00 p.m., New York City time, on August 21, 2008, the last business day prior to the scheduled August 22, 2008 expiration date of this rights offering. We cannot predict if an active trading market for the subscription rights will develop or the price at which such subscription rights may be purchased or sold. Exercising your subscrip"
+   ],
+   [
+    49423,
+    " the symbol \"SPF RT\" beginning on or about August 5, 2008, until 4:00 p.m., New York City time, on August 21, 2008, the last business day prior to the scheduled expiration date of this rights offering. \u2022 If your shares are held of record by a broker, custodian bank or other nominee on your behalf, you may sell your subscription rights by contacting your broker, custodian bank or othe"
+   ],
+   [
+    50120,
+    "y time, on August 21, 2008 (which is the latest possible date and time that the rights will be traded on the NYSE), the last business day prior to the scheduled August 22, 2008 expiration date of this rights offering. \u2022 If you are a record holder of a subscription rights certificate, you may sell your subscription rights through the subscription agent, in which case, you must deliver your properly e"
+   ]
+  ]
+ },
+ {
+  "row": 59,
+  "url": "https://www.sec.gov/Archives/edgar/data/896429/000114036109016046/0001140361-09-016046.txt",
+  "len": 514424,
+  "accept": "20090707155204",
+  "filed_hdr": "20090707",
+  "form_hdr": "424B4",
+  "csv": {
+   "year": "2009",
+   "name": "USA TECHNOLOGIES INC",
+   "family": "USA TECHNOLOGIES INC",
+   "type": "operating",
+   "filed": "2009-07-07",
+   "form": "424B4",
+   "accession": "0001140361-09-016046",
+   "cik": "0000896429",
+   "record": "2009-07-10",
+   "expiry": "2009-07-31"
+  },
+  "transf": [
+   [
+    649,
+    "are entitled to participate in this rights offering pursuant to the terms of the warrants held by such warrant holders, transferable subscription rights to subscribe for shares of our common stock and attached warrants to purchase additional shares of our common stock. Our shareholders will "
+   ],
+   [
+    833,
+    "common stock and attached warrants to purchase additional shares of our common stock. Our shareholders will receive one transferable subscription right for every share of our common stock held of record as of, and the two participating warrant holders will receive one transferable subscripti"
+   ],
+   [
+    1349,
+    "only be exercised for a maximum of [n] shares and related warrants, or [amt] of subscription proceeds. Each transferable subscription right entitles the holder (including holders of subscription rights acquired during the subscription period) to subscribe for one share of our com"
+   ],
+   [
+    4370,
+    "mbol. The last reported sale price of our common stock on July 6, 2009 was [amt] per share. The subscription rights are transferable during the course of the subscription period, and we have been advised by NASDAQ that the subscription rights will be traded on the NASDAQ Global Market under "
+   ],
+   [
+    4629,
+    "n the NASDAQ Global Market under the symbol \"USATR.\" The warrants to be issued pursuant to this offering are separately transferable following their issuance through their expiration date of December 31, 2011, and we have been advised by NASDAQ that the warrants will be traded on the NASDAQ "
+   ]
+  ],
+  "listing": [
+   [
+    4359,
+    "he NASDAQ Global Market under the same symbol. The last reported sale price of our common stock on July 6, 2009 was [amt] per share. The subscription rights are transferable during the course of the subscription period, and we have been advised by NASDAQ that the subscription rights will be traded on the NASDAQ Global Market under the symbol \"USATR.\" The warrants to be issued pursuant to this offering are separately transferable following their issuance through their expiration date of December 31, 2011, an"
+   ],
+   [
+    13645,
+    "dditional share of our common stock at [amt] or [n]% of the subscription price, for a period of two years following January 1, 2010. The subscription rights are transferable during the course of the subscription period, and we have been advised by NASDAQ that the subscription rights will be traded on the NASDAQ Global Market under the symbol \"USATR.\" The warrants to be issued pursuant to this offering are separately transferable following their issuance and through their expiration date of December 31, 2011"
+   ],
+   [
+    19441,
+    "is offering, but none of our officers, directors or greater than [n]% beneficial shareholders are obligated to so participate. Q: Will the subscription rights, the shares of common stock and warrants that I receive upon exercise of my subscription rights be tradable on the NASDAQ Global Market? A: Our common stock is currently traded on the NASDAQ Global Market under the symbol USAT. The subscription rights are transferable during the course of the subscription period, and we have been advised by NASDAQ that the subscription rights will be tra"
+   ],
+   [
+    26873,
+    "livery procedures described below . Q: May I transfer or sell my subscription rights if I do not want to purchase my shares? A: Yes. The subscription rights are transferable during the course of the subscription period, and we have been advised by NASDAQ that the subscription rights will be traded on the NASDAQ Global Market under the symbol \"USATR\" beginning on or about July 8, 2009, until 4:00 p.m., New York City time, on July 31, 2009, the scheduled expiration date of this rights offering. However, the s"
+   ]
+  ],
+  "record": [
+   [
+    465,
+    "as of 5:00 p.m., New York City time, on July 10, 2009, which we refer to as the record date, and at no charge to two of our warrant holders who are entitled to participate in this rights offering pursuant to the terms of the warran"
+   ],
+   [
+    1161,
+    " them were exercisable on, 5:00 p.m., New York City time, on July 10, 2009, the record date. Pursuant to the terms of this offering, the rights may only be exercised for a maximum of [n] shares and related warrants, or [amt]"
+   ],
+   [
+    10567,
+    "o holders of our common stock, at no charge, as of the close of business on the record date (July 10, 2009), subscription rights to purchase up to an aggregate of [n] shares of our common stock. In addition, and as required "
+   ],
+   [
+    11001,
+    "cription right for each share into which the warrants are exercisable as of the record date. For each share subscribed for by the holder of the subscription right, the holder shall also receive a warrant to purchase one share of ou"
+   ]
+  ],
+  "expiry": [
+   [
+    4681,
+    "issued pursuant to this offering are separately transferable following their issuance through their expiration date of December 31, 2011, and we have been advised by NASDAQ that the warrants will be traded on the NASDAQ Global Market under the symbol \"USATW.\" Per Share Total ([n]) Subscri"
+   ],
+   [
+    13971,
+    "ed pursuant to this offering are separately transferable following their issuance and through their expiration date of December 31, 2011, and we have been advised by NASDAQ that the warrants will be traded on the NASDAQ Global Market under the symbol \"USATW.\" A holder may exercise any n"
+   ],
+   [
+    20294,
+    "ursuant to this offering will be separately transferable following their issuance and through their expiration date of December 31, 2011, and we have been advised by NASDAQ that the warrants will be traded on the NASDAQ Global Market under the symbol \"USATW\" beginning on or about August"
+   ]
+  ],
+  "tradeper": []
+ },
+ {
+  "row": 60,
+  "url": "https://www.sec.gov/Archives/edgar/data/30125/000095012309021877/0000950123-09-021877.txt",
+  "len": 339979,
+  "accept": "20090713170459",
+  "filed_hdr": "20090713",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2009",
+   "name": "RIVUS BOND FUND",
+   "family": "RIVUS BOND FUND",
+   "type": "fund",
+   "filed": "2009-07-13",
+   "form": "497",
+   "accession": "0000950123-09-021877",
+   "cik": "0000030125",
+   "record": "2009-07-15",
+   "expiry": "2009-08-07"
+  },
+  "transf": [
+   [
+    681,
+    "JULY 8, 2009 PROSPECTUS RIVUS BOND FUND [n] Shares of Beneficial Interest Rivus Bond Fund (the \"Fund\") is issuing transferable rights (\"Rights\") to its shareholders. You will receive one Right for each outstanding share of the Fund (\"Shares\") you own on July 15, 2009 (the \"Record Date\""
+   ],
+   [
+    2346,
+    "y the Dealer-Manager for its marketing and soliciting services rendered in connection with the Offering. The Rights are transferable and will be listed for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"BDF RT.\" The Shares are also listed, and the Shares issued pursuant to"
+   ],
+   [
+    5172,
+    " by them, irrespective of whether they exercise all or any portion of their Rights. The distribution to shareholders of transferable Rights, which may themselves have intrinsic value, will afford such shareholders the potential of receiving cash payment upon the sale of the Rights, receipt o"
+   ],
+   [
+    13497,
+    "without incurring any customary brokerage commissions or other transaction charges. The distribution to shareholders of transferable rights, which themselves may have intrinsic value, will also afford non-subscribing shareholders the potential of receiving a cash payment upon the sale of suc"
+   ],
+   [
+    13952,
+    " Board has discussed at length with the Adviser and others the details of a proposed rights offering and has approved a transferable rights offering, the substantive terms of which would permit shareholders to acquire one new Share of the Fund for each [n] Rights held (i.e., a one-for-thre"
+   ]
+  ],
+  "listing": [
+   [
+    2335,
+    "ice will include the sales load charged by the Dealer-Manager for its marketing and soliciting services rendered in connection with the Offering. The Rights are transferable and will be listed for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"BDF RT.\" The Shares are also listed, and the Shares issued pursuant to this Offering will be listed on the NYSE under the symbol \"BDF.\" On July 10, 2009 (the last date prior to th"
+   ],
+   [
+    16967,
+    "xercise all of their Rights will not be able to participate in the Over-Subscription Privilege. See \"Over-Subscription Privilege\" below. Transferable Rights The Rights issued in the Rights Offering will be \"transferable,\" will be traded on the NYSE, and will afford non-subscribing shareholders the option of selling their Rights on the NYSE or through the Subscription Agent. Selling the Rights allows a non-exercising shareholder (i.e., a shareholder who does not wish to purchase additional Shares) the ability to offset some of the econo"
+   ],
+   [
+    22352,
+    "ness Days after the Confirmation Date. Shareholder inquires should be directed to Georgeson Inc. (the \"Information Agent\") at ([n]) [n]-[n]. Sale of Rights The Rights are transferable until the Expiration Date and will be admitted for trading on the NYSE. Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE will begin three Business Days prior to the Record Date and may be conducted until the"
+   ],
+   [
+    49582,
+    "se after the Subscription Agent has received payment. See \"Payment for Shares\" below. Shares of beneficial interest issued pursuant to an exercise of Rights will be listed and available for trading on the NYSE. The Rights are transferable until the Expiration Date and have been admitted for trading on the NYSE. Assuming a market exists for the Rights, the Rights may be purchased and sold through usual brok"
+   ]
+  ],
+  "record": [
+   [
+    841,
+    "or each outstanding share of the Fund (\"Shares\") you own on July 15, 2009 (the \"Record Date\"). Rights holders will be entitled to subscribe for new Shares of the Fund (the \"Primary Subscription\"). For every [n] Rights that you ow"
+   ],
+   [
+    1098,
+    "re (the \"Rights Offering\"). The number of Rights issued to a shareholder on the Record Date will be rounded up to the nearest number of Rights evenly divisible by three. Shareholders on the Record Date who have fully exercised thei"
+   ],
+   [
+    1769,
+    "\"NAV\") on the Pricing Date. After the expiration of the period beginning on the Record Date and ending on the Expiration Date (the \"Subscription Period\"), Boenning & Scattergood, Inc. (the \"Dealer Manager\") may offer Shares not sub"
+   ],
+   [
+    14612,
+    "[n] Number of Rights you will receive for each outstanding Share you own on the Record Date One Right for every [n] Share* Number of Shares you may purchase with your Rights at the Subscription Price per Share One Share for every t"
+   ]
+  ],
+  "expiry": [
+   [
+    15264,
+    " the Rights Offering Record Date July 15, 2009 Subscription Period July 15, 2009 to August 7, 2009* Expiration Date August 7, 2009* Pricing Date August 7, 2009* Subscription Certificate and Payment of Shares Due** August 7, 2009* Notice of Guaranteed Delivery Due** August 7, 2009* Confirmation to Participants August 19, 2009* Final Payment of Shares (if any) Due(***) September "
+   ],
+   [
+    30575,
+    "economic dilution). For example, assuming that all Rights are exercised, that the Fund's NAV on the Expiration Date is $[ ] (which was the NAV on July 10, 2009), and that the Subscription Price is $[ ] per share (which was [n]% of the NAV on July 10, 2009), the Fund's NAV on this date would be reduced by appro"
+   ],
+   [
+    63804,
+    "xpiration of the Rights Offering The Rights Offering will expire at 5:00 p.m., Eastern Time, on the Expiration Date (August 7, 2009), unless extended by the Fund to a date not later than August 21, 2009, at 5:00 p.m., Eastern Time (the \"Extended Expiration [n] Date\"). Rights will expire on the Expiration Date (or Extended Expiration Date as the case ma"
+   ]
+  ],
+  "tradeper": [
+   [
+    2606,
+    "nd the Shares issued pursuant to this Offering will be listed on the NYSE under the symbol \"BDF.\" On July 10, 2009 (the last date prior to the Shares trading ex-Rights), the last reported NAV was $[ ] and the last reported sales price per Share on the NYSE was $[ ]. Shareholders who choose to exercise their Rights will not know the Subscription Price per Share at the time"
+   ],
+   [
+    10689,
+    "U.S. Government Obligations [n] Repurchase Agreements [n] Short-Term Trading [n] Below Investment Grade Corporate Bonds [n] When-Issued Securities [n] Portfolio Turnover Rate [n] Investment Restrictions [n] RISK FACTORS AND SPECIAL CONSIDERATIONS [n] ii Page Credit Risk [n] Interest Rate Risk [n] Dilution [n] Risk of Market Price Discount From Net Asset Value "
+   ],
+   [
+    22682,
+    "the NYSE will begin three Business Days prior to the Record Date and may be conducted until the close of trading on the last Business Day prior to the Expiration Date. The value of the Rights, if any, will be reflected by the market price. Rights may be sold by individual holders or may be submitted to the Subscription Agent for sale. Any Rights submitted to the Subscriptio"
+   ]
+  ]
+ },
+ {
+  "row": 67,
+  "url": "https://www.sec.gov/Archives/edgar/data/1342287/000134228710000021/0001342287-10-000021.txt",
+  "len": 691409,
+  "accept": "20100510163800",
+  "filed_hdr": "20100510",
+  "form_hdr": "424B4",
+  "csv": {
+   "year": "2010",
+   "name": "General Finance CORP",
+   "family": "General Finance CORP",
+   "type": "operating",
+   "filed": "2010-05-10",
+   "form": "424B4",
+   "accession": "0001342287-10-000021",
+   "cik": "0001342287",
+   "record": "2010-05-14",
+   "expiry": "2010-06-15"
+  },
+  "transf": [
+   [
+    175,
+    "ectus[n]b[n].htm Filed Pursuant to Rule [n](b)([n]) Registration Statement [n]-[n] GENERAL FINANCE CORPORATION [n] Transferable Rights to Subscribe for up to [n] Shares of Common Stock and Warrants to Purchase Common Stock Issuable Upon Exercise of Rights to Subscribe for such Sh"
+   ],
+   [
+    435,
+    " Rights to Subscribe for such Shares and Warrants We are distributing, at no charge to the holders of our common stock, transferable subscription rights to subscribe for Units, which we refer to throughout this prospectus as Units, consisting of one share of our common stock and a three-year"
+   ],
+   [
+    14135,
+    "e your rights. What is the rights offering? We are distributing, at no charge, to holders of our shares of common stock transferable subscription rights to subscribe for Units consisting of one share of our common stock and a three-year Warrant to purchase [n] additional shares of our common"
+   ],
+   [
+    54055,
+    "ber is ([n]) [n]-[n]. Summary Of This Rights Offering Securities Offered We are distributing to you, at no charge, one transferable subscription right for each [n] shares of our common stock that you owned as of 5:00 p.m., Eastern Daylight Time, on May 14, 2010, the record date, either as a"
+   ],
+   [
+    56568,
+    "eds We intend to use the proceeds of the rights offering to reduce our indebtedness and for general corporate purposes. Transferability of Rights The subscription rights may be sold, transferred or assigned once our application with NASDAQ is approved. We will apply to list the rights for tradi"
+   ]
+  ],
+  "listing": [
+   [
+    3599,
+    " Global Market under the symbol \"GFN.\" The last reported sale price of our common stock on May 7, 2010 was [amt] per share. We will apply to list the rights for trading on The NASDAQ Global Market under the symbol \"GFNCR\" during the course of this offering. We intend to apply to The NASDAQ Global Market for quotation of our Units, Warrants and common stock included in the Units a"
+   ],
+   [
+    14708,
+    "titles the holder to a basic subscription right and an over-subscription privilege, which are described below. We will apply to list the subscription rights for trading on the NASDAQ Global Market under the symbol \"GFNCR\" during the course of this offering. NASDAQ has not provided any assurances that this ap plication will be approved prior to the expiration of the rights offerin"
+   ],
+   [
+    15018,
+    "plication will be approved prior to the expiration of the rights offering. The shares of common stock to be issued as a component of the Units in the rights offering, like our existing shares of common stock, will be traded on the NASDAQ Global Market under the symbol \"GFN.\" We intend to apply for quotation of the subscription rights, Units and Warrants to be issued as components of the Units in the rights offering. The subscription "
+   ],
+   [
+    15305,
+    "o apply for quotation of the subscription rights, Units and Warrants to be issued as components of the Units in the rights offering. The subscription rights, Units and the Warrants do not currently trade on the NASDAQ Global Market or on any other exchange. What is the basic subscription right? The basic subscription right gives our stockholders the opportunity to purchase one Unit at a subscription price of [amt]"
+   ]
+  ],
+  "record": [
+   [
+    887,
+    "ock held of record as of 5:00 p.m., Eastern Daylight Time, on May 14, 2010, the record date. Each subscription right entitles the holder to subscribe for one Unit at the subscription price of [amt] per Unit, which we refer to as th"
+   ],
+   [
+    14519,
+    "d of record by you as of 5:00 p.m., Eastern Daylight Time, on May 14, 2010, the record date. Each subscription right entitles the holder to a basic subscription right and an over-subscription privilege, which are described below. W"
+   ],
+   [
+    15685,
+    "common stock you own. We have granted to you, as a stockholder of record on the record date, one subscription right for each [n] shares of our common stock you owned at that time. There is no minimum number of Units you must purcha"
+   ],
+   [
+    17217,
+    "of our common stock that you own, rounded down to the next whole number, at the record date. If you are not contacted by your nominee, you should contact your nominee as soon as possible. What is the over-subscription privilege? In"
+   ]
+  ],
+  "expiry": [
+   [
+    73648,
+    "ranted in this offering that you beneficially own prior to 5:00 p. m., Eastern Daylight Time on the expiration date, as may be extended. We will not be responsible if your broker, dealer, custodian bank, trustee or other nominee fails to ensure that all required forms and payments a"
+   ],
+   [
+    73928,
+    "s are actually received by the subscription agent prior to 5:00 p.m., Eastern Daylight Time, on the expiration date, as may be extended. If you fail to complete and sign the required subscription forms, send an incorrect payment amount, or otherwise fail to follow the subscription p"
+   ],
+   [
+    75637,
+    "ncertified check used to pay for Units to be issued in this rights offering must clear prior to the expiration date of this rights offering, and the clearing process may require five or more business days. If you choose to exercise your subscription rights, in whole or in part, and to pay for Units by uncertified check and your"
+   ]
+  ],
+  "tradeper": [
+   [
+    26569,
+    "nder the symbol \"GFN\" beginning on or about May 14, 2010, until 4:00 p.m., Eastern Daylight Time, on June 14, 2010, the last business day prior to the scheduled expiration date of this rights offering. Are we requiring a minimum subscription to complete the rights offering? No. There is no individual minimum purchase requirement in the rights offering and we are not requiring a minim"
+   ]
+  ]
+ },
+ {
+  "row": 100,
+  "url": "https://www.sec.gov/Archives/edgar/data/1503290/000110465913030945/0001104659-13-030945.txt",
+  "len": 699114,
+  "accept": "20130419165434",
+  "filed_hdr": "20130419",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2013",
+   "name": "Avenue Income Credit Strategies Fund",
+   "family": "Avenue Income Credit Strategies Fund",
+   "type": "fund",
+   "filed": "2013-04-19",
+   "form": "497",
+   "accession": "0001104659-13-030945",
+   "cik": "0001503290",
+   "record": "2013-04-22",
+   "expiry": "2013-05-17"
+  },
+  "transf": [
+   [
+    142,
+    "tm [n] PROSPECTUS April 16, 2013 Avenue Income Credit Strategies Fund [n] Common Shares Issuable Upon Exercise of Transferable Rights to Subscribe for Common Shares Avenue Income Credit Strategies Fund (the \"Fund\") is issuing transferable rights (\"Rights\") to its shareholders of record"
+   ],
+   [
+    1415,
+    "e listed on the New York Stock Exchange (\"NYSE\"). The Fund's Common Shares trade under the symbol \"ACP.\" The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"ACP RT\" during the course of the Offer. See \"The Offer\" for a complete discussion of the terms o"
+   ],
+   [
+    5099,
+    "substantially less than the current NAV, this dilution could be substantial. The distribution to Common Shareholders of transferable Rights, which themselves have intrinsic value, will afford non-participating Common Shareholders of record on the Record Date the potential of receiving cash p"
+   ],
+   [
+    16883,
+    "e Fund's subsequent performance. In the Prior Offer, Common Shareholders of record on February 24, 2012 were issued one transferable right for each Common Share held, and each Common Shareholder holding rights was entitled to subscribe for one Common Share for every [n] rights held for a s"
+   ],
+   [
+    20907,
+    "Common Shareholders to purchase Common Shares at a discount to market price. The distribution to Common Shareholders of transferable Rights, which may themselves have intrinsic value, also will afford non-participating Common Shareholders of record on the Record Date, the potential of receiv"
+   ]
+  ],
+  "listing": [
+   [
+    1282,
+    " for one full Common Share in the Offer. The Fund's outstanding Common Shares are listed and the Common Shares issued pursuant to the exercise of the rights will be listed on the New York Stock Exchange (\"NYSE\"). The Fund's Common Shares trade under the symbol \"ACP.\" The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"ACP RT\" during the course of the Offer. See \"The O"
+   ],
+   [
+    27835,
+    "[n] and expires at 5:00 p.m., New York City time, on May 17, 2013 unless otherwise extended by the Fund. See \"The Offer \u2014 Expiration of the Offer.\" The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"ACP RT\" during the course of the Offer. See \"The Offer \u2014 Transferability and Sale of Rights.\" Record Date Common Shareholders who fully exercise the Rights they obtained in the Prim"
+   ],
+   [
+    31444,
+    "ty and sale of Rights The Rights are transferable until the close of business on the last business day prior to the Expiration Date of the Offer. The Rights will be admitted for trading on the NYSE under the symbol \"ACP RT\" during the course of the Offer. Trading in the Rights on the NYSE is expected to be conducted on a when-issued basis beginning on April 16, 2013 through April 19, 2013; ther"
+   ],
+   [
+    31901,
+    ", [n] (one ([n]) business day prior to the Expiration Date (including any extensions)). We will seek to ensure that an adequate trading market for the Rights will exist, by requesting that the Rights trade on the NYSE and by retaining the dealer manager for the Offer (the \"Dealer Manager\"), subscription agent for the Offer (the \"Subscription Agent\") and the information agent for the Offer (the \"Information Agent\")"
+   ]
+  ],
+  "record": [
+   [
+    367,
+    " its shareholders of record as of the close of business on April 22, 2013 (the \"Record Date\") entitling the holders of these Rights to subscribe (the \"Offer\") for an aggregate of [n] common shares of beneficial interest, par "
+   ],
+   [
+    708,
+    "of record will receive one Right for each outstanding Common Share owned on the Record Date. The Rights entitle the holders to purchase one new Common Share for every [n] Rights held ([n] for [n]), and Common Shareholders of record w"
+   ],
+   [
+    1046,
+    " allotment, for additional Common Shares covered by any unexercised Rights. Any Record Date Common Shareholder issued fewer than three Rights is entitled to subscribe for one full Common Share in the Offer. The Fund's outstanding C"
+   ],
+   [
+    5226,
+    "insic value, will afford non-participating Common Shareholders of record on the Record Date the potential of receiving cash payment upon the sale of the Rights, receipt of which may be viewed as partial compensation for any dilutio"
+   ]
+  ],
+  "expiry": [
+   [
+    1829,
+    "erage of the last reported sales price of a Common Share on the NYSE on the date on which the Offer expires, as such date may be extended from time to time (the \"Expiration Date\") and each of the four ([n]) preceding trading days (the \"Formula Price\"). If, however, the Formula Price is "
+   ],
+   [
+    4746,
+    " assuming full exercise of the Rights being offered at the Subscription Price and assuming that the Expiration Date was April 16, 2013 it is estimated that the per share dilution resulting from the Offer would be [amt]. Any such dilution will disproportionately affect nonexercising Co"
+   ],
+   [
+    17159,
+    "ription price based on substantially the same formula as the current Formula Price. The Prior Offer expired on March 23, 2012. The Board noted that the Prior Offer was fully subscribed, resulting in the Fund issuing [n] additional Common Shares. Although the Fund has no"
+   ]
+  ],
+  "tradeper": [
+   [
+    31379,
+    "ription Privilege.\" [n] Transferability and sale of Rights The Rights are transferable until the close of business on the last business day prior to the Expiration Date of the Offer. The Rights will be admitted for trading on the NYSE under the symbol \"ACP RT\" during the course of the Offer. Trading in the Rights on the NYSE is expected to be conducted on a when-issued basis "
+   ],
+   [
+    89555,
+    "ated maturity. Obligations with longer remaining maturities or durations generally expose the Fund to more market risk. When-issued and delayed delivery transactions are subject to changes in market conditions from the time of the commitment until settlement. This may adversely affect the prices or yields of the securities being purchased. The great"
+   ],
+   [
+    169687,
+    " the Offer. Trading in the Rights on the NYSE is expected to be conducted until the close of trading on the NYSE on the last business day prior to the Expiration Date. See \" \u2014 Transferability and Sale of Rights\" below. The Fund's outstanding Common Shares are listed and the Common Shares issued pursuant to the exercise of the rights, once issued, will be listed on the NYSE."
+   ]
+  ]
+ },
+ {
+  "row": 111,
+  "url": "https://www.sec.gov/Archives/edgar/data/821483/000119312514274855/0001193125-14-274855.txt",
+  "len": 226192,
+  "accept": "20140722060943",
+  "filed_hdr": "20140722",
+  "form_hdr": "424B5",
+  "csv": {
+   "year": "2014",
+   "name": "PAR PETROLEUM CORP/CO",
+   "family": "Par",
+   "type": "operating",
+   "filed": "2014-07-22",
+   "form": "424B5",
+   "accession": "0001193125-14-274855",
+   "cik": "0000821483",
+   "record": "2014-07-21",
+   "expiry": "2014-08-13"
+  },
+  "transf": [
+   [
+    177,
+    "Filed Pursuant to Rule [n](b)[n] Registration No. [n]-[n] PROSPECTUS SUPPLEMENT (To the prospectus dated July 7, 2014) Transferable Subscription Rights and [n] Shares of Common Stock Issuable Upon Exercise of Transferable Subscription Rights We are conducting a rights offering and we "
+   ],
+   [
+    380,
+    " Exercise of Transferable Subscription Rights We are conducting a rights offering and we are issuing, at no charge, one transferable subscription right with respect to each share of our common stock outstanding as of the close of business on July 21, 2014. Holders of subscription rights will"
+   ],
+   [
+    21216,
+    " of Contents The Rights Offering Subscription Rights We are conducting a rights offering and issuing, at no charge, one transferable subscription right with respect to each share of our common stock outstanding as of the close of business on July 21, 2014. If the subscription rights are exer"
+   ],
+   [
+    22292,
+    "t your nominee as soon as possible to confirm your subscription rights. Record Date Close of business on July 21, 2014. Transferability of Subscription Rights Subject to applicable laws, the rights may be offered for sale, sold, transferred or assigned without our consent. Although the subscrip"
+   ],
+   [
+    35137,
+    "at are we offering in this prospectus supplement? A: We are conducting a rights offering and issuing, at no charge, one transferable subscription right with respect to each share of our common stock outstanding as of the close of business on July 21, 2014. Through this prospectus supplement,"
+   ]
+  ],
+  "listing": [
+   [
+    3953,
+    "n approved for listing on the NYSE MKT and the shares began trading on the NYSE MKT on July 22, 2014 under the ticker symbol \"PARR.\" The subscription rights will be admitted for trading on the NYSE MKT and will be traded under the symbol \"PARR RT.\" We reserve the right to cancel the rights offering at any time. If canceled, the exercise price will be promptly returned by mail or by wire transfe"
+   ],
+   [
+    22472,
+    "n Rights Subject to applicable laws, the rights may be offered for sale, sold, transferred or assigned without our consent. Although the subscription rights will be admitted for trading on the NYSE MKT and will trade under the symbol \"PARR RT,\" there is currently no trading market for the rights and a liquid trading market for the subscription rights may not develop. Basic Subscription Privileg"
+   ],
+   [
+    34385,
+    "egan trading on the NYSE MKT on July 22, 2014 under the ticker symbol \"PARR.\" Shares of our common stock issued upon the exercise of the subscription rights will also be traded on the NYSE MKT under the same symbol. Trading of Subscription Rights The subscription rights will be admitted for trading on the NYSE MKT and will trade under the symbol \"PARR RT.\" S-[n] Table of Contents Questio"
+   ],
+   [
+    52295,
+    "by a broker, dealer, custodian bank or other nominee, you should contact them for instructions on how to affect a transfer. Although the subscription rights will be admitted for trading on the NYSE MKT and will trade under the symbol \"PARR RT,\" there is currently no trading market for the rights and a liquid trading market may not develop. The subscription agent will facilitate transfers of rig"
+   ]
+  ],
+  "record": [
+   [
+    22100,
+    "r nominee record holder for every share of our common stock that you own at the record date. If you are not contacted by your nominee, you should contact your nominee as soon as possible to confirm your subscription rights. Record "
+   ],
+   [
+    26544,
+    "ption rights. The total number of shares of our common stock outstanding on the record date was [n] and the total number of shares of our common stock to be outstanding upon completion of the rights offering, if fully subscr"
+   ],
+   [
+    27287,
+    "ares, constituting approximately [n]% of our outstanding common stock as of the record date; ([n]) if such exercise would result in such stockholder owning, directly or indirectly, more than [n] shares of our common stock, such"
+   ],
+   [
+    35639,
+    "ecord of our common stock as of the close of business on July 21, 2014, or the \"record date,\" will receive one subscription right for each outstanding share of our common stock that they hold. Q: What is the subscription privilege "
+   ]
+  ],
+  "expiry": [
+   [
+    46104,
+    "rmit your rights certificate or other required documents to reach the subscription agent before the expiration date, or the procedures for exercise described above cannot be completed on a timely basis, you may nonetheless exercise if (i) the exercise is effected through an eligible institution, (ii) prior to the expiration date, the subscription agent receives by fac"
+   ],
+   [
+    107498,
+    "rmit your rights certificate or other required documents to reach the subscription agent before the expiration date, or the procedures for exercise described above cannot be completed on a timely basis, you may nonetheless exercise if (i) the exercise is effected through an eligible institution, (ii) prior to the expiration date, the subscription agent receives by fac"
+   ],
+   [
+    201794,
+    "xercise the subscription rights shall commence, and the date on which the subscription rights shall expire; \u2022 the extent to which the subscription rights may include an over-subscription privilege with respect to unsubscribed securities; \u2022 the material terms of any standby underwriting or purchase arrangement entere"
+   ]
+  ],
+  "tradeper": []
+ },
+ {
+  "row": 114,
+  "url": "https://www.sec.gov/Archives/edgar/data/1373670/000114420414056969/0001144204-14-056969.txt",
+  "len": 783906,
+  "accept": "20140919171948",
+  "filed_hdr": "20140919",
+  "form_hdr": "424B3",
+  "csv": {
+   "year": "2014",
+   "name": "BioFuel Energy Corp.",
+   "family": "BioFuel Energy Corp.",
+   "type": "operating",
+   "filed": "2014-09-19",
+   "form": "424B3",
+   "accession": "0001144204-14-056969",
+   "cik": "0001373670",
+   "record": "2014-09-15",
+   "expiry": "2014-10-17"
+  },
+  "transf": [
+   [
+    331,
+    "s of our common stock as of 5:00 p.m., New York City time, on September 15, 2014, which we refer to as the record date, transferable subscription rights to purchase up to an aggregate of [n] shares of our common stock, par value [amt] per share, [n] of which are available in thi"
+   ],
+   [
+    6283,
+    "t (as defined herein), the closing price of shares of our common stock was [amt] per share. The subscription rights are transferable and we intend to list them for trading on The Nasdaq Capital Market under the symbol \"BIOFR\" during the course of the rights offering. Investing in the securit"
+   ],
+   [
+    28167,
+    "nt and the Additional Equity Investment. Overview We are distributing to the holders of our common stock, at no charge, transferable subscription rights to purchase shares of our common stock. Each subscription right will permit the holder of such right to acquire, at a rights price equal to"
+   ],
+   [
+    28933,
+    " to the record holders of our common stock as of 5:00 p.m., New York City time, on September 15, 2014, the record date, transferable subscription rights to purchase shares of our common stock. Each subscription right will permit the holder of such right to acquire, at a rights price equal to"
+   ],
+   [
+    48382,
+    "uisition, and to pay related fees and expenses. We intend to use any remaining proceeds for general corporate purposes. Transferability of Rights The subscription rights are transferable during the course of the rights offering. You may seek to sell or otherwise transfer your subscription right"
+   ]
+  ],
+  "listing": [
+   [
+    6272,
+    "d our entry into the Transaction Agreement (as defined herein), the closing price of shares of our common stock was [amt] per share. The subscription rights are transferable and we intend to list them for trading on The Nasdaq Capital Market under the symbol \"BIOFR\" during the course of the rights offering. Investing in the securities offered by this prospectus involves a high degree of risk. You should carefully consider "
+   ],
+   [
+    48689,
+    "subscription rights through normal investment channels. See \"The Rights Offering \u2014 Method of Transferring Rights.\" We intend to list the subscription rights for trading on The Nasdaq Capital Market under the symbol \"BIOFR\" during the course of the rights offering. The subscription rights are a new issue of securities, however, and we cannot give you any assurance that the subscri"
+   ],
+   [
+    61013,
+    "ior market exists for the subscription rights and a liquid and reliable market for the subscription rights may not develop. Although the subscription rights issued in the rights offering are transferable and we intend to list them for trading on The Nasdaq Capital Market during the course of the rights offering, we cannot give any [n] TABLE OF CONTENTS assurance that the subscription rights will trade on The Nasdaq Capital Market, that an active market "
+   ],
+   [
+    63549,
+    " delisting of our common stock from The Nasdaq Capital Market. See \"The Transactions \u2014 The Transaction Agreement.\" We intend to list the subscription rights for trading on The Nasdaq Capital Market during the course of the rights offering. If you acquire subscription rights in the open market or otherwise and the rights offering is not consummated, the purchase price you paid for"
+   ]
+  ],
+  "record": [
+   [
+    318,
+    " 5:00 p.m., New York City time, on September 15, 2014, which we refer to as the record date, transferable subscription rights to purchase up to an aggregate of [n] shares of our common stock, par value [amt] per share, [n]"
+   ],
+   [
+    672,
+    "vate rights offering described below. Each holder of our common stock as of the record date will receive one subscription right for each share of common stock owned as of the record date. As of the close of business on September 15"
+   ],
+   [
+    4964,
+    "mber of shares of our class B common stock) for common stock on or prior to the record date and exercised all of the resulting basic subscription rights pursuant to the rights offering (the \"Additional Equity Investment\"). Any shar"
+   ],
+   [
+    24666,
+    "ering had it exchanged all of its LLC Units for common stock on or prior to the record date and exercised all of the basic subscription rights it received as a holder of such common stock pursuant to the private rights offering (th"
+   ]
+  ],
+  "expiry": [
+   [
+    77074,
+    "orted federal net operating loss carryforwards of approximately [amt], which will begin to expire if not used by December 31, 2029. For accounting purposes, a valuation allowance is required to reduce our potential deferred tax assets if it is determined that it is more likely tha"
+   ],
+   [
+    482290,
+    "r into with the Backstop Parties and Third Point will contain customary indemnification provisions. Expiration Date and Amendments The subscription period during which you may exercise your subscription rights expires at 5:00 p.m., New York City time, on October 17, 2014, which is the expiration date of the rights offering. If you do"
+   ],
+   [
+    513713,
+    "tions, employee compensation or benefit plans and convertible securities). Term The [n] Rights will expire on the earliest of ([n]) March 27, 2017, ([n]) the effective date of the repeal of Section [n] of the Code or any successor statute if our board of directors determines that the [n] Rights Agr"
+   ]
+  ],
+  "tradeper": []
+ },
+ {
+  "row": 128,
+  "url": "https://www.sec.gov/Archives/edgar/data/1561694/000104746917003473/0001047469-17-003473.txt",
+  "len": 690288,
+  "accept": "20170518103346",
+  "filed_hdr": "20170518",
+  "form_hdr": "424B5",
+  "csv": {
+   "year": "2017",
+   "name": "Sibanye Gold Ltd",
+   "family": "Sibanye Gold Ltd",
+   "type": "operating",
+   "filed": "2017-05-18",
+   "form": "424B5",
+   "accession": "0001047469-17-003473",
+   "cik": "0001561694",
+   "record": "2017-05-23",
+   "expiry": "2017-06-09"
+  },
+  "transf": [
+   [
+    1873,
+    "hannesburg time) on Friday, June 9, 2017 The Share Rights that are represented by Letters of Allocation are negotiable, transferable and are expected to be traded on the JSE under the ticker symbol \"SGLN\" during the period from Wednesday, May 24, 2017 to Tuesday, June 6, 2017. The ADS Rights"
+   ],
+   [
+    2050,
+    "er the ticker symbol \"SGLN\" during the period from Wednesday, May 24, 2017 to Tuesday, June 6, 2017. The ADS Rights are transferable and are expected to be traded on the New York Stock Exchange under the ticker symbol \"SBGL RT\" during the period from Thursday, May 18, 2017 to Wednesday, May "
+   ],
+   [
+    73003,
+    "t taken up by other holders of ADS Rights and Qualifying Shareholders, as applicable, subject to the Share Rights being transferable upon renunciation of the Letters of Allocation. If Rights Offer Shares are available to be allocated pursuant to excess applications, the Board will allocate t"
+   ],
+   [
+    82080,
+    "icable, not taken up by other Qualifying Shareholders and ADS Holders, as applicable, subject to the Share Rights being transferable upon renunciation of the Letters of Allocation. If Rights Offer Shares are available to be allocated pursuant to excess applications, the Board will allocate t"
+   ],
+   [
+    183951,
+    "ll be approximately R[n] billion. Holders of Existing ADSs ADS Rights Offer Each holder of Existing ADSs will receive [n] transferable ADS Rights for every [n] Existing ADSs it holds on the ADS Record Date. Each ADS Right entitles the holder thereof to subscribe for one New ADS at the New ADS Su"
+   ]
+  ],
+  "listing": [
+   [
+    2039,
+    " are expected to be traded on the JSE under the ticker symbol \"SGLN\" during the period from Wednesday, May 24, 2017 to Tuesday, June 6, 2017. The ADS Rights are transferable and are expected to be traded on the New York Stock Exchange under the ticker symbol \"SBGL RT\" during the period from Thursday, May 18, 2017 to Wednesday, May 31, 2017. We are applying to have the Rights Offer Shares (nil and fully paid) admitted to trading on"
+   ],
+   [
+    84341,
+    "tificated Shares can take two days, depending on the volumes being processed at the time. S-[n] Table of Contents IMPORTANT DATES AND TIMES ([n])([n]) ADS Rights Offer Timetable All time references are to New York City time [n] Trading in ADS Rights on \"when issued\" basis NYSE commences 9:30 a.m. on Thursday, May 18 ADSs are quoted \"ex-rights\" on the NYSE and Trading in ADS Rights on \"Regular way\" basis on NYSE commences 9:30 a.m. (New York City time on Friday, May 19 ADS "
+   ],
+   [
+    184969,
+    "[n] [n]. If you sell all of your existing ADSs before the Ex-Rights Date, you will not be entitled to participate in the Rights Offer. Listing of ADS Rights The ADS Rights are expected to be admitted to trading on the New York Stock Exchange. NYSE Ticker Symbol of ADS Rights \"SBGL RT\". ADS Rights Trading Period From 9:30 a.m. (New York City time) on Thursday, May 18, 2017 through 4:00 p.m. (New York City time) on Wednesday, May 31, 2017."
+   ],
+   [
+    307148,
+    "atility than our Shares or ADSs. The Share Rights are expected to be traded on the JSE from Wednesday, May 24, 2017 to Tuesday, June 6, 2017. The ADS Rights are expected to trade on the NYSE from Thursday, May 18, 2017 to Wednesday, May 31, 2017. We do not intend to apply for ADS rights to be traded on any other S-[n] Table of Contents exchange. We do not intend to apply for the Share Rig"
+   ]
+  ],
+  "record": [
+   [
+    84664,
+    "ay\" basis on NYSE commences 9:30 a.m. (New York City time on Friday, May 19 ADS Record Date 5:00 p.m. on Tuesday, May 23 ADS Rights Certificates sent to registered ADS Holders On or about Wednesday, May 24 ADS Rights Exercise Perio"
+   ],
+   [
+    86308,
+    "[n] a.m. (New York City time), 9:00 a.m. (Johannesburg time) on Wednesday, May 24 Record Date for the Existing Shares Rights Offer on 11:00 a.m. (New York City time), 5:00 p.m. (Johannesburg time) Friday, May 26 Certificated Sharehol"
+   ],
+   [
+    87614,
+    "t 6:00 a.m. (New York City time), 12:00 noon (Johannesburg time) Friday, June 9 Record Date for the Letters of Allocation Friday, June 9 Rights Offer Shares issued and posted in certificated form (where applicable) on or about Mond"
+   ],
+   [
+    91057,
+    "ry for the Sibanye ADS program; ADS Holder means a holder of Existing ADSs; ADS Record Date 5:00 p.m., (New York City time), on Tuesday, May 23, 2017, which is the date for determining eligibility of ADS holders to receive ADS righ"
+   ]
+  ],
+  "expiry": [
+   [
+    206709,
+    "strikes, work stoppages or other disruptions will not occur. The Kroondal Operations wage agreement expires on June 30, 2017. S-[n] Table of Contents There is no guarantee that Sibanye will be able to reach a new wage agreement with the unions at the Kroondal Operations, or t"
+   ],
+   [
+    209511,
+    "y a collective bargaining agreement with the USW Local [n]-[n] entered into in [n]. This agreement expires on June 2, 2019 with limited re-negotiation (for wages only) in [n]. Sibanye's employees at the East Boulder Mine are covered by a separate collective bargaining agre"
+   ],
+   [
+    209722,
+    "oulder Mine are covered by a separate collective bargaining agreement with USW Local [n]-[n] which expires on December 31, 2019 with limited re-negotiation (for wages only) in [n]. As the majority of Sibanye's workforce in the United States is unionized, Sibanye is subject to "
+   ]
+  ],
+  "tradeper": [
+   [
+    75957,
+    "from the timing of such sales, the price obtained, or the failure to dispose of such entitlements. Please note that the last day to trade Letters of Allocation is on Tuesday, June 6, 2017; and \u2022 if you wish to renounce all or part of your Share Rights entitlement in favor of any named renouncee, you must complete Form B in the enclosed Form of Instructio"
+   ],
+   [
+    84441,
+    "ND TIMES ([n])([n]) ADS Rights Offer Timetable All time references are to New York City time [n] Trading in ADS Rights on \"when issued\" basis NYSE commences 9:30 a.m. on Thursday, May 18 ADSs are quoted \"ex-rights\" on the NYSE and Trading in ADS Rights on \"Regular way\" basis on NYSE commences 9:30 a.m. (New York City time on Friday, May 19 ADS Record D"
+   ],
+   [
+    85658,
+    "[n] Finalization announcement released on SENS Thursday, May 18 Circular published on Sibanye's website Thursday, May 18 Last day to trade in Existing Shares in order to participate in the Rights Offer ( cum entitlement ) Tuesday, May 23 Circular posted to Certificated Shareholders together with a Form of Instruction Tuesday, May 23 Circular posted to Dem"
+   ]
+  ]
+ },
+ {
+  "row": 130,
+  "url": "https://www.sec.gov/Archives/edgar/data/1263994/000139834417011108/0001398344-17-011108.txt",
+  "len": 459503,
+  "accept": "20170828172611",
+  "filed_hdr": "20170828",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2017",
+   "name": "REAVES UTILITY INCOME FUND",
+   "family": "REAVES UTILITY INCOME FUND",
+   "type": "fund",
+   "filed": "2017-08-28",
+   "form": "497",
+   "accession": "0001398344-17-011108",
+   "cik": "0001263994",
+   "record": "2017-08-30",
+   "expiry": "2017-10-04"
+  },
+  "transf": [
+   [
+    250,
+    "st Issuable Upon Exercise of Rights to Subscribe for Such Shares The Reaves Utility Income Fund (the \"Fund\") is issuing transferable subscription rights (\"Rights\") to its common shareholders of record as of August 30, 2017 (the \"Record Date\" and such shareholders, \"Record Date Shareholders\")"
+   ],
+   [
+    1321,
+    "w common shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. The Rights are transferable and will be admitted for trading on the NYSE MKT LLC (\"NYSE MKT\") under the symbol \"UTG RT\" during the course of the Offer. The Fund's common shares are curren"
+   ],
+   [
+    16323,
+    "e level of trading on the Fund's shares on the NYSE MKT will increase. Important terms of the offer The Fund is issuing transferable subscription rights (\"Rights\") to its common shareholders of record as of August 30, 2017 (the \"Record Date\" and such shareholders, \"Record Date Shareholders\")"
+   ],
+   [
+    17382,
+    "common shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. [n] The Rights are transferable and will be admitted for trading on the NYSE MKT under the symbol \"UTG RT\" during the course of the Offer. The Fund's common shares are currently listed, and t"
+   ],
+   [
+    22543,
+    "ise. See \"The Offer \u2014 Method for Exercising Rights\" and \"The Offer \u2014 Payment for Shares.\" Sale of Rights The Rights are transferable until the completion of the Subscription Period and will be admitted for trading on the NYSE MKT. Although no assurance can be given that a market for the Righ"
+   ]
+  ],
+  "listing": [
+   [
+    1310,
+    "e exercise of the Rights. Accordingly, new common shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. The Rights are transferable and will be admitted for trading on the NYSE MKT LLC (\"NYSE MKT\") under the symbol \"UTG RT\" during the course of the Offer. The Fund's common shares are currently listed, and the new common shares issued in this Offer will also be listed, on the NYSE MKT unde"
+   ],
+   [
+    16098,
+    "t interest in and visibility of the Fund, and improve the trading liquidity of the Fund's shares on the NYSE MKT. There can be no assurance that this rights offering (or the investment of the proceeds of this rights offering) will be successful or that the level of trading on the Fund's shares on the NYSE MKT will increase. Important terms of the offer The Fund is issuing transferable subscription rights (\"Rights\") to its common shareholders of record as of August 30, 2017 (the \"Record Date\" and such "
+   ],
+   [
+    17371,
+    "exercise of the Rights. Accordingly, new common shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. [n] The Rights are transferable and will be admitted for trading on the NYSE MKT under the symbol \"UTG RT\" during the course of the Offer. The Fund's common shares are currently listed, and the new common shares issued in this Offer will also be listed, on the NYSE MKT under "
+   ],
+   [
+    22521,
+    "holder a servicing fee in connection with such exercise. See \"The Offer \u2014 Method for Exercising Rights\" and \"The Offer \u2014 Payment for Shares.\" Sale of Rights The Rights are transferable until the completion of the Subscription Period and will be admitted for trading on the NYSE MKT. Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE MKT will begin three Business Days (defined below) prior to the Record Date and ma"
+   ]
+  ],
+  "record": [
+   [
+    359,
+    "hts (\"Rights\") to its common shareholders of record as of August 30, 2017 (the \"Record Date\" and such shareholders, \"Record Date Shareholders\"). These Rights will allow Record Date Shareholders to subscribe for new common shares of"
+   ],
+   [
+    600,
+    "in an aggregate amount of approximately [n] common shares (the \"Offer\"). Record Date Shareholders will receive one Right for each common share held on Record Date. For every [n] Rights held, a Record Date Shareholder is en"
+   ],
+   [
+    804,
+    "cord Date Shareholder is entitled to purchase one new common share of the Fund. Record Date Shareholders who fully exercise their Rights may also, in certain circumstances, purchase additional common shares pursuant to an over-subs"
+   ],
+   [
+    1014,
+    "suant to an over-subscription privilege. The number of Rights to be issued to a Record Date Shareholder will be rounded up to the nearest number of Rights evenly divisible by three. Fractional shares will not be issued upon the exe"
+   ]
+  ],
+  "expiry": [
+   [
+    26892,
+    "do so. If the Subscription Agent has received no instruction by the fifth Business Day prior to the Expiration Date or the Fund has determined that the Offer may not be made to a particular Record Date Shareholder, the Subscription Agent will attempt to sell all of such shareholder's Rights and remit the net proceeds, i"
+   ],
+   [
+    28444,
+    "xtended. Event Date Record Date August 30, 2017 Subscription Period September 5 to October 4, 2017* Expiration Date October 4, 2017* Payment for Guarantees of Delivery Due October 6, 2017* Confirmation to Participants October 12, 2017* * Unless the Offer is extended. Investment objective and policies The Fund's investment objective is to"
+   ],
+   [
+    96076,
+    " [n] [n] the Subscription Price would be [amt] (the \"estimated Subscription Price\"). Because the expiration date of the subscription period will be October 4, 2017 (unless the Fund extends the Subscription Period), rights holders may not know the Subscription Price at the time of exercise and will be required init"
+   ]
+  ],
+  "tradeper": [
+   [
+    24040,
+    "participate in the primary or secondary over-subscription. Trading of the Rights on the NYSE MKT will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Shareholders, and thereafter will be conducted on a regular way basis until and including the last NYSE MKT trading day"
+   ],
+   [
+    86435,
+    "ary over-subscription (the \"Secondary Over-Subscription\"). Trading of the Rights on the NYSE MKT will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Shareholders and thereafter, will be conducted on a regular way basis until and including the last NYSE MKT trading day"
+   ],
+   [
+    164877,
+    " other derivative or potentially leveraged transactions described above, loans of portfolio securities, short sales and when-issued, delayed delivery and other forward commitment transactions. The Fund generally does not use leverage if Reaves anticipates that it would result in a lower return to common shareholders for any significant amount of tim"
+   ]
+  ]
+ },
+ {
+  "row": 133,
+  "url": "https://www.sec.gov/Archives/edgar/data/1501072/000139834417012933/0001398344-17-012933.txt",
+  "len": 588136,
+  "accept": "20171010155428",
+  "filed_hdr": "20171010",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2017",
+   "name": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+   "family": "RIVERNORTH OPPORTUNITIES FUND, INC.",
+   "type": "fund",
+   "filed": "2017-10-10",
+   "form": "497",
+   "accession": "0001398344-17-012933",
+   "cik": "0001501072",
+   "record": "2017-10-12",
+   "expiry": "2017-11-09"
+  },
+  "transf": [
+   [
+    250,
+    "suable Upon Exercise of Rights to Subscribe for Such Shares RiverNorth Opportunities Fund, Inc. (the \"Fund\") is issuing transferable subscription rights (\"Rights\") to its common stockholders of record as of October 12, 2017 (the \"Record Date\" and such stockholders, \"Record Date Stockholders\""
+   ],
+   [
+    1361,
+    "of common stock may be purchased only pursuant to the exercise of Rights in integral multiples of three. The Rights are transferable and will be admitted for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"RIV RT\" during the course of the Offer. The Fund's shares of common "
+   ],
+   [
+    23340,
+    "t the level of trading on the Fund's shares on the NYSE will increase. Important Terms of the Offer The Fund is issuing transferable subscription rights (\"Rights\") to its common stockholders of record as of October 12, 2017 (the \"Record Date\" and such shareholders, \"Record Date Stockholders\""
+   ],
+   [
+    24417,
+    "Common Shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. [n] The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"RIV RT\" during the course of the Offer. The Fund's Common Shares are currently listed, and the n"
+   ],
+   [
+    29444,
+    "\"The Offer \u2014 Method for Exercising Rights\" and \"The Offer \u2014 Payment for Shares of Stock.\" Sale of Rights The Rights are transferable until the completion of the Subscription Period and will be admitted for trading on the NYSE. Although no assurance can be given that a market for the Rights w"
+   ]
+  ],
+  "listing": [
+   [
+    1350,
+    "e of the Rights. Accordingly, new shares of common stock may be purchased only pursuant to the exercise of Rights in integral multiples of three. The Rights are transferable and will be admitted for trading on the New York Stock Exchange (\"NYSE\") under the symbol \"RIV RT\" during the course of the Offer. The Fund's shares of common stock are currently listed, and the new shares of common stock issued in this Offer will also be listed, on the"
+   ],
+   [
+    23119,
+    "ase. There can be no assurance that by increasing the size of the Fund, the Fund's expense ratio will be lowered. There can be no assurance that this rights offering (or the investment of the proceeds of this rights offering) will be successful or that the level of trading on the Fund's shares on the NYSE will increase. Important Terms of the Offer The Fund is issuing transferable subscription rights (\"Rights\") to its common stockholders of record as of October 12, 2017 (the \"Record Date\" and such sha"
+   ],
+   [
+    24406,
+    "exercise of the Rights. Accordingly, new Common Shares may be purchased only pursuant to the exercise of Rights in integral multiples of three. [n] The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"RIV RT\" during the course of the Offer. The Fund's Common Shares are currently listed, and the new Common Shares issued in this Offer will also be listed, on the NYSE under the symb"
+   ],
+   [
+    29422,
+    "servicing fee in connection with such exercise. See \"The Offer \u2014 Method for Exercising Rights\" and \"The Offer \u2014 Payment for Shares of Stock.\" Sale of Rights The Rights are transferable until the completion of the Subscription Period and will be admitted for trading on the NYSE. Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE will begin three Business Days (defined below) prior to the Record Date and may be con"
+   ]
+  ],
+  "record": [
+   [
+    360,
+    "ts (\"Rights\") to its common stockholders of record as of October 12, 2017 (the \"Record Date\" and such stockholders, \"Record Date Stockholders\"). These Rights will allow Record Date Stockholders to subscribe for new shares of common"
+   ],
+   [
+    618,
+    "gregate amount of approximately [n] shares of common stock (the \"Offer\"). Record Date Stockholders will receive one Right for each share of common stock held on Record Date. For every [n] Rights held, a Record Date Stockhol"
+   ],
+   [
+    836,
+    "Date Stockholder is entitled to purchase one share of common stock of the Fund. Record Date Stockholders who fully exercise their Rights may also, in certain circumstances, purchase additional common stock pursuant to an over-subsc"
+   ],
+   [
+    1045,
+    "suant to an over-subscription privilege. The number of Rights to be issued to a Record Date Stockholder will be rounded up to the nearest number of Rights evenly divisible by three. Fractional shares will not be issued upon the exe"
+   ]
+  ],
+  "expiry": [
+   [
+    33766,
+    "do so. If the Subscription Agent has received no instruction by the fifth Business Day prior to the Expiration Date or the Fund has determined that the Offer may not be made to a particular Record Date Stockholder, the Subscription Agent will attempt to sell all of such shareholder's Rights and remit the net proceeds, i"
+   ],
+   [
+    35186,
+    "tended. Event Date Record Date October 12, 2017 Subscription Period October 16 to November 9, 2017* Expiration Date November 9, 2017* Payment for Guarantees of Delivery Due November 13, 2017* Confirmation to Participants November 17, 2017* * Unless the Offer is extended. Investment Objective The Fund's investment objective is total return "
+   ],
+   [
+    118411,
+    " [n] [n] the Subscription Price would be [amt] (the \"estimated Subscription Price\"). Because the expiration date of the subscription period will be November 9, 2017 (unless the Fund extends the Subscription Period), rights holders may not know the Subscription Price at the time of exercise and will be required init"
+   ]
+  ],
+  "tradeper": [
+   [
+    30926,
+    " to participate in the primary or secondary over-subscription. Trading of the Rights on the NYSE will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Stockholders, and thereafter will be conducted on a regular way basis until and including the last NYSE trading day pri"
+   ],
+   [
+    108814,
+    "condary over-subscription (the \"Secondary Over-Subscription\"). Trading of the Rights on the NYSE will be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Stockholders and thereafter, will be conducted on a regular way basis until and including the last NYSE trading day pri"
+   ],
+   [
+    273416,
+    "ses. In the event of a market discount on the payment date for any Dividend, the Plan Administrator will have until the last business day before the next date on which the Common Shares trade on an \"ex-dividend\" basis or [n] days after the payment date for such Dividend, whichever is sooner (the \"Last Purchase Date\"), to invest the Dividend amount in Common Shares acquired in Open-Market Purchases. It is con"
+   ]
+  ]
+ },
+ {
+  "row": 143,
+  "url": "https://www.sec.gov/Archives/edgar/data/845611/000119312518266281/0001193125-18-266281.txt",
+  "len": 744000,
+  "accept": "20180904164205",
+  "filed_hdr": "20180904",
+  "form_hdr": "497",
+  "csv": {
+   "year": "2018",
+   "name": "GABELLI CONVERTIBLE & INCOME SECURITIES FUND INC",
+   "family": "Gabelli",
+   "type": "fund",
+   "filed": "2018-09-04",
+   "form": "497",
+   "accession": "0001193125-18-266281",
+   "cik": "0000845611",
+   "record": "2018-09-05",
+   "expiry": "2018-10-17"
+  },
+  "transf": [
+   [
+    9712,
+    "tment in the Common Shares. S-[n] Table of Contents SUMMARY OF THE TERMS OF THE RIGHTS OFFERING Terms of the Offering One transferable subscription right (a \"Right\") will be issued for each share of common stock of the Fund (each, a \"Common Share,\" and collectively, the \"Common Shares\") held o"
+   ],
+   [
+    13357,
+    "wing the Expiration Date (as defined below). See \" Over-Subscription Privilege .\" Transfer of Rights The Rights will be transferable. See \"Terms of the Rights Offering,\" \"Sales by Rights Agent\" and \"Method of Transferring Rights.\" Subscription Period The Rights may be exercised at any time a"
+   ],
+   [
+    13988,
+    "[amt] and will be borne by holders of the Fund's Common Shares. See \"Use of Proceeds.\" Sale of Rights The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"GCV RT.\" Although no assurance can be given that a market for the Rights will develop, trading i"
+   ],
+   [
+    19759,
+    "ate Shareholders\"), Rights to subscribe for Common Shares of the Fund. Each Record Date Shareholder is being issued one transferable Right for each Common Share owned on the Record Date. The Rights entitle the holder to acquire for [amt] (the \"Subscription Price\") one new Common Share for ea"
+   ],
+   [
+    23245,
+    " be the holders of the Rights that are held by Cede or such other depository or nominee on their behalf. The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"GCV RT.\" Assuming a market exists for the Rights, the Rights may be purchased and sold through u"
+   ]
+  ],
+  "listing": [
+   [
+    1702,
+    "on the NYSE under the symbol \"GCV Pr B.\" On August 31, 2018, the last reported sales price per share of the Series B Preferred Shares was [amt]. The Rights offered by this Prospectus Supplement and accompanying Prospectus will be admitted for trading in the NYSE under the symbol \"GCV RT.\" An investment in the Fund is not appropriate for all investors. We cannot assure you that the Fund's investment objective will be achieved. You should read this Prospectus "
+   ],
+   [
+    9903,
+    "\") will be issued for each share of common stock of the Fund (each, a \"Common Share,\" and collectively, the \"Common Shares\") held on the record date. Rights are expected to trade on the New York Stock Exchange (\"NYSE\"). The Rights will allow common shareholders to subscribe for new Common Shares of the Fund. [n] Common Shares of the Fund are outstanding as of August 31, 2018. Three Rights will be required "
+   ],
+   [
+    13966,
+    "es of the offering are expected to be approximately [amt] and will be borne by holders of the Fund's Common Shares. See \"Use of Proceeds.\" Sale of Rights The Rights are transferable and will be admitted for trading on the NYSE under the symbol \"GCV RT.\" Although no assurance can be given that a market for the Rights will develop, trading in the Rights on the NYSE is expected to begin two Business Days prior to the Record D"
+   ],
+   [
+    22500,
+    "Agent\") has received the Rights exercised. See \"Payment for Shares\" below. It is anticipated that the Common Shares issued pursuant to an exercise of Rights will be listed on the NYSE. Holders of Rights who are Record Date Shareholders are entitled to subscribe for additional Common Shares at the same Subscription Price pursuant to the over-subscription privilege, subject to certa"
+   ]
+  ],
+  "record": [
+   [
+    3673,
+    "N DATE. ANY COMMON SHARES ISSUED AS A RESULT OF THE RIGHTS OFFERING WILL NOT BE RECORD DATE SHARES FOR THE FUND'S QUARTERLY DISTRIBUTION TO BE PAID ON SEPTEMBER 21, 2018, AND WILL NOT BE ENTITLED TO RECEIVE SUCH DISTRIBUTION. Per S"
+   ],
+   [
+    9890,
+    "und (each, a \"Common Share,\" and collectively, the \"Common Shares\") held on the record date. Rights are expected to trade on the New York Stock Exchange (\"NYSE\"). The Rights will allow common shareholders to subscribe for new Commo"
+   ],
+   [
+    10554,
+    "ering.\" Any common shares issued as a result of the Rights offering will not be record date shares for the Fund's quarterly distribution to be paid on September 21, 2018, and will not be entitled to receive such distribution. Amoun"
+   ],
+   [
+    10982,
+    " Common Share (the \"Subscription Price\"). See \" Terms of the Rights Offering .\" Record Date Rights will be issued to holders of record of the Fund's Common Shares as of the close of business on September 5, 2018 (the \"Record Date\")"
+   ]
+  ],
+  "expiry": [
+   [
+    21529,
+    ", [n]; [n] Common Shares of the Fund will be issued if all Rights are exercised. Rights will expire on the Expiration Date and thereafter may not be exercised. Any Common Shares issued as a result of the Rights offering will not be record date shares for the Fund's quarterly distribution to be paid o"
+   ],
+   [
+    25614,
+    " Period* September 5, 2018 through October 17, 2018\u2020 Final Date Rights Will Trade October 16, 2018\u2020 Expiration Date* October 17, 2018\u2020 Payment for Shares and Subscription Certificate or Notice of Guaranteed Delivery Due* October 19, 2018\u2020 Issuance Date October 23, 2018\u2020 Confirmation "
+   ],
+   [
+    74427,
+    "e other hand, if the Subscription Price is above the Fund's net asset value per Common Share on the Expiration Date, you may experience an immediate accretion of the aggregate net asset value per Common Share whether or not you participate in the offering, because: \u2022 the offered Comm"
+   ]
+  ],
+  "tradeper": [
+   [
+    1217,
+    "). The Common Shares are listed on the New York Stock Exchange (\"NYSE\") under the symbol \"GCV.\" On August 31, 2018 (the last trading date prior to the Common Shares trading ex-Rights), the last reported net asset value per share of the Common Shares was [amt] and the last reported sales price per share of Common Shares on the NYSE was [amt]. The Fund's outstanding [n]% Series B Cumulat"
+   ],
+   [
+    15336,
+    "the over-subscription privilege, if any. S-[n] Table of Contents Trading of the Rights on the NYSE will be conducted on a when-issued basis until and including the date on which the Subscription Certificates (as defined below) are mailed to Record Date Shareholders and thereafter will be conducted on a regular-way basis until and including the last NY"
+   ],
+   [
+    23831,
+    " last NYSE trading day prior to the Expiration Date. Trading of the Rights on the NYSE is expected to be conducted on a when-issued basis until and including the date on which the Subscription Certificates are mailed to Record Date Shareholders and thereafter is expected to be S-[n] Table of Contents conducted on a regular way basis until and includin"
+   ]
+  ]
+ }
+]

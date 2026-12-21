@@ -1,0 +1,35 @@
+# Director's written answers to the referee
+
+Written 2026-12-21, after `memos/referee.md`. Director: Claude Opus 5.6. "Conceded" means the objection stands and drives the verdict.
+
+| # | Objection | Attempt to disprove it | Ruling |
+|---|---|---|---|
+| 1 | No link from a household's lack of cash to price in options or rights (fatal) | Searched for any study joining seller cash, a deadline and price. One was found: Danish estate sales of houses, deaths 1992 to 2009, where estates with negative wealth outside the house sell at larger discounts under a 12-month settlement rule ([working paper](https://cear.gsu.edu/files/2016/11/WP_2016_10_Fire_Sales_MS_FINAL_MAIN_2016_1114.pdf), read through a fetch tool). The asset is a whole house, so it is outside this account. Nothing comparable was found for options, rights or any other asset the account can buy | **Conceded.** The mechanism has support in housing. It has none in an accessible market |
+| 2 | The options entry is not shown: the forced seller gets the bid, the buyer pays the ask (fatal) | Partly rebutted. Cboe Rule 5.32 lets the exchange give a customer's resting order priority "over orders and quotes of all other market participants at that price", class by class ([2025 rule text](https://www.sec.gov/files/rules/sro/cboe/2025/34-102615-ex5.pdf), read through a fetch tool). So a small bid can stand first in line in some classes. It still has to set or match the best bid, meet a forced seller nobody can see, and then buy the stock before it moves | **Conceded as evidence.** The order type exists. The trade is not demonstrated |
+| 3 | No actual transaction (fatal) | Checked the added route below. Redemption filings give asset, venue, deadline, mechanism, settlement and cash source. They do not name a market seller | **Conceded.** Seller and fill are missing everywhere |
+| 4 | No verified count of feasible filled bets (fatal for validation) | Counted the added route: 135 issuer deadlines in 2011 to 2018 | **Conceded.** Ceilings only. The report opens with this |
+| 5 | A missed exercise can lose about $997 at a $10 strike | None needed | **Conceded.** Ruling for every lead: the cap applies to the worst state the buyer can enter, using whole principal for stock that could go to zero. A modelled gap is shown only as a sensitivity. On that rule the options package fails above about a $2.50 strike |
+| 6 | The rights pace assumes no losing trade | Referee's own recalculation adopted (run on the earlier three-day entry) | **Conceded.** 5.1 a year falls to 2.7 if 30% of bets lose, and 1.9 if half do |
+| 7 | Blank-check share redemptions were missed (serious) | Full pass done: `code/director_spac.py`, `code/director_count.py`, `data/director_spac_events.csv`. See below | **Accepted and closed** as a general liquidity trade |
+| 8 | Brokered CDs were killed on a wrong ground | Reopened Fidelity's page. Limit orders to buy in the secondary market are accepted; it does not say other sellers see them | **Corrected.** The kill rests on no dated signal, no seller evidence and no permitted history. Count: none is possible because no event marks a sale. Hurdle: about 3.3 points a year above a matched new CD on $3,000 to earn $100 |
+| 9 | The options traces are not two real events | None | **Conceded.** The report presents them only as the point where the chain breaks |
+| 10 | Called bonds, and shares awaiting merger or tender cash | Reasoned, not researched | **Closed, lightly examined.** The holder makes no cash payment and is owed money, so there is no forced decision. A seller is trading a few days of waiting and deal risk |
+| 11 | "Brokers sell when cash is lacking" is overstated | None | **Corrected.** Robinhood "may attempt" a sale. E*TRADE cites undue risk or margin deficit. All wording is current, not pre-2019 |
+| 12 | "Unhedged" and "professionals get better terms" do not hold for every rights offer | None | **Corrected** to "often" |
+| 13 | Three code errors in the rights ledger | Fixed: entry five business days before expiry, United Breweries excluded, largest family dropped before scheduling. Tests pass | **Fixed.** 89 funded offers, 4.9 a year; 77 without the largest family, 4.3 a year, 234 years |
+| 14 | 181 tax auctions unsourced; is the lead already closed? | None | **Dropped from the headline.** "Mandatory tax sales" in the brief sits beside employee share plans, so I read it as sales to pay tax, not county lien auctions. The lead fails anyway because the county is not short of cash |
+
+## The added route: blank-check shares redeemable for trust cash
+
+A blank-check company holds its offering money in trust. Before a merger or extension vote, public holders can swap shares for a share of the trust. If someone sells below that value because they cannot wait, a patient buyer can redeem.
+
+**What works.** Small lots, no short sale, a dated deadline, and a documented cash source. [JWC Acquisition's 2012 proxy](https://www.sec.gov/Archives/edgar/data/1498157/000114420412042699/0001144204-12-042699.txt) says holders may redeem "whether you vote your shares ... for or against".
+
+**What fails.**
+1. **The seller.** The study that documents forced selling here says "the primary holders were hedge funds" and ties their selling in autumn 2008 to lost broker financing ([Mitchell and Pulvino](https://conference.nber.org/confer/2010/Risks10/Mitchell_Pulvino.pdf), fetch extract). No household evidence was found. The seller also holds the same redemption right.
+2. **The pace.** 135 issuer deadlines in 2011 to 2018, or 16.9 a year: 59 years to 1,000 if every one filled. In 38 of them the proxy says redemption requires casting a vote, which a buyer arriving after the record date does not have; without those it is 97, or 82 years. One position at a time under the loss cap: 5.9 a year, 170 years (5.3 and 190 without the vote-required offers). About a third (47) are repeat deadlines of the same companies.
+3. **The cost.** Interactive Brokers charges [$100 per redemption request](https://www.interactivebrokers.com/support/faq/content/request-special-purpose-acquisition-company-160415308). At 1.5 times cost that is 60% of a $250 position, and 4.3% of the whole $3,500. A broker with no fee brings break-even near 1.1%, on an assumed spread.
+
+**Limits of the count.** Proxies were screened by pattern, not read one by one. I looked at a seeded sample of 15 (`code/director_spac_check.py`): all concern a blank-check company with a trust, and that check is what revealed the voting requirement. The 24 tender-offer events were included by issuer name and not read, except the two traced; some may be warrant offers. Their deadlines are set to 28 days after filing, as are three proxy dates that did not parse. Offers with other wording are missed. Before 2011 the proxies I opened tied conversion to a vote against the deal, so those years are excluded. This pass came after the referee's review and has not had an independent one.
+
+**Exposure.** The sample display showed how many shares were redeemed in one company's earlier extension (Arowana). Not used.

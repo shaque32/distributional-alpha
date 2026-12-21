@@ -1,0 +1,9 @@
+raw county auctions/yr (ceiling): 181; years to 1000 = 5.5
+clustered by state deadline: 3/yr; years = 333
+drop largest cluster: 82 auctions, 2/yr; years = 12.2 / 500
+auctions with a verified cash-short SELLER: 0
+FL redemption fee, $250 certificate: 1.5x fee = $9.38 = 3.75% of face
+AZ purchase processing fee (max), $250 lien: 1.5x fee = $15.00 = 6.00% of face
+net return needed to earn $100/yr on $250 deployed: 40.0% (before annual fixed costs and losses)
+net return needed to earn $100/yr on $3500 deployed: 2.9% (before annual fixed costs and losses)
+brokered CD: $1 per $1,000 secondary trade; 1.5x = 0.15% per side
