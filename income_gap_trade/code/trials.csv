@@ -1,0 +1,7 @@
+trial_id,specification,status,counted,t_threshold_implied_by_count,t_threshold_applied,note
+1,B: S + dU + S*dU + sector + quarter + x_conv (ridge walk-forward),frozen,1,,,"model B"
+2,C: B + dD + S*dD (ridge walk-forward),frozen,1,,,"model C"
+3,Diagnostic: C minus S*dD,frozen (diagnostic only; never used for decisions),1,,,"counted though never decisive"
+4,Prior-round single-retailer test,retired,1,,,"retired, counted; details not available to this round"
+5,Lower-risk B variant (hurdle scaled to match C participation; training-calibrated),frozen (comparison only),1,,,"added after challenge round"
+TOTAL,counted=5,,5,2.33,2.58,"directive rule: 1 -> 2.00; 2-5 -> 2.33; 6-10 -> 2.58; >10 refused. Prior history is incomplete so the default 2.58 is applied."

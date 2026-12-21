@@ -1,0 +1,46 @@
+========================================================================
+SECTION 0A  Event-count reconciliation (prior report figures from directive)
+dev + untouched = 29 + 12 = 41 vs candidates 42: gap 1
+dev - train = 29 - 12 = 17 (matches 'potentially scorable' 17)
+  30% by event, rounded up          : sealed 13, development 29
+  30% by event, rounded down        : sealed 12, development 30
+  30% by event, rounded to nearest  : sealed 13, development 29
+  Reported 29/12 matches none of these with 42 events; it matches 41 events with 12 sealed
+  (0.3*41 = 12.3 -> 12) or 42 with one purged boundary event. Cause: unmeasured (prior files not supplied).
+  Tests actually run on outcomes in the prior round: 0 (prior verdict was park, unscored).
+========================================================================
+SECTION 0B  Dated predictor (all-respondent mean U only; L and H not published)
+  released 2019-08-12  ref 2019-07  U= 11.7  monthly dU=+1.1
+  released 2019-09-09  ref 2019-08  U= 11.1  monthly dU=-0.6
+  released 2019-10-15  ref 2019-09  U= 12.6  monthly dU=+1.5
+  released 2019-11-05  ref 2019-10  U= 11.6  monthly dU=-1.0
+  decision-to-decision dU (Aug 12 -> Nov 5 releases) = 11.6 - 11.7 = -0.1 pp
+  the -1.0 figure is the Sep->Oct monthly change printed with the Nov 5 release: -1.0 pp
+  L, H, D, dD for every date: UNMEASURED (no pre-2024 publication found).
+========================================================================
+SECTION 0C  Financial claims
+  gross = 250 x 2% x 4 = $20.00; cost = 250 x 15.3bp x 4 = $1.53; net = $18.47
+========================================================================
+SECTION 0D / 2C  Scale needed for 1,000 bets
+  f=100% Y=5: issuers >= 50
+  f=20% Y=5: issuers >= 250
+  f=100% Y=1: issuers >= 250
+  f=100% Y=3: issuers >= 84
+  with 1 verified issuer, required participation for Y=1: f = 250 (>1, infeasible)
+  with 1 verified issuer, required participation for Y=3: f = 83 (>1, infeasible)
+  with 1 verified issuer, required participation for Y=5: f = 50 (>1, infeasible)
+  monthly survey reading: 83.3 years to 1,000
+  one quarterly stock: 250.0 years to 1,000
+  rate needed for 1,000 in 1 yr: 1000 per year
+  rate needed for 1,000 in 3 yr: 334 per year
+  rate needed for 1,000 in 5 yr: 200 per year
+========================================================================
+SURVEY-MONTH BUDGET (identifying variation for dD)
+  monthly levels 126, monthly changes 125; 70/30 split by whole months: dev 87, sealed 38
+  even with every month traded, independent dD draws to 1,000 = 83.3 years
+  live rule (6 months) supplies at most 6 new dD readings
+========================================================================
+PROFIT CEILING UNDER THE LOSS CAP (planning arithmetic, not a forecast)
+  $250 always deployed, 12 non-overlapping 20-day holds, 1% gross each: $30.00/yr before costs
+  $250 always deployed, 12 non-overlapping 20-day holds, 2% gross each: $60.00/yr before costs
+  Fixed data cost: $0 assumed (public sources only).

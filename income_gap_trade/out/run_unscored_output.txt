@@ -1,0 +1,64 @@
+==============================================================================
+SYNTHETIC RUN (planted_signal=True): code check only, NOT evidence, NO real data, NO scoring
+SPEC SHA-256: 1522fa0c9bfc083f0356e400c2cdaa863a5eb9c960e57416d72e8964bfdab043
+==============================================================================
+
+EVENT FUNNEL (SYNTHETIC)
+  raw_events                                    remaining=  721  removed_at_step=   0
+  after_dedup                                   remaining=  700  removed_at_step=  21
+  after_time_check                              remaining=  700  removed_at_step=   0
+  after_calendar                                remaining=  700  removed_at_step=   0
+  after_survey_between_exclusion                remaining=  664  removed_at_step=  36
+  after_asof_join                               remaining=  664  removed_at_step=   0
+  after_complete_case_features                  remaining=  635  removed_at_step=  29
+  development_rows (excl. purged/sealed)        remaining=  425  removed_at_step= 210
+  exclusion reasons: {'ok': 664, 'survey_release_between': 36, 'dup': 21}
+  seal: {'dev': 454, 'purged': 10, 'sealed': 200} boundary 2019-01-01 sealed months ['2019-01', '2019-02', '2019-03', '2019-04', '2019-05', '2019-06', '2019-07', '2019-08', '2019-09', '2019-10', '2019-11', '2019-12', '2020-01', '2020-02', '2020-03', '2020-04', '2020-05', '2020-06', '2020-07', '2020-08', '2020-09', '2020-10', '2020-11', '2020-12', '2021-01']
+
+FORECASTS: 230 of 425 dev rows have a forecast (rest: cash, <24 training months)
+
+B vs C DECISIONS (SYNTHETIC)
+  buy signals: B=62 C=84 B-lowrisk=77
+  signal decisions that differ (B vs C): 44 of 230
+  filled decisions that differ: 42
+
+LEDGERS (SYNTHETIC dollars)
+  B     trades=  39 final_equity=   3549.89 worst(exposure+losses)= 250.00
+  C     trades=  55 final_equity=   3590.42 worst(exposure+losses)= 250.00
+  Blow  trades=  47 final_equity=   3538.41 worst(exposure+losses)= 250.00
+  combined B+C cap respected: True
+
+ATTRIBUTION C - B (SYNTHETIC dollars)
+  net_dollar_diff              40.5286
+  reconciled_sum               40.5286
+  trades_added                 29
+  trades_added_gross           54.4242
+  trades_removed               13
+  losses_avoided               24.8344
+  gains_missed                 17.4866
+  removed_effect               7.3478
+  sizing_changes               9
+  sizing_gross                 -17.4025
+  displaced_in_C               5
+  displaced_in_C_gross_B       11.8728
+  displaced_in_B               6
+  displaced_in_B_gross_C       4.3101
+  cost_B                       8.3935
+  cost_C                       12.2344
+  cost_diff                    3.8409
+  interest_diff                0.0000
+  turnover_B                   1.8728
+  turnover_C                   2.5901
+  incremental_turnover         0.7172
+  signal_decisions_differ      44
+  signal_decisions_total       230
+  filled_decisions_differ      42
+
+STATS on per-event net return difference C - B (SYNTHETIC; threshold 2.58 per trials.csv)
+  clustered: {'mean': 0.0022, 'se': 0.00092, 't': 2.38239, 'n': 425, 'clusters': 53}
+  block bootstrap by survey month: {'mean': 0.0021986834241410885, 'ci95': [0.0005, 0.00421], 'boot_se': 0.0009212397224757316, 'frac_le_zero': 0.005, 'n_boot': 1000, 'clusters': 53}
+  OOS MSE predB: 0.003249  (diagnostic only; Diagnostic never drives decisions)
+  OOS MSE predC: 0.002708  (diagnostic only; Diagnostic never drives decisions)
+  OOS MSE predD: 0.003261  (diagnostic only; Diagnostic never drives decisions)
+
+Sealed rows were never read: LabelStore refuses them. All numbers above are from SYNTHETIC data.

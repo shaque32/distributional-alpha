@@ -1,0 +1,8 @@
+id,issuer,event,t_public,timestamp_source,comp,traffic_ticket_in_release,source_url
+E1,Costco,Nov 2019 and Q1 FY20 sales,2019-12-04T16:15-05:00,GlobeNewswire,yes,no,https://www.globenewswire.com/de/news-release/2019/12/04/1956483/0/en/Costco-Wholesale-Corporation-Reports-November-and-First-Quarter-Fiscal-Year-2020-Sales-Results.html
+E2,Costco,Q1 FY20 8-K EX-99.1 (restates E1 comp),2019-12-12,exhibit date (acceptance not fetched),yes,no,https://www.sec.gov/Archives/edgar/data/909832/000119312519312824/d826784dex991.htm
+E3,Buckle,Sep 2023 net sales,2023-10-05,URL date (no time),yes,no,https://www.businesswire.com/news/home/20231005096700/en
+E4,Cato,Jun 2019 same-store sales,2019-07-11T07:00-04:00,PR Newswire,yes,no,https://www.prnewswire.com/news-releases/cato-reports-june-same-store-sales-up-8-300883096.html
+E5,Cato,2Q 2023 results 8-K EX-99,2023-08-17,exhibit date (no time),yes,no,https://www.sec.gov/Archives/edgar/data/18255/000156276223000342/exhibit99.htm
+E6,Walmart,Q1 FY20 earnings 8-K Item 2.02,2019-05-16T07:00:41-04:00,EDGAR acceptance,yes,yes (Transactions; Ticket),https://www.sec.gov/Archives/edgar/data/104169/000010416919000021/0000104169-19-000021-index.htm
+E6b,Walmart,website copy of E6 (not usable),2019-05-16T23:05:51 (no tz),website metadata,yes,yes,https://corporate.walmart.com/news/2019/05/16/walmart-releases-q1-fy20-earnings
