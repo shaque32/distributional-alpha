@@ -1,0 +1,141 @@
+{
+ "corr_macro_part_with_B_signed_error": 0.9018953133379927,
+ "by_quarter": {
+  "2014Q1": {
+   "mean_macro_part_of_B": 1.0662782560108757,
+   "mean_other_part_of_B": 1.837361965358079,
+   "mean_B_signed_error_scored": 3.982188575180528,
+   "max_abs_z_macro_value": 0.8383873409521814,
+   "largest_abs_std_slope_macro": 6.546841390121948,
+   "largest_abs_std_slope_other": 6.199986035935868
+  },
+  "2014Q2": {
+   "mean_macro_part_of_B": 0.3608459290535269,
+   "mean_other_part_of_B": -0.6474685303194013,
+   "mean_B_signed_error_scored": 0.7103866324241577,
+   "max_abs_z_macro_value": 2.94425127860065,
+   "largest_abs_std_slope_macro": 4.634872578807772,
+   "largest_abs_std_slope_other": 3.1573621392188413
+  },
+  "2014Q3": {
+   "mean_macro_part_of_B": 0.923642866390745,
+   "mean_other_part_of_B": -1.6488259550525672,
+   "mean_B_signed_error_scored": -3.0364280848215555,
+   "max_abs_z_macro_value": 3.9018720014220976,
+   "largest_abs_std_slope_macro": 3.3981151813540618,
+   "largest_abs_std_slope_other": 4.612328707679241
+  },
+  "2014Q4": {
+   "mean_macro_part_of_B": 4.781350624860194,
+   "mean_other_part_of_B": -0.5881815364191759,
+   "mean_B_signed_error_scored": 2.0127372567035464,
+   "max_abs_z_macro_value": 3.058243401264487,
+   "largest_abs_std_slope_macro": 4.117001308556778,
+   "largest_abs_std_slope_other": 5.2815722330079575
+  },
+  "2015Q1": {
+   "mean_macro_part_of_B": 10.062135408868505,
+   "mean_other_part_of_B": 1.7905548363719221,
+   "mean_B_signed_error_scored": 10.39554523613458,
+   "max_abs_z_macro_value": 3.3081747390704344,
+   "largest_abs_std_slope_macro": 6.184741408937367,
+   "largest_abs_std_slope_other": 6.041969088171336
+  },
+  "2015Q2": {
+   "mean_macro_part_of_B": 12.510196068325058,
+   "mean_other_part_of_B": 1.6717003731037272,
+   "mean_B_signed_error_scored": 14.834657918130342,
+   "max_abs_z_macro_value": 4.289194568719819,
+   "largest_abs_std_slope_macro": 8.300971110842097,
+   "largest_abs_std_slope_other": 7.414864720499754
+  },
+  "2015Q3": {
+   "mean_macro_part_of_B": 7.307968594755009,
+   "mean_other_part_of_B": 0.7189846877314586,
+   "mean_B_signed_error_scored": 6.616886362887605,
+   "max_abs_z_macro_value": 4.7618152747203535,
+   "largest_abs_std_slope_macro": 3.846511162998012,
+   "largest_abs_std_slope_other": 7.7913905760784
+  },
+  "2015Q4": {
+   "mean_macro_part_of_B": -0.5525689807579919,
+   "mean_other_part_of_B": 0.0037360206466193003,
+   "mean_B_signed_error_scored": 0.9701315834782918,
+   "max_abs_z_macro_value": 4.306108735389585,
+   "largest_abs_std_slope_macro": 3.3821019372092014,
+   "largest_abs_std_slope_other": 7.9493880450074546
+  },
+  "2016Q1": {
+   "mean_macro_part_of_B": -3.2190735535711883,
+   "mean_other_part_of_B": -0.9374959819904165,
+   "mean_B_signed_error_scored": -0.9416693654490335,
+   "max_abs_z_macro_value": 3.6685908221641874,
+   "largest_abs_std_slope_macro": 2.387910126798991,
+   "largest_abs_std_slope_other": 8.44274143183615
+  },
+  "2016Q2": {
+   "mean_macro_part_of_B": 0.2490546428130434,
+   "mean_other_part_of_B": -0.3566869326104089,
+   "mean_B_signed_error_scored": 2.571790528327025,
+   "max_abs_z_macro_value": 5.442037184419866,
+   "largest_abs_std_slope_macro": 2.8672623321665434,
+   "largest_abs_std_slope_other": 8.926379873882714
+  },
+  "2016Q3": {
+   "mean_macro_part_of_B": -0.41320134857374435,
+   "mean_other_part_of_B": -1.0058364813617935,
+   "mean_B_signed_error_scored": 2.781458473192957,
+   "max_abs_z_macro_value": 2.959066942510138,
+   "largest_abs_std_slope_macro": 3.946161245637762,
+   "largest_abs_std_slope_other": 9.589385402513697
+  },
+  "2016Q4": {
+   "mean_macro_part_of_B": -0.8791919796716929,
+   "mean_other_part_of_B": -2.1016685863748727,
+   "mean_B_signed_error_scored": 0.09400954108297196,
+   "max_abs_z_macro_value": 2.397332629452858,
+   "largest_abs_std_slope_macro": 4.5454968369543645,
+   "largest_abs_std_slope_other": 9.040529238658483
+  },
+  "2017Q1": {
+   "mean_macro_part_of_B": -2.91553415526785,
+   "mean_other_part_of_B": -2.195807538884628,
+   "mean_B_signed_error_scored": -3.1146342922395642,
+   "max_abs_z_macro_value": 1.6399638702695665,
+   "largest_abs_std_slope_macro": 4.520971810363697,
+   "largest_abs_std_slope_other": 8.91324161275806
+  },
+  "2017Q2": {
+   "mean_macro_part_of_B": -3.271892177842709,
+   "mean_other_part_of_B": -2.3323262192275434,
+   "mean_B_signed_error_scored": -4.1498234469658755,
+   "max_abs_z_macro_value": 2.4187535943684506,
+   "largest_abs_std_slope_macro": 3.925450355161936,
+   "largest_abs_std_slope_other": 8.619344512747599
+  },
+  "2017Q3": {
+   "mean_macro_part_of_B": -1.4218761877849124,
+   "mean_other_part_of_B": -0.4851554342808105,
+   "mean_B_signed_error_scored": -3.2402308243389037,
+   "max_abs_z_macro_value": 2.0950629436802104,
+   "largest_abs_std_slope_macro": 4.24553802560925,
+   "largest_abs_std_slope_other": 8.820087350601577
+  },
+  "2017Q4": {
+   "mean_macro_part_of_B": -0.7517918446035703,
+   "mean_other_part_of_B": -1.6331737148872834,
+   "mean_B_signed_error_scored": -3.339865051436011,
+   "max_abs_z_macro_value": 2.053866880117226,
+   "largest_abs_std_slope_macro": 3.774505793398762,
+   "largest_abs_std_slope_other": 9.143536572995203
+  },
+  "2018Q1": {
+   "mean_macro_part_of_B": 1.5291704428930937,
+   "mean_other_part_of_B": 4.715736441176768,
+   "mean_B_signed_error_scored": -1.1481641504057059,
+   "max_abs_z_macro_value": 1.8157467234498257,
+   "largest_abs_std_slope_macro": 2.339581884216055,
+   "largest_abs_std_slope_other": 9.110038792594423
+  }
+ }
+}

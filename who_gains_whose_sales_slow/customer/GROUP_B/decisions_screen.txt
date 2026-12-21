@@ -1,0 +1,407 @@
+0|reject|indeterminate|largest .do-it-yourself. moving and storage operator|U-Haul: moving/storage plus insurance; US and Canada; household and commercial customers
+1|proceed|apparel|department stores and off-price stores|
+2|reject|mixed_franchise_nonUS_business|Tax Services segment provides income tax return preparation|Canada/Australia, franchise royalties, RSM business segment
+3|reject|not_consumer|focuses on two primary activities, Professional Services and Aerospace|
+4|proceed|apparel|fashion specialty stores at|
+5|proceed|apparel|Schuh Group segment, including e-commerce operations, accounted for approximately|Schuh UK 14%; check wholesale
+6|proceed|apparel|specialty apparel retailer with a leading market share|
+7|reject|third_party_payers|Business Overview The Company is engag|managed care contracts
+8|reject|product_not_in_dictionary|accounted for 82% , 16% and 2% of total revenues|portrait photography; 18% non-US
+9|reject|multiple_categories|everyday essentials and fashionable, differentiated merchandise|plus credit segment
+10|proceed|apparel|fashion apparel, cosmetics and home furnishing retailers|
+11|reject|multiple_categories|selection of merchandise, including consumables, seasonal, home products and apparel|
+12|reject|multiple_categories|derives 100% of its revenue through the sale of merchandise in the United States|general merchandise
+13|reject|non_US_over_30pct|North America division and our Europe division|
+14|reject|multiple_categories|Consumables, Home Products, Apparel and Accessories, and Seasonal and Electronics|
+15|reject|business_customers|service-focused market leader of branded uniform and facility services|
+16|proceed|apparel|leading global specialty apparel company|check non-US share
+17|reject|business_nonUS|car rental industry revenues in the United States|
+18|reject|multiple_categories|world.s second largest home improvement retailer|
+19|reject|multiple_categories|two business segments: movie theatres and hotels and resorts|
+20|reject|business_customers|Drycleaning equipment is sold primarily to independent and franchise drycleaning stores|
+21|reject|business_customers|global performance improvement solutions provider|
+22|proceed|apparel|fashion specialty retailers, with|
+23|reject|product_not_in_dictionary|its pest and termite control business|
+24|reject|business_customers|global leader in transportation and supply chain management|
+25|reject|product_not_in_dictionary|largest provider of deathcare products and services|
+26|reject|manufacturer_wholesale|development, manufacture, distribution and sale of paint, coatings|
+27|reject|wholesale_bound_fails|Supply chain services sales were 23.0 percent of Net sales|
+28|reject|multiple_categories|retail sale of consumer electronics goods and services|
+29|reject|third_party_payers|Approximately 84.8%, 84.1% and 82.4% of our revenues|
+30|reject|non_US_over_30pct|sales in the Americas were 50% of consolidated worldwide net sales|
+31|reject|non_US_multiple|This segment generated approximately 28% of our fiscal|
+32|reject|diversified_education_media|diversified education and media company|
+33|reject|non_US_franchise|less than 17% of our total worldwide attendance was represented by franchised|
+34|proceed|apparel|leading specialty retailer of fine jewelry in North America|jewelry is within Apparel and services
+35|reject|multiple_categories_nonUS|leading off-price apparel and home fashions retailer in the United States and worldwide|
+36|proceed|household_furnishings|specialty retailer of residential furniture and accessories|
+37|reject|product_not_in_dictionary|primarily a gaming company involved in financing, developing, owning and operating gaming|
+38|reject|mixed_E&P|exploration and production of oil, natural gas and natural gas liquids|
+39|proceed|household_furnishings|Pier 1 Imports, Inc. was incorporated|
+40|reject|product_not_in_dictionary|opened Casino Miami Jai-Alai in Miami|
+41|reject|non_US_over_30pct|one of the world.s largest hotel and leisure companies|
+42|reject|not_consumer|continues to develop and build on its core capabilities in cell therapy|
+43|proceed|apparel|Cache, Inc. was incorporated in Florida|
+44|reject|third_party_payers|owning and operating, through our subsidiaries, acute care hospitals|
+45|reject|multiple_categories|world.s largest home improvement retailer|
+46|reject|product_not_in_dictionary|owner, operator and developer of casinos|
+47|reject|multiple_categories_nonUS|largest regional theme park operator in the world|
+48|reject|wholesale_bullion|retail and wholesale jewelry business is seasonal|
+49|reject|multiple_categories|women.s intimate and other apparel, personal care and beauty categories|
+50|reject|business_customers|provide specialized, comprehensive solutions to help people improve|
+51|reject|non_US_over_30pct|approximately 26% of our assets \(based on net book value\) in the United States|
+52|proceed|personal_care|Kunin Beauty Salon|franchise and international shares need check
+53|reject|business_customers|one of the largest providers of workplace uniforms|
+54|proceed|household_furnishings|multi-channel specialty retailer of high-quality products for the home|
+55|proceed|fees_admissions|approximately 99% of which were located in the United States and Canada|admissions vs concessions share to check
+56|reject|third_party_payers|aggregate, accounted for approximately 40.0%, 40.4%|
+57|reject|business_nonUS|brands accounted for approximately 64%, 30% and 6% of our revenue|
+58|reject|multiple_categories|operates 679 Company owned discount general merchandise stores|
+59|proceed|apparel|Syms Corp|check
+60|reject|business_customers|Literacy Product Group We have distribution agreements|
+61|reject|non_US_government_funded|global provider of educational services|
+62|reject|business_customers|government reimbursement policies require increased cost control|
+63|proceed|hobbies|Michaels|arts/crafts; Canada small; category share to check
+64|reject|business_customers|Over the last 40 years, our bu|
+65|proceed|apparel|off-price retail apparel and home fashion stores|
+66|reject|multiple_categories_nonUS|We are a multinational retailer of consume|
+67|reject|multiple_categories|expanded our operations internationally into Canada with the acquisition|
+68|reject|business_customers|end-to-end integrated facilities management services in the United States|
+69|reject|government_funded|Only approximately 1% of the eligible population in the United States is served|
+70|reject|product_not_in_dictionary|MGM China Holdings Limited, together with its subsidiaries|
+71|reject|business_customers|the world's leading office products company|
+72|proceed|apparel|the following merchandise constituted the following percentages of sales|
+73|reject|multiple_categories|Trans World Entertainment Corporation, which, together with its consolidated|
+74|reject|non_US_multiple|Approximately 20.7% of our revenues|
+75|reject|multiple_categories|leading specialty retailer of casual home furnishings and entertaining products|
+76|reject|bound_fails_concessions|Concession and other revenues totaled \$172.4 million, or 36% of total revenues|
+77|reject|third_party_payers|Approximately 92% of the VN segment revenues are generated from the Medicare program|
+78|proceed|apparel|Lands. End|check international share
+79|reject|business_nonUS|global supplier of office products and services|
+80|reject|product_not_in_dictionary|short-term single payment consumer loans in the United States vary by jurisdiction|
+81|reject|product_not_in_dictionary|Dreams, Inc., headquartered in Plantation, Florida|
+82|reject|multiple_categories|Cedar Fair, L.P. \(together with its affiliated companies|
+83|reject|multiple_categories|Vail Resorts, Inc., together with its subsidiaries, is referred to throughout|
+84|proceed|apparel|Saks Fifth Avenue|
+85|reject|indeterminate|Hancock Fabrics, Inc., a Delaware corporation, was incorporated in 1987|fabric/crafts not mapping to a single dictionary row
+86|proceed|apparel|largest specialty retailer of big & tall men|
+87|reject|business_customers|Fastenal Company \(together with our wholly owned subsidiaries|
+88|reject|business_customers|provider of high quality and cost effective wireless|
+89|reject|product_not_in_dictionary|Cautionary Statement Regarding Forward-Looking Information|casino
+90|reject|non_US_pawn|retail-based pawn and consumer finance stores in the United States and Mexico|
+91|proceed|apparel|Foot Locker|check non-US share
+92|reject|product_not_in_dictionary|the world.s most|casino
+93|reject|third_party_payers|44.5% of our revenues in 2011 were from Medicare and Medicaid|
+94|reject|multiple_categories|selling new major household appliances through a chain of Company-owned stores|plus utility turnkey services 17%
+95|reject|product_not_in_dictionary|regional gaming facilities and related dining, lodging and entertainment|
+96|proceed|pets|leading specialty provider of products, services and solutions for the lifetime needs of pets|
+97|proceed|apparel|Wet Seal|
+98|reject|multiple_categories|subscriber homes|
+99|proceed|apparel|leading national specialty retailer of women.s apparel, shoes and accessories|
+100|proceed|apparel|accessories and footwear|
+101|proceed|vehicle_maintenance|chain of 803 Company-operated stores|
+102|reject|product_not_in_dictionary|leading provider of specialty consumer financial services and a reseller of second-hand goods|
+103|proceed|apparel|regional department store operators in the United States|
+104|reject|product_not_in_dictionary|second largest provider of funeral and cemetery products|
+105|proceed|household_furnishings|leading closeout retailer of upscale decorative home accessories|
+106|reject|government_funded|EDMC was acquired by a consortium of private investors|Title IV share at EDMC ~80%
+107|proceed|personal_care|independent, national, vertically integrated wholesale distributor and specialty retailer of perfumes|retail 71.8% in FY2011
+108|reject|third_party_payers|one of the nation.s largest providers of oxygen, respiratory|
+109|proceed|apparel|retailer of women.s apparel and accessories|
+110|proceed|apparel|Men.s Wearhouse and Men.s Wearhouse and Tux stores accounted for 68.8%|
+111|proceed|apparel|Stein Mart is a national retailer offering the fashion merchandise|
+112|proceed|apparel|average of approximately 3% to 5% of net sales have been made on a layaway basis|
+113|reject|wholesale|Forward-Looking Statements This Annual Report on Form 10-K contains|
+114|proceed|apparel|family-oriented department stores that sell moderately priced apparel, footwear and accessories|
+115|reject|non_US_over_30pct|theatres in the United States, or U.S., Brazil, Mexico, Argentina|
+116|reject|third_party_payers|approximately 75% of our revenues were derived collectively from managed care plans|
+117|reject|third_party_payers|We manage highly specialized outpatient centers|
+118|proceed|apparel|Finish Line|
+119|proceed|household_furnishings|chain of retail stores, operating under the names Bed Bath & Beyond|
+120|proceed|fees_admissions|approximately 26.4% of our total revenues from concessions sales|
+121|reject|multiple_categories|nation.s largest bookseller|
+122|reject|business_nonUS|IAC operates more than 50 leading and diversified Internet businesses|
+123|reject|product_not_in_dictionary|management fee not exceeding 30% of Net Revenues|
+124|proceed|reading|leading book retailer primarily located in the eastern United States|
+125|reject|multiple_categories|leading operator of full-service, specialty sporting goods stores|
+126|proceed|apparel|one of the nation.s largest family footwear retailers|
+127|reject|third_party_payers|approximately 79% of our revenues are from single-specialty centers|
+128|reject|product_not_in_dictionary|41% of our total revenue in the fiscal year ended September 30, 2011|
+129|reject|multiple_categories|we generated 30% of our revenues in the second fiscal quarter|hardware; professional customers
+130|proceed|apparel|leading designer and retailer of maternity apparel in the United States|
+131|proceed|apparel|cultivator of brands serving the lifestyle needs of fashion-savvy women|
+132|reject|product_not_in_dictionary|multi-jurisdictional gaming company|
+133|reject|franchisor|franchisor of four value-oriented retail store concepts|
+134|reject|multiple_categories_nonUS|operate profitably at significantly lower gross margins than traditional wholesalers|
+135|reject|multiple_categories|membership services segment includes ventures with third party providers|
+136|reject|non_US_over_30pct|international casino entertainment company|
+137|reject|product_not_in_dictionary|developer, owner and operator of casino entertainment facilities|
+138|proceed|apparel|specialty retailer and direct marketer of women.s apparel, accessories and shoes|
+139|reject|non_US_wholesale|wholesale segment under the Free People|
+140|reject|non_US_government_funded|largest global network of degree-granting higher education institutions|
+141|reject|product_not_in_dictionary|Trans World Corporation|casino
+142|reject|multiple_categories|largest operator of retail farm and ranch stores in the United States|
+143|reject|product_not_in_dictionary|Castle Group|hotel management
+144|proceed|apparel|American Eagle Outfitters, Inc. a Delaware corporation|
+145|proceed|apparel|Jos. A. Bank Clothiers, Inc., a Delaware corporation organized on June 22, 1982|
+146|reject|product_not_in_dictionary|leading, diversified, multi-jurisdictional owner and manager of gaming|
+147|reject|product_not_in_dictionary|Approximately 58% of our residential customers rent their tanks from us|propane not a dictionary row
+148|reject|government_funded|approximately 67% of our revenue determined on a cash accounting basis|
+149|reject|business_nonUS|leading global entertainment company with a strong and diversified presence|
+150|reject|government_funded_nonUS|Apollo Group currently owns 85.6% of Apollo Global|
+151|reject|product_not_in_dictionary|largest retail propane distributor in the United States|
+152|reject|business_customers|global provider of information technology|
+153|reject|multiple_categories|leading operator of discount variety stores offering merchandise at the fixed price of \$1.00|
+154|reject|business_customers|leading value added direct marketer of technology products|
+155|reject|multiple_categories|leading provider of automated retail solutions|
+156|reject|product_not_in_dictionary|Trump Entertainment Resorts, Inc., a Delaware corporation|
+157|reject|business_customers|primarily a direct marketer of brand name and private label products|
+158|reject|business_customers|traditional 1\+ long-distance reseller|
+159|reject|third_party_payers|capitated managed dental care plans|
+160|reject|indeterminate|approximately 12.8% of our total revenues from the Medicare and Medicaid programs|assisted living not a dictionary row
+161|reject|business_customers|Revenues in the United States of \$64.9 million|
+162|reject|product_not_in_dictionary|home heating oil and propane distributor|
+163|proceed|medical_services|provider of fixed-site laser vision correction services|self-pay procedure
+164|reject|product_not_in_dictionary|nationwide marketer and distributor of a diverse array of products|
+165|reject|product_not_in_dictionary|federally-recognized Indian tribe|
+166|reject|non_US_over_30pct|approximately 81% of the 777|
+167|reject|business_customers|integrated facilities-based communications services provider|
+168|reject|third_party_payers|Medicare Advantage plans in the United States|
+169|reject|non_US_indeterminate|senior living services in the United States, Canada and the United Kingdom|
+170|reject|multiple_categories|approximately 55% of our revenue|
+171|reject|government_funded|Our company provides post-secondary education services|
+172|reject|business_customers|accounted for approximately 58% of our sales|
+173|reject|third_party_payers|national provider of pharmacy and home health services|
+174|reject|product_not_in_dictionary|leading provider of death care services and merchandise in the United States|
+175|proceed|apparel|Dixie Supply Company in Florence, Alabama|
+176|reject|indeterminate|leading marketer and promoter of motorsports entertainment|
+177|proceed|apparel|Hot Topic|
+178|proceed|apparel|Coldwater Creek|
+179|reject|multiple_categories_nonUS|International sales growth rate was 38%|
+180|proceed|apparel|Abercrombie|check non-US share
+181|reject|non_US_over_30pct|During 2011, services accounted for approximately 67% of our revenues|
+182|reject|wholesale|designs, manufactures, contracts for manufacture and distributes party goods|
+183|proceed|apparel|leading online retailer of designer brands, fashion trends and superior value|
+184|reject|business_customers|leading independent owner and operator of wireless communications towers|
+185|reject|multiple_categories|leading warehouse club operator in the eastern United States|
+186|reject|business_customers|commercial laundry equipment sales business accounted for approximately 5%|
+187|reject|product_not_in_dictionary|large group meetings and conventions sector of the lodging market|
+188|reject|non_US|approximately 49% U.S. and other internationally sourced merchandise|
+189|proceed|apparel|Children's Place|
+190|reject|business_customers|We are an education company that accelerates learning|
+191|reject|indeterminate|one of the largest operators of senior living communities in the United States|
+192|reject|franchisor|one of the largest hotel franchisors in the world|
+193|reject|government_funded_nonUS|International segment|
+194|reject|non_US_franchisor|worldwide operator, franchisor, and licensor of hotels|
+195|reject|indeterminate|150 vehicle rental concessions for company-owned stores at 83 airports|business and leisure renters not separated
+196|reject|business_customers|leading direct marketer of a wide range of information technology|
+197|proceed|apparel|J.Crew|
+198|reject|business_customers|core site rental business represented 91% of our 2011 consolidated net revenues|
+199|reject|third_party_payers|predominantly physician owned company that, on March 8, 2005, acquired|
+200|proceed|apparel|largest privately owned mainline department store business in the United States|
+201|reject|multiple_categories|Approximately 98 percent of our 2011 operating revenue was generated by sales in the United States|
+202|reject|franchise_hotel|primarily engaged in the ownership, operation and franchising of midscale|
+203|reject|business_customers|Our primary business is leasing antenna space on multi-tenant communications|
+204|reject|multiple_categories|leading multimedia entertainment retailer|
+205|proceed|household_furnishings|specialty retailer of home d.cor and gifts in the United States|
+206|reject|business_customers|parking management, ground transportation and other ancillary services to commercial|
+207|reject|wholesale_nonUS|retailing, wholesaling, e-commerce, licensing, and franchising|
+208|reject|advertising_media|Total online sponsorship and advertising revenues constituted approximately 56.4%|
+209|proceed|audio_visual|world.s leading Internet subscription service for enjoying TV shows and movies|category fit uncertain
+210|reject|government_funded|post-secondary education companies in the United States and Canada|
+211|reject|government_customers|Revenues from U.S. Government agency customers in aggregate accounted for approximately 86%|
+212|reject|product_not_in_dictionary|develops, finances and manages casino properties|
+213|reject|business_customers|provider of Internet Protocol|
+214|proceed|fees_admissions|our largest source of revenue is membership dues|
+215|reject|non_US_over_30pct|Our international division represented 42% and 51% of our sales volume|
+216|reject|indeterminate|party goods retailer operating stores throughout New England|party goods not a dictionary row
+217|reject|business_customers|leading provider of Internet-based postage solutions|
+218|reject|third_party_payers|Contracted revenue represented 80.7% of our revenues|
+219|reject|business_customers|full vendor MVNE|
+220|reject|multiple_categories|world's leading florist and gift shop|
+221|reject|business_customers|cloud-based con|
+222|reject|multiple_categories|authentic full-line sporting goods retailer|
+223|reject|multiple_categories|lifestyle media company providing a broad selection of information, media, products|
+224|proceed|apparel|leading online retailer of high quality diamonds and fine jewelry|
+225|reject|third_party_payers|Approximately 98% of our revenues in 2011 were obtained from facility fees|
+226|reject|multiple_categories|integrated media and entertainment company|
+227|reject|multiple_categories|e-Commerce segment represented 83%, 81%, and 75% of net revenue|
+228|proceed|food_at_home|Our food items have accounted for 99% of our revenues|
+229|reject|business_customers|recurring revenues have comprised more than 90% of our total revenues|
+230|reject|third_party_payers|United Surgical Partners International|
+231|reject|government_funded|approximately 79% of our revenues \(calculated on a cash basis\) were derived from Title IV programs|
+232|reject|business_customers|Asset Purchase Agreement|
+233|proceed|hobbies|Build-A-Bear Workshop|international and franchise share to check
+234|reject|business_customers|leading e-commerce platform provider enabling customers worldwide|
+235|reject|multiple_categories|We sell products primarily in the United States, with a small amount of products|
+236|proceed|vehicle_rental|operates the world.s leading car sharing network|international and business members to check
+237|reject|multiple_categories|outdoor sporting goods retailer focused on meeting the everyday needs|
+238|reject|product_not_in_dictionary|retail propane volume is sold during the peak heating seas|
+239|reject|business_customers|nation.s innovator in healthcare workforce solutions|
+240|reject|multiple_categories|leading sporting goods retailer in the western United States|
+241|reject|government_funded|We are a technology-based education company|
+242|reject|non_US|Over 90 percent of our travel is internationally based|
+243|reject|product_not_in_dictionary|Approximately 90% of our revenue is derived from gaming win|
+244|proceed|apparel|J\. ?C\. Penney Company, Inc\. is a holding company|
+245|proceed|apparel|Aéropostale, Inc\. is a prima|
+246|proceed|fees_admissions|approximately 26.4% of our total revenues from concessions sales|
+247|proceed|apparel|national, mall-based, specialty retailer of distinctive footwear and accessories|
+248|reject|business_customers|digital cinema services, software and con|
+249|reject|product_not_in_dictionary|developer, owner and operator of gaming|
+250|reject|product_not_in_dictionary|leading developer, owner and operator of destination cas|
+251|reject|multiple_categories|Five Below, Inc\. was incorporated in Pennsylvania|
+252|reject|product_not_in_dictionary|destination casino resort on the .Strip. in Las Vegas|
+253|reject|government_funded|58% of our students serve in the United States military on active duty|
+254|reject|multiple_categories|largest specialty retailers of golf equipment, apparel, footwear and related accessories|
+255|proceed|apparel|leading specialty retailer of women's fashion apparel and accessories|
+256|reject|multiple_categories|consolidated business operations of Conn.s, Inc\.|
+257|reject|government_funded|leading provider of postsecondary education for students seeking careers|
+258|reject|multiple_categories|world.s largest direct marketer, of hunting, fishing, camping|
+259|reject|multiple_categories|43%, 53%, and 3% of our revenue came from the sale of precious metals|
+260|reject|third_party_payers|care management solutions to the sleep disorder market|
+261|proceed|fees_admissions|Town Sports International|membership dues share to check
+262|reject|product_not_in_dictionary|Our cemetery operations accounted for approximately 86.7%|
+263|reject|government_funded|destination campuses, attracting students throughout the United States|
+264|reject|multiple_categories|Great Wolf Resorts|
+265|reject|wholesale|designs, manufactures and distributes protective coverings, audio accessories|
+266|reject|business_customers|creates family entertainment, including animated feature films|
+267|reject|product_not_in_dictionary|Stratosphere is located at 2000 Las Vegas Boulevard South|
+268|reject|product_not_in_dictionary|Kansas Star development represents a significant new material commitment|
+269|reject|product_not_in_dictionary|Las Vegas Sands|
+270|reject|third_party_payers|Our revenues from Medicare were approximately \$1,061.3 million, or 35.0% of total revenues|
+271|reject|government_funded|provider of postsecondary education services|
+272|reject|multiple_categories|Sears Holdings Corporation \(.Holdings.\) is the parent company of Kmart|
+273|reject|wholesale|developer, marketer, direct-seller, and wholesaler of advanced indoor garden systems|
+274|reject|third_party_payers|ancillary services company that offers cost effective access|
+275|reject|business_customers|leading supplier and manufacturer of structural and related build|
+276|proceed|apparel|leading specialty retailer of action sports related apparel, footwear, equipment and accessories|
+277|proceed|apparel|value-priced retailer of urban fashion apparel and accessories for the entire family|
+278|reject|business_customers|Recorded Music \(81%, 82% and 82% of consolidated revenues|
+279|proceed|apparel|leading U\.S\. branded footwear and accessories specialty retailer|leased departments to check
+280|reject|third_party_payers|came from Medicare reimbursement|
+281|reject|wholesale|approximately 40% of our net sales were to department stores|
+282|reject|multiple_categories_nonUS|world.s largest multichannel video game retailer|
+283|reject|indeterminate|We generate approximately 79.5% of our revenues from private pay customers|senior living not a dictionary row
+284|reject|product_not_in_dictionary|Artist Nation segment|
+285|proceed|apparel|Revenue from the retail segment comprised 56.7% of total revenue|direct segment catalog/internet
+286|reject|government_funded|home and community-based health and human services|
+287|reject|wholesale|designs, manufactures, contracts for manufacture and distributes party goods|
+288|reject|product_not_in_dictionary|fully integrated lifestyle hospitality company|
+289|reject|business_nonUS|These subsidiaries include GFN U\.S\. Australasia Holdings|
+290|reject|business_customers|Yelp connects people with great local businesses|
+291|reject|product_not_in_dictionary|PAWS Pet Company Inc\. and its subsidiary Pet Airways|
+292|reject|business_customers|integrated energy business focused on petroleum refining|
+293|reject|product_not_in_dictionary|OCM HoldCo|
+294|reject|multiple_categories|owns interests in subsidiaries and other companies which are primarily engaged|
+295|reject|third_party_payers|leading operator of long-term acute care|
+296|proceed|apparel|one of the nation.s leading luxury retailers|
+297|reject|wholesale|approximately 41% of our net sales were to mass merchants in the United States|
+298|reject|non_US_franchisor|one of the world.s largest hospitality companies|
+299|reject|business_nonUS|car rental industry revenues in the United States are estimated|
+300|proceed|education|Chegg is the leading student-first connected learning platform|print textbook rental share to check
+301|reject|non_US_wholesale|international specialty retailer and distributor of professional beauty supplies|
+302|proceed|apparel|Over 99% of our net sales are derived from our BCF stores|apparel and home; check
+303|reject|third_party_payers|radiation oncology treatment centers for cancer patients|
+304|proceed|apparel|multi-channel specialty retailer offering on-trend, quality apparel and accessories|
+305|reject|third_party_payers|integrated multi-specialty health care provider|
+306|reject|non_US_over_30pct|theatres in the United States, or U\.S\., Brazil, Mexico, Argentina|
+307|reject|non_US_wholesale|international specialty retailer and distributor of professional beauty supplies|
+308|reject|product_not_in_dictionary|largest specialty retailer of hardwood flooring in the United States|
+309|reject|multiple_categories|video products represented 43% of net sales|
+310|reject|government_funded|provider of postsecondary education primarily focused on the needs of working adults|
+311|proceed|apparel|Apparel 51% of Net Sales|
+312|reject|multiple_categories|leading online retailer, based on annual sales volume, of health and wellness products|
+313|reject|business_customers|leading multi-brand technology solutions provider to business, government|
+314|reject|not_consumer|Computer Vision System Laboratories|
+315|proceed|personal_care|largest beauty retailer that provides one-stop shopping for prestige, mass and salon products|
+316|reject|business_customers|agricultural and construction equipment stores in the United States and Europe|
+317|reject|third_party_payers|Medicare and Medicaid comprises less than 5.0% of our revenue|
+318|reject|business_customers|software products for mobile video ent|
+319|reject|third_party_payers|leading provider of hospitalist services in the United States|
+320|reject|third_party_payers|solutions to physicians, health systems and payors to optimize surgical care|
+321|proceed|fees_admissions|AMC Entertainment Holdings, Inc\. \("Holdings"\)|
+322|reject|multiple_categories|original and leading specialty retailer of storage and organization products|Elfa Sweden; B2B
+323|reject|business_customers|This summary highlights information contained elsewhere in this Annual Report|
+324|reject|product_not_in_dictionary|Salamander Innisbrook, LLC|
+325|proceed|household_furnishings|Mattress Firm|
+326|reject|non_US|Jiangsu and Zhejiang provinces, which represent 60% and 25%|
+327|proceed|other_entertainment|proprietary products sales have grown from 7.4% of our net sales|
+328|reject|government_funded|regionally accredited provider of postsecondary education services|
+329|reject|multiple_categories|HSN, Inc|
+330|reject|product_not_in_dictionary|Approximately 95% of Monitronics subscribers are residential homeowners|
+331|reject|business_customers|designed to help employers and families better address the challenges of work and life|
+332|reject|business_customers|largest global industrial distributor of pipe, valves and fittings|
+333|reject|non_US_franchisor|Hyatt was founded by Jay Pritzker|
+334|proceed|apparel|rue21|
+335|reject|product_not_in_dictionary|Tropicana Entertainment Inc|
+336|reject|third_party_payers|first and largest telehealth platfor|
+337|proceed|apparel|Zulily|single filing; category share to check
+338|reject|product_not_in_dictionary|openings of additional major hotel casinos and high rise condos|
+339|proceed|apparel|Express, Inc\. together with its predecessors|
+340|reject|product_not_in_dictionary|owns and operates The Cosmopolitan of Las Vegas|
+341|reject|product_not_in_dictionary|Greektown|
+342|reject|not_consumer|Ante5, Inc\. \(the .Company.\) became an independent company in April 2010|
+343|proceed|apparel|everyday value price department store retailer featuring a large selection of the latest brands|
+344|reject|business_customers|award-winning digital production company|
+345|reject|third_party_payers|leading provider of independent medical examinations|
+346|proceed|apparel|Justice has 37 international franchise stores|
+347|reject|product_not_in_dictionary|Lodging revenues from our hotel operations accounted for approximately 7%, 6%|
+348|reject|business_customers|Staffing 360 Solutions, Inc\.|
+349|reject|product_not_in_dictionary|management fee not exceeding 30% of net revenues|
+350|reject|product_not_in_dictionary|wholesale propane and terminaling bu|
+351|reject|business_customers|Solid waste collection revenue accounts for 27\.0% of our 2011 consolidated revenue|
+352|reject|multiple_categories|Floor & Decor Holdings, Inc\.|
+353|reject|third_party_payers|USMD Holdings, Inc\.|
+354|proceed|fees_admissions|approximately 29% and 25% of our total revenues from concessions sales|
+355|reject|not_consumer|IPAC|
+356|reject|multiple_categories|golf and country clubs, which accounted for 76% of consolidated operating revenues|
+357|reject|product_not_in_dictionary|over 99% of our casino accounts receivable was owed by customers|
+358|reject|product_not_in_dictionary|over 99% of our casino accounts receivable was owed by customers|
+359|reject|multiple_categories|own or lease and operate day ski and overnight drive ski resorts|
+360|proceed|apparel|destination specialty retailer of West Coast inspired apparel, footwear and accessories|
+361|proceed|household_furnishings|luxury brands in the home furnishings marketplace|
+362|reject|franchisor|We and our franchisees operated 4,262 of those offices|
+363|reject|product_not_in_dictionary|BREF HR, LLC is a Delaware limited liability company|
+364|reject|non_US|pachinko parlors|
+365|reject|multiple_categories|largest revenue-generating category in 2012 was home appliances, representing approximately 65%|dealers and franchisees
+366|reject|product_not_in_dictionary|specialty retailer of manufactured and natural stone tiles|
+367|reject|non_US|largest global producer of live events and digital entertainment content|
+368|reject|not_consumer|have not commenced business operations|
+369|reject|bound_fails_admissions|approximately 63% of our total revenue, and food, merchandise and other revenue accounted for approximately 37%|
+370|reject|product_not_in_dictionary|provide loans to qualified VOI purchasers|
+371|reject|multiple_categories|approximately 90% of our revenue from our direct sales and approximately 10%|
+372|reject|third_party_payers|provides cardiac monitoring services|
+373|reject|business_customers|large, diversified lumber and building materials|
+374|reject|multiple_categories_nonUS|premier floral and gifting company|
+375|reject|multiple_categories|represents an investment of 7.9% of our total revenues|
+376|reject|wholesale|four largest wholesale partners were 53% of our total revenue|
+377|proceed|apparel|nationally recognized retailer of high-quality, branded apparel at everyday low prices|
+378|reject|product_not_in_dictionary|largest owner/operator of company-branded hotels in North America|
+379|reject|non_US_franchisor|one of the largest and fastest growing hospitality companies in the world|
+380|reject|multiple_categories|North American mountain resort and adventure company|
+381|reject|product_not_in_dictionary|gaming and hospitality company established in 1973|
+382|reject|wholesale|we generated 71.5% of our total rev|
+383|proceed|hobbies|Michaels|
+384|reject|franchisor|number of hotels in the United States, significantly outpacing|
+385|reject|wholesale|we were a wholesaler and marketer of affordable diamonds|
+386|reject|third_party_payers|responsible for 28% of all acute care visits|
+387|reject|product_not_in_dictionary|Stockbridge/SBE Investment Company|
+388|proceed|apparel|largest and fastest-growing lifestyle retail chain devoted to western and work-related footwear|
+389|reject|wholesale|designs, manufactures, contracts for manufacture and distributes party goods|
+390|reject|product_not_in_dictionary|approximately 73% of our revenue was derived from properties located in Las Vegas|
+391|proceed|household_furnishings|one of the world's largest online destinations for the home|
+392|reject|product_not_in_dictionary|leading lodging real estate company|
+393|reject|multiple_categories|Our stores are operated under 472 contracts|
+394|reject|product_not_in_dictionary|Asset Purchase Transactions contemplated thereunder|
+395|reject|multiple_categories|Madison Square Garden Company is a Delaware corporation|
+396|reject|franchisor|largest and fastest-growing franchisors and operators of fitness centers|
+397|reject|third_party_payers|differentiated outpatient delivery model focused on providing high quality, cost effective|
+398|reject|multiple_categories|extreme value retailer of brand name merchandise at drastically reduced prices|
+399|proceed|household_furnishings|leading home d.cor superstore based on the number of our locations|
+400|proceed|apparel|women.s business has grown significantly to represent approximately 20% of our net sales|
+401|reject|product_not_in_dictionary|North Fork Site was taken into trust|
+402|reject|product_not_in_dictionary|owner, operator and developer of casinos and related hospitality|
+403|reject|business_nonUS|VEHICLE RENTALS BY CUSTOMER|
+404|reject|non_US_business|Expedia has a goal of generating at least 65% of its revenue|
+405|reject|third_party_payers|physician services segment, medical transportation segment, and ambulatory services segment|
+406|proceed|food_at_home|Blue Apron creates incredible experiences|

@@ -1,0 +1,31 @@
+group,cik,name,period,adsh,first_pass_a,first_pass_b,first_pass_c,finding,decision_effect
+A,1023128,LITHIA MOTORS,2012-12-31,0001437749-13-001877,1.0,0.808,1.0,verified (new+used retail 2681087/3316487 = 0.808),none
+A,949373,EINSTEIN NOAH,2012-12-31,0001193125-13-085036,1.0,1.0,0.904,verified (372191/411711),none
+A,1040130,PETMED EXPRESS,2012-03-31,0001188112-12-001799,1.0,1.0,1.0,verified (US customers; pet meds mapped to Pets row - mapping judgement flagged),none
+A,30697,WENDYS,2012-12-31,0000030697-13-000003,0.891,1.0,0.877,verified (2231270/2505242; 2198323/2505242),none
+A,807882,JACK IN THE BOX,2013-09-30,0000807882-13-000012,1.0,1.0,0.768,verified (76.8% company restaurant sales),none
+A,103884,J ALEXANDERS,2011-12-31,0001157523-12-001667,1.0,0.83,1.0,verified (alcohol 17.0%),none
+A,12040,FLANIGANS,2017-09-30,0001174947-17-001818,1.0,1.0,0.976,ERROR b: filing splits restaurant food 64.2% / restaurant bar 19.6% / package goods 16.2%; b=1.0 counts package liquor store and bar sales as Food away from home. Same issue in all six Flanigan's filings (FY2012 and FY2015 exclude package only),decision uncertain: food-only b~0.64 gives bound ~0.62 (reject); if bar sales count as food b~0.84 gives bound ~0.82 (accept)
+A,1272830,VONAGE,2011-12-31,0001272830-12-000022,0.949,1.0,0.94,verified (825928/870323; 94% residential lines proxy flagged),none
+A,1062449,BUFFALO WILD WINGS,2016-12-31,0001062449-17-000013,1.0,0.8,0.952,ERROR a: 14 company-owned restaurants in Canada (Ontario 12 Alberta 2) of ~631 so a~0.98 not 1.0; b and c verified (alcohol 20%; 1891616/1986793),none (bound ~0.73)
+A,1023128,LITHIA MOTORS,2015-12-31,0001437749-16-026190,1.0,0.822,1.0,minor: recomputed b=(4552301+1927016)/7864252=0.824 vs 0.822,none
+A,1171014,COSI,2013-12-31,0001140361-14-016800,1.0,1.0,0.965,verified (96.5%),none
+A,1316898,JAMBA,2012-12-31,0001144204-13-013385,1.0,1.0,0.94,verified (215125/228789),none
+A,887596,CHEESECAKE FACTORY,2016-12-31,0001104659-17-013246,1.0,0.87,1.0,ERROR c: external bakery sales $53.6M of $2275.7M (2.4%) are not direct so c~0.976 not 1.0; b verified (alcohol ~13%),none (bound ~0.85)
+A,935226,BENIHANA,2012-03-31,0001188112-12-001968,1.0,1.0,0.995,ERROR b: filing states beverage sales (alcoholic and non-alcoholic mixed) about 14% of sales so b<=0.86 and flag alcohol_undisclosed is wrong; c verified,none (bound ~0.85)
+A,703351,BRINKER,2013-06-30,0000703351-13-000009,1.0,0.83,0.972,verified (Chili's alcohol 13.9%; b conservative; 11 Alberta stores acquired - immaterial),none
+B,1056285,KIRKLANDS,2017-01-31,0001193125-17-106527,1.0,1.0,1.0,ERROR b: filing has a category table (Holiday 14%; Fragrance and Accessories 9%; Impulse 3%; Personal Accessories 2%; others home decor); descriptive b=1.0 ignores it,none (b>=0.72 even excluding all four)
+B,1096376,NUTRI SYSTEM,2011-12-31,0001193125-12-112091,1.0,1.0,1.0,ERROR c: direct 95% / QVC 4% / other 1% of revenue so c<=0.95; food 99% verified,none (bound ~0.94)
+B,883943,CHRISTOPHER & BANKS,2013-01-31,0000883943-13-000007,1.0,1.0,1.0,verified (all stores US; no mix table; descriptive),none
+B,895447,SHOE CARNIVAL,2014-01-31,0001174947-14-000163,1.0,1.0,1.0,verified (376 stores 32 states and PR; footwear table; accessories/misc 4%),none
+B,1091171,BLUE NILE,2011-12-31,0001193125-12-081934,0.839,1.0,1.0,verified (international 16.1%),none
+B,1524025,TILLYS,2018-01-31,0001628280-18-003874,1.0,1.0,1.0,not independently quantified (no category table found; descriptive),none
+B,1610250,BOOT BARN,2015-03-31,0001047469-15-005099,1.0,1.0,1.0,not independently quantified (no category table found; descriptive),none
+B,1318484,CITI TRENDS,2014-01-31,0001104659-14-027998,1.0,1.0,1.0,ERROR b: home decor 3% of net sales so b~0.97,none
+B,1091171,BLUE NILE,2012-12-31,0001091171-13-000018,0.844,1.0,1.0,verified (international 15.6%),none
+B,1403568,ULTA BEAUTY,2015-01-31,0001193125-15-115602,1.0,1.0,1.0,verified as described (774 US stores; no category table found),none
+B,1649744,DULUTH,2018-01-31,0001649744-18-000009,1.0,1.0,1.0,ERROR b: hard goods/other 27568 of 471447 (5.8%) in direct segment table so b~0.94,none
+B,885245,BUCKLE,2016-01-31,0000885245-16-000049,1.0,1.0,1.0,verified (468 US stores; apparel footwear accessories),none
+B,885639,KOHLS,2011-01-31,0001193125-11-071252,1.0,0.81,1.0,verified (Home 18%; apparel/footwear/acc 81-82%),none
+B,1524025,TILLYS,2014-01-31,0001193125-14-126179,1.0,1.0,1.0,not independently quantified (descriptive),none
+B,1211351,NEW YORK & COMPANY,2013-01-31,0001047469-13-004436,1.0,1.0,1.0,verified (519 US stores; apparel and accessories),none

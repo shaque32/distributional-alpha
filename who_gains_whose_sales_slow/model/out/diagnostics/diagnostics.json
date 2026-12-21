@@ -1,0 +1,74 @@
+{
+  "all_rows": {
+    "main_reproduction": {
+      "primary_gain": -0.0328302696855572,
+      "MAE_base": 7.809896205725433,
+      "MAE_plus": 7.842726475410991,
+      "n_rows": 888,
+      "n_issuers": 93
+    },
+    "a_profit_leg": {
+      "primary_gain": -0.01826511279907167,
+      "MAE_base": 7.809896205725433,
+      "MAE_plus": 7.828161318524504,
+      "n_rows": 888,
+      "n_issuers": 93
+    },
+    "a_labor_leg": {
+      "primary_gain": -0.04354639152991837,
+      "MAE_base": 7.809896205725433,
+      "MAE_plus": 7.853442597255353,
+      "n_rows": 888,
+      "n_issuers": 93
+    },
+    "b_no_H_controls": {
+      "primary_gain": -0.06366497119865121,
+      "MAE_base": 7.6406464236853875,
+      "MAE_plus": 7.70431139488404,
+      "n_rows": 888,
+      "n_issuers": 93
+    },
+    "c_engel_necessity": {
+      "primary_gain": 0.014566810189035426,
+      "MAE_base": 7.798008209456904,
+      "MAE_plus": 7.783441399267868,
+      "n_rows": 888,
+      "n_issuers": 93
+    }
+  },
+  "coef_signs": {
+    "a_labor_leg": {
+      "positive": 4,
+      "negative": 13,
+      "median_coef_orig": -27.39128066764969
+    },
+    "a_profit_leg": {
+      "positive": 16,
+      "negative": 1,
+      "median_coef_orig": 6.16709971010135
+    },
+    "b_no_H_controls": {
+      "positive": 11,
+      "negative": 6,
+      "median_coef_orig": 2.974741533131387
+    },
+    "c_engel_necessity": {
+      "positive": 17,
+      "negative": 0,
+      "median_coef_orig": 7.553459280314417
+    },
+    "main_reproduction": {
+      "positive": 16,
+      "negative": 1,
+      "median_coef_orig": 5.381526378304645
+    }
+  },
+  "d_without_gasoline": {
+    "primary_gain": -0.013809658327510589,
+    "MAE_base": 7.757162955721068,
+    "MAE_plus": 7.770972614048579,
+    "n_rows": 873,
+    "n_issuers": 91,
+    "DxH_positive_refits": 17
+  }
+}

@@ -1,0 +1,30 @@
+[
+ [
+  "https://www.sec.gov/privacy.htm",
+  200,
+  "21282905ef57826818b2045ef544a06c4ed460cff802efa1edaa6c03a99e76ca",
+  "2026-12-21T06:35:05Z",
+  35721
+ ],
+ [
+  "https://www.sec.gov/os/accessing-edgar-data",
+  200,
+  "acd369968d6cb8ea880e43cb1db552c9e415893f0cee99a18f4c2887252b0122",
+  "2026-12-21T06:35:07Z",
+  80100
+ ],
+ [
+  "https://www.sec.gov/data-research/sec-markets-data/financial-statement-data-sets",
+  200,
+  "b48893e727d3524da9a6fca33905f41944c0d01bb221f1ec37bb8f5026973083",
+  "2026-12-21T06:35:08Z",
+  121254
+ ],
+ [
+  "https://www.sec.gov/about/developer-resources",
+  200,
+  "c7ff5829a3130b784181888f6d753ce30462e79a803d69dd441dc265fa5ea8c7",
+  "2026-12-21T06:35:10Z",
+  68184
+ ]
+]

@@ -1,0 +1,45 @@
+{
+ "inputs": {
+  "/home/user/wgs/acct/origins.csv": "f9a33660ad6cb673babcd9c1aeb54bbda7dfd42ff4684a1b49985bd1091c91b7",
+  "/home/user/wgs/macro/vintage_D.csv": "abeedad42000254768c159b7a5eb3e8176beddde1cbeb655bee09e7bf8318e0e",
+  "/home/user/wgs/customer/GROUP_A/ce_weights.csv": "14bd28be21a8442712961f5169d413da6ce316e316dc9f6c03f54f80658b1a65",
+  "/home/user/wgs/customer/GROUP_A/assignments.csv": "83079de77f094caa5a2d272404945a97ea5e0080dd8be0d3cfda0891ceb4e449",
+  "/home/user/wgs/customer/GROUP_B/assignments.csv": "8088cbaaa2bf5b26838032c475d2b90b5414a08116763f198a6f8981bdb07179",
+  "/home/user/wgs/customer/candidate_10k_filings.csv": "dad0b50b348cebc2ab08a179b450fa72d8197cb6fbd7dc5a63d1b6442b915cc9"
+ },
+ "vintage_public_overrides": {
+  "2017-02-02": "2017-02-08",
+  "2012-12-05": "2012-12-17"
+ },
+ "g0_g1_units_in_origins_csv": "percentage_points",
+ "frame_rows": 879,
+ "frame_issuers": 78,
+ "frame_categories": [
+  "Apparel and services",
+  "Audio and visual equipment and services",
+  "Food at home",
+  "Food away from home",
+  "Gasoline and motor oil",
+  "Household furnishings and equipment",
+  "Personal care products and services",
+  "Pets, toys, hobbies, and playground equipment",
+  "Telephone services",
+  "Vehicle purchases (net outlay)"
+ ],
+ "rows_by_category": {
+  "Food away from home": 433,
+  "Apparel and services": 207,
+  "Vehicle purchases (net outlay)": 84,
+  "Audio and visual equipment and services": 45,
+  "Household furnishings and equipment": 24,
+  "Pets, toys, hobbies, and playground equipment": 21,
+  "Gasoline and motor oil": 21,
+  "Food at home": 19,
+  "Personal care products and services": 17,
+  "Telephone services": 8
+ },
+ "flag_newer_unlisted_10k_rows": 0,
+ "flag_b_descriptive_single_category_rows": 197,
+ "flag_alcohol_undisclosed_rows": 258,
+ "frame_sha256": "31e23f736fec4b4393f10c7bc81a9280070a42b940e6967cb691fd070534b367"
+}

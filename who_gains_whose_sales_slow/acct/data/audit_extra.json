@@ -1,0 +1,236 @@
+{
+ "fsds_orig_in_index": 204452,
+ "filed_differs": 227,
+ "filed_differs_by_days": {
+  "1": 190,
+  "2": 32,
+  "6": 1,
+  "7": 2,
+  "27": 1,
+  "223": 1
+ },
+ "differs_accepted_after_1730": 187,
+ "differs_fsds_equals_accepted_next_bday": 187,
+ "differs_index_equals_accepted_date": 155,
+ "accepted_after_1730_total": 17654,
+ "accepted_after_1730_and_filed_equals_index": 17467,
+ "accepted_after_1730_and_index_equals_accepted_date": 1639,
+ "filed_differs_gt3days": [
+  {
+   "adsh": "0001193125-12-156471",
+   "fsds": "2012-04-10",
+   "index": "2012-03-14",
+   "accepted": "2012-04-10 10:49:00.0"
+  },
+  {
+   "adsh": "0001193125-12-362191",
+   "fsds": "2012-08-20",
+   "index": "2012-08-14",
+   "accepted": "2012-08-20 17:27:00.0"
+  },
+  {
+   "adsh": "0001075531-15-000074",
+   "fsds": "2015-12-16",
+   "index": "2015-05-07",
+   "accepted": "2015-12-16 16:11:00.0"
+  },
+  {
+   "adsh": "0001493152-17-005716",
+   "fsds": "2017-05-22",
+   "index": "2017-05-15",
+   "accepted": "2017-05-22 09:59:00.0"
+  },
+  {
+   "adsh": "0001493152-17-005714",
+   "fsds": "2017-05-22",
+   "index": "2017-05-15",
+   "accepted": "2017-05-22 09:52:00.0"
+  }
+ ],
+ "fsds_filed_earlier_than_index": 0,
+ "adsh_in_two_archives": 0,
+ "originals_unique": 204454,
+ "num_rows_kept": 55316,
+ "num_rows_custom_version": 3,
+ "custom_rows": [
+  {
+   "adsh": "0001104659-18-029952",
+   "tag": "RevenueFromContractWithCustomerIncludingAssessedTax",
+   "qtrs": "1",
+   "value": "1016237000.0000"
+  },
+  {
+   "adsh": "0000105418-18-000019",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "qtrs": "1",
+   "value": "876106000.0000"
+  },
+  {
+   "adsh": "0001104659-18-032538",
+   "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "qtrs": "1",
+   "value": "43159000.0000"
+  }
+ ],
+ "pos_crosscheck_10Q_with_prior_10K": 12964,
+ "pos_crosscheck_alt_defined": 12860,
+ "pos_crosscheck_disagree": 72,
+ "pos_crosscheck_disagree_rows": [
+  {
+   "adsh": "0001104659-10-035823",
+   "period_dt": "2010-05-22",
+   "a_per": "2010-01-30",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0000950123-10-069089",
+   "period_dt": "2010-06-19",
+   "a_per": "2010-02-27",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001104659-11-010065",
+   "period_dt": "2011-01-16",
+   "a_per": "2010-09-26",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0000950123-11-052131",
+   "period_dt": "2011-04-17",
+   "a_per": "2010-10-03",
+   "pos": "3.0",
+   "alt_pos": "2.0",
+   "fp": "Q3",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0000950123-11-017895",
+   "period_dt": "2011-01-23",
+   "a_per": "2010-10-03",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001158449-11-000017",
+   "period_dt": "2011-04-23",
+   "a_per": "2011-01-01",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001158449-11-000033",
+   "period_dt": "2011-07-16",
+   "a_per": "2011-01-01",
+   "pos": "3.0",
+   "alt_pos": "2.0",
+   "fp": "Q3",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001104659-11-036143",
+   "period_dt": "2011-05-21",
+   "a_per": "2011-01-29",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0000950123-11-069058",
+   "period_dt": "2011-06-18",
+   "a_per": "2011-02-26",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001193125-12-075449",
+   "period_dt": "2012-01-22",
+   "a_per": "2011-10-02",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001193125-12-258683",
+   "period_dt": "2012-04-30",
+   "a_per": "2011-12-31",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  },
+  {
+   "adsh": "0001193125-12-309279",
+   "period_dt": "2012-06-16",
+   "a_per": "2012-02-25",
+   "pos": "2.0",
+   "alt_pos": "1.0",
+   "fp": "Q2",
+   "pos_source": "fp_fallback"
+  }
+ ],
+ "pos_source_counts": {
+  "anchor_10K": 12774,
+  "form_10K": 4513,
+  "own_fye": 1478,
+  "fp_fallback": 223
+ },
+ "pos_conflict_rows": 32,
+ "fp_vs_pos_disagree_rows": 25,
+ "rows_pos_nan": 0,
+ "period_true_source": {
+  "fsds_month_end_assumed": 9848,
+  "edgar_index_page": 8966,
+  "xbrl_dei": 121,
+  "fsds_kept_index_page_conflict": 53
+ },
+ "period_true_minus_fsds_days_value_counts": {
+  "-15": 8,
+  "-14": 15,
+  "-13": 19,
+  "-12": 20,
+  "-11": 19,
+  "-10": 26,
+  "-9": 24,
+  "-8": 25,
+  "-7": 53,
+  "-6": 163,
+  "-5": 202,
+  "-4": 324,
+  "-3": 584,
+  "-2": 695,
+  "-1": 656,
+  "0": 4198,
+  "1": 520,
+  "2": 487,
+  "3": 438,
+  "4": 198,
+  "5": 91,
+  "6": 24,
+  "7": 16,
+  "8": 22,
+  "9": 18,
+  "10": 25,
+  "11": 17,
+  "12": 20,
+  "13": 19,
+  "14": 21,
+  "15": 19
+ }
+}
