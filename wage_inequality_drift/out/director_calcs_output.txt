@@ -1,0 +1,74 @@
+== 1. Source cells and four gap calculations (all-occupations row, hourly, national 4-digit industry files)
+722500 Restaurants and Other Eating Places    May 2018: P10=8.37 P50=10.86 D=ln(10.86/8.37)=0.2604 emp=10,693,330 file=nat4d_M2018_dl.xlsx available=2019-03-29 10:00:00
+722500 Restaurants and Other Eating Places    May 2019: P10=8.47 P50=11.42 D=ln(11.42/8.47)=0.2988 emp=10,816,680 file=nat4d_M2019_dl.xlsx available=2020-03-31 10:00:00
+623100 Nursing Care Facilities (Skilled Nursi May 2018: P10=10.01 P50=15.20 D=ln(15.20/10.01)=0.4177 emp=1,610,650 file=nat4d_M2018_dl.xlsx available=2019-03-29 10:00:00
+623100 Nursing Care Facilities (Skilled Nursi May 2019: P10=10.28 P50=15.75 D=ln(15.75/10.28)=0.4266 emp=1,603,800 file=nat4d_M2019_dl.xlsx available=2020-03-31 10:00:00
+Cross-check vs prompt page (722500 May 2019): emp 10,816,680 median 11.42 -> 10816680 11.42
+
+== 2. Eligibility example: as-of 2020-02-14 (before 2020-03-31 10:00 ET release)
+eligible vintage on 2020-02-14 = May 2018 (released 2019-03-29 10:00:00); May 2019 not eligible until 2020-03-31 10:00 ET
+
+== 3. Four consecutive comparable releases, restaurants 722500
+strict 2012-15: D2015=0.1410 minus mean(D2012,D2013,D2014)=0.1404 -> G=0.0006; first usable 2016-03-30 10:00 ET
+strict 2017-20: D2020=0.3375 minus mean(D2017,D2018,D2019)=0.2580 -> G=0.0795; first usable 2021-03-31 10:00 ET
+crosses NAICS-2017 break: D2019=0.2988 minus mean(D2016,D2017,D2018)=0.2170 -> G=0.0819; first usable 2020-03-31 10:00 ET
+
+== 4. Coverage of G by vintage
+G_STRICT {2015: 290, 2016: 290, 2020: 250} | industry-vintage cells: 830 | distinct release dates: 3
+G_LENIENT {2015: 290, 2016: 290, 2017: 230, 2018: 230, 2019: 230, 2020: 250, 2021: 250, 2022: 228} | industry-vintage cells: 1998 | distinct release dates: 8
+industries per vintage (all rows): {2012: 290, 2013: 290, 2014: 290, 2015: 290, 2016: 290, 2017: 250, 2018: 250, 2019: 250, 2020: 250, 2021: 250, 2022: 247}
+
+== 5. Within-industry variation of D (balanced panels inside each strict regime)
+2012-2016: n=290 share of var(D) within industry net of year = 0.0109; sd within = 0.0175; sd of industry means = 0.1667
+2017-2020: n=250 share of var(D) within industry net of year = 0.0189; sd within = 0.0215; sd of industry means = 0.1547
+G_STRICT sd by vintage {2015: 0.0235, 2016: 0.0251, 2020: 0.0392}
+G_LENIENT sd by vintage {2015: 0.0235, 2016: 0.0251, 2017: 0.03, 2018: 0.031, 2019: 0.0321, 2020: 0.0392, 2021: 0.0655, 2022: 0.0504}
+
+== 6. Usable trading spans (G eligible from release to next release, capped at 2024-01-01)
+strict: 3.00 years; development (70%) 2.10; holdout (30%) 0.90; windows ['2016-03-30..2017-03-31', '2017-03-31..2018-03-30', '2021-03-31..2022-03-31']
+lenient: 7.76 years; development (70%) 5.43; holdout (30%) 2.33; windows ['2016-03-30..2017-03-31', '2017-03-31..2018-03-30', '2018-03-30..2019-03-29', '2019-03-29..2020-03-31', '2020-03-31..2021-03-31', '2021-03-31..2022-03-31', '2022-03-31..2023-04-25', '2023-04-25..2024-01-01']
+
+== 7. Panel overlap: each vintage pools 6 semiannual panels over 3 years; adjacent vintages share 4 of 6.
+new sample share per vintage = 2/6 = 0.3333
+
+== 8. BLS weekly earnings arithmetic check (Table 5, full-time W&S 16+, Q2)
+p10: 426 -> 454  growth 6.5728%
+p50: 876 -> 908  growth 3.6530%
+p90: 2112 -> 2270  growth 7.4811%
+50/10: 2.0563 -> 2.0000; 90/10: 4.9577 -> 5.0000
+
+== 9. Traced events (EDGAR acceptance times are Eastern)
+                                      issuer   naics          accepted_et         S  vintage vintage_available_et    P10    P50         W         D         G signal_frozen_close  entry_open  exit_close     status
+0            Target Corp (CIK 27419) Q2 2021  452000  2021-08-18 06:49:00  0.007269     2020  2021-03-31 10:00:00   9.63  12.99  2.564180  0.299297  0.033011          2021-08-18  2021-08-19  2021-09-16  qualifies
+1         Ensign Group (CIK 1125376) Q2 2021  623100  2021-07-28 16:11:20  0.016111     2020  2021-03-31 10:00:00  10.64  16.46  2.800933  0.436313  0.016296          2021-07-29  2021-07-30  2021-08-26  qualifies
+2            Target Corp (CIK 27419) Q1 2019  452000  2019-05-22 06:49:21  0.005602     2018  2019-03-29 10:00:00   8.90  11.64  2.454447  0.268396       NaN          2019-05-22  2019-05-23  2019-06-20   excluded
+3  Darden Restaurants (CIK 940944) Q1 FY2017  722500  2016-09-20 07:00:00  0.016064     2015  2016-03-30 10:00:00   8.12   9.35  2.235376  0.141046  0.000633          2016-09-20  2016-09-21  2016-10-18   excluded
+Target Corp (CIK 27419) Q2 2021 -> qualifies | 
+Ensign Group (CIK 1125376) Q2 2021 -> qualifies | 
+Target Corp (CIK 27419) Q1 2019 -> excluded | G undefined under G_STRICT (fewer than 4 comparable vintages)
+Darden Restaurants (CIK 940944) Q1 FY2017 -> excluded | release timestamp unresolved (8-K not located; 07:00 is a placeholder, not evidence); prior-year figure taken from 10-Q 'as reclassified', not the original disclosure
+
+== 10. Account arithmetic
+12 positions/yr x 20 sessions / 250 = 0.96 open on average; $250 / 1 = $250.00 each
+200 positions/yr x 20 sessions / 250 = 16.00 open on average; $250 / 16 = $15.62 each
+years to 1,000 raw positions at 200/yr: 5.0
+illustration: 12 x $250 x 2% = 60.0
+MDE at t=2, 20-session sd 6%, N=200 independent paired diffs: 0.8485% per position = $0.133 per $15.63 position; x200 positions/yr = $26.52/yr
+MDE at t=2, 20-session sd 6%, N=1000 independent paired diffs: 0.3795% per position = $0.059 per $15.63 position; x200 positions/yr = $11.86/yr
+MDE at t=2, 20-session sd 8%, N=200 independent paired diffs: 1.1314% per position = $0.177 per $15.63 position; x200 positions/yr = $35.36/yr
+MDE at t=2, 20-session sd 8%, N=1000 independent paired diffs: 0.5060% per position = $0.079 per $15.63 position; x200 positions/yr = $15.81/yr
+MDE at t=2, 20-session sd 10%, N=200 independent paired diffs: 1.4142% per position = $0.221 per $15.63 position; x200 positions/yr = $44.19/yr
+MDE at t=2, 20-session sd 10%, N=1000 independent paired diffs: 0.6325% per position = $0.099 per $15.63 position; x200 positions/yr = $19.76/yr
+break-even stressed cost for a forecast edge e: 1.5 x RT cost < e  ->  RT cost < e/1.5; e=0.50% ->  33.3 bp
+independent G clusters available: strict 3 release dates, lenient 8; at 1 release/yr, 1,000 independent wage updates would take 1,000 years at the national release level
+
+== 11. Referee diagnostics: minimum-wage proximity and what G is made of (strict regime)
+2012: industries with P10 <= $8.25: 33 of 290; P10 <= $9.25: 109
+2015: industries with P10 <= $8.25: 5 of 290; P10 <= $9.25: 83
+2016: industries with P10 <= $8.25: 2 of 290; P10 <= $9.25: 66
+2020: industries with P10 <= $8.25: 0 of 250; P10 <= $9.25: 10
+var(G)=0.000888 = var(dl50) 0.001185 + var(dl10) 0.001106 - 2cov 0.001403
+corr(G, dlnP10)=-0.408; corr(G, dlnP50)=0.472; corr(G, W) pooled=-0.089
+2015: corr(G, W)=0.231
+2016: corr(G, W)=-0.051
+2020: corr(G, W)=-0.312
