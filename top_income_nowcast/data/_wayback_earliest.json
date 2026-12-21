@@ -1,0 +1,926 @@
+{
+ "1998-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0698.pdf",
+   "timestamp": "20000816003954",
+   "snapshot_url": "http://web.archive.org/web/20000816003954/http://www.fms.treas.gov:80/mts/mts0698.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0698.pdf",
+   "timestamp": "20000816003954",
+   "snapshot_url": "http://web.archive.org/web/20000816003954/http://www.fms.treas.gov:80/mts/mts0698.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0698.pdf",
+   "timestamp": "20150322105243",
+   "snapshot_url": "http://web.archive.org/web/20150322105243/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0698.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0698.pdf",
+   "timestamp": "20150322105243",
+   "snapshot_url": "http://web.archive.org/web/20150322105243/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0698.pdf",
+   "http": "200"
+  }
+ ],
+ "1998-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0998.pdf",
+   "timestamp": "20000816004015",
+   "snapshot_url": "http://web.archive.org/web/20000816004015/http://www.fms.treas.gov:80/mts/mts0998.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0998.pdf",
+   "timestamp": "20000816004015",
+   "snapshot_url": "http://web.archive.org/web/20000816004015/http://www.fms.treas.gov:80/mts/mts0998.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0998.pdf",
+   "timestamp": "20150322112449",
+   "snapshot_url": "http://web.archive.org/web/20150322112449/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0998.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0998.pdf",
+   "timestamp": "20150322112449",
+   "snapshot_url": "http://web.archive.org/web/20150322112449/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0998.pdf",
+   "http": "200"
+  }
+ ],
+ "1999-06": [
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0699.pdf",
+   "timestamp": "20000816003629",
+   "snapshot_url": "http://web.archive.org/web/20000816003629/http://www.fms.treas.gov:80/mts/mts0699.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0699.pdf",
+   "timestamp": "20150322113045",
+   "snapshot_url": "http://web.archive.org/web/20150322113045/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0699.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0699.pdf",
+   "timestamp": "20150322113045",
+   "snapshot_url": "http://web.archive.org/web/20150322113045/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0699.pdf",
+   "http": "200"
+  }
+ ],
+ "1999-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0999.pdf",
+   "timestamp": "20000816003650",
+   "snapshot_url": "http://web.archive.org/web/20000816003650/http://www.fms.treas.gov:80/mts/mts0999.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0999.pdf",
+   "timestamp": "20000816003650",
+   "snapshot_url": "http://web.archive.org/web/20000816003650/http://www.fms.treas.gov:80/mts/mts0999.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0999.pdf",
+   "timestamp": "20150322105856",
+   "snapshot_url": "http://web.archive.org/web/20150322105856/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0999.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0999.pdf",
+   "timestamp": "20150322105856",
+   "snapshot_url": "http://web.archive.org/web/20150322105856/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0999.pdf",
+   "http": "200"
+  }
+ ],
+ "2000-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0600.pdf",
+   "timestamp": "20000816003245",
+   "snapshot_url": "http://web.archive.org/web/20000816003245/http://www.fms.treas.gov:80/mts/mts0600.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0600.pdf",
+   "timestamp": "20000816003245",
+   "snapshot_url": "http://web.archive.org/web/20000816003245/http://www.fms.treas.gov:80/mts/mts0600.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0600.pdf",
+   "timestamp": "20150322111001",
+   "snapshot_url": "http://web.archive.org/web/20150322111001/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0600.pdf",
+   "http": "200"
+  }
+ ],
+ "2000-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0900.pdf",
+   "timestamp": "20011116113722",
+   "snapshot_url": "http://web.archive.org/web/20011116113722/http://www.fms.treas.gov:80/mts/mts0900.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0900.pdf",
+   "timestamp": "20011116113722",
+   "snapshot_url": "http://web.archive.org/web/20011116113722/http://www.fms.treas.gov:80/mts/mts0900.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0900.pdf",
+   "timestamp": "20150322114131",
+   "snapshot_url": "http://web.archive.org/web/20150322114131/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0900.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0900.pdf",
+   "timestamp": "20150322114131",
+   "snapshot_url": "http://web.archive.org/web/20150322114131/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0900.pdf",
+   "http": "200"
+  }
+ ],
+ "2001-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0601.pdf",
+   "timestamp": "20011116111410",
+   "snapshot_url": "http://web.archive.org/web/20011116111410/http://www.fms.treas.gov:80/mts/mts0601.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0601.pdf",
+   "timestamp": "20011116111410",
+   "snapshot_url": "http://web.archive.org/web/20011116111410/http://www.fms.treas.gov:80/mts/mts0601.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0601.pdf",
+   "timestamp": "20150322114834",
+   "snapshot_url": "http://web.archive.org/web/20150322114834/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0601.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0601.pdf",
+   "timestamp": "20150322114834",
+   "snapshot_url": "http://web.archive.org/web/20150322114834/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0601.pdf",
+   "http": "200"
+  }
+ ],
+ "2001-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0901.pdf",
+   "timestamp": "20011114025757",
+   "snapshot_url": "http://web.archive.org/web/20011114025757/http://www.fms.treas.gov:80/mts/mts0901.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0901.pdf",
+   "timestamp": "20011114025757",
+   "snapshot_url": "http://web.archive.org/web/20011114025757/http://www.fms.treas.gov:80/mts/mts0901.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0901.pdf",
+   "timestamp": "20150322111525",
+   "snapshot_url": "http://web.archive.org/web/20150322111525/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0901.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0901.pdf",
+   "timestamp": "20150322111525",
+   "snapshot_url": "http://web.archive.org/web/20150322111525/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0901.pdf",
+   "http": "200"
+  }
+ ],
+ "2002-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0602.pdf",
+   "timestamp": "20021010125825",
+   "snapshot_url": "http://web.archive.org/web/20021010125825/http://www.fms.treas.gov:80/mts/mts0602.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0602.pdf",
+   "timestamp": "20021010125825",
+   "snapshot_url": "http://web.archive.org/web/20021010125825/http://www.fms.treas.gov:80/mts/mts0602.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0602.pdf",
+   "timestamp": "20150322121007",
+   "snapshot_url": "http://web.archive.org/web/20150322121007/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0602.pdf",
+   "http": "200"
+  }
+ ],
+ "2002-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0902.pdf",
+   "timestamp": "20030403051128",
+   "snapshot_url": "http://web.archive.org/web/20030403051128/http://www.fms.treas.gov:80/mts/mts0902.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0902.pdf",
+   "timestamp": "20030403051128",
+   "snapshot_url": "http://web.archive.org/web/20030403051128/http://www.fms.treas.gov:80/mts/mts0902.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0902.pdf",
+   "timestamp": "20150322124917",
+   "snapshot_url": "http://web.archive.org/web/20150322124917/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0902.pdf",
+   "http": "200"
+  }
+ ],
+ "2003-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0603.pdf",
+   "timestamp": "20030724120435",
+   "snapshot_url": "http://web.archive.org/web/20030724120435/http://www.fms.treas.gov:80/mts/mts0603.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0603.pdf",
+   "timestamp": "20030724120435",
+   "snapshot_url": "http://web.archive.org/web/20030724120435/http://www.fms.treas.gov:80/mts/mts0603.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0603.pdf",
+   "timestamp": "20150322124121",
+   "snapshot_url": "http://web.archive.org/web/20150322124121/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0603.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0603.pdf",
+   "timestamp": "20150322124121",
+   "snapshot_url": "http://web.archive.org/web/20150322124121/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0603.pdf",
+   "http": "200"
+  }
+ ],
+ "2003-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0903.pdf",
+   "timestamp": "20031023032106",
+   "snapshot_url": "http://web.archive.org/web/20031023032106/http://www.fms.treas.gov:80/mts/mts0903.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0903.pdf",
+   "timestamp": "20031023032106",
+   "snapshot_url": "http://web.archive.org/web/20031023032106/http://www.fms.treas.gov:80/mts/mts0903.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0903.pdf",
+   "timestamp": "20150322120244",
+   "snapshot_url": "http://web.archive.org/web/20150322120244/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0903.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0903.pdf",
+   "timestamp": "20150322120244",
+   "snapshot_url": "http://web.archive.org/web/20150322120244/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0903.pdf",
+   "http": "200"
+  }
+ ],
+ "2004-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0604.pdf",
+   "timestamp": "20040719211544",
+   "snapshot_url": "http://web.archive.org/web/20040719211544/http://www.fms.treas.gov:80/mts/mts0604.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0604.pdf",
+   "timestamp": "20040719211544",
+   "snapshot_url": "http://web.archive.org/web/20040719211544/http://www.fms.treas.gov:80/mts/mts0604.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0604.pdf",
+   "timestamp": "20150322131151",
+   "snapshot_url": "http://web.archive.org/web/20150322131151/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0604.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0604.pdf",
+   "timestamp": "20150322131151",
+   "snapshot_url": "http://web.archive.org/web/20150322131151/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0604.pdf",
+   "http": "200"
+  }
+ ],
+ "2004-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0904.pdf",
+   "timestamp": "20041016064401",
+   "snapshot_url": "http://web.archive.org/web/20041016064401/http://fms.treas.gov/mts/mts0904.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0904.pdf",
+   "timestamp": "20041016064401",
+   "snapshot_url": "http://web.archive.org/web/20041016064401/http://fms.treas.gov/mts/mts0904.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0904.pdf",
+   "timestamp": "20150322123423",
+   "snapshot_url": "http://web.archive.org/web/20150322123423/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0904.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0904.pdf",
+   "timestamp": "20150322123423",
+   "snapshot_url": "http://web.archive.org/web/20150322123423/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0904.pdf",
+   "http": "200"
+  }
+ ],
+ "2005-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0605.pdf",
+   "timestamp": "20050714010031",
+   "snapshot_url": "http://web.archive.org/web/20050714010031/http://fms.treas.gov/mts/mts0605.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0605.pdf",
+   "timestamp": "20050714010031",
+   "snapshot_url": "http://web.archive.org/web/20050714010031/http://fms.treas.gov/mts/mts0605.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0605.pdf",
+   "timestamp": "20150322121714",
+   "snapshot_url": "http://web.archive.org/web/20150322121714/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0605.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0605.pdf",
+   "timestamp": "20150322121714",
+   "snapshot_url": "http://web.archive.org/web/20150322121714/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0605.pdf",
+   "http": "200"
+  }
+ ],
+ "2005-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0905.pdf",
+   "timestamp": "20051021042737",
+   "snapshot_url": "http://web.archive.org/web/20051021042737/http://fms.treas.gov/mts/mts0905.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0905.pdf",
+   "timestamp": "20051021042737",
+   "snapshot_url": "http://web.archive.org/web/20051021042737/http://fms.treas.gov/mts/mts0905.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0905.pdf",
+   "timestamp": "20150322170434",
+   "snapshot_url": "http://web.archive.org/web/20150322170434/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0905.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0905.pdf",
+   "timestamp": "20150322170434",
+   "snapshot_url": "http://web.archive.org/web/20150322170434/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0905.pdf",
+   "http": "200"
+  }
+ ],
+ "2006-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0606.pdf",
+   "timestamp": "20060720200803",
+   "snapshot_url": "http://web.archive.org/web/20060720200803/http://fms.treas.gov:80/mts/mts0606.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0606.pdf",
+   "timestamp": "20060720200803",
+   "snapshot_url": "http://web.archive.org/web/20060720200803/http://fms.treas.gov:80/mts/mts0606.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0606.pdf",
+   "timestamp": "20150322112006",
+   "snapshot_url": "http://web.archive.org/web/20150322112006/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0606.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0606.pdf",
+   "timestamp": "20150322112006",
+   "snapshot_url": "http://web.archive.org/web/20150322112006/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0606.pdf",
+   "http": "200"
+  }
+ ],
+ "2006-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0906.pdf",
+   "timestamp": "20061022195405",
+   "snapshot_url": "http://web.archive.org/web/20061022195405/http://fms.treas.gov:80/mts/mts0906.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0906.pdf",
+   "timestamp": "20061022195405",
+   "snapshot_url": "http://web.archive.org/web/20061022195405/http://fms.treas.gov:80/mts/mts0906.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0906.pdf",
+   "timestamp": "20150322104948",
+   "snapshot_url": "http://web.archive.org/web/20150322104948/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0906.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0906.pdf",
+   "timestamp": "20150322104948",
+   "snapshot_url": "http://web.archive.org/web/20150322104948/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0906.pdf",
+   "http": "200"
+  }
+ ],
+ "2007-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0607.pdf",
+   "timestamp": "20090115083455",
+   "snapshot_url": "http://web.archive.org/web/20090115083455/http://fms.treas.gov/mts/mts0607.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0607.pdf",
+   "timestamp": "20090115083455",
+   "snapshot_url": "http://web.archive.org/web/20090115083455/http://fms.treas.gov/mts/mts0607.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0607.pdf",
+   "timestamp": "20150322110324",
+   "snapshot_url": "http://web.archive.org/web/20150322110324/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0607.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0607.pdf",
+   "timestamp": "20150322110324",
+   "snapshot_url": "http://web.archive.org/web/20150322110324/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0607.pdf",
+   "http": "200"
+  }
+ ],
+ "2007-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0907.pdf",
+   "timestamp": "20090115090133",
+   "snapshot_url": "http://web.archive.org/web/20090115090133/http://fms.treas.gov/mts/mts0907.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0907.pdf",
+   "timestamp": "20090115090133",
+   "snapshot_url": "http://web.archive.org/web/20090115090133/http://fms.treas.gov/mts/mts0907.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0907.pdf",
+   "timestamp": "20150322113346",
+   "snapshot_url": "http://web.archive.org/web/20150322113346/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0907.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0907.pdf",
+   "timestamp": "20150322113346",
+   "snapshot_url": "http://web.archive.org/web/20150322113346/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0907.pdf",
+   "http": "200"
+  }
+ ],
+ "2008-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0608.pdf",
+   "timestamp": "20090115082723",
+   "snapshot_url": "http://web.archive.org/web/20090115082723/http://fms.treas.gov/mts/mts0608.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0608.pdf",
+   "timestamp": "20090115082723",
+   "snapshot_url": "http://web.archive.org/web/20090115082723/http://fms.treas.gov/mts/mts0608.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0608.pdf",
+   "timestamp": "20150322110858",
+   "snapshot_url": "http://web.archive.org/web/20150322110858/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0608.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0608.pdf",
+   "timestamp": "20150322110858",
+   "snapshot_url": "http://web.archive.org/web/20150322110858/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0608.pdf",
+   "http": "200"
+  }
+ ],
+ "2008-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0908.pdf",
+   "timestamp": "20081029181704",
+   "snapshot_url": "http://web.archive.org/web/20081029181704/http://www.fms.treas.gov/mts/mts0908.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0908.pdf",
+   "timestamp": "20081029181704",
+   "snapshot_url": "http://web.archive.org/web/20081029181704/http://www.fms.treas.gov/mts/mts0908.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0908.pdf",
+   "timestamp": "20150322114307",
+   "snapshot_url": "http://web.archive.org/web/20150322114307/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0908.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0908.pdf",
+   "timestamp": "20150322114307",
+   "snapshot_url": "http://web.archive.org/web/20150322114307/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0908.pdf",
+   "http": "200"
+  }
+ ],
+ "2009-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0609.pdf",
+   "timestamp": "20090713224604",
+   "snapshot_url": "http://web.archive.org/web/20090713224604/https://fms.treas.gov/mts/mts0609.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0609.pdf",
+   "timestamp": "20090713224604",
+   "snapshot_url": "http://web.archive.org/web/20090713224604/https://fms.treas.gov/mts/mts0609.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0609.pdf",
+   "timestamp": "20150322114959",
+   "snapshot_url": "http://web.archive.org/web/20150322114959/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0609.pdf",
+   "http": "200"
+  }
+ ],
+ "2009-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0909.pdf",
+   "timestamp": "20100528031641",
+   "snapshot_url": "http://web.archive.org/web/20100528031641/http://www.fms.treas.gov/mts/mts0909.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0909.pdf",
+   "timestamp": "20100528031641",
+   "snapshot_url": "http://web.archive.org/web/20100528031641/http://www.fms.treas.gov/mts/mts0909.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0909.pdf",
+   "timestamp": "20150322111453",
+   "snapshot_url": "http://web.archive.org/web/20150322111453/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0909.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0909.pdf",
+   "timestamp": "20150322111453",
+   "snapshot_url": "http://web.archive.org/web/20150322111453/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0909.pdf",
+   "http": "200"
+  }
+ ],
+ "2010-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0610.pdf",
+   "timestamp": "20100821060000",
+   "snapshot_url": "http://web.archive.org/web/20100821060000/http://www.fms.treas.gov:80/mts/mts0610.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0610.pdf",
+   "timestamp": "20100821060000",
+   "snapshot_url": "http://web.archive.org/web/20100821060000/http://www.fms.treas.gov:80/mts/mts0610.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0610.pdf",
+   "timestamp": "20150322122800",
+   "snapshot_url": "http://web.archive.org/web/20150322122800/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0610.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0610.pdf",
+   "timestamp": "20150322122800",
+   "snapshot_url": "http://web.archive.org/web/20150322122800/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0610.pdf",
+   "http": "200"
+  }
+ ],
+ "2010-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0910.pdf",
+   "timestamp": "20150322130915",
+   "snapshot_url": "http://web.archive.org/web/20150322130915/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0910.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0910.pdf",
+   "timestamp": "20150322130915",
+   "snapshot_url": "http://web.archive.org/web/20150322130915/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0910.pdf",
+   "http": "200"
+  }
+ ],
+ "2011-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0611.pdf",
+   "timestamp": "20110809212710",
+   "snapshot_url": "http://web.archive.org/web/20110809212710/http://fms.treas.gov/mts/mts0611.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0611.pdf",
+   "timestamp": "20110809212710",
+   "snapshot_url": "http://web.archive.org/web/20110809212710/http://fms.treas.gov/mts/mts0611.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0611.pdf",
+   "timestamp": "20150322130201",
+   "snapshot_url": "http://web.archive.org/web/20150322130201/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0611.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0611.pdf",
+   "timestamp": "20150322130201",
+   "snapshot_url": "http://web.archive.org/web/20150322130201/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0611.pdf",
+   "http": "200"
+  }
+ ],
+ "2011-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0911.pdf",
+   "timestamp": "20111017085733",
+   "snapshot_url": "http://web.archive.org/web/20111017085733/https://fms.treas.gov/mts/mts0911.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0911.pdf",
+   "timestamp": "20111017085733",
+   "snapshot_url": "http://web.archive.org/web/20111017085733/https://fms.treas.gov/mts/mts0911.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0911.pdf",
+   "timestamp": "20150322165059",
+   "snapshot_url": "http://web.archive.org/web/20150322165059/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0911.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0911.pdf",
+   "timestamp": "20150322165059",
+   "snapshot_url": "http://web.archive.org/web/20150322165059/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0911.pdf",
+   "http": "200"
+  }
+ ],
+ "2012-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0612.pdf",
+   "timestamp": "20120813010629",
+   "snapshot_url": "http://web.archive.org/web/20120813010629/http://www.fms.treas.gov:80/mts/mts0612.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0612.pdf",
+   "timestamp": "20120813010629",
+   "snapshot_url": "http://web.archive.org/web/20120813010629/http://www.fms.treas.gov:80/mts/mts0612.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0612.pdf",
+   "timestamp": "20150322105245",
+   "snapshot_url": "http://web.archive.org/web/20150322105245/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0612.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0612.pdf",
+   "timestamp": "20150322105245",
+   "snapshot_url": "http://web.archive.org/web/20150322105245/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0612.pdf",
+   "http": "200"
+  }
+ ],
+ "2012-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0912.pdf",
+   "timestamp": "20121118210951",
+   "snapshot_url": "http://web.archive.org/web/20121118210951/http://www.fms.treas.gov:80/mts/mts0912.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0912.pdf",
+   "timestamp": "20150322112455",
+   "snapshot_url": "http://web.archive.org/web/20150322112455/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0912.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0912.pdf",
+   "timestamp": "20150322112455",
+   "snapshot_url": "http://web.archive.org/web/20150322112455/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0912.pdf",
+   "http": "200"
+  }
+ ],
+ "2013-06": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0613.pdf",
+   "timestamp": "20130717102615",
+   "snapshot_url": "http://web.archive.org/web/20130717102615/http://www.fms.treas.gov:80/mts/mts0613.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0613.pdf",
+   "timestamp": "20130717102615",
+   "snapshot_url": "http://web.archive.org/web/20130717102615/http://www.fms.treas.gov:80/mts/mts0613.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0613.pdf",
+   "timestamp": "20150322113104",
+   "snapshot_url": "http://web.archive.org/web/20150322113104/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0613.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0613.pdf",
+   "timestamp": "20150322113104",
+   "snapshot_url": "http://web.archive.org/web/20150322113104/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0613.pdf",
+   "http": "200"
+  }
+ ],
+ "2013-09": [
+  {
+   "pattern": "http://www.fms.treas.gov/mts/mts0913.pdf",
+   "timestamp": "20131101195119",
+   "snapshot_url": "http://web.archive.org/web/20131101195119/http://www.fms.treas.gov:80/mts/mts0913.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "http://fms.treas.gov/mts/mts0913.pdf",
+   "timestamp": "20131101195119",
+   "snapshot_url": "http://web.archive.org/web/20131101195119/http://www.fms.treas.gov:80/mts/mts0913.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0913.pdf",
+   "timestamp": "20150222151351",
+   "snapshot_url": "http://web.archive.org/web/20150222151351/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0913.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0913.pdf",
+   "timestamp": "20150222151351",
+   "snapshot_url": "http://web.archive.org/web/20150222151351/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0913.pdf",
+   "http": "200"
+  }
+ ],
+ "2014-06": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0614.pdf",
+   "timestamp": "20150322113753",
+   "snapshot_url": "http://web.archive.org/web/20150322113753/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0614.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0614.pdf",
+   "timestamp": "20150322113753",
+   "snapshot_url": "http://web.archive.org/web/20150322113753/http://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0614.pdf",
+   "http": "200"
+  }
+ ],
+ "2014-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0914.pdf",
+   "timestamp": "20141021030247",
+   "snapshot_url": "http://web.archive.org/web/20141021030247/http://www.fiscal.treasury.gov:80/fsreports/rpt/mthTreasStmt/mts0914.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0914.pdf",
+   "timestamp": "20141021030247",
+   "snapshot_url": "http://web.archive.org/web/20141021030247/http://www.fiscal.treasury.gov:80/fsreports/rpt/mthTreasStmt/mts0914.pdf",
+   "http": "200"
+  }
+ ],
+ "2015-06": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0615.pdf",
+   "timestamp": "20161127182656",
+   "snapshot_url": "http://web.archive.org/web/20161127182656/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0615.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0615.pdf",
+   "timestamp": "20161127182656",
+   "snapshot_url": "http://web.archive.org/web/20161127182656/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0615.pdf",
+   "http": "200"
+  }
+ ],
+ "2015-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0915.pdf",
+   "timestamp": "20151015211714",
+   "snapshot_url": "http://web.archive.org/web/20151015211714/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0915.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0915.pdf",
+   "timestamp": "20151015211714",
+   "snapshot_url": "http://web.archive.org/web/20151015211714/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0915.pdf",
+   "http": "200"
+  }
+ ],
+ "2016-06": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0616.pdf",
+   "timestamp": "20161129082409",
+   "snapshot_url": "http://web.archive.org/web/20161129082409/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0616.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0616.pdf",
+   "timestamp": "20161129082409",
+   "snapshot_url": "http://web.archive.org/web/20161129082409/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0616.pdf",
+   "http": "200"
+  }
+ ],
+ "2016-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0916.pdf",
+   "timestamp": "20161129082514",
+   "snapshot_url": "http://web.archive.org/web/20161129082514/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0916.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0916.pdf",
+   "timestamp": "20161129082514",
+   "snapshot_url": "http://web.archive.org/web/20161129082514/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0916.pdf",
+   "http": "200"
+  }
+ ],
+ "2017-06": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0617.pdf",
+   "timestamp": "20180929031248",
+   "snapshot_url": "http://web.archive.org/web/20180929031248/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0617.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0617.pdf",
+   "timestamp": "20180929031248",
+   "snapshot_url": "http://web.archive.org/web/20180929031248/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0617.pdf",
+   "http": "200"
+  }
+ ],
+ "2017-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0917.pdf",
+   "timestamp": "20171031031748",
+   "snapshot_url": "http://web.archive.org/web/20171031031748/https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0917.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0917.pdf",
+   "timestamp": "20171031031748",
+   "snapshot_url": "http://web.archive.org/web/20171031031748/https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0917.pdf",
+   "http": "200"
+  }
+ ],
+ "2018-06": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0618.pdf",
+   "timestamp": "20180901111331",
+   "snapshot_url": "http://web.archive.org/web/20180901111331/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0618.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0618.pdf",
+   "timestamp": "20180901111331",
+   "snapshot_url": "http://web.archive.org/web/20180901111331/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0618.pdf",
+   "http": "200"
+  }
+ ],
+ "2018-09": [
+  {
+   "pattern": "https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0918.pdf",
+   "timestamp": "20181018125230",
+   "snapshot_url": "http://web.archive.org/web/20181018125230/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0918.pdf",
+   "http": "200"
+  },
+  {
+   "pattern": "https://fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0918.pdf",
+   "timestamp": "20181018125230",
+   "snapshot_url": "http://web.archive.org/web/20181018125230/https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0918.pdf",
+   "http": "200"
+  }
+ ]
+}

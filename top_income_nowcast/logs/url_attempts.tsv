@@ -1,0 +1,422 @@
+utc_time	url	http_code	content_type	bytes	outcome	note
+2026-12-21T08:09:00Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0614.pdf	200	application/pdf	653507	saved_pdf	calibration June 2014
+2026-12-21T08:10:00Z	https://www.fiscal.treasury.gov/files/reports-statements/mts/mts0914.pdf	200	text/html	120064	not_pdf	redirects to Reports landing page (HTML), discarded
+2026-12-21T08:10:10Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0914.pdf	200	application/pdf	589068	saved_pdf	calibration Sept 2014 (system/files path works)
+2026-12-21T08:11:00Z	https://fiscal.treasury.gov/files/reports-statements/mts/mts0614.pdf	200	text/html	120063	not_pdf	probe; redirect to landing page
+2026-12-21T08:11:05Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0698.pdf	200	application/pdf	223263	probe_pdf_ok	probe June 1998 (not saved; re-fetched by fetch script)
+2026-12-21T08:11:10Z	https://fiscal.treasury.gov/files/reports-statements/mts/mts0698.pdf	200	text/html	120063	not_pdf	probe; redirect to landing page
+2026-12-21T08:11:15Z	https://fiscal.treasury.gov/files/reports-statements/mts/mts0910.pdf	200	text/html	120064	not_pdf	probe; redirect to landing page (old-path style)
+2026-12-21T08:11:20Z	https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0698.pdf	404	text/html	98555	not_pdf	legacy fsreports path
+2026-12-21T08:11:25Z	https://www.fms.treas.gov/mts/mts0698.pdf	000		0	connect_failed	proxy 502 CONNECT tunnel failed
+2026-12-21T08:11:30Z	https://www.fiscal.treasury.gov/fsreports/rpt/mthTreasStmt/mts0614.pdf	404	text/html	98555	not_pdf	legacy fsreports path
+2026-12-21T08:12:37Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0685.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:38Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0985.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:40Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0686.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:41Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0986.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:42Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0687.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:43Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0987.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:45Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0688.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:46Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0988.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:47Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0689.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:49Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0989.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:50Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0690.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:51Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0990.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:52Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0691.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:53Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0991.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:55Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0692.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:56Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0992.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:57Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0693.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:58Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0993.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:12:59Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0694.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:00Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0994.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:02Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0695.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:03Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0995.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:04Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0696.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:05Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0996.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:06Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0697.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:06Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0997.pdf	404	text/html; charset=utf-8	98635	not_pdf	
+2026-12-21T08:13:07Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0698.pdf	200	application/pdf	223263	saved_pdf	
+2026-12-21T08:13:08Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0998.pdf	200	application/pdf	147620	saved_pdf	
+2026-12-21T08:13:09Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0699.pdf	200	application/pdf	225080	saved_pdf	
+2026-12-21T08:13:10Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0999.pdf	200	application/pdf	234044	saved_pdf	
+2026-12-21T08:13:15Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0600.pdf	200	application/pdf	384246	saved_pdf	
+2026-12-21T08:13:15Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0900.pdf	200	application/pdf	402718	saved_pdf	
+2026-12-21T08:13:16Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0601.pdf	200	application/pdf	388912	saved_pdf	
+2026-12-21T08:13:17Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0901.pdf	200	application/pdf	406819	saved_pdf	
+2026-12-21T08:13:18Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0602.pdf	200	application/pdf	2244147	saved_pdf	
+2026-12-21T08:13:19Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0902.pdf	200	application/pdf	2267225	saved_pdf	
+2026-12-21T08:13:20Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0603.pdf	200	application/pdf	346273	saved_pdf	
+2026-12-21T08:13:22Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0903.pdf	200	application/pdf	346840	saved_pdf	
+2026-12-21T08:13:23Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0604.pdf	200	application/pdf	602154	saved_pdf	
+2026-12-21T08:13:24Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0904.pdf	200	application/pdf	359923	saved_pdf	
+2026-12-21T08:13:25Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0605.pdf	200	application/pdf	339291	saved_pdf	
+2026-12-21T08:13:26Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0905.pdf	200	application/pdf	356327	saved_pdf	
+2026-12-21T08:13:28Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0606.pdf	200	application/pdf	831097	saved_pdf	
+2026-12-21T08:13:28Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0906.pdf	200	application/pdf	588342	saved_pdf	
+2026-12-21T08:13:32Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0607.pdf	200	application/pdf	473189	saved_pdf	
+2026-12-21T08:13:33Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0907.pdf	200	application/pdf	532225	saved_pdf	
+2026-12-21T08:13:35Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0608.pdf	200	application/pdf	523068	saved_pdf	
+2026-12-21T08:13:36Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0908.pdf	200	application/pdf	382649	saved_pdf	
+2026-12-21T08:13:37Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0609.pdf	200	application/pdf	474745	saved_pdf	
+2026-12-21T08:13:38Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0909.pdf	200	application/pdf	471718	saved_pdf	
+2026-12-21T08:13:39Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0610.pdf	200	application/pdf	482921	saved_pdf	
+2026-12-21T08:13:40Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0910.pdf	200	application/pdf	387559	saved_pdf	
+2026-12-21T08:13:41Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0611.pdf	200	application/pdf	478743	saved_pdf	
+2026-12-21T08:13:42Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0911.pdf	200	application/pdf	635891	saved_pdf	
+2026-12-21T08:13:43Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0612.pdf	200	application/pdf	575026	saved_pdf	
+2026-12-21T08:13:44Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0912.pdf	200	application/pdf	634722	saved_pdf	
+2026-12-21T08:13:45Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0613.pdf	200	application/pdf	629302	saved_pdf	
+2026-12-21T08:13:46Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0913.pdf	200	application/pdf	641376	saved_pdf	
+2026-12-21T08:13:47Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0615.pdf	200	application/pdf	644384	saved_pdf	
+2026-12-21T08:13:48Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0915.pdf	200	application/pdf	3998906	saved_pdf	
+2026-12-21T08:13:49Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0616.pdf	200	application/pdf	1690552	saved_pdf	
+2026-12-21T08:13:50Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0916.pdf	200	application/pdf	612540	saved_pdf	
+2026-12-21T08:13:51Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0617.pdf	200	application/pdf	693329	saved_pdf	
+2026-12-21T08:13:52Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0917.pdf	200	application/pdf	691380	saved_pdf	
+2026-12-21T08:13:53Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0618.pdf	200	application/pdf	823712	saved_pdf	
+2026-12-21T08:13:54Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0918.pdf	200	application/pdf	653689	saved_pdf	
+2026-12-21T08:18:40Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-26-mts-oct96-sep97-ks.pdf	200	application/pdf	85978744	%PDF
+2026-12-21T08:18:40Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-25-mts-oct95-sep96-hc.pdf	200	application/pdf	19415486	%PDF
+2026-12-21T08:18:41Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-27-mts-oct97-sep98-hc.pdf	200	application/pdf	19318337	%PDF
+2026-12-21T08:19:06Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-24-mts-oct93-sep95.pdf	200	application/pdf	64716266	%PDF
+2026-12-21T08:19:07Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-23-mts-oct91-sep93.pdf	200	application/pdf	66081345	%PDF
+2026-12-21T08:19:08Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-22-mts-oct89-sep91.pdf	200	application/pdf	68028111	%PDF
+2026-12-21T08:20:17Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-21-mts-oct88-sep89.pdf	200	application/pdf	34039860	%PDF
+2026-12-21T08:20:19Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-20-mts-oct87-sep88.pdf	200	application/pdf	35238342	%PDF
+2026-12-21T08:20:20Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-19-mts-oct86-sep87.pdf	200	application/pdf	35781951	%PDF
+2026-12-21T08:20:22Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-18-mts-oct85-sep86.pdf	200	application/pdf	34823029	%PDF
+2026-12-21T08:20:24Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-17-mts-oct84-sep85.pdf	200	application/pdf	34861659	%PDF
+2026-12-21T08:20:33Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-16-mts-oct83-sep84.pdf	200	application/pdf	32015497	%PDF
+2026-12-21T08:20:34Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-15-mts-oct82-sep83-hc-ks.pdf	200	application/pdf	20854507	%PDF
+2026-12-21T08:20:35Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-14-mts-oct81-sep82-hc.pdf	200	application/pdf	22712260	%PDF
+2026-12-21T08:24:14Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003954
+2026-12-21T08:24:15Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003954
+2026-12-21T08:24:16Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105243
+2026-12-21T08:24:17Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105243
+2026-12-21T08:24:18Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:19Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0698.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:21Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816004015
+2026-12-21T08:24:24Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816004015
+2026-12-21T08:24:25Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112449
+2026-12-21T08:24:26Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112449
+2026-12-21T08:24:27Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:28Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0998.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:34Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:24:35Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003629
+2026-12-21T08:24:35Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113045
+2026-12-21T08:24:36Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113045
+2026-12-21T08:24:37Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:37Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0699.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:38Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003650
+2026-12-21T08:24:39Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003650
+2026-12-21T08:24:40Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105856
+2026-12-21T08:24:41Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105856
+2026-12-21T08:24:41Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:47Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0999.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:24:47Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003245
+2026-12-21T08:24:49Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20000816003245
+2026-12-21T08:24:52Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322111001
+2026-12-21T08:24:57Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:24:58Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:24:59Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0600.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:00Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011116113722
+2026-12-21T08:25:02Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011116113722
+2026-12-21T08:25:07Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114131
+2026-12-21T08:25:08Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114131
+2026-12-21T08:25:10Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:16Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0900.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:25:16Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011116111410
+2026-12-21T08:25:21Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011116111410
+2026-12-21T08:25:22Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114834
+2026-12-21T08:25:23Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114834
+2026-12-21T08:25:25Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:28Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0601.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:29Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011114025757
+2026-12-21T08:25:30Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20011114025757
+2026-12-21T08:25:31Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322111525
+2026-12-21T08:25:34Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322111525
+2026-12-21T08:25:34Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:35Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0901.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:39Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20021010125825
+2026-12-21T08:25:40Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20021010125825
+2026-12-21T08:25:44Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322121007
+2026-12-21T08:25:49Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:25:54Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:57Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0602.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:25:59Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20030403051128
+2026-12-21T08:26:00Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20030403051128
+2026-12-21T08:26:05Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:26:06Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322124917
+2026-12-21T08:26:09Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:11Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0902.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:14Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20030724120435
+2026-12-21T08:26:15Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20030724120435
+2026-12-21T08:26:16Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322124121
+2026-12-21T08:26:20Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322124121
+2026-12-21T08:26:22Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:23Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0603.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:23Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20031023032106
+2026-12-21T08:26:24Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20031023032106
+2026-12-21T08:26:25Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322120244
+2026-12-21T08:26:26Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322120244
+2026-12-21T08:26:32Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:26:33Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0903.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:34Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20040719211544
+2026-12-21T08:26:36Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20040719211544
+2026-12-21T08:26:38Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322131151
+2026-12-21T08:26:40Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322131151
+2026-12-21T08:26:41Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:45Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0604.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:49Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20041016064401
+2026-12-21T08:26:49Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20041016064401
+2026-12-21T08:26:52Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322123423
+2026-12-21T08:26:53Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322123423
+2026-12-21T08:26:54Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:54Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0904.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:26:56Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20050714010031
+2026-12-21T08:26:56Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20050714010031
+2026-12-21T08:26:57Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322121714
+2026-12-21T08:26:59Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322121714
+2026-12-21T08:27:01Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:04Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0605.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:05Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20051021042737
+2026-12-21T08:27:06Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20051021042737
+2026-12-21T08:27:09Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322170434
+2026-12-21T08:27:13Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322170434
+2026-12-21T08:27:15Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:17Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0905.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:18Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20060720200803
+2026-12-21T08:27:19Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20060720200803
+2026-12-21T08:27:21Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112006
+2026-12-21T08:27:26Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112006
+2026-12-21T08:27:28Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:29Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0606.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:32Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20061022195405
+2026-12-21T08:27:33Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20061022195405
+2026-12-21T08:27:34Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322104948
+2026-12-21T08:27:36Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322104948
+2026-12-21T08:27:37Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:38Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0906.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:39Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115083455
+2026-12-21T08:27:39Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115083455
+2026-12-21T08:27:41Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322110324
+2026-12-21T08:27:42Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322110324
+2026-12-21T08:27:44Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:46Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0607.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:47Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115090133
+2026-12-21T08:27:48Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115090133
+2026-12-21T08:27:50Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113346
+2026-12-21T08:27:51Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113346
+2026-12-21T08:27:52Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:27:57Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0907.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:27:59Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115082723
+2026-12-21T08:28:00Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090115082723
+2026-12-21T08:28:01Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322110858
+2026-12-21T08:28:02Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322110858
+2026-12-21T08:28:02Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:08Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0608.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:28:09Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20081029181704
+2026-12-21T08:28:09Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20081029181704
+2026-12-21T08:28:10Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114307
+2026-12-21T08:28:11Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114307
+2026-12-21T08:28:14Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:15Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0908.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:16Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090713224604
+2026-12-21T08:28:16Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20090713224604
+2026-12-21T08:28:22Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:28:23Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322114959
+2026-12-21T08:28:24Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:24Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0609.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:26Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20100528031641
+2026-12-21T08:28:27Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20100528031641
+2026-12-21T08:28:28Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322111453
+2026-12-21T08:28:29Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322111453
+2026-12-21T08:28:30Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:30Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0909.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:31Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20100821060000
+2026-12-21T08:28:34Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20100821060000
+2026-12-21T08:28:34Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322122800
+2026-12-21T08:28:39Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322122800
+2026-12-21T08:28:43Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:44Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0610.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:28:50Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:28:55Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:28:58Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322130915
+2026-12-21T08:28:59Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322130915
+2026-12-21T08:29:04Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:29:05Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0910.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:30Z	https://www.irs.gov/pub/irs-news/ir-01-81.pdf	200	application/pdf	102789	context_fetch
+2026-12-21T08:29:30Z	https://www.irs.gov/pub/irs-news/ir-05-103.pdf	200	application/pdf	17028	context_fetch
+2026-12-21T08:29:30Z	https://www.irs.gov/pub/irs-news/ir-05-102.pdf	200	application/pdf	48083	context_fetch
+2026-12-21T08:29:31Z	https://www.irs.gov/pub/irs-news/ir-05-110.pdf	200	application/pdf	21721	context_fetch
+2026-12-21T08:29:37Z	https://www.irs.gov/node/50771	200	text/html; charset=UTF-8	106096	context_fetch -> 49a633fd.html
+2026-12-21T08:29:39Z	https://irs.gov/zh-hans/newsroom/irs-gives-tax-relief-to-victims-of-hurricane-irma-like-harvey-extension-filers-have-until-jan-31-to-file-additional-relief-planned	200	text/html; charset=UTF-8	111523	context_fetch -> 7e69588c.html
+2026-12-21T08:29:52Z	https://www.irs.gov/pub/irs-news/ir-08-078.pdf	200	application/pdf	20639	context_fetch -> ir-08-078.pdf
+2026-12-21T08:29:52Z	https://www.irs.gov/pub/irs-news/ir-08-089.pdf	200	application/pdf	19437	context_fetch -> ir-08-089.pdf
+2026-12-21T08:29:53Z	https://irs.gov/newsroom/irs-extends-upcoming-deadlines-provides-tax-relief-for-victims-of-hurricane-florence	200	text/html; charset=UTF-8	104973	context_fetch -> florence.html
+2026-12-21T08:29:07Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20110809212710
+2026-12-21T08:29:09Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20110809212710
+2026-12-21T08:29:10Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322130201
+2026-12-21T08:29:12Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322130201
+2026-12-21T08:29:14Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:16Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0611.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:18Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20111017085733
+2026-12-21T08:29:19Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20111017085733
+2026-12-21T08:29:20Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322165059
+2026-12-21T08:29:21Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322165059
+2026-12-21T08:29:22Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:22Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0911.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:23Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20120813010629
+2026-12-21T08:29:24Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20120813010629
+2026-12-21T08:29:26Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105245
+2026-12-21T08:29:26Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322105245
+2026-12-21T08:29:28Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:29Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0612.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:30Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20121118210951
+2026-12-21T08:29:36Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:29:36Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112455
+2026-12-21T08:29:37Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322112455
+2026-12-21T08:29:38Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:39Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0912.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:29:41Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20130717102615
+2026-12-21T08:29:45Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20130717102615
+2026-12-21T08:29:48Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113104
+2026-12-21T08:29:50Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113104
+2026-12-21T08:29:55Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:01Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0613.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:02Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20131101195119
+2026-12-21T08:30:03Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20131101195119
+2026-12-21T08:30:04Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150222151351
+2026-12-21T08:30:07Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150222151351
+2026-12-21T08:30:08Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:14Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0913.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:16Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:16Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:17Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113753
+2026-12-21T08:30:46Z	https://home.treasury.gov/news/press-releases/tg322	200	text/html; charset=utf-8	95222	context_fetch -> tg322.html
+2026-12-21T08:30:46Z	https://home.treasury.gov/news/press-releases/tg911	200	text/html; charset=utf-8	98003	context_fetch -> tg911.html
+2026-12-21T08:30:47Z	https://www.crfb.org/sites/default/files/documents/Final_Monthly_Treasury_Statement_FY_2009_10-18-09.pdf	200	application/pdf	191159	context_fetch -> Final_Monthly_Treasury_Statement_FY_2009_10-18-09.pdf
+2026-12-21T08:31:03Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0598.pdf	200	application/pdf	222630	saved_pdf	prior-month consistency check
+2026-12-21T08:31:04Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0898.pdf	200	application/pdf	225645	saved_pdf	prior-month consistency check
+2026-12-21T08:31:06Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0599.pdf	200	application/pdf	223320	saved_pdf	prior-month consistency check
+2026-12-21T08:31:07Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0899.pdf	200	application/pdf	225787	saved_pdf	prior-month consistency check
+2026-12-21T08:30:18Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20150322113753
+2026-12-21T08:30:20Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:21Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0614.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:22Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:23Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:24Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20141021030247
+2026-12-21T08:30:25Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20141021030247
+2026-12-21T08:30:26Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:28Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0914.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:28Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:29Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:30Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161127182656
+2026-12-21T08:30:32Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161127182656
+2026-12-21T08:30:33Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:34Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0615.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:36Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:36Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:37Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20151015211714
+2026-12-21T08:30:38Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20151015211714
+2026-12-21T08:30:41Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:43Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0915.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:44Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:45Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:46Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161129082409
+2026-12-21T08:30:49Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161129082409
+2026-12-21T08:30:50Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:50Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0616.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:51Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:52Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:53Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161129082514
+2026-12-21T08:30:54Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20161129082514
+2026-12-21T08:30:55Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:56Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0916.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:30:56Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:30:58Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:00Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20180929031248
+2026-12-21T08:31:05Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20180929031248
+2026-12-21T08:31:06Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:06Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0617.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:07Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:08Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0500.pdf	200	application/pdf	379517	saved_pdf	prior-month consistency check
+2026-12-21T08:31:08Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0800.pdf	200	application/pdf	390086	saved_pdf	prior-month consistency check
+2026-12-21T08:31:09Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0501.pdf	200	application/pdf	2236248	saved_pdf	prior-month consistency check
+2026-12-21T08:31:10Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0801.pdf	200	application/pdf	389891	saved_pdf	prior-month consistency check
+2026-12-21T08:31:11Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0502.pdf	200	application/pdf	2216097	saved_pdf	prior-month consistency check
+2026-12-21T08:31:12Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0802.pdf	200	application/pdf	2461656	saved_pdf	prior-month consistency check
+2026-12-21T08:31:12Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0503.pdf	200	application/pdf	262885	saved_pdf	prior-month consistency check
+2026-12-21T08:31:13Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0803.pdf	200	application/pdf	411590	saved_pdf	prior-month consistency check
+2026-12-21T08:31:14Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0504.pdf	200	application/pdf	471335	saved_pdf	prior-month consistency check
+2026-12-21T08:31:15Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0804.pdf	200	application/pdf	418536	saved_pdf	prior-month consistency check
+2026-12-21T08:31:16Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0505.pdf	200	application/pdf	412662	saved_pdf	prior-month consistency check
+2026-12-21T08:31:16Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0805.pdf	200	application/pdf	345352	saved_pdf	prior-month consistency check
+2026-12-21T08:31:17Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0506.pdf	200	application/pdf	792712	saved_pdf	prior-month consistency check
+2026-12-21T08:31:18Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0806.pdf	200	application/pdf	593977	saved_pdf	prior-month consistency check
+2026-12-21T08:31:19Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0507.pdf	200	application/pdf	490442	saved_pdf	prior-month consistency check
+2026-12-21T08:31:20Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0807.pdf	200	application/pdf	540213	saved_pdf	prior-month consistency check
+2026-12-21T08:31:21Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0508.pdf	200	application/pdf	561896	saved_pdf	prior-month consistency check
+2026-12-21T08:31:22Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0808.pdf	200	application/pdf	523710	saved_pdf	prior-month consistency check
+2026-12-21T08:31:23Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0509.pdf	200	application/pdf	540198	saved_pdf	prior-month consistency check
+2026-12-21T08:31:24Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0809.pdf	200	application/pdf	466693	saved_pdf	prior-month consistency check
+2026-12-21T08:31:24Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0510.pdf	200	application/pdf	555091	saved_pdf	prior-month consistency check
+2026-12-21T08:31:25Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0810.pdf	200	application/pdf	467359	saved_pdf	prior-month consistency check
+2026-12-21T08:31:26Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0511.pdf	200	application/pdf	653024	saved_pdf	prior-month consistency check
+2026-12-21T08:31:27Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0811.pdf	200	application/pdf	478858	saved_pdf	prior-month consistency check
+2026-12-21T08:31:28Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0512.pdf	200	application/pdf	572383	saved_pdf	prior-month consistency check
+2026-12-21T08:31:29Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0812.pdf	200	application/pdf	652596	saved_pdf	prior-month consistency check
+2026-12-21T08:31:30Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0513.pdf	200	application/pdf	631114	saved_pdf	prior-month consistency check
+2026-12-21T08:31:30Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0813.pdf	200	application/pdf	628653	saved_pdf	prior-month consistency check
+2026-12-21T08:31:31Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0514.pdf	200	application/pdf	649055	saved_pdf	prior-month consistency check
+2026-12-21T08:31:32Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0814.pdf	200	application/pdf	2614829	saved_pdf	prior-month consistency check
+2026-12-21T08:31:33Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0515.pdf	200	application/pdf	599867	saved_pdf	prior-month consistency check
+2026-12-21T08:31:34Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0815.pdf	200	application/pdf	3493992	saved_pdf	prior-month consistency check
+2026-12-21T08:31:35Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0516.pdf	200	application/pdf	1424883	saved_pdf	prior-month consistency check
+2026-12-21T08:31:35Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0816.pdf	200	application/pdf	424761	saved_pdf	prior-month consistency check
+2026-12-21T08:31:36Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0517.pdf	200	application/pdf	867938	saved_pdf	prior-month consistency check
+2026-12-21T08:31:37Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0817.pdf	200	application/pdf	797581	saved_pdf	prior-month consistency check
+2026-12-21T08:31:38Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0518.pdf	200	application/pdf	644165	saved_pdf	prior-month consistency check
+2026-12-21T08:31:39Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/mts0818.pdf	200	application/pdf	558929	saved_pdf	prior-month consistency check
+2026-12-21T08:31:09Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:11Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20171031031748
+2026-12-21T08:31:12Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20171031031748
+2026-12-21T08:31:17Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:18Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0917.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:21Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:21Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:22Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20180901111331
+2026-12-21T08:31:23Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20180901111331
+2026-12-21T08:31:25Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:26Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0618.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:28Z	https://archive.org/wayback/available?url=www.fms.treas.gov%2Fmts%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:31Z	https://archive.org/wayback/available?url=fms.treas.gov%2Fmts%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_no_snapshot	
+2026-12-21T08:31:33Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20181018125230
+2026-12-21T08:31:38Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffsreports%2Frpt%2FmthTreasStmt%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_snapshot_ok	capture 20181018125230
+2026-12-21T08:31:38Z	https://archive.org/wayback/available?url=www.fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:39Z	https://archive.org/wayback/available?url=fiscal.treasury.gov%2Ffiles%2Freports-statements%2Fmts%2Fmts0918.pdf&timestamp=19960101	200	application/json		wayback_availability_discarded_seal	
+2026-12-21T08:31:42Z	https://webarchive.library.unt.edu/eot2008/20090115031742/http://www.irs.gov/pub/irs-prior/p505--1998.pdf	200	text/html	5690	context_fetch -> p505--1998.pdf
+2026-12-21T08:31:42Z	https://webarchive.library.unt.edu/eot2008/20090115031721/http://www.irs.gov/pub/irs-prior/p505--2000.pdf	200	text/html	5690	context_fetch -> p505--2000.pdf
+2026-12-21T08:31:43Z	https://webarchive.library.unt.edu/web/20090115031804/http://www.irs.gov/pub/irs-prior/p505--2001.pdf	200	text/html	5670	context_fetch -> p505--2001.pdf
+2026-12-21T08:33:55Z	https://home.treasury.gov/news/press-releases/tg1734	200	text/html; charset=utf-8	99915	context_fetch -> 29f6855f.html
+2026-12-21T08:33:56Z	https://webarchive.library.unt.edu/web/20121016182819/http:/www.fms.treas.gov/mts/index.html	200	text/html	5646	context_fetch -> 76660020.html
+2026-12-21T08:33:56Z	https://investinglive.com/news/!/us-data-tsy-june-budget-prints-slightly-better-than-20120712/	202	text/html; charset=UTF-8	0	context_fetch -> 360e224b.html
+2026-12-21T08:33:57Z	https://www.npr.org/sections/thetwo-way/2012/10/12/162811167/deficit-tops-1-trillion-for-fourth-year	200	text/html;charset=UTF-8	143438	context_fetch -> f8b8e9aa.html
+2026-12-21T08:34:02Z	https://www.foxbusiness.com/politics/june-u-s-budget-deficit-at-60b	200	text/html; charset=utf-8	175937	context_fetch
+2026-12-21T08:34:03Z	https://www.bondbuyer.com/news/us-government-ran-597-billion-deficit-in-june	200	text/html; charset=UTF-8	199789	context_fetch
+2026-12-21T08:35:58Z	https://fiscal.treasury.gov/privacy.html	404	text/html; charset=utf-8	98557	rights_page -> 93085949.html
+2026-12-21T08:35:59Z	https://fiscal.treasury.gov/legal.html	404	text/html; charset=utf-8	98555	rights_page -> 7d1167d6.html
+2026-12-21T08:35:59Z	https://home.treasury.gov/utility/privacy	404	text/html; charset=utf-8	57457	rights_page -> 3a8ff327.html
+2026-12-21T08:36:00Z	https://fraser.stlouisfed.org/about/terms-of-use	curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+000		0	rights_page -> b7ff4dbc.html
+2026-12-21T08:36:00Z	https://archive.org/about/terms.php	200	text/html; charset=utf-8	2394	rights_page -> 4d2cd850.html
+2026-12-21T08:36:07Z	https://www.fiscal.treasury.gov/about-us/privacy-policy	200	text/html; charset=utf-8	145103	rights_page -> 321960c5.html
+2026-12-21T08:36:07Z	https://home.treasury.gov/footer/privacy-act/privacy-policy	200	text/html; charset=utf-8	120994	rights_page -> 1ea4ee92.html
+2026-12-21T08:36:07Z	https://fraser.stlouisfed.org/terms-of-use	curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+000		0	rights_page -> cd8c07dc.html
+2026-12-21T08:36:07Z	https://stlouisfed.org/about-us/legal-information	curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+000		0	rights_page -> d3401f11.html
+2026-12-21T08:37:01Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-13-mts-oct80-sep81.pdf	200	application/pdf	38551263	%PDF
+2026-12-21T08:37:03Z	https://fiscal.treasury.gov/system/files/files/reports-statements/mts/vol-12-mts-oct79-sep80.pdf	200	application/pdf	37720913	%PDF
+2026-12-21T08:38:23Z	https://home.treasury.gov/news/press-releases/jl2197	200	text/html		context_fetch	stored copy sources/raw/context/jl2197.html (first fetched at ~08:2x UTC)
+2026-12-21T08:38:23Z	https://home.treasury.gov/news/press-releases/jl2664	200	text/html		context_fetch	stored copy sources/raw/context/jl2664.html

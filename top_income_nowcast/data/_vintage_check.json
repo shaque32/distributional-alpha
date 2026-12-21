@@ -1,0 +1,380 @@
+{
+ "1998-06": {
+  "W_month": 48501,
+  "W_fytd_diff": 48501,
+  "W_gap": 0,
+  "O_month": 35135,
+  "O_fytd_diff": 35135,
+  "O_gap": 0,
+  "prior_file": "mts0598.pdf"
+ },
+ "1998-09": {
+  "W_month": 53353,
+  "W_fytd_diff": 53353,
+  "W_gap": 0,
+  "O_month": 39853,
+  "O_fytd_diff": 39853,
+  "O_gap": 0,
+  "prior_file": "mts0898.pdf"
+ },
+ "1999-06": {
+  "W_month": 57716,
+  "W_fytd_diff": 57716,
+  "W_gap": 0,
+  "O_month": 37706,
+  "O_fytd_diff": 37706,
+  "O_gap": 0,
+  "prior_file": "mts0599.pdf"
+ },
+ "1999-09": {
+  "W_month": 49244,
+  "W_fytd_diff": 49245,
+  "W_gap": -1,
+  "O_month": 43077,
+  "O_fytd_diff": 43077,
+  "O_gap": 0,
+  "prior_file": "mts0899.pdf"
+ },
+ "2000-06": {
+  "W_month": 59516,
+  "W_fytd_diff": 59516,
+  "W_gap": 0,
+  "O_month": 44161,
+  "O_fytd_diff": 44162,
+  "O_gap": -1,
+  "prior_file": "mts0500.pdf"
+ },
+ "2000-09": {
+  "W_month": 59766,
+  "W_fytd_diff": 59766,
+  "W_gap": 0,
+  "O_month": 48229,
+  "O_fytd_diff": 48228,
+  "O_gap": 1,
+  "prior_file": "mts0800.pdf"
+ },
+ "2001-06": {
+  "W_month": 53125,
+  "W_fytd_diff": 53125,
+  "W_gap": 0,
+  "O_month": 43804,
+  "O_fytd_diff": 43804,
+  "O_gap": 0,
+  "prior_file": "mts0501.pdf"
+ },
+ "2001-09": {
+  "W_month": 49679,
+  "W_fytd_diff": 49679,
+  "W_gap": 0,
+  "O_month": 45676,
+  "O_fytd_diff": 45677,
+  "O_gap": -1,
+  "prior_file": "mts0801.pdf"
+ },
+ "2002-06": {
+  "W_month": 48738,
+  "W_fytd_diff": 48738,
+  "W_gap": 0,
+  "O_month": 35288,
+  "O_fytd_diff": 35288,
+  "O_gap": 0,
+  "prior_file": "mts0502.pdf"
+ },
+ "2002-09": {
+  "W_month": 56151,
+  "W_fytd_diff": 56151,
+  "W_gap": 0,
+  "O_month": 39817,
+  "O_fytd_diff": 39817,
+  "O_gap": 0,
+  "prior_file": "mts0802.pdf"
+ },
+ "2003-06": {
+  "W_month": 58322,
+  "W_fytd_diff": 58322,
+  "W_gap": 0,
+  "O_month": 31406,
+  "O_fytd_diff": 31406,
+  "O_gap": 0,
+  "prior_file": "mts0503.pdf"
+ },
+ "2003-09": {
+  "W_month": 56739,
+  "W_fytd_diff": 56740,
+  "W_gap": -1,
+  "O_month": 37116,
+  "O_fytd_diff": 37116,
+  "O_gap": 0,
+  "prior_file": "mts0803.pdf"
+ },
+ "2004-06": {
+  "W_month": 65944,
+  "W_fytd_diff": 65943,
+  "W_gap": 1,
+  "O_month": 31285,
+  "O_fytd_diff": 31285,
+  "O_gap": 0,
+  "prior_file": "mts0504.pdf"
+ },
+ "2004-09": {
+  "W_month": 57311,
+  "W_fytd_diff": 57311,
+  "W_gap": 0,
+  "O_month": 35760,
+  "O_fytd_diff": 35760,
+  "O_gap": 0,
+  "prior_file": "mts0804.pdf"
+ },
+ "2005-06": {
+  "W_month": 53002,
+  "W_fytd_diff": 53002,
+  "W_gap": 0,
+  "O_month": 38757,
+  "O_fytd_diff": 38758,
+  "O_gap": -1,
+  "prior_file": "mts0505.pdf"
+ },
+ "2005-09": {
+  "W_month": 55829,
+  "W_fytd_diff": 55829,
+  "W_gap": 0,
+  "O_month": 45211,
+  "O_fytd_diff": 45212,
+  "O_gap": -1,
+  "prior_file": "mts0805.pdf"
+ },
+ "2006-06": {
+  "W_month": 62714,
+  "W_fytd_diff": 62714,
+  "W_gap": 0,
+  "O_month": 47479,
+  "O_fytd_diff": 47479,
+  "O_gap": 0,
+  "prior_file": "mts0506.pdf"
+ },
+ "2006-09": {
+  "W_month": 60185,
+  "W_fytd_diff": 60184,
+  "W_gap": 1,
+  "O_month": 54131,
+  "O_fytd_diff": 54131,
+  "O_gap": 0,
+  "prior_file": "mts0806.pdf"
+ },
+ "2007-06": {
+  "W_month": 69751,
+  "W_fytd_diff": 69752,
+  "W_gap": -1,
+  "O_month": 54394,
+  "O_fytd_diff": 54393,
+  "O_gap": 1,
+  "prior_file": "mts0507.pdf"
+ },
+ "2007-09": {
+  "W_month": 63315,
+  "W_fytd_diff": 63316,
+  "W_gap": -1,
+  "O_month": 60442,
+  "O_fytd_diff": 60442,
+  "O_gap": 0,
+  "prior_file": "mts0807.pdf"
+ },
+ "2008-06": {
+  "W_month": 73436,
+  "W_fytd_diff": 73436,
+  "W_gap": 0,
+  "O_month": 54801,
+  "O_fytd_diff": 54801,
+  "O_gap": 0,
+  "prior_file": "mts0508.pdf"
+ },
+ "2008-09": {
+  "W_month": 76035,
+  "W_fytd_diff": 76036,
+  "W_gap": -1,
+  "O_month": 59088,
+  "O_fytd_diff": 59088,
+  "O_gap": 0,
+  "prior_file": "mts0808.pdf"
+ },
+ "2009-06": {
+  "W_month": 64528,
+  "W_fytd_diff": 64527,
+  "W_gap": 1,
+  "O_month": 33927,
+  "O_fytd_diff": 33927,
+  "O_gap": 0,
+  "prior_file": "mts0509.pdf"
+ },
+ "2009-09": {
+  "W_month": 61881,
+  "W_fytd_diff": 61881,
+  "W_gap": 0,
+  "O_month": 41039,
+  "O_fytd_diff": 41039,
+  "O_gap": 0,
+  "prior_file": "mts0809.pdf"
+ },
+ "2010-06": {
+  "W_month": 79975,
+  "W_fytd_diff": 79975,
+  "W_gap": 0,
+  "O_month": 34844,
+  "O_fytd_diff": 34844,
+  "O_gap": 0,
+  "prior_file": "mts0510.pdf"
+ },
+ "2010-09": {
+  "W_month": 70883,
+  "W_fytd_diff": 70883,
+  "W_gap": 0,
+  "O_month": 40620,
+  "O_fytd_diff": 40620,
+  "O_gap": 0,
+  "prior_file": "mts0810.pdf"
+ },
+ "2011-06": {
+  "W_month": 75013,
+  "W_fytd_diff": 75013,
+  "W_gap": 0,
+  "O_month": 41971,
+  "O_fytd_diff": 41971,
+  "O_gap": 0,
+  "prior_file": "mts0511.pdf"
+ },
+ "2011-09": {
+  "W_month": 72449,
+  "W_fytd_diff": 72450,
+  "W_gap": -1,
+  "O_month": 46108,
+  "O_fytd_diff": 46108,
+  "O_gap": 0,
+  "prior_file": "mts0811.pdf"
+ },
+ "2012-06": {
+  "W_month": 70886,
+  "W_fytd_diff": 70886,
+  "W_gap": 0,
+  "O_month": 43320,
+  "O_fytd_diff": 43320,
+  "O_gap": 0,
+  "prior_file": "mts0512.pdf"
+ },
+ "2012-09": {
+  "W_month": 70012,
+  "W_fytd_diff": 70012,
+  "W_gap": 0,
+  "O_month": 49664,
+  "O_fytd_diff": 49664,
+  "O_gap": 0,
+  "prior_file": "mts0812.pdf"
+ },
+ "2013-06": {
+  "W_month": 72874,
+  "W_fytd_diff": 72874,
+  "W_gap": 0,
+  "O_month": 50481,
+  "O_fytd_diff": 50481,
+  "O_gap": 0,
+  "prior_file": "mts0513.pdf"
+ },
+ "2013-09": {
+  "W_month": 85481,
+  "W_fytd_diff": 85480,
+  "W_gap": 1,
+  "O_month": 58362,
+  "O_fytd_diff": 58362,
+  "O_gap": 0,
+  "prior_file": "mts0813.pdf"
+ },
+ "2014-06": {
+  "W_month": 89738,
+  "W_fytd_diff": 89738,
+  "W_gap": 0,
+  "O_month": 59516,
+  "O_fytd_diff": 59517,
+  "O_gap": -1,
+  "prior_file": "mts0514.pdf"
+ },
+ "2014-09": {
+  "W_month": 94971,
+  "W_fytd_diff": 94971,
+  "W_gap": 0,
+  "O_month": 69297,
+  "O_fytd_diff": 69297,
+  "O_gap": 0,
+  "prior_file": "mts0814.pdf"
+ },
+ "2015-06": {
+  "W_month": 92900,
+  "W_fytd_diff": 92900,
+  "W_gap": 0,
+  "O_month": 66230,
+  "O_fytd_diff": 66230,
+  "O_gap": 0,
+  "prior_file": "mts0515.pdf"
+ },
+ "2015-09": {
+  "W_month": 89445,
+  "W_fytd_diff": 89446,
+  "W_gap": -1,
+  "O_month": 75605,
+  "O_fytd_diff": 75605,
+  "O_gap": 0,
+  "prior_file": "mts0815.pdf"
+ },
+ "2016-06": {
+  "W_month": 77281,
+  "W_fytd_diff": 77280,
+  "W_gap": 1,
+  "O_month": 63908,
+  "O_fytd_diff": 63908,
+  "O_gap": 0,
+  "prior_file": "mts0516.pdf"
+ },
+ "2016-09": {
+  "W_month": 90745,
+  "W_fytd_diff": 90746,
+  "W_gap": -1,
+  "O_month": 73045,
+  "O_fytd_diff": 73044,
+  "O_gap": 1,
+  "prior_file": "mts0816.pdf"
+ },
+ "2017-06": {
+  "W_month": 92939,
+  "W_fytd_diff": 92939,
+  "W_gap": 0,
+  "O_month": 65448,
+  "O_fytd_diff": 65448,
+  "O_gap": 0,
+  "prior_file": "mts0517.pdf"
+ },
+ "2017-09": {
+  "W_month": 95920,
+  "W_fytd_diff": 95921,
+  "W_gap": -1,
+  "O_month": 73033,
+  "O_fytd_diff": 73032,
+  "O_gap": 1,
+  "prior_file": "mts0817.pdf"
+ },
+ "2018-06": {
+  "W_month": 99337,
+  "W_fytd_diff": 99337,
+  "W_gap": 0,
+  "O_month": 70783,
+  "O_fytd_diff": 70783,
+  "O_gap": 0,
+  "prior_file": "mts0518.pdf"
+ },
+ "2018-09": {
+  "W_month": 84133,
+  "W_fytd_diff": 84132,
+  "W_gap": 1,
+  "O_month": 81610,
+  "O_fytd_diff": 81610,
+  "O_gap": 0,
+  "prior_file": "mts0818.pdf"
+ }
+}
